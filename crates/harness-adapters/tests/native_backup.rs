@@ -99,7 +99,9 @@ async fn explicit_backup_of_old_schema_does_not_migrate_source_or_copy() {
     let target = directory.path().join("copy.db");
     {
         let connection = Connection::open(&source).unwrap();
-        connection.pragma_update(None, "journal_mode", "WAL").unwrap();
+        connection
+            .pragma_update(None, "journal_mode", "WAL")
+            .unwrap();
         for (index, sql) in [
             include_str!("../../../migrations/0001_foundation.sql"),
             include_str!("../../../migrations/0002_correctness.sql"),
@@ -108,28 +110,49 @@ async fn explicit_backup_of_old_schema_does_not_migrate_source_or_copy() {
             include_str!("../../../migrations/0005_maintenance.sql"),
             include_str!("../../../migrations/0006_accounting_invariants.sql"),
             include_str!("../../../migrations/0007_native_journal.sql"),
-        ].iter().enumerate() {
+        ]
+        .iter()
+        .enumerate()
+        {
             let version = index as i64 + 1;
             connection.execute_batch(sql).unwrap();
-            connection.execute(
-                "INSERT INTO schema_migrations(version,digest) VALUES(?1,?2)",
-                rusqlite::params![version, digest_bytes(sql.as_bytes()).unwrap().as_str()],
-            ).unwrap();
-            connection.pragma_update(None, "user_version", version).unwrap();
+            connection
+                .execute(
+                    "INSERT INTO schema_migrations(version,digest) VALUES(?1,?2)",
+                    rusqlite::params![version, digest_bytes(sql.as_bytes()).unwrap().as_str()],
+                )
+                .unwrap();
+            connection
+                .pragma_update(None, "user_version", version)
+                .unwrap();
         }
     }
     let before = std::fs::read(&source).unwrap();
-    SqliteStore::backup_existing(source.clone(), target.clone()).await.unwrap();
+    SqliteStore::backup_existing(source.clone(), target.clone())
+        .await
+        .unwrap();
     assert_eq!(std::fs::read(&source).unwrap(), before);
-    let connection = Connection::open_with_flags(&target, rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY).unwrap();
-    assert_eq!(connection.pragma_query_value(None, "user_version", |row| row.get::<_, i64>(0)).unwrap(), 7);
+    let connection =
+        Connection::open_with_flags(&target, rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY).unwrap();
+    assert_eq!(
+        connection
+            .pragma_query_value(None, "user_version", |row| row.get::<_, i64>(0))
+            .unwrap(),
+        7
+    );
     drop(connection);
     let copy_before = std::fs::read(&target).unwrap();
-    assert!(SqliteStore::backup_existing(source.clone(), target.clone()).await.is_err());
+    assert!(SqliteStore::backup_existing(source.clone(), target.clone())
+        .await
+        .is_err());
     assert_eq!(std::fs::read(&source).unwrap(), before);
     assert_eq!(std::fs::read(&target).unwrap(), copy_before);
     let missing = directory.path().join("missing.db");
     let absent = directory.path().join("absent.db");
-    assert!(SqliteStore::backup_existing(missing.clone(), absent.clone()).await.is_err());
+    assert!(
+        SqliteStore::backup_existing(missing.clone(), absent.clone())
+            .await
+            .is_err()
+    );
     assert!(!missing.exists() && !absent.exists());
 }

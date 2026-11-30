@@ -188,16 +188,30 @@ async fn execute(cli: Cli) -> Result<u8, Box<dyn std::error::Error>> {
             println!("{}", serde_json::to_string_pretty(&report)?);
             Ok(0)
         }
-        Command::ApprovePlan { file, database, run, routes } => {
+        Command::ApprovePlan {
+            file,
+            database,
+            run,
+            routes,
+        } => {
             let run = RunId::new(run)?;
             let principal = AuthenticatedPrincipal::local_owner(PrincipalId::new("local-owner")?);
             let report = SqliteStore::approve_plan_existing(
-                database, principal, run, read_planning_input(&file)?, read_planning_input(&routes)?,
-            ).await?;
+                database,
+                principal,
+                run,
+                read_planning_input(&file)?,
+                read_planning_input(&routes)?,
+            )
+            .await?;
             println!("{}", serde_json::to_string_pretty(&report)?);
             Ok(0)
         }
-        Command::InspectPlanStep { database, run, step } => {
+        Command::InspectPlanStep {
+            database,
+            run,
+            step,
+        } => {
             let report = SqliteStore::inspect_plan_step(database, RunId::new(run)?, step).await?;
             println!("{}", serde_json::to_string_pretty(&report)?);
             Ok(0)
@@ -211,7 +225,10 @@ async fn execute(cli: Cli) -> Result<u8, Box<dyn std::error::Error>> {
         }
         Command::Migrate { database } => {
             SqliteStore::migrate_existing(&database)?;
-            println!("{}", serde_json::json!({"schema_version": SCHEMA_VERSION, "migration_completed": true}));
+            println!(
+                "{}",
+                serde_json::json!({"schema_version": SCHEMA_VERSION, "migration_completed": true})
+            );
             Ok(0)
         }
         Command::Demo { scenario, database } => demo(scenario.into(), database).await,

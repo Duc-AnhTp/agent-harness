@@ -16,7 +16,8 @@ use crate::authorization::{
 use crate::native_journal::NativeOwner;
 use crate::native_process::IsolationProfile;
 use crate::persistence::{
-    NativeWorkflowStore, RunRegistration, RunView, StoreError, VerificationRequest, VerificationStart,
+    NativeWorkflowStore, RunRegistration, RunView, StoreError, VerificationRequest,
+    VerificationStart,
 };
 use harness_domain::{EngineId, ExecutionScope, InvocationId, VerificationId};
 
@@ -119,7 +120,11 @@ impl NativeRunExecutor<'_> {
             [],
         )?;
         let builder_id = format!("{}:native-builder", command.scope.attempt_id());
-        let builder = match self.builder.prepare_builder(&command.scope, &contract).await {
+        let builder = match self
+            .builder
+            .prepare_builder(&command.scope, &contract)
+            .await
+        {
             Ok(spec) => spec,
             Err(error) => {
                 self.maintenance
@@ -180,7 +185,8 @@ impl NativeRunExecutor<'_> {
             .store
             .freeze_candidate(lease, built.candidate.clone(), built.manifest, Some(tokens))
             .await?;
-        self.execution.checkpoint("builder", NativeCheckpoint::AfterFreeze);
+        self.execution
+            .checkpoint("builder", NativeCheckpoint::AfterFreeze);
         let candidate = built.candidate;
         let verification = self
             .store
@@ -281,7 +287,8 @@ impl NativeRunExecutor<'_> {
             .store
             .commit_verification(verification, verified.commit, Some(tokens))
             .await?;
-        self.execution.checkpoint("verification", NativeCheckpoint::AfterDecision);
+        self.execution
+            .checkpoint("verification", NativeCheckpoint::AfterDecision);
         Ok(NativeRunResult {
             view,
             native_complete: true,

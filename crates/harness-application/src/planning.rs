@@ -20,7 +20,9 @@ pub struct RoleRoutes {
 impl RoleRoutes {
     pub fn check(&self, policy: &ProjectPolicy) -> Result<(), PlanError> {
         if self.project_id != policy.project_id {
-            return Err(PlanError("role routes project does not match supplied policy"));
+            return Err(PlanError(
+                "role routes project does not match supplied policy",
+            ));
         }
         for selection in [&self.planner, &self.builder, &self.evaluator] {
             selection
@@ -101,7 +103,10 @@ impl PlanProposal {
         if self.steps.is_empty() || self.steps.len() > MAX_PLAN_STEPS {
             return Err(PlanError("plan step count out of bounds"));
         }
-        let required: BTreeSet<_> = contract.requirements().map(|r| r.criterion_id().as_str()).collect();
+        let required: BTreeSet<_> = contract
+            .requirements()
+            .map(|r| r.criterion_id().as_str())
+            .collect();
         let mut covered = BTreeSet::new();
         let mut previous = BTreeSet::new();
         for step in &self.steps {
@@ -175,7 +180,9 @@ fn portable_relative_path(path: &str) -> bool {
                 && part != ".."
                 && !part.eq_ignore_ascii_case(".git")
                 && !part.ends_with('.')
-                && part.bytes().all(|b| b.is_ascii_alphanumeric() || b"._-".contains(&b))
+                && part
+                    .bytes()
+                    .all(|b| b.is_ascii_alphanumeric() || b"._-".contains(&b))
                 && !matches!(stem.as_str(), "CON" | "PRN" | "AUX" | "NUL")
                 && !(stem.len() == 4
                     && (stem.starts_with("COM") || stem.starts_with("LPT"))

@@ -4,7 +4,9 @@ use harness_application::authorization::{
     AuthenticatedPrincipal, Authorizer, ExecutionBoundary, PolicyRepository,
 };
 use harness_application::execution::SessionScope;
-use harness_application::persistence::{BuilderLifecycleStore, BuilderStore, RunDetailReader, RunRegistrationStore};
+use harness_application::persistence::{
+    BuilderLifecycleStore, BuilderStore, RunDetailReader, RunRegistrationStore,
+};
 use harness_domain::{policy::Role, EngineId, PrincipalId};
 use rusqlite::Connection;
 

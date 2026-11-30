@@ -488,7 +488,10 @@ fn readonly_query_never_creates_or_upgrades_database() {
     ));
     assert_eq!(std::fs::read(&path).unwrap(), before);
     let reader = connection::connect_read_only(&path).unwrap();
-    assert_eq!(validate_schema_history(&reader).unwrap(), MIGRATIONS.len() - 1);
+    assert_eq!(
+        validate_schema_history(&reader).unwrap(),
+        MIGRATIONS.len() - 1
+    );
     drop(reader);
     SqliteStore::migrate_existing(&path).unwrap();
     assert!(SqliteStore::open_read_only(&path).is_ok());
@@ -500,11 +503,19 @@ async fn readonly_connection_and_query_ports_cannot_write() {
     let directory = tempfile::tempdir().unwrap();
     let path = directory.path().join("readonly.sqlite3");
     let store = SqliteStore::open(&path).unwrap();
-    store.install_policy(crate::synthetic::policy()).await.unwrap();
+    store
+        .install_policy(crate::synthetic::policy())
+        .await
+        .unwrap();
     let scope = crate::synthetic::scope("readonly-run", "readonly-attempt").unwrap();
     let principal = AuthenticatedPrincipal::local_owner(PrincipalId::new("local-owner").unwrap());
-    let initial = store.create_run(&principal, crate::synthetic::registration(&scope,
-        crate::synthetic::contract().unwrap())).await.unwrap();
+    let initial = store
+        .create_run(
+            &principal,
+            crate::synthetic::registration(&scope, crate::synthetic::contract().unwrap()),
+        )
+        .await
+        .unwrap();
     drop(store);
     let before = std::fs::read(&path).unwrap();
     let query = SqliteStore::open_read_only(&path).unwrap();
@@ -515,7 +526,9 @@ async fn readonly_connection_and_query_ports_cannot_write() {
     drop(query);
     let connection = connection::connect_read_only(&path).unwrap();
     connection.pragma_update(None, "query_only", false).unwrap();
-    assert!(connection.execute("INSERT INTO projects VALUES('forbidden')", []).is_err());
+    assert!(connection
+        .execute("INSERT INTO projects VALUES('forbidden')", [])
+        .is_err());
     drop(connection);
     assert_eq!(std::fs::read(&path).unwrap(), before);
 }
@@ -526,9 +539,16 @@ fn readonly_schema_validation_does_not_repair_corrupt_history() {
     let path = directory.path().join("readonly-corrupt.sqlite3");
     drop(SqliteStore::open(&path).unwrap());
     let writer = connect(&path).unwrap();
-    writer.execute("UPDATE schema_migrations SET digest=?1 WHERE version=1", ["0".repeat(64)]).unwrap();
+    writer
+        .execute(
+            "UPDATE schema_migrations SET digest=?1 WHERE version=1",
+            ["0".repeat(64)],
+        )
+        .unwrap();
     drop(writer);
     let before = std::fs::read(&path).unwrap();
-    assert!(matches!(SqliteStore::open_read_only(&path), Err(StoreError::Invalid(message)) if message.contains("digest differs")));
+    assert!(
+        matches!(SqliteStore::open_read_only(&path), Err(StoreError::Invalid(message)) if message.contains("digest differs"))
+    );
     assert_eq!(std::fs::read(&path).unwrap(), before);
 }

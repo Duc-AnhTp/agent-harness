@@ -1,20 +1,7 @@
 //! Durable run projection and active-lease precondition checks.
 use super::{
-    db,
-    invalid,
-    natural,
-    number,
-    queries,
-    AttemptLease,
-    CandidateId,
-    Digest,
-    PersistedRunState,
-    ProjectId,
-    RunId,
-    RunScope,
-    RunView,
-    StoreError,
-    TaskId,
+    db, invalid, natural, number, queries, AttemptLease, CandidateId, Digest, PersistedRunState,
+    ProjectId, RunId, RunScope, RunView, StoreError, TaskId,
 };
 use rusqlite::{params, Connection, OptionalExtension};
 

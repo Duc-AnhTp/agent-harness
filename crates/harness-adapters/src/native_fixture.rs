@@ -439,7 +439,10 @@ mod tests {
             "fixture-a:checker-invocation"
         );
         let configuration = policy();
-        assert_eq!(configuration.project_id, command.scope.project_id().as_str());
+        assert_eq!(
+            configuration.project_id,
+            command.scope.project_id().as_str()
+        );
         assert_eq!(
             configuration.allowed_engines,
             vec![command.engine.to_string()]

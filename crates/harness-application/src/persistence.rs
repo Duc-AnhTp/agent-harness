@@ -366,8 +366,13 @@ pub trait NativeWorkflowStore:
     RunReader + RunRegistrationStore + BuilderLifecycleStore + VerificationLifecycleStore
 {
 }
-impl<T: RunReader + RunRegistrationStore + BuilderLifecycleStore + VerificationLifecycleStore + ?Sized>
-    NativeWorkflowStore for T
+impl<
+        T: RunReader
+            + RunRegistrationStore
+            + BuilderLifecycleStore
+            + VerificationLifecycleStore
+            + ?Sized,
+    > NativeWorkflowStore for T
 {
 }
 

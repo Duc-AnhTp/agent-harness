@@ -183,9 +183,11 @@ async fn native_migrator_preserves_valid_v5_usage_and_migration_digests() {
         new_history[8],
         (
             9,
-            digest_bytes(include_bytes!("../../../migrations/0009_trusted_plan_registry.sql"))
-                .unwrap()
-                .to_string()
+            digest_bytes(include_bytes!(
+                "../../../migrations/0009_trusted_plan_registry.sql"
+            ))
+            .unwrap()
+            .to_string()
         )
     );
     assert_eq!(

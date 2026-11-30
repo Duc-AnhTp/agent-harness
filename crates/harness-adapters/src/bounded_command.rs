@@ -15,7 +15,11 @@ pub(crate) fn capture(command: Command, limit: usize) -> Result<Output, StoreErr
     capture_for(command, limit, Duration::from_secs(10))
 }
 
-fn capture_for(mut command: Command, limit: usize, timeout: Duration) -> Result<Output, StoreError> {
+fn capture_for(
+    mut command: Command,
+    limit: usize,
+    timeout: Duration,
+) -> Result<Output, StoreError> {
     command
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
@@ -123,7 +127,10 @@ fn drain(mut pipe: impl Read, limit: usize, deadline: Instant) -> io::Result<Vec
     let mut buffer = [0_u8; 8192];
     loop {
         if Instant::now() >= deadline {
-            return Err(io::Error::new(io::ErrorKind::TimedOut, "probe pipe deadline"));
+            return Err(io::Error::new(
+                io::ErrorKind::TimedOut,
+                "probe pipe deadline",
+            ));
         }
         let n = match pipe.read(&mut buffer) {
             Ok(0) => return Ok(bytes),

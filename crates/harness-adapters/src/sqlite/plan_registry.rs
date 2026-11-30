@@ -37,10 +37,18 @@ fn load_scope(connection: &Connection, run: &RunId) -> Result<PlanScope, StoreEr
         return Err(StoreError::AuthorizationChanged);
     }
     let contract = parse_contract(document.as_bytes())?;
-    if contract.digest().as_str() != contract_digest || contract_bytes(&contract)? != document.as_bytes() {
+    if contract.digest().as_str() != contract_digest
+        || contract_bytes(&contract)? != document.as_bytes()
+    {
         return Err(invalid("stored contract integrity failure"));
     }
-    Ok(PlanScope { project, task, version, policy, contract })
+    Ok(PlanScope {
+        project,
+        task,
+        version,
+        policy,
+        contract,
+    })
 }
 
 fn validate_plan<'a>(
@@ -48,13 +56,18 @@ fn validate_plan<'a>(
     proposal: &'a PlanProposal,
     routes: &RoleRoutes,
 ) -> Result<CheckedPlan<'a>, StoreError> {
-    if proposal.project_id != scope.project || proposal.task_id != scope.task
+    if proposal.project_id != scope.project
+        || proposal.task_id != scope.task
         || number(proposal.task_version)? != scope.version
         || proposal.steps.len() != 1
     {
-        return Err(invalid("approval requires one step bound to the registered task version"));
+        return Err(invalid(
+            "approval requires one step bound to the registered task version",
+        ));
     }
-    proposal.check(&scope.policy, &scope.contract, routes).map_err(invalid)
+    proposal
+        .check(&scope.policy, &scope.contract, routes)
+        .map_err(invalid)
 }
 
 impl SqliteStore {

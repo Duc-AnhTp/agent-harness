@@ -128,14 +128,16 @@ pub async fn serve(
                     reply(session,json!({"schema_version":1,"submitted":false,"error":"fixture_run_id_too_long"})).await;
                     continue;
                 }
-                let command =
-                    match native_fixture::run_command(&run_id, "Controller-owned native fixture") {
-                        Ok(command) => command,
-                        Err(_) => {
-                            reply(session, json!({"schema_version":1,"submitted":false,"error":"invalid_fixture_request"})).await;
-                            continue;
-                        }
-                    };
+                let command = match native_fixture::run_command(
+                    &run_id,
+                    "Controller-owned native fixture",
+                ) {
+                    Ok(command) => command,
+                    Err(_) => {
+                        reply(session, json!({"schema_version":1,"submitted":false,"error":"invalid_fixture_request"})).await;
+                        continue;
+                    }
+                };
                 let slot = match admission.clone().try_acquire_owned() {
                     Ok(slot) => slot,
                     Err(_) => {
@@ -230,7 +232,9 @@ fn reply_exit_code(command: &LocalCommand, reply: &Value) -> u8 {
         }
         LocalCommand::Status { run_id } => {
             reply["run_id"].as_str() == Some(run_id.as_str())
-                && reply["state"].as_str().is_some_and(|state| !state.is_empty())
+                && reply["state"]
+                    .as_str()
+                    .is_some_and(|state| !state.is_empty())
         }
         LocalCommand::Inventory { run_id } => {
             reply["run_id"].as_str() == Some(run_id.as_str()) && reply["operations"].is_array()
@@ -302,7 +306,9 @@ async fn run_fixture_job(
     acknowledgement: oneshot::Sender<()>,
 ) -> Result<(), StoreError> {
     let policy = store.current_policy(command.scope.project_id()).await?;
-    let root = config.root.join(digest_bytes(command.scope.run_id().as_str().as_bytes())?.as_str());
+    let root = config
+        .root
+        .join(digest_bytes(command.scope.run_id().as_str().as_bytes())?.as_str());
     let stages = NativeFixture::new(
         config.git,
         config.python,
@@ -326,13 +332,7 @@ async fn run_fixture_job(
         policies: &store,
         builder: &stages,
         checker: &stages,
-        execution: NativeExecutionDriver::new(
-            &store,
-            &store,
-            &config.supervisor,
-            &stages,
-            &ack,
-        ),
+        execution: NativeExecutionDriver::new(&store, &store, &config.supervisor, &stages, &ack),
     };
     let result = executor.run_once(&principal, command).await?;
     if !result.native_complete {
@@ -379,10 +379,7 @@ async fn ensure_fixture_policy(store: &SqliteStore) -> Result<(), StoreError> {
         Ok(_) => Err(StoreError::AuthorizationDenied(
             "local fixture owner mismatch",
         )),
-        Err(StoreError::NotFound) => store
-            .install_policy(configuration)
-            .await
-            .map(|_| ()),
+        Err(StoreError::NotFound) => store.install_policy(configuration).await.map(|_| ()),
         Err(error) => Err(error),
     }
 }
@@ -418,13 +415,47 @@ mod tests {
 
     #[test]
     fn controller_query_requires_matching_success_reply() {
-        let status = LocalCommand::Status { run_id: "run".into() };
-        assert_eq!(reply_exit_code(&status, &json!({"schema_version":1,"run_id":"run","state":"Running"})), 0);
-        assert_eq!(reply_exit_code(&status, &json!({"schema_version":1,"run_id":"run","error":"run_not_found"})), 2);
-        assert_eq!(reply_exit_code(&status, &json!({"schema_version":1,"run_id":"other","state":"Running"})), 2);
-        let inventory = LocalCommand::Inventory { run_id: "run".into() };
-        assert_eq!(reply_exit_code(&inventory, &json!({"schema_version":1,"run_id":"run","operations":[]})), 0);
-        assert_eq!(reply_exit_code(&inventory, &json!({"schema_version":1,"run_id":"run","operations":null})), 2);
+        let status = LocalCommand::Status {
+            run_id: "run".into(),
+        };
+        assert_eq!(
+            reply_exit_code(
+                &status,
+                &json!({"schema_version":1,"run_id":"run","state":"Running"})
+            ),
+            0
+        );
+        assert_eq!(
+            reply_exit_code(
+                &status,
+                &json!({"schema_version":1,"run_id":"run","error":"run_not_found"})
+            ),
+            2
+        );
+        assert_eq!(
+            reply_exit_code(
+                &status,
+                &json!({"schema_version":1,"run_id":"other","state":"Running"})
+            ),
+            2
+        );
+        let inventory = LocalCommand::Inventory {
+            run_id: "run".into(),
+        };
+        assert_eq!(
+            reply_exit_code(
+                &inventory,
+                &json!({"schema_version":1,"run_id":"run","operations":[]})
+            ),
+            0
+        );
+        assert_eq!(
+            reply_exit_code(
+                &inventory,
+                &json!({"schema_version":1,"run_id":"run","operations":null})
+            ),
+            2
+        );
     }
 
     #[test]

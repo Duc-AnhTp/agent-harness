@@ -7,7 +7,8 @@ impl SqliteStore {
     /// overwrite user state. Validate history, integrity and foreign keys before
     /// returning the backup path. A failed backup remains an explicit error.
     pub async fn backup_to(&self, destination: PathBuf) -> Result<PathBuf, StoreError> {
-        self.perform(move |source| backup_snapshot(source, destination)).await
+        self.perform(move |source| backup_snapshot(source, destination))
+            .await
     }
 
     /// Copy a known, existing schema without upgrading or opening a writer on

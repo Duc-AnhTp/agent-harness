@@ -1,0 +1,106 @@
+{
+  "input_archive_sha256": "2d90f8001f7aadd695f210a2af75c41720779fddbcdc672e74c5595ddf57d4df",
+  "input_records": 9723,
+  "unchanged_original_paths": 9707,
+  "changed_paths": [
+    {
+      "path": ".audit/REFACTOR_LOOP_STATE.md",
+      "old_sha256": "cba3cc44a72a743e2d49c8316599c08a9dc0aac09e5631dad91e9f24fae96025",
+      "new_sha256": "c7cdc6c39b1ee08cf61cd95444d00e87248de84f354866f1458cf0b61a46539b",
+      "original_copy": ".audit/handover-refresh/original-docs/.audit/REFACTOR_LOOP_STATE.md"
+    },
+    {
+      "path": "IMPLEMENTATION_STATUS.md",
+      "old_sha256": "5549cc887beaa79e9b1ac886b4de7301c17e88b55859ba9b690f34e4b51477db",
+      "new_sha256": "fd07c166eb09ff4e97f78b0c0274f5fed6e5cd9f588417204263e0466a98fb28",
+      "original_copy": ".audit/handover-refresh/original-docs/IMPLEMENTATION_STATUS.md"
+    },
+    {
+      "path": "README.md",
+      "old_sha256": "0aa19eb0dcb00067376b1037a63a64aa58db395b5628aed217f69668a7ed425c",
+      "new_sha256": "543cffb7e422a0360ae2f9d75d1135a966683fd520c1e962ee816b6cc6e6ac8a",
+      "original_copy": ".audit/handover-refresh/original-docs/README.md"
+    },
+    {
+      "path": "docs/ADR.md",
+      "old_sha256": "bc167aad1a8c6b31b9da28e4720d416c7d4e298f04ac5621a349bc8813772658",
+      "new_sha256": "43147158a5ab6ef8d3ad459075add247f0a983df1bbb97f87ff92e8a2de447dd",
+      "original_copy": ".audit/handover-refresh/original-docs/docs/ADR.md"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "old_sha256": "8f625b5f0fef6765100e59a871baa7c714a7b04c095ac875d85a45c0942c8e89",
+      "new_sha256": "a764d1b6733127f07a9d3511cfdaa8e33911725b5951c08960d21f6efe08298a",
+      "original_copy": ".audit/handover-refresh/original-docs/docs/ARCHITECTURE.md"
+    },
+    {
+      "path": "docs/DEPENDENCY_GOVERNANCE.md",
+      "old_sha256": "3578dccb24119d5303ce199a62c85398d47b269612775c2d52e183b4c48aba2b",
+      "new_sha256": "92e9a83381b2f1bb54f0b94e6b193bbb54fe1bd192613e9c6830e7e290c2d03d",
+      "original_copy": ".audit/handover-refresh/original-docs/docs/DEPENDENCY_GOVERNANCE.md"
+    },
+    {
+      "path": "docs/ENGINE_CONFORMANCE.md",
+      "old_sha256": "517f6e5a32b2760aa63950ffd96947842df6ea2ba16c49eb363bc52cb1e2ccae",
+      "new_sha256": "9f3e9c0b46600dde86dcc1bd3c6a53b0eef8d316baa0f5b0b1247d2d1f6fba7d",
+      "original_copy": ".audit/handover-refresh/original-docs/docs/ENGINE_CONFORMANCE.md"
+    },
+    {
+      "path": "docs/ENGINE_SPEC.md",
+      "old_sha256": "c851227b5f17a10893e17e4f77ef8a029fbbe97df76d8898c61a6b51f22a7198",
+      "new_sha256": "076471e727fe4dd32bca80e838641cbb41c72aaa15f1c82ac59d4a04e5fe8a54",
+      "original_copy": ".audit/handover-refresh/original-docs/docs/ENGINE_SPEC.md"
+    },
+    {
+      "path": "docs/INTERFACES.md",
+      "old_sha256": "d9a7fd9217b299d737d40facade96564b53812bc90eb9cfd6d413e11033bc42a",
+      "new_sha256": "f179f06d2336cc2cfdd7f0f2146e844a06d9ef1297db582208c753415a6a5d1a",
+      "original_copy": ".audit/handover-refresh/original-docs/docs/INTERFACES.md"
+    },
+    {
+      "path": "docs/RELEASE_CLOSURE_RUNBOOK.md",
+      "old_sha256": "7335da53e2725df64f7da570e48ff1709e5e0abc1420581c3727c7eb29e7008c",
+      "new_sha256": "62c987983c4e9c3c04d5b3a83c5ac52247bd6fac821957d6152bcaa02142b217",
+      "original_copy": ".audit/handover-refresh/original-docs/docs/RELEASE_CLOSURE_RUNBOOK.md"
+    },
+    {
+      "path": "docs/RESEARCH.md",
+      "old_sha256": "72ec1be1cdc21d204bafda1b10e4840f8f153eed9ffc057f0be78097faac2c0f",
+      "new_sha256": "aefa38e0562002281d9d26dc33c841f6e0152f0598517ee84ca064e92e3411fe",
+      "original_copy": ".audit/handover-refresh/original-docs/docs/RESEARCH.md"
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "old_sha256": "09665c0b1ab05eb873421ee4727288f607c0adb5f2f5db0293fbfb85c52a3fd1",
+      "new_sha256": "db721bc48b466a2d54b778561cf24a46c16de799cd7226cd2692d81a8531463e",
+      "original_copy": ".audit/handover-refresh/original-docs/docs/ROADMAP.md"
+    },
+    {
+      "path": "docs/ROLE_ORCHESTRATION.md",
+      "old_sha256": "3dffbdffa253da87c7d024656b304d77e29621218420f3e23ebf911369e031be",
+      "new_sha256": "3051fbcdfc8a252539ab63bb7859e1330f2e7fa42f68acb6be923d4759c9b44b",
+      "original_copy": ".audit/handover-refresh/original-docs/docs/ROLE_ORCHESTRATION.md"
+    },
+    {
+      "path": "docs/SECURITY_RECOVERY.md",
+      "old_sha256": "6865bf6eef8699ea459aa421e3ee17b4537095b9c9564288329ba16d2cabcbec",
+      "new_sha256": "5cb2ae018aa3050b697788a53c12eee82d87619729794ae64c861fa67ab73a3a",
+      "original_copy": ".audit/handover-refresh/original-docs/docs/SECURITY_RECOVERY.md"
+    },
+    {
+      "path": "docs/TRUSTED_SINGLE_STEP.md",
+      "old_sha256": "31f4c617d0a32c69f45dc3222690318483731c9aa518f90c41471e222dc8eaa6",
+      "new_sha256": "c531d19b48e07acce9441e7d14d40b4326ae975ed8cc7820977954234b93bc48",
+      "original_copy": ".audit/handover-refresh/original-docs/docs/TRUSTED_SINGLE_STEP.md"
+    },
+    {
+      "path": "docs/VERIFICATION.md",
+      "old_sha256": "2816392bf5d084a270bbd16fad8088ae00a090d3b20f88fb2d7aaa4e0be94e69",
+      "new_sha256": "d325d6e0c7b7aa6b900318fdfeb826ff85a3d4f218bf7dc7c92ca60adba6dd95",
+      "original_copy": ".audit/handover-refresh/original-docs/docs/VERIFICATION.md"
+    }
+  ],
+  "protected_source_config_paths_unchanged": 168,
+  "all_input_bytes_preserved_at_original_or_archive_path": true,
+  "scope": "Regular files in original manifest; no runtime change; historical symlinks metadata only"
+}

@@ -1,0 +1,51 @@
+   Compiling harness-domain v0.2.1 (/workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-domain)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.21s
+     Running unittests src/lib.rs (/workspace/scratch/8f58e417c482/build/current/debug/build/harness-domain/c80715efb26bb068/out/harness_domain-c80715efb26bb068)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/invariants.rs (/workspace/scratch/8f58e417c482/build/current/debug/build/harness-domain/cf5b070cac9d8306/out/invariants-cf5b070cac9d8306)
+
+running 30 tests
+test cause_and_effect_certainty_drive_conservative_recovery ... ok
+test cancellation_request_is_not_a_success_or_termination_acknowledgement ... ok
+test checker_version_and_contract_version_cannot_drift ... ok
+test active_owner_rejects_other_step_and_attempt_results_without_mutation ... ok
+test artifact_digest_is_checked_against_actual_ingestion_receipt ... ok
+test claimed_pass_cannot_override_trusted_checker_failure ... ok
+test completed_step_repair_requires_its_applied_product_rejection ... ok
+test contract_rejects_vacuous_coverage_and_duplicate_criteria ... ok
+test coverage_is_evaluated_separately_from_exit_zero ... ok
+test failed_attempt_identity_cannot_be_reused_by_reconstructing_a_step ... ok
+test frozen_candidate_must_match_completed_attempt_scope ... ok
+test generic_product_failure_during_verification_cannot_bypass_acceptance_decision ... ok
+test identity_and_digest_encoding_are_strict ... ok
+test incomplete_verification_blocks_the_run_instead_of_repairing_code ... ok
+test mismatched_run_attempt_and_candidate_claims_are_rejected_before_gate ... ok
+test running_attempt_cannot_retroactively_acquire_workflow_ownership ... ok
+test missing_and_duplicate_evidence_fail_gate ... ok
+test step_retry_has_new_attempt_identity_and_cannot_reset_a_running_attempt ... ok
+test stopping_process_does_not_resolve_unknown_external_effects ... ok
+test stale_epoch_cannot_bind_or_consume_a_prepared_attempt ... ok
+test stale_owner_cannot_fail_or_freeze_the_valid_successor ... ok
+test only_product_gate_failures_propose_a_repair ... ok
+test task_versions_and_scope_must_be_nonzero ... ok
+test successful_evidence_and_decision_bind_to_exact_candidate ... ok
+test unknown_outcome_cannot_be_repaired_or_retried_as_product_failure ... ok
+test workflow_requires_registration_before_completion_or_failure ... ok
+test uncontracted_criterion_and_fabricated_coverage_are_rejected ... ok
+test workflow_does_not_admit_another_runs_execution ... ok
+test task_definition_and_workflow_lifecycles_are_independent ... ok
+test valid_provenance_does_not_make_skipped_failed_or_error_results_pass ... ok
+
+test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests harness_domain
+
+running 1 test
+test crates/harness-domain/src/evidence.rs - evidence::VerifiedEvidence (line 139) - compile fail ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+

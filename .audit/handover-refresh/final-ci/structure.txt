@@ -1,0 +1,1 @@
+PASS: 5-crate manifest boundaries (normal/dev/build/target/alias/workspace), TOML, contract example, documentation links

@@ -1,0 +1,11 @@
+--- baseline/crates/harness-application/Cargo.toml
++++ comparator/crates/harness-application/Cargo.toml
+@@ -8,7 +8,7 @@
+ description = "Application ports and transactional coordination and async execution contracts for Rust Agent Harness"
+ 
+ [dependencies]
+-harness-domain = { path = "../harness-domain", version = "=0.2.0" }
++harness-domain.workspace = true
+ 
+ [lints]
+ workspace = true

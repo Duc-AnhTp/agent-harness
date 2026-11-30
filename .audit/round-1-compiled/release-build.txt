@@ -1,0 +1,3 @@
+   Compiling harness-adapters v0.2.1 (/workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters)
+   Compiling harness-cli v0.2.1 (/workspace/scratch/8f58e417c482/source/rust-agent-harness/apps/harness-cli)
+    Finished `release` profile [optimized] target(s) in 11.75s

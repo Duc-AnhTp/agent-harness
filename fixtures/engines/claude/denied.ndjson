@@ -1,0 +1,3 @@
+{"type":"system","subtype":"init","session_id":"claude-fixture-session"}
+{"type":"system","subtype":"permission_denied","session_id":"claude-fixture-session","tool_name":"synthetic-tool"}
+{"type":"result","subtype":"success","session_id":"claude-fixture-session","is_error":false,"permission_denials":[{"tool_name":"synthetic-tool"}]}

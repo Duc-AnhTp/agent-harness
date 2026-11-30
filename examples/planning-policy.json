@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "project_id": "example-platform",
+  "revision": 1,
+  "owner": "local-owner",
+  "allowed_engines": [
+    "claude",
+    "codex"
+  ],
+  "require_sandbox": true,
+  "run_token_limit": 10000,
+  "attempt_token_limit": 2000
+}

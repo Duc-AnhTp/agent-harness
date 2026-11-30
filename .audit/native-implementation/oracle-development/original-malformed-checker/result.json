@@ -1,0 +1,50 @@
+{
+  "accepted": false,
+  "candidate": "oracle-malformed-checker:attempt-1:native-candidate",
+  "charged_tokens": 10,
+  "database": "/workspace/scratch/8f58e417c482/native/rust-agent-harness/.audit/native-implementation/oracle-development/original-malformed-checker/state.sqlite3",
+  "decision_count": 0,
+  "detail_code": "state store: Invalid(\"malformed independent checker observation\")",
+  "evidence_count": 0,
+  "live_engine": false,
+  "native_complete": false,
+  "operations": [
+    {
+      "effect_digest": "74ce3bd5be1ee21fe1fe4f2842643ccd113ee6bb5a6b091ec446de086e7959cf",
+      "fence": 2,
+      "observations": 4,
+      "observed_tokens": 0,
+      "operation_id": "oracle-malformed-checker:attempt-1:native-builder",
+      "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:124:start:466743:group:124",
+      "profile": "controlled-fixture",
+      "quarantined": false,
+      "request_digest": "520930a126cbfb0c88825689638e472a90b6e0299bca1d1736718f9e8c318909",
+      "revision": 1,
+      "role": "builder",
+      "state": "TerminalConfirmed",
+      "teardown_confirmed": true,
+      "usage_complete": true
+    },
+    {
+      "effect_digest": null,
+      "fence": 2,
+      "observations": 3,
+      "observed_tokens": null,
+      "operation_id": "oracle-malformed-checker:verification-1:native-checker",
+      "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:129:start:466780:group:129",
+      "profile": "native-checker-controlled",
+      "quarantined": true,
+      "request_digest": "2dbb05d2669a83278b3ed3ed849c48a3e6d1d9f89ea72fccbf670e60da0c3661",
+      "revision": 3,
+      "role": "verification",
+      "state": "OutcomeUnknown",
+      "teardown_confirmed": true,
+      "usage_complete": false
+    }
+  ],
+  "profile": "controlled-native-fixture",
+  "run_id": "oracle-malformed-checker",
+  "schema_version": 1,
+  "security_isolation": false,
+  "state": "AwaitingVerification"
+}

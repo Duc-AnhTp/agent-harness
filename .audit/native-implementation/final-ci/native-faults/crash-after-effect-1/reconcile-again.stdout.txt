@@ -1,0 +1,30 @@
+{
+  "inventory": [
+    {
+      "inventory": "StoppedOwnedGroup",
+      "operation_id": "crash-after-effect-1:attempt-1:native-builder"
+    }
+  ],
+  "operations": [
+    {
+      "effect_digest": "0330c8841d1a2347e80bf1c03508f8de15de620e1195e44d2b04ee75fd5cb1e8",
+      "fence": 2,
+      "observations": 5,
+      "observed_tokens": null,
+      "operation_id": "crash-after-effect-1:attempt-1:native-builder",
+      "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:4206:start:503991:group:4206",
+      "profile": "controlled-fixture",
+      "quarantined": false,
+      "request_digest": "48d7a44400d58ae7a0e416b56f9da44695659db97cb924e2164b735298f074ff",
+      "revision": 1,
+      "role": "builder",
+      "state": "EffectConfirmed",
+      "teardown_confirmed": true,
+      "usage_complete": false
+    }
+  ],
+  "reconciliation": "no_automatic_retry_or_inferred_effect",
+  "run_id": "crash-after-effect-1",
+  "schema_version": 1,
+  "state": "Running"
+}

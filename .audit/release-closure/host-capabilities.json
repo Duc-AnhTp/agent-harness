@@ -1,0 +1,18 @@
+{
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "executables": {
+    "rustc": null,
+    "cargo": null,
+    "rustup": null,
+    "cargo-deny": null,
+    "bwrap": null,
+    "codex": null,
+    "git": "/usr/bin/git"
+  },
+  "pinned_toolchain": "1.100.0",
+  "official_distribution_manifest_access": "unavailable in this session; no manifest bytes obtained",
+  "af_unix": "local bind succeeded; not controller protocol conformance",
+  "remote_repository_configured": false,
+  "current_binary_built": false
+}

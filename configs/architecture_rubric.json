@@ -1,0 +1,585 @@
+{
+  "schema_version": 1,
+  "title": "Architecture foundation rubric",
+  "scoring": {
+    "pass": 1,
+    "partial": 0.5,
+    "fail": 0,
+    "unverified": null,
+    "overall_target": 9.0,
+    "per_principle_target": 8.5,
+    "principle_weighting": "equal"
+  },
+  "principles": [
+    {
+      "id": "KISS",
+      "name": "KISS",
+      "checks": [
+        {
+          "id": "KISS-01",
+          "weight": 4,
+          "title": "Phương án đơn giản nhất",
+          "pass": "Diff/ADR chỉ ra phương án concrete đơn giản hơn đã xem xét; không có tầng chuyển tiếp vô ích.",
+          "partial": "Có complexity cũ, đã khoanh phạm vi và không tăng trong diff.",
+          "fail": "Có tầng/framework/flag mới không có hành vi hoặc invariant cần thiết.",
+          "requires_gates": []
+        },
+        {
+          "id": "KISS-02",
+          "weight": 3,
+          "title": "Composition trực tiếp",
+          "pass": "Một composition root mỗi entry point; không service locator, hidden global hoặc DI framework.",
+          "partial": "Có wiring cũ lặp nhưng explicit, không tăng.",
+          "fail": "Dependency bị giấu hoặc thêm framework không cần thiết.",
+          "requires_gates": [
+            "code_boundaries"
+          ]
+        },
+        {
+          "id": "KISS-03",
+          "weight": 3,
+          "title": "Độ đơn giản không làm mất correctness",
+          "pass": "Build, lint và regression giữ nguyên contract và negative assertions.",
+          "partial": "Có nợ complexity cũ với test xác định.",
+          "fail": "Bỏ guard/validation để code ngắn hoặc test xanh.",
+          "requires_gates": [
+            "build",
+            "clippy",
+            "tests"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "YAGNI",
+      "name": "YAGNI",
+      "checks": [
+        {
+          "id": "YAGNI-01",
+          "weight": 4,
+          "title": "Nhu cầu hiện tại",
+          "pass": "Mọi capability mới có work item, caller thực và acceptance test.",
+          "partial": "Capability lịch sử như continuation chưa có caller live, không mở rộng và có debt ID.",
+          "fail": "Thêm tính năng/abstraction dự phòng không có requirement/caller/test.",
+          "requires_gates": []
+        },
+        {
+          "id": "YAGNI-02",
+          "weight": 3,
+          "title": "Phạm vi dependency",
+          "pass": "Không có crate, service hoặc dependency mới nếu không có ADR và nhu cầu đo được.",
+          "partial": "Có dependency cũ chưa dọn, có lý do giữ tương thích.",
+          "fail": "Thêm hạ tầng/framework vô căn cứ.",
+          "requires_gates": [
+            "structure",
+            "architecture_negative"
+          ]
+        },
+        {
+          "id": "YAGNI-03",
+          "weight": 3,
+          "title": "Không scaffolding giả",
+          "pass": "Không placeholder báo success, no dead public surface mới; Clippy/test xác nhận.",
+          "partial": "Code lịch sử được giữ vì migration/contract, có inventory và owner.",
+          "fail": "Unsupported báo thành công hoặc dead wrapper mới.",
+          "requires_gates": [
+            "clippy",
+            "tests"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ROT",
+      "name": "Rule of Three",
+      "checks": [
+        {
+          "id": "ROT-01",
+          "weight": 4,
+          "title": "Căn cứ abstraction",
+          "pass": "Helper dùng chung có >=3 caller cùng semantics hoặc invariant an toàn có test; hai caller khác semantics không bị ép gộp.",
+          "partial": "Abstraction cũ chưa đủ chứng cứ, không mở rộng.",
+          "fail": "Abstraction mới chỉ vì giống hình thức hoặc suy đoán nhu cầu.",
+          "requires_gates": []
+        },
+        {
+          "id": "ROT-02",
+          "weight": 3,
+          "title": "Invariant chung",
+          "pass": "Authority/integrity được tập trung ở owner transaction; không sao chép guard dễ bypass.",
+          "partial": "Có validation lặp cũ với semantics thống nhất, có debt.",
+          "fail": "Thêm đường tắt authority hoặc hai implementation của cùng invariant lệch nhau.",
+          "requires_gates": [
+            "native_lifecycle_v8",
+            "code_boundaries"
+          ]
+        },
+        {
+          "id": "ROT-03",
+          "weight": 3,
+          "title": "Refactor có bảo toàn",
+          "pass": "Các hàm di chuyển/contract thay đổi có test trước/sau, không hạ assertion.",
+          "partial": "Tồn tại code cũ chưa có contract suite đầy đủ, không sửa trong diff.",
+          "fail": "Hợp nhất luồng khác semantics hoặc mất regression coverage.",
+          "requires_gates": [
+            "tests",
+            "native_fault_matrix"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SOC",
+      "name": "SoC",
+      "checks": [
+        {
+          "id": "SOC-01",
+          "weight": 4,
+          "title": "Layer ownership",
+          "pass": "Domain thuần; application sở hữu port; adapter IO; CLI compose; không cycle.",
+          "partial": "Có coupling cũ được ADR giới hạn.",
+          "fail": "Dependency ngược, IO core hoặc cycle.",
+          "requires_gates": [
+            "structure",
+            "architecture_negative",
+            "code_boundaries"
+          ]
+        },
+        {
+          "id": "SOC-02",
+          "weight": 3,
+          "title": "Presentation không chuyển state trực tiếp",
+          "pass": "CLI parse/compose/output; transition tại application/storage owner.",
+          "partial": "Có orchestration CLI lịch sử chưa di chuyển, không tăng.",
+          "fail": "UI/transport ghi SQL hoặc tự quyết transition/acceptance.",
+          "requires_gates": [
+            "code_boundaries"
+          ]
+        },
+        {
+          "id": "SOC-03",
+          "weight": 3,
+          "title": "Transaction đúng owner",
+          "pass": "Không giữ transaction qua process/network; commit effect/usage/decision nguyên tử theo invariant.",
+          "partial": "Có trách nhiệm trong module cũ chưa tách nhưng transaction rõ.",
+          "fail": "Transaction ownership bị chia hoặc lock giữ qua external effect.",
+          "requires_gates": [
+            "tests",
+            "native_lifecycle_v8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SRP",
+      "name": "SRP",
+      "checks": [
+        {
+          "id": "SRP-01",
+          "weight": 4,
+          "title": "Một nhóm lý do thay đổi",
+          "pass": "Module có owner/behavior rõ; receipt validation, metering, transaction và transport không lẫn trách nhiệm.",
+          "partial": "Module transport cũ còn nhiều lý do thay đổi, có debt.",
+          "fail": "Module mới trộn IO, workflow và policy/codec không cần thiết.",
+          "requires_gates": []
+        },
+        {
+          "id": "SRP-02",
+          "weight": 3,
+          "title": "Pure validation",
+          "pass": "Pure receipt/identity validation không nhận connection hoặc quyền ghi; transaction vẫn nguyên vẹn.",
+          "partial": "Có validation cũ nằm trong transaction dù không ghi, đã khoanh.",
+          "fail": "Pure validator phát sinh mutation hoặc tự commit.",
+          "requires_gates": [
+            "code_boundaries"
+          ]
+        },
+        {
+          "id": "SRP-03",
+          "weight": 3,
+          "title": "Cohesive tests",
+          "pass": "Thay đổi module có behavior/negative test tương ứng, không chỉ kiểm số dòng.",
+          "partial": "Một số contract cũ thiếu suite.",
+          "fail": "Tách module tạo wrapper hoặc bỏ kiểm chứng behavior.",
+          "requires_gates": [
+            "tests"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "COH",
+      "name": "High Cohesion / Low Coupling",
+      "checks": [
+        {
+          "id": "COH-01",
+          "weight": 4,
+          "title": "Capability đúng caller",
+          "pass": "Native workflow sử dụng 7 method thực; recovery không spawn; query không write; public fields/ports được review.",
+          "partial": "Capability dư lịch sử được khoanh, không cấp thêm.",
+          "fail": "Caller mới nhận quyền không cần hoặc fat interface lan rộng.",
+          "requires_gates": [
+            "code_boundaries"
+          ]
+        },
+        {
+          "id": "COH-02",
+          "weight": 3,
+          "title": "Ownership và visibility",
+          "pass": "File tổ chức theo hành vi; không import chéo private implementation; không bucket utils chung.",
+          "partial": "Một số fixture/shared code cũ còn coupling.",
+          "fail": "Thay đổi checker buộc sửa Builder không vì invariant chung.",
+          "requires_gates": []
+        },
+        {
+          "id": "COH-03",
+          "weight": 3,
+          "title": "Khả năng thay thế",
+          "pass": "Contract suite chứng minh implementation thay thế giữ failure/unknown/ownership semantics.",
+          "partial": "Mới có một adapter, contract chưa đủ đa OS.",
+          "fail": "Adapter mới báo thành công dù không đáp ứng contract.",
+          "requires_gates": [
+            "tests",
+            "native_controller_conformance"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "COMP",
+      "name": "Composition",
+      "checks": [
+        {
+          "id": "COMP-01",
+          "weight": 4,
+          "title": "Composition hẹp",
+          "pass": "Composite trait chỉ gộp capability có caller hiện hữu, không forwarding-only abstraction.",
+          "partial": "Composite cũ còn dư method, có debt.",
+          "fail": "Hierarchy hoặc fat interface mới không có nhu cầu.",
+          "requires_gates": [
+            "code_boundaries"
+          ]
+        },
+        {
+          "id": "COMP-02",
+          "weight": 3,
+          "title": "Builder/checker độc lập",
+          "pass": "Separate Builder/Checker capabilities, independently frozen candidate and external fixture oracle pass within controlled scope. Untrusted profile additionally requires verified OS isolation before enabling.",
+          "partial": "Fixture has independent checker but shared composition/authority debt, recorded; no live claims.",
+          "fail": "Builder có thể sửa oracle hoặc tự nghiệm thu.",
+          "requires_gates": [
+            "native_oracle_negative"
+          ]
+        },
+        {
+          "id": "COMP-03",
+          "weight": 3,
+          "title": "Wiring rõ ràng",
+          "pass": "Composition tại CLI/controller; không global capability, không implicit fallback.",
+          "partial": "Wiring cũ chưa hoàn chỉnh cho platform mới.",
+          "fail": "Dependency được mint ngầm hoặc fallback quyền yếu.",
+          "requires_gates": [
+            "tests"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DIP",
+      "name": "DIP",
+      "checks": [
+        {
+          "id": "DIP-01",
+          "weight": 4,
+          "title": "Dependency direction",
+          "pass": "Năm crate theo inward dependency; domain không IO/unsafe; guard negative pass.",
+          "partial": "Ngoại lệ legacy có ADR và scope rõ.",
+          "fail": "Cycle, domain phụ thuộc adapter/runtime hoặc direct IO.",
+          "requires_gates": [
+            "structure",
+            "architecture_negative",
+            "code_boundaries"
+          ]
+        },
+        {
+          "id": "DIP-02",
+          "weight": 3,
+          "title": "OS/vendor semantics",
+          "pass": "Core không dựa vào OS/vendor implementation hoặc contract được kiểm chứng trên >=2 backend thực.",
+          "partial": "Linux identity/teardown debt được công bố; không xây generic framework trước nhu cầu.",
+          "fail": "OS/vendor mới bị hardcode xuyên domain/application mà không review.",
+          "requires_gates": []
+        },
+        {
+          "id": "DIP-03",
+          "weight": 3,
+          "title": "Adapter contract",
+          "pass": "Mọi adapter trả unsupported/unknown đúng semantics, test behavioral contract và native faults.",
+          "partial": "Contract test còn thiếu platform nhưng không bật unsupported.",
+          "fail": "Không hỗ trợ nhưng giả success.",
+          "requires_gates": [
+            "tests",
+            "native_fault_matrix"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CQS",
+      "name": "CQS",
+      "checks": [
+        {
+          "id": "CQS-01",
+          "weight": 4,
+          "title": "Query database chỉ đọc",
+          "pass": "Status/inspect validate ID trước open; SQLite READ_ONLY, query_only; old schema/missing không migrate/create.",
+          "partial": "Đường đọc cũ chỉ business-read, side effect startup đã công bố.",
+          "fail": "Query có mutation schema/business/authority không khai báo.",
+          "requires_gates": [
+            "code_boundaries",
+            "tests"
+          ]
+        },
+        {
+          "id": "CQS-02",
+          "weight": 3,
+          "title": "Command/query rõ ràng",
+          "pass": "Migrate và reconcile là command riêng; inventory chỉ nhận reader; query không mint permit.",
+          "partial": "Command/query cũ dùng chung điều phối nhưng quyền tách.",
+          "fail": "Query tự reconcile/dispatch hoặc được cấp observation writer.",
+          "requires_gates": [
+            "code_boundaries"
+          ]
+        },
+        {
+          "id": "CQS-03",
+          "weight": 3,
+          "title": "Bằng chứng không mutation",
+          "pass": "Rust test kiểm missing/current/old/corrupt DB, CLI invalid ID và no migration; SQLite probe bổ trợ.",
+          "partial": "Có probe engine nhưng binary chưa đủ coverage (nếu gate thiếu phải unverified).",
+          "fail": "Test quan sát thấy query thay dữ liệu/phiên bản.",
+          "requires_gates": [
+            "tests",
+            "sqlite_query_contract"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FAST",
+      "name": "Fail Fast",
+      "checks": [
+        {
+          "id": "FAST-01",
+          "weight": 4,
+          "title": "Validate trước effect",
+          "pass": "Input/scope/policy/capability/budget được kiểm trước mutation hoặc spawn; invalid ID không mở writer.",
+          "partial": "Có provisioning cũ cần cleanup, phạm vi ghi rõ.",
+          "fail": "Input sai hoặc unauthorized vẫn tạo effect.",
+          "requires_gates": [
+            "code_boundaries",
+            "tests"
+          ]
+        },
+        {
+          "id": "FAST-02",
+          "weight": 3,
+          "title": "Fail closed",
+          "pass": "Unknown giữ reservation/quarantine; no retry blind, unsupported không success.",
+          "partial": "Recovery còn thiếu proof, được giữ fail closed.",
+          "fail": "Unknown đổi thành zero/success hoặc cấp owner mới khi operation chưa đóng.",
+          "requires_gates": [
+            "native_lifecycle_v8",
+            "native_fault_matrix"
+          ]
+        },
+        {
+          "id": "FAST-03",
+          "weight": 3,
+          "title": "Typed error và gate",
+          "pass": "Build/test/lint và runner phân biệt fail/unavailable; không ignore critical error.",
+          "partial": "Một số lỗi cũ thiếu taxonomy, không che failure.",
+          "fail": "Nuốt lỗi, fake success hoặc coi unavailable là pass.",
+          "requires_gates": [
+            "clippy",
+            "tests",
+            "ci_evidence_negative"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POLA",
+      "name": "POLA",
+      "checks": [
+        {
+          "id": "POLA-01",
+          "weight": 4,
+          "title": "Tên và side effect",
+          "pass": "Status/inspect không migrate/create; explicit migrate command; error/exit code và output rõ.",
+          "partial": "Side effect startup cũ đã ghi rõ, chưa có đường read-only đầy đủ.",
+          "fail": "Tên query che mutation, implicit retry hay fallback.",
+          "requires_gates": [
+            "code_boundaries",
+            "tests"
+          ]
+        },
+        {
+          "id": "POLA-02",
+          "weight": 3,
+          "title": "Compatibility",
+          "pass": "DTO/receipt/migration lịch sử giữ bytes/semantics; behavior change có ADR và migration hướng dẫn.",
+          "partial": "Breaking change cũ có documented transition.",
+          "fail": "Rewrite migration hoặc đổi public semantics âm thầm.",
+          "requires_gates": [
+            "code_boundaries",
+            "release_version",
+            "tests"
+          ]
+        },
+        {
+          "id": "POLA-03",
+          "weight": 3,
+          "title": "Ý nghĩa completion",
+          "pass": "Native complete khác accepted; checker/evidence/usage thật; profile và giới hạn rõ.",
+          "partial": "Fixture hữu ích nhưng chưa live/independent security.",
+          "fail": "Exit 0/AI claim được coi là acceptance không đủ proof.",
+          "requires_gates": [
+            "native_oracle_negative",
+            "native_fault_matrix"
+          ]
+        }
+      ]
+    }
+  ],
+  "hard_caps": [
+    {
+      "id": "HC-01",
+      "principles": [
+        "SOC",
+        "DIP"
+      ],
+      "cap": 4,
+      "trigger": "Dependency cycle or forbidden core IO/infrastructure dependency",
+      "trigger_checks": [
+        "SOC-01",
+        "DIP-01"
+      ]
+    },
+    {
+      "id": "HC-02",
+      "principles": [
+        "CQS",
+        "FAST",
+        "POLA"
+      ],
+      "cap": 5,
+      "trigger": "Unauthorized effect, query mutation, duplicate live owner or blind retry",
+      "trigger_checks": [
+        "CQS-01",
+        "CQS-02",
+        "CQS-03",
+        "FAST-01",
+        "FAST-02"
+      ]
+    },
+    {
+      "id": "HC-03",
+      "principles": [
+        "COMP",
+        "FAST",
+        "POLA"
+      ],
+      "cap": 4,
+      "trigger": "False success/acceptance, unknown usage treated as zero or missing proof accepted",
+      "trigger_checks": [
+        "COMP-02",
+        "POLA-03"
+      ]
+    },
+    {
+      "id": "HC-04",
+      "principles": [
+        "ROT",
+        "SOC",
+        "POLA"
+      ],
+      "cap": 4,
+      "trigger": "Rewritten historical migration, weakened gate/assertion or forged/stale evidence",
+      "trigger_checks": [
+        "ROT-02",
+        "ROT-03",
+        "POLA-02",
+        "FAST-03"
+      ]
+    },
+    {
+      "id": "HC-05",
+      "principles": [
+        "KISS",
+        "YAGNI",
+        "SRP",
+        "COH",
+        "COMP"
+      ],
+      "cap": 7,
+      "trigger": "Confirmed new unjustified abstraction or capability expansion",
+      "trigger_checks": [
+        "KISS-01",
+        "KISS-02",
+        "YAGNI-01",
+        "YAGNI-02",
+        "SRP-01",
+        "COH-01",
+        "COMP-01"
+      ]
+    }
+  ],
+  "mandatory_gates": [
+    "build",
+    "format",
+    "clippy",
+    "tests",
+    "structure",
+    "code_boundaries",
+    "code_boundaries_negative",
+    "architecture_negative",
+    "native_plan",
+    "native_plan_negative",
+    "ci_evidence_negative",
+    "schema_v1",
+    "correctness_v2",
+    "audit_runtime_v3",
+    "verification_dispatch_v4",
+    "maintenance_v5",
+    "accounting_v6",
+    "native_lifecycle_v8",
+    "native_fault_plan",
+    "release_version",
+    "release_version_negative",
+    "benchmark_oracles",
+    "contract",
+    "engines",
+    "third_party_notices",
+    "supply_chain",
+    "sqlite_query_contract",
+    "rubric_definition",
+    "rubric_negative",
+    "source_unchanged",
+    "native_guardian_component",
+    "native_fixture_capability",
+    "native_oracle_negative",
+    "native_fault_matrix",
+    "native_controller_conformance"
+  ],
+  "external_requirements": [
+    "same-commit protected remote CI on Linux Windows macOS",
+    "independent authorized reviewer approval with actual diff and evidence",
+    "paired benchmark <=3 percent degradation on every critical metric and retained raw data"
+  ],
+  "policy": "Foundation profile only. No confirmed fail, active hard cap, unknown evidence, unpassed mandatory gate or new unresolved debt may be accepted. Automated score is never merge/release approval. Full release additionally requires live/isolation and original release gates.",
+  "release_additional_gates": [
+    "native_isolation_capability",
+    "native_live_capability"
+  ]
+}

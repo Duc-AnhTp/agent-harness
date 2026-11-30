@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "stage": "S1.1 refactor loop 1 continuation (unverified Rust)",
+  "commit": null,
+  "git_worktree_dirty_before_run": null,
+  "github_run_id": null,
+  "github_run_attempt": null,
+  "recorded_at": "2026-11-28T03:23:54.130715+07:00",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "rustc": null,
+  "cargo": null,
+  "remote_ci": "not_observed_by_this_script",
+  "live_engine_conformance": "not_run",
+  "complete": true,
+  "all_requested_gates_passed": false,
+  "checks": [
+    {
+      "name": "build",
+      "command": [
+        "cargo",
+        "build",
+        "--workspace",
+        "--locked"
+      ],
+      "exit_code": 125,
+      "status": "unavailable",
+      "elapsed_seconds": 0.0,
+      "log": "build.txt"
+    },
+    {
+      "name": "format",
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "exit_code": 125,
+      "status": "unavailable",
+      "elapsed_seconds": 0.001,
+      "log": "format.txt"
+    },
+    {
+      "name": "clippy",
+      "command": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--locked",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 125,
+      "status": "unavailable",
+      "elapsed_seconds": 0.0,
+      "log": "clippy.txt"
+    },
+    {
+      "name": "tests",
+      "command": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--locked"
+      ],
+      "exit_code": 125,
+      "status": "unavailable",
+      "elapsed_seconds": 0.0,
+      "log": "tests.txt"
+    },
+    {
+      "name": "structure",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "scripts/check_structure.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.909,
+      "log": "structure.txt"
+    },
+    {
+      "name": "architecture_negative",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "scripts/test_architecture.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.899,
+      "log": "architecture_negative.txt"
+    },
+    {
+      "name": "schema_v1",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "scripts/check_schema.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 3.363,
+      "log": "schema_v1.txt"
+    },
+    {
+      "name": "correctness_v2",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "scripts/test_correctness.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 4.372,
+      "log": "correctness_v2.txt"
+    },
+    {
+      "name": "audit_runtime_v3",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "scripts/test_audit_runtime.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 4.363,
+      "log": "audit_runtime_v3.txt"
+    },
+    {
+      "name": "verification_dispatch_v4",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "scripts/test_verification_dispatch.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 4.153,
+      "log": "verification_dispatch_v4.txt"
+    },
+    {
+      "name": "release_version",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "scripts/check_release_version.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.755,
+      "log": "release_version.txt"
+    },
+    {
+      "name": "contract",
+      "command": [
+        "cargo",
+        "run",
+        "-p",
+        "harness-cli",
+        "--locked",
+        "--",
+        "check-contract",
+        "examples/contract.json"
+      ],
+      "exit_code": 125,
+      "status": "unavailable",
+      "elapsed_seconds": 0.001,
+      "log": "contract.txt"
+    },
+    {
+      "name": "engines",
+      "command": [
+        "cargo",
+        "run",
+        "-p",
+        "harness-cli",
+        "--locked",
+        "--",
+        "engines"
+      ],
+      "exit_code": 125,
+      "status": "unavailable",
+      "elapsed_seconds": 0.0,
+      "log": "engines.txt"
+    },
+    {
+      "name": "third_party_notices",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "scripts/third_party_notices.py",
+        "--check"
+      ],
+      "exit_code": 125,
+      "status": "unavailable",
+      "elapsed_seconds": 0.0,
+      "log": "third_party_notices.txt"
+    },
+    {
+      "name": "supply_chain",
+      "command": [
+        "cargo",
+        "deny",
+        "--locked",
+        "check"
+      ],
+      "exit_code": 125,
+      "status": "unavailable",
+      "elapsed_seconds": 0.0,
+      "log": "supply_chain.txt"
+    }
+  ],
+  "source_inventory_sha256": "5974a40d432b91efea489878313c9b9819bfcf49c4b45278bddfaa5cb2d1f97a",
+  "source_inventory_path": ".audit/round-1-resume/source_inventory.json",
+  "input_archive_sha256": "c8f77bda41d9e6102f74f3c6fb1d428a59a6a78cea406d45c5edb05d462d10f8",
+  "baseline_archive_sha256": "9200ed39efd28ff1516c95ca6b993db8df241ec4927533ae7f6ea964758ca95d",
+  "audit_loop": 1,
+  "audit_phase": 4,
+  "decision": "blocked_environment_and_partial_performance_gate",
+  "python_sql_architecture_tests_passed": 110,
+  "rust_tests_executed": false,
+  "native_race_leak_sanitizer_executed": false
+}

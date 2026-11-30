@@ -1,0 +1,16 @@
+test_directory_replacement_between_stat_and_open_is_rejected (__main__.NativeSnapshotTests.test_directory_replacement_between_stat_and_open_is_rejected) ... ok
+test_entry_added_after_hashing_is_rejected (__main__.NativeSnapshotTests.test_entry_added_after_hashing_is_rejected) ... ok
+test_executable_bit_change_after_hashing_is_rejected (__main__.NativeSnapshotTests.test_executable_bit_change_after_hashing_is_rejected) ... ok
+test_fifo_substitution_is_rejected_without_a_blocking_open (__main__.NativeSnapshotTests.test_fifo_substitution_is_rejected_without_a_blocking_open) ... ok
+test_in_place_edit_after_hashing_is_rejected (__main__.NativeSnapshotTests.test_in_place_edit_after_hashing_is_rejected) ... ok
+test_manifest_failure_precedes_filesystem_access (__main__.NativeSnapshotTests.test_manifest_failure_precedes_filesystem_access) ... ok
+test_nested_edit_between_scans_is_rejected (__main__.NativeSnapshotTests.test_nested_edit_between_scans_is_rejected) ... ok
+test_preexisting_special_file_is_rejected (__main__.NativeSnapshotTests.test_preexisting_special_file_is_rejected) ... ok
+test_root_replacement_after_hashing_is_rejected (__main__.NativeSnapshotTests.test_root_replacement_after_hashing_is_rejected) ... ok
+test_total_byte_limit_is_checked_before_opening_an_excess_file (__main__.NativeSnapshotTests.test_total_byte_limit_is_checked_before_opening_an_excess_file) ... ok
+test_unchanged_nested_tree_preserves_snapshot_contract (__main__.NativeSnapshotTests.test_unchanged_nested_tree_preserves_snapshot_contract) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.012s
+
+OK

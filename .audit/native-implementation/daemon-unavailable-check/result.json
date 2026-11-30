@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/workspace/scratch/8f58e417c482/build/native/debug/harness",
+    "native",
+    "serve",
+    "--database",
+    "/workspace/scratch/8f58e417c482/native/rust-agent-harness/.audit/native-implementation/daemon-unavailable-check/controller.sqlite3",
+    "--fixture-root",
+    "/workspace/scratch/8f58e417c482/native/rust-agent-harness/.audit/native-implementation/daemon-unavailable-check/fixtures",
+    "--max-requests",
+    "1"
+  ],
+  "binary_sha256": "275aeec86f1e6d5d750e13d9e4dbae6891601a99a4fad21f725e84d631f20ff5",
+  "exit_code": 3,
+  "database_created": false,
+  "fixture_directory_created": false,
+  "control_directory_created": false,
+  "expected": "capability refusal before creating DB, control socket directory or fixtures",
+  "passed": true
+}

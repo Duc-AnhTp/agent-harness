@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-11-28",
+  "live_capture": false,
+  "fixture_scope": "Offline decoder and asynchronous producer conformance only",
+  "sources": [
+    {
+      "engine": "codex",
+      "url": "https://learn.chatgpt.com/docs/non-interactive-mode",
+      "section": "Make output machine-readable"
+    },
+    {
+      "engine": "claude",
+      "url": "https://code.claude.com/docs/en/headless",
+      "section": "Stream responses and permission denial"
+    },
+    {
+      "engine": "claude",
+      "url": "https://code.claude.com/docs/en/agent-sdk/typescript",
+      "section": "SDKResultMessage and SDKRateLimitEvent"
+    },
+    {
+      "engine": "agy",
+      "url": "https://antigravity.google/docs/cli/headless/",
+      "section": "Streaming JSON, cumulative usage and soft-denial"
+    }
+  ],
+  "files": [
+    {
+      "path": "codex/success.ndjson",
+      "sha256": "e9f6a2390b16e872df6d7104e597a4538d0821558bb3a7948718d2f389194d0c",
+      "origin": "documentation-derived synthetic",
+      "captured_cli_version": null
+    },
+    {
+      "path": "codex/denied.ndjson",
+      "sha256": "7472f69347a69b45f6c687e5f539b66058127c650c9d5647cc736c3efe7a69a1",
+      "origin": "documentation-derived synthetic",
+      "captured_cli_version": null
+    },
+    {
+      "path": "codex/quota.ndjson",
+      "sha256": "2e5dfea1d5e42d0205ae0c34d5daaf45acfcb624fc6de1136755d37776f0fc43",
+      "origin": "documentation-derived synthetic",
+      "captured_cli_version": null
+    },
+    {
+      "path": "claude/success.ndjson",
+      "sha256": "d0111b7938aaa1b2a8b2df6f7654598e0c69dc99066e92e738b7f751ec0ae27d",
+      "origin": "documentation-derived synthetic",
+      "captured_cli_version": null
+    },
+    {
+      "path": "claude/denied.ndjson",
+      "sha256": "e26ec726e60a701186ca97d080e9c545c0ecbdc51480e11f4284436c0c83e4b9",
+      "origin": "documentation-derived synthetic",
+      "captured_cli_version": null
+    },
+    {
+      "path": "claude/quota.ndjson",
+      "sha256": "635b5cfc2f82276f1efbd27b9593b60b9ec12b136fac08aada3e75092d9f8515",
+      "origin": "documentation-derived synthetic",
+      "captured_cli_version": null
+    },
+    {
+      "path": "agy/success.ndjson",
+      "sha256": "6b87796dd3233a767a43fb3a3b5b58538651a6de8cb4d42ca38d8a767ab4d1ab",
+      "origin": "documentation-derived synthetic",
+      "captured_cli_version": null
+    },
+    {
+      "path": "agy/denied.ndjson",
+      "sha256": "efe1b68f2e80b29454d1ce527ec876297ac7041502b87d923f3d591e1b386b0b",
+      "origin": "documentation-derived synthetic",
+      "captured_cli_version": null
+    },
+    {
+      "path": "agy/quota.ndjson",
+      "sha256": "1b1c5f3af55152ce1597393ccf072b84780f6e7886bb0f4d312eabc74c73263d",
+      "origin": "documentation-derived synthetic",
+      "captured_cli_version": null
+    },
+    {
+      "path": "agy/denied.stderr.txt",
+      "sha256": "969c7de7db46f27f74c46a3912fb26b284ddbb74ea836990aa23d40741387f59",
+      "origin": "fault-injection text; not a captured stderr grammar",
+      "captured_cli_version": null
+    }
+  ],
+  "unverified": [
+    "installed CLI versions",
+    "actual stderr wording",
+    "account authentication",
+    "live quota endpoint",
+    "native resume success",
+    "whole process tree termination",
+    "sandbox enforcement",
+    "Windows runtime",
+    "macOS runtime"
+  ]
+}

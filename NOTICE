@@ -1,0 +1,11 @@
+Rust Agent Harness
+Copyright 2026 Rust Agent Harness contributors.
+
+This project contains original scaffold code licensed under Apache-2.0.
+Upstream projects listed in references/upstream-lock.json were consulted for
+design. No implementation source from those repositories is bundled as a fork.
+Third-party dependencies retain their own licenses. See THIRD_PARTY_NOTICES.md
+and docs/DEPENDENCY_GOVERNANCE.md for the dependency inventory and release gates.
+Codex, Claude Code and Antigravity names identify optional integrations and do
+not imply endorsement. Their executables, credentials and model weights are
+not included.

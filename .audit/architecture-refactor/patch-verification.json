@@ -1,0 +1,8 @@
+{
+  "patch": "rust-agent-harness-architecture-refactor.patch",
+  "sha256": "5093664395c6288fe2dfaee097656ad5d92696f27124444323ddfe4543a3582c",
+  "changed_project_files": 47,
+  "git_apply_check": "passed",
+  "git_apply_and_exact_compare": "passed",
+  "scope": "Source, project docs, scripts; audit receipts are in full ZIP only"
+}

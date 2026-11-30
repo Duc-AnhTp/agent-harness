@@ -1,0 +1,1 @@
+{"capability":{"available":false,"backend":"linux-unix-socket-hmac-sha256","code":"unix_socket_kernel_or_policy_denied"},"controller_available":false,"live_jobs_enabled":false,"schema_version":1}

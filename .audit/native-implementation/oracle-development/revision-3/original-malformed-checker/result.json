@@ -1,0 +1,50 @@
+{
+  "accepted": false,
+  "candidate": "oracle-malformed-checker:attempt-1:native-candidate",
+  "charged_tokens": 10,
+  "database": "/workspace/scratch/8f58e417c482/native/rust-agent-harness/.audit/native-implementation/oracle-development/revision-3/original-malformed-checker/state.sqlite3",
+  "decision_count": 0,
+  "detail_code": "state store: Invalid(\"malformed independent checker observation\")",
+  "evidence_count": 0,
+  "live_engine": false,
+  "native_complete": false,
+  "operations": [
+    {
+      "effect_digest": "a0462845e5e51deed657a7c9ec2cd420be8febb6da9c7dd5d6feb2b3100075a3",
+      "fence": 2,
+      "observations": 4,
+      "observed_tokens": 0,
+      "operation_id": "oracle-malformed-checker:attempt-1:native-builder",
+      "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532391:pid:124:start:495905:group:124",
+      "profile": "controlled-fixture",
+      "quarantined": false,
+      "request_digest": "6595edfd5b2d0f2b1b95a92f1d9f86c014b649f38b62e97340c9c7a522c5cb17",
+      "revision": 1,
+      "role": "builder",
+      "state": "TerminalConfirmed",
+      "teardown_confirmed": true,
+      "usage_complete": true
+    },
+    {
+      "effect_digest": null,
+      "fence": 2,
+      "observations": 3,
+      "observed_tokens": null,
+      "operation_id": "oracle-malformed-checker:verification-1:native-checker",
+      "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532391:pid:129:start:495943:group:129",
+      "profile": "native-checker-controlled",
+      "quarantined": true,
+      "request_digest": "43f40301807cad5f816ef1f899ddc4ce261b7dc7f12f4336db3272fb0eb38dbe",
+      "revision": 3,
+      "role": "verification",
+      "state": "OutcomeUnknown",
+      "teardown_confirmed": true,
+      "usage_complete": false
+    }
+  ],
+  "profile": "controlled-native-fixture",
+  "run_id": "oracle-malformed-checker",
+  "schema_version": 1,
+  "security_isolation": false,
+  "state": "AwaitingVerification"
+}

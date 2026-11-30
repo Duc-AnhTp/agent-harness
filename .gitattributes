@@ -1,0 +1,2 @@
+# Migration hashes are over exact published bytes, including LF.
+/migrations/*.sql text eol=lf

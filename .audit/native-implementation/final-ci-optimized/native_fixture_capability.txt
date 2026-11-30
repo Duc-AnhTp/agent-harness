@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "required_capability": "fixture",
+  "probe": {
+    "codex": {
+      "engine_version": "0.172.0-alpha.2",
+      "executable": "/opt/codex/bin/codex",
+      "executable_sha256": "b8c20a7af7f4608bd02dea61981fa42de10e49101ae19bfa9bff1ed6bc400ec0",
+      "grammar_supported": true,
+      "help_sha256": "34ddfe0641ace4caaad89106468d9121bfa81978990eba230dc810985d00310d",
+      "live_verified": false
+    },
+    "controlled_fixture": {
+      "available": true,
+      "security_isolation": false
+    },
+    "controller": {
+      "available": false,
+      "backend": "linux-unix-socket-hmac-sha256",
+      "code": "unix_socket_kernel_or_policy_denied"
+    },
+    "live_blockers": [
+      "restricted_isolation_unavailable",
+      "authenticated_transport_unavailable",
+      "restricted_network_egress_unavailable",
+      "live_conformance_not_verified"
+    ],
+    "live_execution_enabled": false,
+    "os": "linux",
+    "restricted": {
+      "available": false,
+      "backend": "bubblewrap",
+      "contains_descendants": false,
+      "detail": "bubblewrap_kernel_or_policy_denied",
+      "protects_control_state": false
+    },
+    "schema_version": 1
+  }
+}

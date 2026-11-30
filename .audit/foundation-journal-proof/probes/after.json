@@ -1,0 +1,62 @@
+[
+  {
+    "probe": "event-state",
+    "historical_case": "scenario-pass",
+    "baseline": {
+      "verified": true,
+      "error": null
+    },
+    "candidate": {
+      "verified": false,
+      "error": "native observation event state differs from reconstructed lifecycle"
+    }
+  },
+  {
+    "probe": "projection-state",
+    "historical_case": "crash-after-exit-1",
+    "baseline": {
+      "verified": true,
+      "error": null
+    },
+    "candidate": {
+      "verified": false,
+      "error": "native state or quarantine projection differs from reconstructed lifecycle"
+    }
+  },
+  {
+    "probe": "projection-quarantine",
+    "historical_case": "crash-after-exit-1",
+    "baseline": {
+      "verified": true,
+      "error": null
+    },
+    "candidate": {
+      "verified": false,
+      "error": "native state or quarantine projection differs from reconstructed lifecycle"
+    }
+  },
+  {
+    "probe": "migration-default",
+    "historical_case": "scenario-pass",
+    "baseline": {
+      "verified": true,
+      "error": null
+    },
+    "candidate": {
+      "verified": false,
+      "error": "database migration digest differs from supplied source"
+    }
+  },
+  {
+    "probe": "event-shape",
+    "historical_case": "scenario-pass",
+    "baseline": {
+      "uncaught": "AttributeError",
+      "error": "'list' object has no attribute 'get'"
+    },
+    "candidate": {
+      "verified": false,
+      "error": "durable event payload must be an object"
+    }
+  }
+]

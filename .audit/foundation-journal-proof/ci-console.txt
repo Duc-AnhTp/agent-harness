@@ -1,0 +1,37 @@
+RUNNING build
+UNAVAILABLE build (0.0s)
+RUNNING format
+UNAVAILABLE format (0.0s)
+RUNNING clippy
+UNAVAILABLE clippy (0.0s)
+RUNNING tests
+UNAVAILABLE tests (0.0s)
+RUNNING structure
+PASSED structure (0.608s)
+RUNNING code_boundaries
+PASSED code_boundaries (0.768s)
+RUNNING code_boundaries_negative
+PASSED code_boundaries_negative (1.51s)
+RUNNING rubric_definition
+PASSED rubric_definition (0.621s)
+RUNNING rubric_negative
+PASSED rubric_negative (0.768s)
+RUNNING sqlite_query_contract
+PASSED sqlite_query_contract (0.991s)
+RUNNING native_plan
+PASSED native_plan (0.663s)
+RUNNING native_plan_negative
+PASSED native_plan_negative (0.708s)
+RUNNING ci_evidence_negative
+PASSED ci_evidence_negative (8.823s)
+RUNNING architecture_negative
+PASSED architecture_negative (0.753s)
+RUNNING schema_v1
+PASSED schema_v1 (2.461s)
+RUNNING correctness_v2
+PASSED correctness_v2 (3.109s)
+RUNNING audit_runtime_v3
+PASSED audit_runtime_v3 (3.607s)
+RUNNING verification_dispatch_v4
+PASSED verification_dispatch_v4 (3.471s)
+RUNNING maintenance_v5

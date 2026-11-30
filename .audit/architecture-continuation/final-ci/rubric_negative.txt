@@ -1,0 +1,33 @@
+test_all_pass_only_eligible_for_external_review (__main__.RubricTests.test_all_pass_only_eligible_for_external_review) ... ok
+test_changed_evidence (__main__.RubricTests.test_changed_evidence) ... ok
+test_claimed_pass_without_required_gate_is_unverified (__main__.RubricTests.test_claimed_pass_without_required_gate_is_unverified) ... ok
+test_confirmed_fail_applies_cap_even_with_missing_gates (__main__.RubricTests.test_confirmed_fail_applies_cap_even_with_missing_gates) ... ok
+test_declared_pass_requires_evidence (__main__.RubricTests.test_declared_pass_requires_evidence) ... ok
+test_definition (__main__.RubricTests.test_definition) ... ok
+test_duplicate_indicator (__main__.RubricTests.test_duplicate_indicator) ... ok
+test_fake_pass_exit_code (__main__.RubricTests.test_fake_pass_exit_code) ... ok
+test_legacy_receipt_cannot_certify_current_snapshot (__main__.RubricTests.test_legacy_receipt_cannot_certify_current_snapshot) ... ok
+test_log_mutation_after_receipt_is_rejected (__main__.RubricTests.test_log_mutation_after_receipt_is_rejected) ... ok
+test_mandatory_gate_cannot_be_removed (__main__.RubricTests.test_mandatory_gate_cannot_be_removed) ... ok
+test_missing_log (__main__.RubricTests.test_missing_log) ... ok
+test_missing_mandatory_gate_blocks_even_with_high_score (__main__.RubricTests.test_missing_mandatory_gate_blocks_even_with_high_score) ... ok
+test_missing_principle (__main__.RubricTests.test_missing_principle) ... ok
+test_native_gate_requires_successful_build_in_same_receipt (__main__.RubricTests.test_native_gate_requires_successful_build_in_same_receipt) ... ok
+test_partial_cannot_hide_new_debt (__main__.RubricTests.test_partial_cannot_hide_new_debt) ... ok
+test_partial_requires_exit_criteria (__main__.RubricTests.test_partial_requires_exit_criteria) ... ok
+test_partial_weight (__main__.RubricTests.test_partial_weight) ... ok
+test_receipt_unavailable_not_passed (__main__.RubricTests.test_receipt_unavailable_not_passed) ... ok
+test_requested_gate_cannot_be_removed_from_receipt (__main__.RubricTests.test_requested_gate_cannot_be_removed_from_receipt) ... ok
+test_reviewed_rubric_cannot_remove_criterion_gate (__main__.RubricTests.test_reviewed_rubric_cannot_remove_criterion_gate) ... ok
+test_same_length_log_mutation_is_rejected (__main__.RubricTests.test_same_length_log_mutation_is_rejected) ... ok
+test_source_inventory_is_not_just_a_claimed_hash (__main__.RubricTests.test_source_inventory_is_not_just_a_claimed_hash) ... ok
+test_stale_assessment (__main__.RubricTests.test_stale_assessment) ... ok
+test_stale_receipt (__main__.RubricTests.test_stale_receipt) ... ok
+test_threshold_cannot_be_lowered (__main__.RubricTests.test_threshold_cannot_be_lowered) ... ok
+test_unfinished_receipt (__main__.RubricTests.test_unfinished_receipt) ... ok
+test_unknown_is_interval_not_a_grade (__main__.RubricTests.test_unknown_is_interval_not_a_grade) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.111s
+
+OK

@@ -1,0 +1,83 @@
+{
+  "input_zip_sha256": "b9805e57aabd3da8e653bef66d010c6132c26aa47dad26d6e69d37c6e1b65e8e",
+  "input_manifest_records_verified": 8467,
+  "input_source_sha256": "d51f48aa50ab5540b12a8304b97d764567c3c598afc8501be3c20c2157ede617",
+  "final_source_sha256": "a09bb429995470d1eb6f0ff079a54b9ecc66e7e6d008aa883f52ece6028bc60e",
+  "tests_total": 242,
+  "test_counts": [
+    {
+      "gate": "accounting_v6",
+      "tests": 18
+    },
+    {
+      "gate": "architecture_negative",
+      "tests": 22
+    },
+    {
+      "gate": "audit_runtime_v3",
+      "tests": 16
+    },
+    {
+      "gate": "benchmark_oracles",
+      "tests": 10
+    },
+    {
+      "gate": "ci_evidence_negative",
+      "tests": 5
+    },
+    {
+      "gate": "code_boundaries_negative",
+      "tests": 29
+    },
+    {
+      "gate": "correctness_v2",
+      "tests": 24
+    },
+    {
+      "gate": "maintenance_v5",
+      "tests": 25
+    },
+    {
+      "gate": "native_fault_plan",
+      "tests": 3
+    },
+    {
+      "gate": "native_guardian_component",
+      "tests": 6
+    },
+    {
+      "gate": "native_lifecycle_v8",
+      "tests": 15
+    },
+    {
+      "gate": "native_plan_negative",
+      "tests": 10
+    },
+    {
+      "gate": "release_version_negative",
+      "tests": 11
+    },
+    {
+      "gate": "schema_v1",
+      "tests": 25
+    },
+    {
+      "gate": "verification_dispatch_v4",
+      "tests": 23
+    }
+  ],
+  "gate_status_counts": {
+    "unavailable": 8,
+    "passed": 20
+  },
+  "protected_rust_build_migration_files_unchanged": 106,
+  "all_historical_audit_files_unchanged_before_checkpoint": true,
+  "guard_probes_reproduced_and_rejected": 6,
+  "rust_compiled": false,
+  "remote_ci_executed": false,
+  "native_fault_matrix_executed": false,
+  "benchmark_remeasured": false,
+  "production_accepted": false,
+  "round_status": "BLOCKED",
+  "review_type": "separate source audit and negative probes; not external human certification"
+}

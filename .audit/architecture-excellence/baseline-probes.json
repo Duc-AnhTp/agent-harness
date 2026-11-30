@@ -1,0 +1,6 @@
+{
+  "log_mutation_accepted": true,
+  "no_measured_benchmark_still_eligible": true,
+  "embedded_python_not_bound": true,
+  "missing_candidate_rss_passes": true
+}

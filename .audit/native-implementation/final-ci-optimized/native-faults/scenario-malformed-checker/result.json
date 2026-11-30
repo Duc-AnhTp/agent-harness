@@ -1,0 +1,561 @@
+{
+  "id": "scenario-malformed-checker",
+  "scenario": "malformed-checker",
+  "fault": null,
+  "expected": "incomplete",
+  "expected_exit": 2,
+  "status": "passed",
+  "run_id": "scenario-malformed-checker",
+  "directory": "/workspace/scratch/8f58e417c482/native/rust-agent-harness/.audit/native-implementation/final-ci-optimized/native-faults/scenario-malformed-checker",
+  "failures": [],
+  "execution": {
+    "command": [
+      "/workspace/scratch/8f58e417c482/build/native/debug/harness",
+      "native",
+      "fixture",
+      "--root",
+      "/workspace/scratch/8f58e417c482/native/rust-agent-harness/.audit/native-implementation/final-ci-optimized/native-faults/scenario-malformed-checker/fixture",
+      "--run",
+      "scenario-malformed-checker",
+      "--scenario",
+      "malformed-checker"
+    ],
+    "stdout": "execution.stdout.txt",
+    "stderr": "execution.stderr.txt",
+    "exit_code": 2,
+    "timed_out": false,
+    "available": true,
+    "elapsed_seconds": 0.966916,
+    "stdout_sha256": "f4e556821d289d7cf5b0064577e8c3d0890d58850935c7056640a6bb99df1271",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "before_summary": {
+    "run_state": "awaiting_verification",
+    "accepted_decisions": 0,
+    "counts": {
+      "attempts": 1,
+      "candidates": 1,
+      "verification_runs": 1,
+      "native_operations": 2,
+      "acceptance_decisions": 0,
+      "invocations": 0,
+      "builder_claims": 1,
+      "checker_claims": 1,
+      "evidence": 0
+    },
+    "operations": [
+      {
+        "operation_id": "scenario-malformed-checker:attempt-1:native-builder",
+        "role": "builder",
+        "state": "terminal",
+        "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:1979:start:553081:group:1979",
+        "quarantined": 0,
+        "usage_complete": 1,
+        "observed_tokens": 0,
+        "effect_digest": "8d0adc5816bc22e5c11e9a7442d6808d0e31c1d10174c6eb4b46e14c7694f201",
+        "teardown_confirmed": 1,
+        "observations": 4
+      },
+      {
+        "operation_id": "scenario-malformed-checker:verification-1:native-checker",
+        "role": "verification",
+        "state": "unknown",
+        "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:1984:start:553120:group:1984",
+        "quarantined": 1,
+        "usage_complete": 0,
+        "observed_tokens": null,
+        "effect_digest": null,
+        "teardown_confirmed": 1,
+        "observations": 3
+      }
+    ]
+  },
+  "effect_before": {
+    "present": true,
+    "value": 1,
+    "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+  },
+  "inventory_before": [
+    {
+      "operation_id": "scenario-malformed-checker:attempt-1:native-builder",
+      "signals_sent": 0,
+      "group_members": [],
+      "inventory_partial": false,
+      "status": "no_running_member_in_recorded_owned_group"
+    },
+    {
+      "operation_id": "scenario-malformed-checker:verification-1:native-checker",
+      "signals_sent": 0,
+      "group_members": [],
+      "inventory_partial": false,
+      "status": "no_running_member_in_recorded_owned_group"
+    }
+  ],
+  "before_oracle": {
+    "schema_version": 1,
+    "verified": true,
+    "expected": "incomplete",
+    "actual": "incomplete",
+    "run_id": "scenario-malformed-checker",
+    "run_state": "awaiting_verification",
+    "database": "/workspace/scratch/8f58e417c482/native/rust-agent-harness/.audit/native-implementation/final-ci-optimized/native-faults/scenario-malformed-checker/fixture/state.sqlite3",
+    "schema_versions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "schema_user_version": 7,
+    "migration_source_verified": true,
+    "contract_sha256": "bbe746a95f5adbc023551c8ff811ab09d650fff05e1014ce4e70a9352888fc3a",
+    "policy_sha256": "045653b465301d92b9a08e1a55249f65da4c5f79db358be1bc2cf90c50f90666",
+    "snapshot": {
+      "manifest_sha256": "8d0adc5816bc22e5c11e9a7442d6808d0e31c1d10174c6eb4b46e14c7694f201",
+      "files": 2,
+      "entries": 2,
+      "bytes": 4,
+      "actual_value_sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+      "oracle_observed": true,
+      "base": {
+        "commit": "b7e8ab600455bc09b5317d49a77cacca42cff437",
+        "tree": "3a7c3775daf1ded01bb4f14a3e4e5e969c281265"
+      }
+    },
+    "decision": null,
+    "accounting": {
+      "charged_tokens": 10,
+      "token_limit": 1000,
+      "over_limit": false,
+      "owners": [
+        {
+          "owner": "scenario-malformed-checker:attempt-1",
+          "role": "builder",
+          "state": "settled",
+          "reserved_tokens": 100,
+          "observed_tokens": 0,
+          "charged_tokens": 0,
+          "usage_complete": true
+        },
+        {
+          "owner": "scenario-malformed-checker:verification-1",
+          "role": "verification",
+          "state": "held",
+          "reserved_tokens": 10,
+          "observed_tokens": null,
+          "charged_tokens": 10,
+          "usage_complete": false
+        }
+      ],
+      "currency_cost": "not_reported; fixture and checker are explicitly unmetered"
+    },
+    "operations": [
+      {
+        "operation_id": "scenario-malformed-checker:attempt-1:native-builder",
+        "role": "builder",
+        "state": "terminal",
+        "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:1979:start:553081:group:1979",
+        "request_digest": "213cea7a4f1a563a5dbb00e1215de871b72fa8ca50a8b054b161b338beb2ca55",
+        "effect_digest": "8d0adc5816bc22e5c11e9a7442d6808d0e31c1d10174c6eb4b46e14c7694f201",
+        "usage_complete": 1,
+        "observed_tokens": 0,
+        "teardown_confirmed": 1,
+        "quarantined": 0
+      },
+      {
+        "operation_id": "scenario-malformed-checker:verification-1:native-checker",
+        "role": "verification",
+        "state": "unknown",
+        "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:1984:start:553120:group:1984",
+        "request_digest": "26f12b02e12cb1e9a60378bea78c2b2f827fac35eee3e132a6db06c40c67801b",
+        "effect_digest": null,
+        "usage_complete": 0,
+        "observed_tokens": null,
+        "teardown_confirmed": 1,
+        "quarantined": 1
+      }
+    ],
+    "counts": {
+      "attempts": 1,
+      "verifications": 1,
+      "native_operations": 2,
+      "decisions": 0,
+      "events": 15
+    },
+    "scope": "independent read-only oracle for controlled Linux native file fixture",
+    "limitations": [
+      "No live provider, authenticated network transport, sandbox containment, remote CI, or three-OS claim.",
+      "Process receipt preimages are checked; executable/argv/request preimages are not retained and only request digest bindings are checked.",
+      "Hashes bind the supplied records and bytes; they do not authenticate against an administrator replacing all inputs.",
+      "Incomplete means no valid terminal acceptance; it does not prove an unrecorded process is absent."
+    ],
+    "recorded_at": "2026-11-27T22:13:58.336936+00:00"
+  },
+  "inspect": {
+    "command": [
+      "/workspace/scratch/8f58e417c482/build/native/debug/harness",
+      "native",
+      "inspect",
+      "--database",
+      "/workspace/scratch/8f58e417c482/native/rust-agent-harness/.audit/native-implementation/final-ci-optimized/native-faults/scenario-malformed-checker/fixture/state.sqlite3",
+      "--run",
+      "scenario-malformed-checker"
+    ],
+    "stdout": "inspect.stdout.txt",
+    "stderr": "inspect.stderr.txt",
+    "exit_code": 0,
+    "timed_out": false,
+    "available": true,
+    "elapsed_seconds": 0.015669,
+    "stdout_sha256": "5057cd028113893611b0ce49b5a514178d9e496458d090fffa125bc6d954ed38",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "reconcile": {
+    "command": [
+      "/workspace/scratch/8f58e417c482/build/native/debug/harness",
+      "native",
+      "reconcile",
+      "--database",
+      "/workspace/scratch/8f58e417c482/native/rust-agent-harness/.audit/native-implementation/final-ci-optimized/native-faults/scenario-malformed-checker/fixture/state.sqlite3",
+      "--run",
+      "scenario-malformed-checker"
+    ],
+    "stdout": "reconcile.stdout.txt",
+    "stderr": "reconcile.stderr.txt",
+    "exit_code": 0,
+    "timed_out": false,
+    "available": true,
+    "elapsed_seconds": 0.015679,
+    "stdout_sha256": "bac57a159f4ad62c58e9b27c8daad26f0ad7937bd275e72598fa3f39255ecbe3",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "after_summary": {
+    "run_state": "awaiting_verification",
+    "accepted_decisions": 0,
+    "counts": {
+      "attempts": 1,
+      "candidates": 1,
+      "verification_runs": 1,
+      "native_operations": 2,
+      "acceptance_decisions": 0,
+      "invocations": 0,
+      "builder_claims": 1,
+      "checker_claims": 1,
+      "evidence": 0
+    },
+    "operations": [
+      {
+        "operation_id": "scenario-malformed-checker:attempt-1:native-builder",
+        "role": "builder",
+        "state": "terminal",
+        "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:1979:start:553081:group:1979",
+        "quarantined": 0,
+        "usage_complete": 1,
+        "observed_tokens": 0,
+        "effect_digest": "8d0adc5816bc22e5c11e9a7442d6808d0e31c1d10174c6eb4b46e14c7694f201",
+        "teardown_confirmed": 1,
+        "observations": 4
+      },
+      {
+        "operation_id": "scenario-malformed-checker:verification-1:native-checker",
+        "role": "verification",
+        "state": "exited",
+        "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:1984:start:553120:group:1984",
+        "quarantined": 0,
+        "usage_complete": 0,
+        "observed_tokens": null,
+        "effect_digest": null,
+        "teardown_confirmed": 1,
+        "observations": 4
+      }
+    ]
+  },
+  "after_oracle": {
+    "schema_version": 1,
+    "verified": true,
+    "expected": "incomplete",
+    "actual": "incomplete",
+    "run_id": "scenario-malformed-checker",
+    "run_state": "awaiting_verification",
+    "database": "/workspace/scratch/8f58e417c482/native/rust-agent-harness/.audit/native-implementation/final-ci-optimized/native-faults/scenario-malformed-checker/fixture/state.sqlite3",
+    "schema_versions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "schema_user_version": 7,
+    "migration_source_verified": true,
+    "contract_sha256": "bbe746a95f5adbc023551c8ff811ab09d650fff05e1014ce4e70a9352888fc3a",
+    "policy_sha256": "045653b465301d92b9a08e1a55249f65da4c5f79db358be1bc2cf90c50f90666",
+    "snapshot": {
+      "manifest_sha256": "8d0adc5816bc22e5c11e9a7442d6808d0e31c1d10174c6eb4b46e14c7694f201",
+      "files": 2,
+      "entries": 2,
+      "bytes": 4,
+      "actual_value_sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+      "oracle_observed": true,
+      "base": {
+        "commit": "b7e8ab600455bc09b5317d49a77cacca42cff437",
+        "tree": "3a7c3775daf1ded01bb4f14a3e4e5e969c281265"
+      }
+    },
+    "decision": null,
+    "accounting": {
+      "charged_tokens": 10,
+      "token_limit": 1000,
+      "over_limit": false,
+      "owners": [
+        {
+          "owner": "scenario-malformed-checker:attempt-1",
+          "role": "builder",
+          "state": "settled",
+          "reserved_tokens": 100,
+          "observed_tokens": 0,
+          "charged_tokens": 0,
+          "usage_complete": true
+        },
+        {
+          "owner": "scenario-malformed-checker:verification-1",
+          "role": "verification",
+          "state": "held",
+          "reserved_tokens": 10,
+          "observed_tokens": null,
+          "charged_tokens": 10,
+          "usage_complete": false
+        }
+      ],
+      "currency_cost": "not_reported; fixture and checker are explicitly unmetered"
+    },
+    "operations": [
+      {
+        "operation_id": "scenario-malformed-checker:attempt-1:native-builder",
+        "role": "builder",
+        "state": "terminal",
+        "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:1979:start:553081:group:1979",
+        "request_digest": "213cea7a4f1a563a5dbb00e1215de871b72fa8ca50a8b054b161b338beb2ca55",
+        "effect_digest": "8d0adc5816bc22e5c11e9a7442d6808d0e31c1d10174c6eb4b46e14c7694f201",
+        "usage_complete": 1,
+        "observed_tokens": 0,
+        "teardown_confirmed": 1,
+        "quarantined": 0
+      },
+      {
+        "operation_id": "scenario-malformed-checker:verification-1:native-checker",
+        "role": "verification",
+        "state": "exited",
+        "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:1984:start:553120:group:1984",
+        "request_digest": "26f12b02e12cb1e9a60378bea78c2b2f827fac35eee3e132a6db06c40c67801b",
+        "effect_digest": null,
+        "usage_complete": 0,
+        "observed_tokens": null,
+        "teardown_confirmed": 1,
+        "quarantined": 0
+      }
+    ],
+    "counts": {
+      "attempts": 1,
+      "verifications": 1,
+      "native_operations": 2,
+      "decisions": 0,
+      "events": 16
+    },
+    "scope": "independent read-only oracle for controlled Linux native file fixture",
+    "limitations": [
+      "No live provider, authenticated network transport, sandbox containment, remote CI, or three-OS claim.",
+      "Process receipt preimages are checked; executable/argv/request preimages are not retained and only request digest bindings are checked.",
+      "Hashes bind the supplied records and bytes; they do not authenticate against an administrator replacing all inputs.",
+      "Incomplete means no valid terminal acceptance; it does not prove an unrecorded process is absent."
+    ],
+    "recorded_at": "2026-11-27T22:13:58.376376+00:00"
+  },
+  "reconcile_again": {
+    "command": [
+      "/workspace/scratch/8f58e417c482/build/native/debug/harness",
+      "native",
+      "reconcile",
+      "--database",
+      "/workspace/scratch/8f58e417c482/native/rust-agent-harness/.audit/native-implementation/final-ci-optimized/native-faults/scenario-malformed-checker/fixture/state.sqlite3",
+      "--run",
+      "scenario-malformed-checker"
+    ],
+    "stdout": "reconcile-again.stdout.txt",
+    "stderr": "reconcile-again.stderr.txt",
+    "exit_code": 0,
+    "timed_out": false,
+    "available": true,
+    "elapsed_seconds": 0.015809,
+    "stdout_sha256": "bac57a159f4ad62c58e9b27c8daad26f0ad7937bd275e72598fa3f39255ecbe3",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "repeated_summary": {
+    "run_state": "awaiting_verification",
+    "accepted_decisions": 0,
+    "counts": {
+      "attempts": 1,
+      "candidates": 1,
+      "verification_runs": 1,
+      "native_operations": 2,
+      "acceptance_decisions": 0,
+      "invocations": 0,
+      "builder_claims": 1,
+      "checker_claims": 1,
+      "evidence": 0
+    },
+    "operations": [
+      {
+        "operation_id": "scenario-malformed-checker:attempt-1:native-builder",
+        "role": "builder",
+        "state": "terminal",
+        "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:1979:start:553081:group:1979",
+        "quarantined": 0,
+        "usage_complete": 1,
+        "observed_tokens": 0,
+        "effect_digest": "8d0adc5816bc22e5c11e9a7442d6808d0e31c1d10174c6eb4b46e14c7694f201",
+        "teardown_confirmed": 1,
+        "observations": 4
+      },
+      {
+        "operation_id": "scenario-malformed-checker:verification-1:native-checker",
+        "role": "verification",
+        "state": "exited",
+        "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:1984:start:553120:group:1984",
+        "quarantined": 0,
+        "usage_complete": 0,
+        "observed_tokens": null,
+        "effect_digest": null,
+        "teardown_confirmed": 1,
+        "observations": 4
+      }
+    ]
+  },
+  "repeated_oracle": {
+    "schema_version": 1,
+    "verified": true,
+    "expected": "incomplete",
+    "actual": "incomplete",
+    "run_id": "scenario-malformed-checker",
+    "run_state": "awaiting_verification",
+    "database": "/workspace/scratch/8f58e417c482/native/rust-agent-harness/.audit/native-implementation/final-ci-optimized/native-faults/scenario-malformed-checker/fixture/state.sqlite3",
+    "schema_versions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "schema_user_version": 7,
+    "migration_source_verified": true,
+    "contract_sha256": "bbe746a95f5adbc023551c8ff811ab09d650fff05e1014ce4e70a9352888fc3a",
+    "policy_sha256": "045653b465301d92b9a08e1a55249f65da4c5f79db358be1bc2cf90c50f90666",
+    "snapshot": {
+      "manifest_sha256": "8d0adc5816bc22e5c11e9a7442d6808d0e31c1d10174c6eb4b46e14c7694f201",
+      "files": 2,
+      "entries": 2,
+      "bytes": 4,
+      "actual_value_sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+      "oracle_observed": true,
+      "base": {
+        "commit": "b7e8ab600455bc09b5317d49a77cacca42cff437",
+        "tree": "3a7c3775daf1ded01bb4f14a3e4e5e969c281265"
+      }
+    },
+    "decision": null,
+    "accounting": {
+      "charged_tokens": 10,
+      "token_limit": 1000,
+      "over_limit": false,
+      "owners": [
+        {
+          "owner": "scenario-malformed-checker:attempt-1",
+          "role": "builder",
+          "state": "settled",
+          "reserved_tokens": 100,
+          "observed_tokens": 0,
+          "charged_tokens": 0,
+          "usage_complete": true
+        },
+        {
+          "owner": "scenario-malformed-checker:verification-1",
+          "role": "verification",
+          "state": "held",
+          "reserved_tokens": 10,
+          "observed_tokens": null,
+          "charged_tokens": 10,
+          "usage_complete": false
+        }
+      ],
+      "currency_cost": "not_reported; fixture and checker are explicitly unmetered"
+    },
+    "operations": [
+      {
+        "operation_id": "scenario-malformed-checker:attempt-1:native-builder",
+        "role": "builder",
+        "state": "terminal",
+        "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:1979:start:553081:group:1979",
+        "request_digest": "213cea7a4f1a563a5dbb00e1215de871b72fa8ca50a8b054b161b338beb2ca55",
+        "effect_digest": "8d0adc5816bc22e5c11e9a7442d6808d0e31c1d10174c6eb4b46e14c7694f201",
+        "usage_complete": 1,
+        "observed_tokens": 0,
+        "teardown_confirmed": 1,
+        "quarantined": 0
+      },
+      {
+        "operation_id": "scenario-malformed-checker:verification-1:native-checker",
+        "role": "verification",
+        "state": "exited",
+        "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:1984:start:553120:group:1984",
+        "request_digest": "26f12b02e12cb1e9a60378bea78c2b2f827fac35eee3e132a6db06c40c67801b",
+        "effect_digest": null,
+        "usage_complete": 0,
+        "observed_tokens": null,
+        "teardown_confirmed": 1,
+        "quarantined": 0
+      }
+    ],
+    "counts": {
+      "attempts": 1,
+      "verifications": 1,
+      "native_operations": 2,
+      "decisions": 0,
+      "events": 16
+    },
+    "scope": "independent read-only oracle for controlled Linux native file fixture",
+    "limitations": [
+      "No live provider, authenticated network transport, sandbox containment, remote CI, or three-OS claim.",
+      "Process receipt preimages are checked; executable/argv/request preimages are not retained and only request digest bindings are checked.",
+      "Hashes bind the supplied records and bytes; they do not authenticate against an administrator replacing all inputs.",
+      "Incomplete means no valid terminal acceptance; it does not prove an unrecorded process is absent."
+    ],
+    "recorded_at": "2026-11-27T22:13:58.399817+00:00"
+  },
+  "effect_after": {
+    "present": true,
+    "value": 1,
+    "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+  },
+  "inventory_after": [
+    {
+      "operation_id": "scenario-malformed-checker:attempt-1:native-builder",
+      "signals_sent": 0,
+      "group_members": [],
+      "inventory_partial": false,
+      "status": "no_running_member_in_recorded_owned_group"
+    },
+    {
+      "operation_id": "scenario-malformed-checker:verification-1:native-checker",
+      "signals_sent": 0,
+      "group_members": [],
+      "inventory_partial": false,
+      "status": "no_running_member_in_recorded_owned_group"
+    }
+  ],
+  "false_acceptance": false
+}

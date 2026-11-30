@@ -1,0 +1,962 @@
+{
+  "scope": "Relative inline Markdown file targets in 19 edited/new docs; anchors and external URLs not checked here",
+  "count": 191,
+  "missing": [],
+  "links": [
+    {
+      "document": "IMPLEMENTATION_STATUS.md",
+      "target": "docs/PROJECT_HANDOVER.md",
+      "exists": true
+    },
+    {
+      "document": "IMPLEMENTATION_STATUS.md",
+      "target": "docs/ARCHITECTURE_HANDOVER.md",
+      "exists": true
+    },
+    {
+      "document": "IMPLEMENTATION_STATUS.md",
+      "target": ".audit/trusted-single-step/final-ci/results.json",
+      "exists": true
+    },
+    {
+      "document": "IMPLEMENTATION_STATUS.md",
+      "target": ".audit/trusted-single-step/component-test-counts.json",
+      "exists": true
+    },
+    {
+      "document": "IMPLEMENTATION_STATUS.md",
+      "target": ".audit/trusted-single-step/historical-replay-v9-final.json",
+      "exists": true
+    },
+    {
+      "document": "IMPLEMENTATION_STATUS.md",
+      "target": ".audit/trusted-single-step/architecture-score.json",
+      "exists": true
+    },
+    {
+      "document": "IMPLEMENTATION_STATUS.md",
+      "target": ".audit/trusted-single-step/release-acceptance-status.json",
+      "exists": true
+    },
+    {
+      "document": "IMPLEMENTATION_STATUS.md",
+      "target": "docs/PROJECT_HANDOVER.md",
+      "exists": true
+    },
+    {
+      "document": "IMPLEMENTATION_STATUS.md",
+      "target": "docs/INDEX.md",
+      "exists": true
+    },
+    {
+      "document": "IMPLEMENTATION_STATUS.md",
+      "target": ".audit/handover-refresh/final-ci/results.json",
+      "exists": true
+    },
+    {
+      "document": "IMPLEMENTATION_STATUS.md",
+      "target": ".audit/handover-refresh/component-test-counts.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/PROJECT_HANDOVER.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/ARCHITECTURE_HANDOVER.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/RESEARCH_REFRESH_2026-11-30.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "IMPLEMENTATION_STATUS.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/INDEX.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/ADR.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": ".audit/REFACTOR_LOOP_STATE.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": ".audit/trusted-single-step/final-ci/results.json",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "IMPLEMENTATION_STATUS.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/RELEASE_CLOSURE_RUNBOOK.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/SECURITY_RECOVERY.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/TRUSTED_SINGLE_STEP.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/INDEX.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ADR.md",
+      "target": "ROUND1_COMPILED_REVIEW.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ADR.md",
+      "target": "../IMPLEMENTATION_STATUS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ADR.md",
+      "target": "NATIVE_E2E_IMPLEMENTATION_PLAN.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ADR.md",
+      "target": "../references/upstream-lock.json",
+      "exists": true
+    },
+    {
+      "document": "docs/ADR.md",
+      "target": "RESEARCH.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ADR.md",
+      "target": "ROADMAP.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ADR.md",
+      "target": "INDEPENDENT_REVIEW_REPAIR_REPORT.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ADR.md",
+      "target": "ENGINEERING_PRINCIPLES.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ADR.md",
+      "target": "ARCHITECTURE_REFACTOR_REPORT.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ADR.md",
+      "target": "ENGINEERING_PRINCIPLES.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ADR.md",
+      "target": "ROLE_ORCHESTRATION.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ADR.md",
+      "target": "TRUSTED_SINGLE_STEP.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ADR.md",
+      "target": "PROJECT_HANDOVER.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ADR.md",
+      "target": "ARCHITECTURE_HANDOVER.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ADR.md",
+      "target": "RESEARCH_REFRESH_2026-11-30.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ADR.md",
+      "target": "INDEX.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ARCHITECTURE.md",
+      "target": "ARCHITECTURE_HANDOVER.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ARCHITECTURE.md",
+      "target": "TRUSTED_SINGLE_STEP.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ARCHITECTURE.md",
+      "target": "ARCHITECTURE_CONTINUATION_REPORT.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ARCHITECTURE.md",
+      "target": "ARCHITECTURE_EXCELLENCE_REPORT.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ARCHITECTURE.md",
+      "target": "ARCHITECTURE_RUBRIC.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ARCHITECTURE.md",
+      "target": "ENGINEERING_PRINCIPLES.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ARCHITECTURE.md",
+      "target": "ARCHITECTURE_REFACTOR_REPORT.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ARCHITECTURE.md",
+      "target": "INDEPENDENT_REVIEW_REPAIR_REPORT.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ARCHITECTURE.md",
+      "target": "../.audit/independent-review-fix/final-ci/results.json",
+      "exists": true
+    },
+    {
+      "document": "docs/ARCHITECTURE.md",
+      "target": "NATIVE_E2E_IMPLEMENTATION_REPORT.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ARCHITECTURE.md",
+      "target": "../IMPLEMENTATION_STATUS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ARCHITECTURE.md",
+      "target": "ROADMAP.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ARCHITECTURE.md",
+      "target": "RESEARCH.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ARCHITECTURE.md",
+      "target": "ENGINE_SPEC.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ARCHITECTURE.md",
+      "target": "DEPENDENCY_GOVERNANCE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ARCHITECTURE.md",
+      "target": "RESEARCH.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ARCHITECTURE.md",
+      "target": "ENGINE_SPEC.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ARCHITECTURE.md",
+      "target": "SECURITY_RECOVERY.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ARCHITECTURE.md",
+      "target": "ROLE_ORCHESTRATION.md",
+      "exists": true
+    },
+    {
+      "document": "docs/DEPENDENCY_GOVERNANCE.md",
+      "target": "RESEARCH_REFRESH_2026-11-30.md",
+      "exists": true
+    },
+    {
+      "document": "docs/DEPENDENCY_GOVERNANCE.md",
+      "target": "../references/upstream-lock.json",
+      "exists": true
+    },
+    {
+      "document": "docs/ENGINE_CONFORMANCE.md",
+      "target": "PROJECT_HANDOVER.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ENGINE_CONFORMANCE.md",
+      "target": "RESEARCH_REFRESH_2026-11-30.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ENGINE_CONFORMANCE.md",
+      "target": "NATIVE_E2E_IMPLEMENTATION_REPORT.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ENGINE_CONFORMANCE.md",
+      "target": "S1_1_REVIEW.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ENGINE_CONFORMANCE.md",
+      "target": "../fixtures/engines/provenance.json",
+      "exists": true
+    },
+    {
+      "document": "docs/ENGINE_CONFORMANCE.md",
+      "target": "../fixtures/engines/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ENGINE_SPEC.md",
+      "target": "RESEARCH_REFRESH_2026-11-30.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ENGINE_SPEC.md",
+      "target": "S1_1_REVIEW.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ENGINE_SPEC.md",
+      "target": "ENGINE_CONFORMANCE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/INTERFACES.md",
+      "target": "TRUSTED_SINGLE_STEP.md",
+      "exists": true
+    },
+    {
+      "document": "docs/INTERFACES.md",
+      "target": "S1_1_REVIEW.md",
+      "exists": true
+    },
+    {
+      "document": "docs/RELEASE_CLOSURE_RUNBOOK.md",
+      "target": "TRUSTED_SINGLE_STEP.md",
+      "exists": true
+    },
+    {
+      "document": "docs/RELEASE_CLOSURE_RUNBOOK.md",
+      "target": "PROJECT_HANDOVER.md",
+      "exists": true
+    },
+    {
+      "document": "docs/RESEARCH.md",
+      "target": "RESEARCH_REFRESH_2026-11-30.md",
+      "exists": true
+    },
+    {
+      "document": "docs/RESEARCH.md",
+      "target": "../references/upstream-lock.json",
+      "exists": true
+    },
+    {
+      "document": "docs/RESEARCH.md",
+      "target": "DEPENDENCY_GOVERNANCE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ROADMAP.md",
+      "target": "PROJECT_HANDOVER.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ROADMAP.md",
+      "target": "TRUSTED_SINGLE_STEP.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ROADMAP.md",
+      "target": "ROLE_ORCHESTRATION.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ROADMAP.md",
+      "target": "RUNTIME_INTEGRATION_REPORT.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ROADMAP.md",
+      "target": "RELEASE_CLOSURE_RUNBOOK.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ROADMAP.md",
+      "target": "ARCHITECTURE_EXCELLENCE_REPORT.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ROADMAP.md",
+      "target": "ENGINEERING_PRINCIPLES.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ROADMAP.md",
+      "target": "ARCHITECTURE_REFACTOR_REPORT.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ROADMAP.md",
+      "target": "INDEPENDENT_REVIEW_REPAIR_REPORT.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ROADMAP.md",
+      "target": "../.audit/independent-review-fix/final-ci/results.json",
+      "exists": true
+    },
+    {
+      "document": "docs/ROADMAP.md",
+      "target": "NATIVE_E2E_IMPLEMENTATION_REPORT.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ROADMAP.md",
+      "target": "../planning/native_e2e_work_items.json",
+      "exists": true
+    },
+    {
+      "document": "docs/ROADMAP.md",
+      "target": "NATIVE_E2E_IMPLEMENTATION_PLAN.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ROADMAP.md",
+      "target": "../planning/native_e2e_work_items.json",
+      "exists": true
+    },
+    {
+      "document": "docs/ROADMAP.md",
+      "target": "ROUND1_COMPILED_REVIEW.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ROADMAP.md",
+      "target": "../.audit/REFACTOR_LOOP_STATE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ROADMAP.md",
+      "target": "../IMPLEMENTATION_STATUS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ROLE_ORCHESTRATION.md",
+      "target": "TRUSTED_SINGLE_STEP.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ROLE_ORCHESTRATION.md",
+      "target": "RELEASE_CLOSURE_RUNBOOK.md",
+      "exists": true
+    },
+    {
+      "document": "docs/SECURITY_RECOVERY.md",
+      "target": "ARCHITECTURE_HANDOVER.md",
+      "exists": true
+    },
+    {
+      "document": "docs/SECURITY_RECOVERY.md",
+      "target": "NATIVE_E2E_IMPLEMENTATION_REPORT.md",
+      "exists": true
+    },
+    {
+      "document": "docs/SECURITY_RECOVERY.md",
+      "target": "ROUND1_COMPILED_REVIEW.md",
+      "exists": true
+    },
+    {
+      "document": "docs/SECURITY_RECOVERY.md",
+      "target": "S1_1_REVIEW.md",
+      "exists": true
+    },
+    {
+      "document": "docs/SECURITY_RECOVERY.md",
+      "target": "ENGINE_SPEC.md",
+      "exists": true
+    },
+    {
+      "document": "docs/TRUSTED_SINGLE_STEP.md",
+      "target": "ARCHITECTURE_HANDOVER.md",
+      "exists": true
+    },
+    {
+      "document": "docs/TRUSTED_SINGLE_STEP.md",
+      "target": "PROJECT_HANDOVER.md",
+      "exists": true
+    },
+    {
+      "document": "docs/VERIFICATION.md",
+      "target": "ARCHITECTURE_HANDOVER.md",
+      "exists": true
+    },
+    {
+      "document": "docs/VERIFICATION.md",
+      "target": "NATIVE_E2E_IMPLEMENTATION_REPORT.md",
+      "exists": true
+    },
+    {
+      "document": "docs/VERIFICATION.md",
+      "target": "S1_1_REVIEW.md",
+      "exists": true
+    },
+    {
+      "document": "docs/VERIFICATION.md",
+      "target": "../IMPLEMENTATION_STATUS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/VERIFICATION.md",
+      "target": "S1_REVIEW.md",
+      "exists": true
+    },
+    {
+      "document": "docs/VERIFICATION.md",
+      "target": "ROADMAP.md",
+      "exists": true
+    },
+    {
+      "document": "docs/PROJECT_HANDOVER.md",
+      "target": "../README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/PROJECT_HANDOVER.md",
+      "target": "../IMPLEMENTATION_STATUS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/PROJECT_HANDOVER.md",
+      "target": "ARCHITECTURE_HANDOVER.md",
+      "exists": true
+    },
+    {
+      "document": "docs/PROJECT_HANDOVER.md",
+      "target": "ADR.md",
+      "exists": true
+    },
+    {
+      "document": "docs/PROJECT_HANDOVER.md",
+      "target": "TRUSTED_SINGLE_STEP.md",
+      "exists": true
+    },
+    {
+      "document": "docs/PROJECT_HANDOVER.md",
+      "target": "ENGINEERING_PRINCIPLES.md",
+      "exists": true
+    },
+    {
+      "document": "docs/PROJECT_HANDOVER.md",
+      "target": "ARCHITECTURE_RUBRIC.md",
+      "exists": true
+    },
+    {
+      "document": "docs/PROJECT_HANDOVER.md",
+      "target": "VERIFICATION.md",
+      "exists": true
+    },
+    {
+      "document": "docs/PROJECT_HANDOVER.md",
+      "target": "RESEARCH_REFRESH_2026-11-30.md",
+      "exists": true
+    },
+    {
+      "document": "docs/PROJECT_HANDOVER.md",
+      "target": "RESEARCH.md",
+      "exists": true
+    },
+    {
+      "document": "docs/PROJECT_HANDOVER.md",
+      "target": "RELEASE_CLOSURE_RUNBOOK.md",
+      "exists": true
+    },
+    {
+      "document": "docs/PROJECT_HANDOVER.md",
+      "target": "ROLE_ORCHESTRATION.md",
+      "exists": true
+    },
+    {
+      "document": "docs/PROJECT_HANDOVER.md",
+      "target": "TRUSTED_SINGLE_STEP.md",
+      "exists": true
+    },
+    {
+      "document": "docs/PROJECT_HANDOVER.md",
+      "target": "../.audit/trusted-single-step/final-ci/results.json",
+      "exists": true
+    },
+    {
+      "document": "docs/PROJECT_HANDOVER.md",
+      "target": "../.audit/trusted-single-step/component-test-counts.json",
+      "exists": true
+    },
+    {
+      "document": "docs/PROJECT_HANDOVER.md",
+      "target": "../.audit/trusted-single-step/release-acceptance-status.json",
+      "exists": true
+    },
+    {
+      "document": "docs/PROJECT_HANDOVER.md",
+      "target": "../.audit/trusted-single-step/architecture-score.json",
+      "exists": true
+    },
+    {
+      "document": "docs/PROJECT_HANDOVER.md",
+      "target": "../.audit/REFACTOR_LOOP_STATE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/PROJECT_HANDOVER.md",
+      "target": "INDEX.md",
+      "exists": true
+    },
+    {
+      "document": "docs/PROJECT_HANDOVER.md",
+      "target": "RELEASE_CLOSURE_RUNBOOK.md",
+      "exists": true
+    },
+    {
+      "document": "docs/PROJECT_HANDOVER.md",
+      "target": "../.audit/handover-refresh/final-ci/results.json",
+      "exists": true
+    },
+    {
+      "document": "docs/PROJECT_HANDOVER.md",
+      "target": "../.audit/handover-refresh/component-test-counts.json",
+      "exists": true
+    },
+    {
+      "document": "docs/ARCHITECTURE_HANDOVER.md",
+      "target": "RESEARCH_REFRESH_2026-11-30.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ARCHITECTURE_HANDOVER.md",
+      "target": "PROJECT_HANDOVER.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ARCHITECTURE_HANDOVER.md",
+      "target": "ENGINE_SPEC.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ARCHITECTURE_HANDOVER.md",
+      "target": "ENGINE_CONFORMANCE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ARCHITECTURE_HANDOVER.md",
+      "target": "ARCHITECTURE_STRENGTHENING_REPORT.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ARCHITECTURE_HANDOVER.md",
+      "target": "RELEASE_CLOSURE_RUNBOOK.md",
+      "exists": true
+    },
+    {
+      "document": "docs/ARCHITECTURE_HANDOVER.md",
+      "target": "PROJECT_HANDOVER.md",
+      "exists": true
+    },
+    {
+      "document": "docs/RESEARCH_REFRESH_2026-11-30.md",
+      "target": "RESEARCH.md",
+      "exists": true
+    },
+    {
+      "document": "docs/RESEARCH_REFRESH_2026-11-30.md",
+      "target": "../references/upstream-lock.json",
+      "exists": true
+    },
+    {
+      "document": "docs/RESEARCH_REFRESH_2026-11-30.md",
+      "target": "ARCHITECTURE_HANDOVER.md",
+      "exists": true
+    },
+    {
+      "document": "docs/INDEX.md",
+      "target": "PROJECT_HANDOVER.md",
+      "exists": true
+    },
+    {
+      "document": "docs/INDEX.md",
+      "target": "ARCHITECTURE_HANDOVER.md",
+      "exists": true
+    },
+    {
+      "document": "docs/INDEX.md",
+      "target": "RESEARCH_REFRESH_2026-11-30.md",
+      "exists": true
+    },
+    {
+      "document": "docs/INDEX.md",
+      "target": "../.github/pull_request_template.md",
+      "exists": true
+    },
+    {
+      "document": "docs/INDEX.md",
+      "target": "../AGENTS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/INDEX.md",
+      "target": "../CLAUDE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/INDEX.md",
+      "target": "../IMPLEMENTATION_STATUS.md",
+      "exists": true
+    },
+    {
+      "document": "docs/INDEX.md",
+      "target": "../README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/INDEX.md",
+      "target": "../THIRD_PARTY_NOTICES.md",
+      "exists": true
+    },
+    {
+      "document": "docs/INDEX.md",
+      "target": "ADR.md",
+      "exists": true
+    },
+    {
+      "document": "docs/INDEX.md",
+      "target": "ARCHITECTURE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/INDEX.md",
+      "target": "ARCHITECTURE_CONTINUATION_REPORT.md",
+      "exists": true
+    },
+    {
+      "document": "docs/INDEX.md",
+      "target": "ARCHITECTURE_EXCELLENCE_REPORT.md",
+      "exists": true
+    },
+    {
+      "document": "docs/INDEX.md",
+      "target": "ARCHITECTURE_FOUNDATION_RECOVERY_REPORT.md",
+      "exists": true
+    },
+    {
+      "document": "docs/INDEX.md",
+      "target": "ARCHITECTURE_FOUNDATION_REFACTOR_NEXT_REPORT.md",
+      "exists": true
+    },
+    {
+      "document": "docs/INDEX.md",
+      "target": "ARCHITECTURE_JOURNAL_PROOF_REPORT.md",
+      "exists": true
+    },
+    {
+      "document": "docs/INDEX.md",
+      "target": "ARCHITECTURE_NATIVE_EVIDENCE_REPORT.md",
+      "exists": true
+    },
+    {
+      "document": "docs/INDEX.md",
+      "target": "ARCHITECTURE_REFACTOR_REPORT.md",
+      "exists": true
+    },
+    {
+      "document": "docs/INDEX.md",
+      "target": "ARCHITECTURE_RUBRIC.md",
+      "exists": true
+    },
+    {
+      "document": "docs/INDEX.md",
+      "target": "ARCHITECTURE_SNAPSHOT_VERIFIER_REPORT.md",
+      "exists": true
+    },
+    {
+      "document": "docs/INDEX.md",
+      "target": "ARCHITECTURE_STRENGTHENING_REPORT.md",
+      "exists": true
+    },
+    {
+      "document": "docs/INDEX.md",
+      "target": "DEPENDENCY_GOVERNANCE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/INDEX.md",
+      "target": "ENGINEERING_PRINCIPLES.md",
+      "exists": true
+    },
+    {
+      "document": "docs/INDEX.md",
+      "target": "ENGINE_CONFORMANCE.md",
+      "exists": true
+    },
+    {
+      "document": "docs/INDEX.md",
+      "target": "ENGINE_SPEC.md",
+      "exists": true
+    },
+    {
+      "document": "docs/INDEX.md",
+      "target": "FUNCTIONAL_MVP_INTEGRATION_REPORT.md",
+      "exists": true
+    },
+    {
+      "document": "docs/INDEX.md",
+      "target": "INDEPENDENT_PRINCIPLES_AUDIT.md",
+      "exists": true
+    },
+    {
+      "document": "docs/INDEX.md",
+      "target": "INDEPENDENT_REVIEW_REPAIR_REPORT.md",
+      "exists": true
+    },
+    {
+      "document": "docs/INDEX.md",
+      "target": "INTERFACES.md",
+      "exists": true
+    },
+    {
+      "document": "docs/INDEX.md",
+      "target": "NATIVE_E2E_IMPLEMENTATION_PLAN.md",
+      "exists": true
+    },
+    {
+      "document": "docs/INDEX.md",
+      "target": "NATIVE_E2E_IMPLEMENTATION_REPORT.md",
+      "exists": true
+    },
+    {
+      "document": "docs/INDEX.md",
+      "target": "RELEASE_CLOSURE_REPORT.md",
+      "exists": true
+    },
+    {
+      "document": "docs/INDEX.md",
+      "target": "RELEASE_CLOSURE_RUNBOOK.md",
+      "exists": true
+    },
+    {
+      "document": "docs/INDEX.md",
+      "target": "RESEARCH.md",
+      "exists": true
+    },
+    {
+      "document": "docs/INDEX.md",
+      "target": "ROADMAP.md",
+      "exists": true
+    },
+    {
+      "document": "docs/INDEX.md",
+      "target": "ROLE_ORCHESTRATION.md",
+      "exists": true
+    },
+    {
+      "document": "docs/INDEX.md",
+      "target": "ROLE_ORCHESTRATION_REPORT.md",
+      "exists": true
+    },
+    {
+      "document": "docs/INDEX.md",
+      "target": "ROUND1_COMPILED_REVIEW.md",
+      "exists": true
+    },
+    {
+      "document": "docs/INDEX.md",
+      "target": "RUNTIME_INTEGRATION_REPORT.md",
+      "exists": true
+    },
+    {
+      "document": "docs/INDEX.md",
+      "target": "S1_1_REVIEW.md",
+      "exists": true
+    },
+    {
+      "document": "docs/INDEX.md",
+      "target": "S1_REVIEW.md",
+      "exists": true
+    },
+    {
+      "document": "docs/INDEX.md",
+      "target": "SECURITY_RECOVERY.md",
+      "exists": true
+    },
+    {
+      "document": "docs/INDEX.md",
+      "target": "TRUSTED_SINGLE_STEP.md",
+      "exists": true
+    },
+    {
+      "document": "docs/INDEX.md",
+      "target": "TRUSTED_SINGLE_STEP_REPORT.md",
+      "exists": true
+    },
+    {
+      "document": "docs/INDEX.md",
+      "target": "VERIFICATION.md",
+      "exists": true
+    },
+    {
+      "document": "docs/INDEX.md",
+      "target": "../fixtures/engines/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/INDEX.md",
+      "target": "../validation/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/INDEX.md",
+      "target": "../validation/s1-baseline/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/INDEX.md",
+      "target": "../.audit/handover-refresh/document-inventory.json",
+      "exists": true
+    },
+    {
+      "document": "docs/INDEX.md",
+      "target": "../.audit/handover-refresh/baseline-manifest.json",
+      "exists": true
+    }
+  ]
+}

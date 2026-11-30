@@ -1,0 +1,32 @@
+[
+  {
+    "path": "migrations/0001_foundation.sql",
+    "unchanged": true,
+    "sha256": "bb3d272fd049053a21824beb18b7c6952311203ac2a387dd47fea1b9679201bf"
+  },
+  {
+    "path": "migrations/0002_correctness.sql",
+    "unchanged": true,
+    "sha256": "5caf314ffe28ad0a626159e774607f04e39c72714eb9bb8ac4a337f2afdb1256"
+  },
+  {
+    "path": "migrations/0003_rejection_guard.sql",
+    "unchanged": true,
+    "sha256": "42f450d4a7154f7a2f51fe4e04583e083153caab9e87cc5b6c017de8888fbea1"
+  },
+  {
+    "path": "migrations/0004_verification_dispatch.sql",
+    "unchanged": true,
+    "sha256": "6afa05b90664a399c475d1a9a283439fb6792c448186e23f6f795d22f81f909b"
+  },
+  {
+    "path": "migrations/0005_maintenance.sql",
+    "unchanged": true,
+    "sha256": "cc9d7f8f5e10fe45c23917334f19ed79f42df7c58664d6a1f5216443ace8aeaf"
+  },
+  {
+    "path": "Cargo.lock",
+    "unchanged": true,
+    "sha256": "b4df21de926472747d0b33cc7731e1b0e964ca6c8ea082063bcffd4f73d13c00"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "fifo": {
+    "timeout": true,
+    "seconds": 2
+  },
+  "replace-root": {
+    "returncode": 0,
+    "stdout": "{\"fault_injected\": true, \"accepted\": true, \"current_value\": \"41\\n\", \"report\": {\"manifest_sha256\": \"74e4ae7643b850d64e0820d5ae8aa0f0dd7e353e8b76fea56757aee319acbc4a\", \"files\": 2, \"entries\": 2, \"bytes\": 4, \"actual_value_sha256\": \"084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0\", \"oracle_observed\": true, \"base\": {\"commit\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"tree\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}}}\n",
+    "stderr": ""
+  }
+}

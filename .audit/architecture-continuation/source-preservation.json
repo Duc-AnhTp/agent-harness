@@ -1,0 +1,446 @@
+{
+  "input_archive_sha256": "7dbcd28c5a0477e027c399bbad921e69fddeba4c19e7a8d53121571ddc8dbda8",
+  "protected_files": 18,
+  "comparisons": 69,
+  "all_equal": true,
+  "historical_audit_regular_files_preserved": 8506,
+  "checks": [
+    {
+      "path": "Cargo.lock",
+      "expected_sha256": "84731dc5f470a386b03b8fbc2eed37eb0bfa85985171b54a6f69fbf2ec640177",
+      "actual_sha256": "84731dc5f470a386b03b8fbc2eed37eb0bfa85985171b54a6f69fbf2ec640177",
+      "equal": true
+    },
+    {
+      "path": "Cargo.toml",
+      "expected_sha256": "24154cd70875bdd72e7842c92249a39fe39c0635c77e16f4d293117dcc23c2d2",
+      "actual_sha256": "24154cd70875bdd72e7842c92249a39fe39c0635c77e16f4d293117dcc23c2d2",
+      "equal": true
+    },
+    {
+      "path": "apps/harness-cli/Cargo.toml",
+      "expected_sha256": "e3a4d4c2ed26726d47b25f928f6a54392260e8598018b68fab72f6351a8c4e4b",
+      "actual_sha256": "e3a4d4c2ed26726d47b25f928f6a54392260e8598018b68fab72f6351a8c4e4b",
+      "equal": true
+    },
+    {
+      "path": "configs/architecture_rubric.json",
+      "expected_sha256": "7c0a263730a2cb4743ee2707fc2e88d7e65171a8fdb3fcc06cc9e7617ac7d7d2",
+      "actual_sha256": "7c0a263730a2cb4743ee2707fc2e88d7e65171a8fdb3fcc06cc9e7617ac7d7d2",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-adapters/Cargo.toml",
+      "expected_sha256": "2386e228afdc1a167d7290bba158eca1c1ec7fdd58509415419ca59d92329412",
+      "actual_sha256": "2386e228afdc1a167d7290bba158eca1c1ec7fdd58509415419ca59d92329412",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-adapters/src/sqlite/accounting.rs",
+      "expected_sha256": "b074908526b9211ff16e1f169c672d2274d8803e992fdbecdc7c7a4e0279eba2",
+      "actual_sha256": "b074908526b9211ff16e1f169c672d2274d8803e992fdbecdc7c7a4e0279eba2",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-adapters/src/sqlite/admission_tests.rs",
+      "expected_sha256": "0d097f463d291645be610a8a0ce0be7566ea1ae0ef1a233d685dc4ceacc8ee9d",
+      "actual_sha256": "0d097f463d291645be610a8a0ce0be7566ea1ae0ef1a233d685dc4ceacc8ee9d",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-adapters/src/sqlite/connection.rs",
+      "expected_sha256": "9f2c3f481f55c2cbd6303e000ff58d338428669586c1ce3ab05d99ac09818b91",
+      "actual_sha256": "9f2c3f481f55c2cbd6303e000ff58d338428669586c1ce3ab05d99ac09818b91",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-adapters/src/sqlite/dispatch.rs",
+      "expected_sha256": "188e4913bb8e18cdea14620613d414d632c64489e90f0f153b54cd0aea6ba4b5",
+      "actual_sha256": "188e4913bb8e18cdea14620613d414d632c64489e90f0f153b54cd0aea6ba4b5",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-adapters/src/sqlite/journal.rs",
+      "expected_sha256": "50c34d0644958cf03b74b0a25ba1aa82595d393760a69088a05f68767f6f96b8",
+      "actual_sha256": "50c34d0644958cf03b74b0a25ba1aa82595d393760a69088a05f68767f6f96b8",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-adapters/src/sqlite/maintenance.rs",
+      "expected_sha256": "6a7ed33594189dd22ee3df869e4f12afed474151eaa1f441b6c45fda71afc6cf",
+      "actual_sha256": "6a7ed33594189dd22ee3df869e4f12afed474151eaa1f441b6c45fda71afc6cf",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-adapters/src/sqlite/mod.rs",
+      "expected_sha256": "9824aab3771b364df5128c86ef92f434a71f842da0c8e161c123d56af060388a",
+      "actual_sha256": "9824aab3771b364df5128c86ef92f434a71f842da0c8e161c123d56af060388a",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-adapters/src/sqlite/native.rs",
+      "expected_sha256": "d70d5cd17a784b5fbe16f90d3986cfd614cef10f9a4bdcacb05cdaf874f18278",
+      "actual_sha256": "d70d5cd17a784b5fbe16f90d3986cfd614cef10f9a4bdcacb05cdaf874f18278",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-adapters/src/sqlite/native/continuation.rs",
+      "expected_sha256": "a20ae397b8cddeb3aae50b241802fc41f18c1eabeb285c0c0ff968a6ee50e9c8",
+      "actual_sha256": "a20ae397b8cddeb3aae50b241802fc41f18c1eabeb285c0c0ff968a6ee50e9c8",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-adapters/src/sqlite/native/metering.rs",
+      "expected_sha256": "98289602cf2bbbab6f375b92b34d7aeff394ef6bb2caa855c6de34f18003d3ea",
+      "actual_sha256": "98289602cf2bbbab6f375b92b34d7aeff394ef6bb2caa855c6de34f18003d3ea",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-adapters/src/sqlite/native/observations.rs",
+      "expected_sha256": "2139c943fd5bd874d3809a1a14bc865cd9e8923418cc4af7ac8b9ce18e1ea27b",
+      "actual_sha256": "2139c943fd5bd874d3809a1a14bc865cd9e8923418cc4af7ac8b9ce18e1ea27b",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-adapters/src/sqlite/native/queries.rs",
+      "expected_sha256": "9e2ade11ecaafd68e4ff5c8d29850684c6ea466257c101f32774596660ef31e0",
+      "actual_sha256": "9e2ade11ecaafd68e4ff5c8d29850684c6ea466257c101f32774596660ef31e0",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-adapters/src/sqlite/native/receipt.rs",
+      "expected_sha256": "26392ccfda2cf70997a61d2a4c2a11f565fe19a1a0181329e78c834569b60d48",
+      "actual_sha256": "26392ccfda2cf70997a61d2a4c2a11f565fe19a1a0181329e78c834569b60d48",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-adapters/src/sqlite/native_backup.rs",
+      "expected_sha256": "bb15032c72959a412886364869c472ae114f3ad2cb4485b0b9867569996b462a",
+      "actual_sha256": "bb15032c72959a412886364869c472ae114f3ad2cb4485b0b9867569996b462a",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-adapters/src/sqlite/native_inventory.rs",
+      "expected_sha256": "1847c4015a669deda2c93a2a5900f2c89578abbe07e039789278c96a304ad2d5",
+      "actual_sha256": "1847c4015a669deda2c93a2a5900f2c89578abbe07e039789278c96a304ad2d5",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-adapters/src/sqlite/policy.rs",
+      "expected_sha256": "128be8591f95049be8ae8ad2b0da3aee22a5eef23c4ae84a026486f5e1e99b8a",
+      "actual_sha256": "128be8591f95049be8ae8ad2b0da3aee22a5eef23c4ae84a026486f5e1e99b8a",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-adapters/src/sqlite/projection.rs",
+      "expected_sha256": "553c447b77b92267b5fb24f95e83b7ce832713b1803474ca9b686ea4d808b637",
+      "actual_sha256": "553c447b77b92267b5fb24f95e83b7ce832713b1803474ca9b686ea4d808b637",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-adapters/src/sqlite/queries.rs",
+      "expected_sha256": "c84d4ae043c5fdaa6406c8527eac9c70dc00720c5a349a071c19c7571c222b56",
+      "actual_sha256": "c84d4ae043c5fdaa6406c8527eac9c70dc00720c5a349a071c19c7571c222b56",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-adapters/src/sqlite/recovery.rs",
+      "expected_sha256": "bdb7063000d1e845de85846ba31a0a4cb0592f16a7551fc4500bfa7688ac0e1c",
+      "actual_sha256": "bdb7063000d1e845de85846ba31a0a4cb0592f16a7551fc4500bfa7688ac0e1c",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-adapters/src/sqlite/registration.rs",
+      "expected_sha256": "38a21e90b52386839248a1bc485b90744bfab243496ffaf05cacfebc46e88ee6",
+      "actual_sha256": "38a21e90b52386839248a1bc485b90744bfab243496ffaf05cacfebc46e88ee6",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-adapters/src/sqlite/schema.rs",
+      "expected_sha256": "a0b0589770bf0e862fbb5ade8687fa698c1ee444f5af383859a8e10315949ece",
+      "actual_sha256": "a0b0589770bf0e862fbb5ade8687fa698c1ee444f5af383859a8e10315949ece",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-adapters/src/sqlite/startup_tests.rs",
+      "expected_sha256": "118cd89bcdbdeffa816fd06b260abec877323948393a585bbb6ca01c6031e676",
+      "actual_sha256": "118cd89bcdbdeffa816fd06b260abec877323948393a585bbb6ca01c6031e676",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-adapters/src/sqlite/store.rs",
+      "expected_sha256": "dc9aefc23de76b4b540fdb0412b9c045932858e4c3351bae4fafa6823590ac91",
+      "actual_sha256": "dc9aefc23de76b4b540fdb0412b9c045932858e4c3351bae4fafa6823590ac91",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-adapters/src/sqlite/verification.rs",
+      "expected_sha256": "94efb9e2ef5504de5055eb2e56a2314e69cf2f322459191b8734a077c0cb95ee",
+      "actual_sha256": "94efb9e2ef5504de5055eb2e56a2314e69cf2f322459191b8734a077c0cb95ee",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-application/Cargo.toml",
+      "expected_sha256": "bcd4593cfc601137de370d5d8dcfa2ffed5318e85af3aefdf7455eb1d7704f2e",
+      "actual_sha256": "bcd4593cfc601137de370d5d8dcfa2ffed5318e85af3aefdf7455eb1d7704f2e",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-application/src/accounting.rs",
+      "expected_sha256": "c37bd6bed0eab02492b963caa196ba41418ee4437318c59e056c251e403cd440",
+      "actual_sha256": "c37bd6bed0eab02492b963caa196ba41418ee4437318c59e056c251e403cd440",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-application/src/authorization.rs",
+      "expected_sha256": "11a52ae9b41fd360b7e92dc2be6645e03de438d7fc48b9b56a2982f4a038b400",
+      "actual_sha256": "11a52ae9b41fd360b7e92dc2be6645e03de438d7fc48b9b56a2982f4a038b400",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-application/src/execution.rs",
+      "expected_sha256": "9a030ba7ac30a72066ee648f556e71d7a693205fdbb82098b8758ad12b652351",
+      "actual_sha256": "9a030ba7ac30a72066ee648f556e71d7a693205fdbb82098b8758ad12b652351",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-application/src/lib.rs",
+      "expected_sha256": "ff126084ddf7ef5a6a60690089d61da15770cf78ecd0c454ab42800615f76d1a",
+      "actual_sha256": "ff126084ddf7ef5a6a60690089d61da15770cf78ecd0c454ab42800615f76d1a",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-application/src/maintenance.rs",
+      "expected_sha256": "04b8e18617af8d536aaf5d25e98cd7a1ccff907227efa067497dd8764ee06b83",
+      "actual_sha256": "04b8e18617af8d536aaf5d25e98cd7a1ccff907227efa067497dd8764ee06b83",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-application/src/native_journal.rs",
+      "expected_sha256": "dd028a6e255a098236524ecbc960280ba56a4bc22d92cea6521c7c4cd14f65ed",
+      "actual_sha256": "dd028a6e255a098236524ecbc960280ba56a4bc22d92cea6521c7c4cd14f65ed",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-application/src/native_process.rs",
+      "expected_sha256": "e8e4cf73db5db5d961e6a999d7cfdd4e8332ae2bd88184d3a1738d6b2649d4a8",
+      "actual_sha256": "e8e4cf73db5db5d961e6a999d7cfdd4e8332ae2bd88184d3a1738d6b2649d4a8",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-application/src/native_process/identity.rs",
+      "expected_sha256": "0ba869607467ff825063fd463d67ea7146daa1e2157f5ddf6077eabce8f60a42",
+      "actual_sha256": "0ba869607467ff825063fd463d67ea7146daa1e2157f5ddf6077eabce8f60a42",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-application/src/native_recovery.rs",
+      "expected_sha256": "1e4136f83b86f92eadf38ec4ae95c132499f76e2486c543760f9f629841e0fe2",
+      "actual_sha256": "1e4136f83b86f92eadf38ec4ae95c132499f76e2486c543760f9f629841e0fe2",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-application/src/native_run.rs",
+      "expected_sha256": "e8f00e352604f037ae16c91714205255a25e2ce15a11a18a186b18ae22e406ef",
+      "actual_sha256": "e8f00e352604f037ae16c91714205255a25e2ce15a11a18a186b18ae22e406ef",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-application/src/native_run/driver.rs",
+      "expected_sha256": "3a7b70dc5b719b95601dec6a1fdac6cd63ab937d67ba52043017e56d011d238a",
+      "actual_sha256": "3a7b70dc5b719b95601dec6a1fdac6cd63ab937d67ba52043017e56d011d238a",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-application/src/native_run/stages.rs",
+      "expected_sha256": "a6a92835c9da20173d18e810f6755b6e3582cdce33f1159c1d91ce9590bf26ca",
+      "actual_sha256": "a6a92835c9da20173d18e810f6755b6e3582cdce33f1159c1d91ce9590bf26ca",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-application/src/persistence.rs",
+      "expected_sha256": "af6d82944403c995721358ff7b4f1ce323ab7021d55deb35c7de4df827539b4f",
+      "actual_sha256": "af6d82944403c995721358ff7b4f1ce323ab7021d55deb35c7de4df827539b4f",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-application/src/run_executor.rs",
+      "expected_sha256": "5aa139e322dbb6613b7824d48f1888a5c47f4f27ae6bbb78b68e44499e878372",
+      "actual_sha256": "5aa139e322dbb6613b7824d48f1888a5c47f4f27ae6bbb78b68e44499e878372",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-application/src/verification.rs",
+      "expected_sha256": "14b76b01597f199141a915465939ca7491811d5eb94a438f0f410684c3b9e889",
+      "actual_sha256": "14b76b01597f199141a915465939ca7491811d5eb94a438f0f410684c3b9e889",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-application/tests/authorization.rs",
+      "expected_sha256": "389555fe04f97487f0bf2ed78367dd69eff64921fae211b3053c2bfc96a0a054",
+      "actual_sha256": "389555fe04f97487f0bf2ed78367dd69eff64921fae211b3053c2bfc96a0a054",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-domain/Cargo.toml",
+      "expected_sha256": "4bae432cd54d4fcd5cdce8d0a0df63f46c1b7ab39634555052aa2d6173d3dbc9",
+      "actual_sha256": "4bae432cd54d4fcd5cdce8d0a0df63f46c1b7ab39634555052aa2d6173d3dbc9",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-domain/src/acceptance.rs",
+      "expected_sha256": "36e14d2628a7e8f847f0dec6115b34cba13d9acb089e09c9743054801619c48c",
+      "actual_sha256": "36e14d2628a7e8f847f0dec6115b34cba13d9acb089e09c9743054801619c48c",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-domain/src/evidence.rs",
+      "expected_sha256": "e951377577395c080529950da8df2fca10c2ef3ffd2dbc18f3c7595b291a93d2",
+      "actual_sha256": "e951377577395c080529950da8df2fca10c2ef3ffd2dbc18f3c7595b291a93d2",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-domain/src/failure.rs",
+      "expected_sha256": "97e5ce35d3d903f4f2e2b950c4d0f8645e2ea17ce3483469fe964239691da2f8",
+      "actual_sha256": "97e5ce35d3d903f4f2e2b950c4d0f8645e2ea17ce3483469fe964239691da2f8",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-domain/src/identifiers.rs",
+      "expected_sha256": "c4ca51bdeae0f7c2f9534654d3eb164db0877d8cd5e23471cab6238a2760b549",
+      "actual_sha256": "c4ca51bdeae0f7c2f9534654d3eb164db0877d8cd5e23471cab6238a2760b549",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-domain/src/lib.rs",
+      "expected_sha256": "7e689811c69a111ed2a46460748a350e186d1f34230c1aba347ec7586102f31d",
+      "actual_sha256": "7e689811c69a111ed2a46460748a350e186d1f34230c1aba347ec7586102f31d",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-domain/src/ownership.rs",
+      "expected_sha256": "2451af4a8f54805e64420b24232c24788592d20a348d521603ac92b4c4b31557",
+      "actual_sha256": "2451af4a8f54805e64420b24232c24788592d20a348d521603ac92b4c4b31557",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-domain/src/policy.rs",
+      "expected_sha256": "9992bd04b51fd1942ab37e1f315a810e0c064b00aaf59155e117a87f26a4e881",
+      "actual_sha256": "9992bd04b51fd1942ab37e1f315a810e0c064b00aaf59155e117a87f26a4e881",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-domain/src/scope.rs",
+      "expected_sha256": "692520e6e126826878e05c22c348fde9a61796125e20b41b49a7a34da26ba725",
+      "actual_sha256": "692520e6e126826878e05c22c348fde9a61796125e20b41b49a7a34da26ba725",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-domain/src/task.rs",
+      "expected_sha256": "eff946f18c857f682f5d51e42c7a3725cbb352062487dab4bda20dc50058af34",
+      "actual_sha256": "eff946f18c857f682f5d51e42c7a3725cbb352062487dab4bda20dc50058af34",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-domain/tests/invariants.rs",
+      "expected_sha256": "7e2338bd268e6793321a04bfbc11c6e4c9f5add9af0fbf749f8411aeae29b274",
+      "actual_sha256": "7e2338bd268e6793321a04bfbc11c6e4c9f5add9af0fbf749f8411aeae29b274",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-protocol/Cargo.toml",
+      "expected_sha256": "baa7b45ebbd842775f5c2ba69816f04c4707777d57d5c6d66063335b39ca3ae6",
+      "actual_sha256": "baa7b45ebbd842775f5c2ba69816f04c4707777d57d5c6d66063335b39ca3ae6",
+      "equal": true
+    },
+    {
+      "path": "crates/harness-protocol/src/lib.rs",
+      "expected_sha256": "98384c3926af6feaf35f9d81055e103b9e823886211fd680cc7aed1f3fb06d52",
+      "actual_sha256": "98384c3926af6feaf35f9d81055e103b9e823886211fd680cc7aed1f3fb06d52",
+      "equal": true
+    },
+    {
+      "path": "migrations/0001_foundation.sql",
+      "expected_sha256": "bb3d272fd049053a21824beb18b7c6952311203ac2a387dd47fea1b9679201bf",
+      "actual_sha256": "bb3d272fd049053a21824beb18b7c6952311203ac2a387dd47fea1b9679201bf",
+      "equal": true
+    },
+    {
+      "path": "migrations/0002_correctness.sql",
+      "expected_sha256": "5caf314ffe28ad0a626159e774607f04e39c72714eb9bb8ac4a337f2afdb1256",
+      "actual_sha256": "5caf314ffe28ad0a626159e774607f04e39c72714eb9bb8ac4a337f2afdb1256",
+      "equal": true
+    },
+    {
+      "path": "migrations/0003_rejection_guard.sql",
+      "expected_sha256": "42f450d4a7154f7a2f51fe4e04583e083153caab9e87cc5b6c017de8888fbea1",
+      "actual_sha256": "42f450d4a7154f7a2f51fe4e04583e083153caab9e87cc5b6c017de8888fbea1",
+      "equal": true
+    },
+    {
+      "path": "migrations/0004_verification_dispatch.sql",
+      "expected_sha256": "6afa05b90664a399c475d1a9a283439fb6792c448186e23f6f795d22f81f909b",
+      "actual_sha256": "6afa05b90664a399c475d1a9a283439fb6792c448186e23f6f795d22f81f909b",
+      "equal": true
+    },
+    {
+      "path": "migrations/0005_maintenance.sql",
+      "expected_sha256": "cc9d7f8f5e10fe45c23917334f19ed79f42df7c58664d6a1f5216443ace8aeaf",
+      "actual_sha256": "cc9d7f8f5e10fe45c23917334f19ed79f42df7c58664d6a1f5216443ace8aeaf",
+      "equal": true
+    },
+    {
+      "path": "migrations/0006_accounting_invariants.sql",
+      "expected_sha256": "01f7df768bceb33a8e6f51f633b3499c9b69db9bbaf9597c5ca10cd705518707",
+      "actual_sha256": "01f7df768bceb33a8e6f51f633b3499c9b69db9bbaf9597c5ca10cd705518707",
+      "equal": true
+    },
+    {
+      "path": "migrations/0007_native_journal.sql",
+      "expected_sha256": "face47d260706b62ccbe6094653cfbc6b1a9c35774eb4f73e734a1b44fe2d329",
+      "actual_sha256": "face47d260706b62ccbe6094653cfbc6b1a9c35774eb4f73e734a1b44fe2d329",
+      "equal": true
+    },
+    {
+      "path": "migrations/0008_native_lifecycle_guards.sql",
+      "expected_sha256": "81ce752176e2c65791bd9116fb59b76b8b041f2b8e0260b43462e5cdb657dcb1",
+      "actual_sha256": "81ce752176e2c65791bd9116fb59b76b8b041f2b8e0260b43462e5cdb657dcb1",
+      "equal": true
+    },
+    {
+      "path": "planning/native_e2e_work_items.json",
+      "expected_sha256": "177fc4384e6bff7f9467fb342ce92923deadc3c5e2907edb1d7b1691c61f625e",
+      "actual_sha256": "177fc4384e6bff7f9467fb342ce92923deadc3c5e2907edb1d7b1691c61f625e",
+      "equal": true
+    },
+    {
+      "path": "rust-toolchain.toml",
+      "expected_sha256": "c2fc27f24988f62d5483262746c3d4465e1026da01ffcb8456de49368769e9a0",
+      "actual_sha256": "c2fc27f24988f62d5483262746c3d4465e1026da01ffcb8456de49368769e9a0",
+      "equal": true
+    }
+  ],
+  "new_rust_tests": [
+    {
+      "path": "apps/harness-cli/src/native_controller.rs",
+      "test": "controller_query_requires_matching_success_reply",
+      "status": "unverified_no_rust_toolchain"
+    },
+    {
+      "path": "apps/harness-cli/src/native_controller.rs",
+      "test": "controller_reply_distinguishes_submission_from_acceptance_and_error",
+      "status": "unverified_no_rust_toolchain"
+    },
+    {
+      "path": "crates/harness-adapters/src/native_fixture.rs",
+      "test": "fixture_recipe_preserves_scope_contract_and_budget",
+      "status": "unverified_no_rust_toolchain"
+    },
+    {
+      "path": "crates/harness-adapters/src/native_fixture.rs",
+      "test": "fixture_recipe_validates_derived_identifiers_without_io",
+      "status": "unverified_no_rust_toolchain"
+    }
+  ],
+  "scope": "byte equality of specified core, persistence, dependency and policy files only; not compiled behavior proof"
+}

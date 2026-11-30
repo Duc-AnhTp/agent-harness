@@ -1,0 +1,62 @@
+[
+  {
+    "probe": "event-state",
+    "historical_case": "scenario-pass",
+    "baseline": {
+      "verified": true,
+      "error": null
+    },
+    "candidate": {
+      "verified": true,
+      "error": null
+    }
+  },
+  {
+    "probe": "projection-state",
+    "historical_case": "crash-after-exit-1",
+    "baseline": {
+      "verified": true,
+      "error": null
+    },
+    "candidate": {
+      "verified": true,
+      "error": null
+    }
+  },
+  {
+    "probe": "projection-quarantine",
+    "historical_case": "crash-after-exit-1",
+    "baseline": {
+      "verified": true,
+      "error": null
+    },
+    "candidate": {
+      "verified": true,
+      "error": null
+    }
+  },
+  {
+    "probe": "migration-default",
+    "historical_case": "scenario-pass",
+    "baseline": {
+      "verified": true,
+      "error": null
+    },
+    "candidate": {
+      "verified": true,
+      "error": null
+    }
+  },
+  {
+    "probe": "event-shape",
+    "historical_case": "scenario-pass",
+    "baseline": {
+      "uncaught": "AttributeError",
+      "error": "'list' object has no attribute 'get'"
+    },
+    "candidate": {
+      "uncaught": "AttributeError",
+      "error": "'list' object has no attribute 'get'"
+    }
+  }
+]

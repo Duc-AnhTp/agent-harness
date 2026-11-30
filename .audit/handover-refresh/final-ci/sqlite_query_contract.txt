@@ -1,0 +1,24 @@
+test_approval_persists_without_mutating_run_budget_or_events (test_plan_registry.PlanRegistryTests.test_approval_persists_without_mutating_run_budget_or_events) ... ok
+test_approval_winner_blocks_concurrent_legacy_admission (test_plan_registry.PlanRegistryTests.test_approval_winner_blocks_concurrent_legacy_admission) ... ok
+test_archived_task_rejects_approval (test_plan_registry.PlanRegistryTests.test_archived_task_rejects_approval) ... ok
+test_forward_migration_preserves_legacy_rows_and_run (test_plan_registry.PlanRegistryTests.test_forward_migration_preserves_legacy_rows_and_run) ... ok
+test_invalid_plan_rolls_back_initial_routes (test_plan_registry.PlanRegistryTests.test_invalid_plan_rolls_back_initial_routes) ... ok
+test_legacy_run_and_other_run_of_same_task_are_blocked (test_plan_registry.PlanRegistryTests.test_legacy_run_and_other_run_of_same_task_are_blocked) ... ok
+test_legacy_winner_prevents_approval_after_commit (test_plan_registry.PlanRegistryTests.test_legacy_winner_prevents_approval_after_commit) ... ok
+test_newer_task_version_rejects_approval (test_plan_registry.PlanRegistryTests.test_newer_task_version_rejects_approval) ... ok
+test_process_death_before_or_after_commit (test_plan_registry.PlanRegistryTests.test_process_death_before_or_after_commit) ... ok
+test_replace_cannot_erase_plan_or_routes (test_plan_registry.PlanRegistryTests.test_replace_cannot_erase_plan_or_routes) ... ok
+test_revision_append_and_duplicate_are_durable (test_plan_registry.PlanRegistryTests.test_revision_append_and_duplicate_are_durable) ... ok
+test_rotation_rejects_old_policy_and_keeps_old_plan (test_plan_registry.PlanRegistryTests.test_rotation_rejects_old_policy_and_keeps_old_plan) ... ok
+test_routes_are_immutable_and_cannot_be_rebound_under_same_policy (test_plan_registry.PlanRegistryTests.test_routes_are_immutable_and_cannot_be_rebound_under_same_policy) ... ok
+test_uncommitted_approval_not_visible_and_rolls_back (test_plan_registry.PlanRegistryTests.test_uncommitted_approval_not_visible_and_rolls_back) ... ok
+test_current_schema_snapshot_and_history (__main__.ReadOnlyContractTests.test_current_schema_snapshot_and_history) ... ok
+test_missing_file_not_created (__main__.ReadOnlyContractTests.test_missing_file_not_created) ... ok
+test_old_schema_cannot_be_upgraded_by_read_only_connection (__main__.ReadOnlyContractTests.test_old_schema_cannot_be_upgraded_by_read_only_connection) ... ok
+test_physical_readonly_even_if_query_only_disabled (__main__.ReadOnlyContractTests.test_physical_readonly_even_if_query_only_disabled) ... ok
+test_read_only_backup_preserves_old_schema_and_source_bytes (__main__.ReadOnlyContractTests.test_read_only_backup_preserves_old_schema_and_source_bytes) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 2.240s
+
+OK

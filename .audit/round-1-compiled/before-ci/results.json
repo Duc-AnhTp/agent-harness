@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "stage": "S1.1 refactor loop 1 maintenance (unverified Rust)",
+  "commit": null,
+  "git_worktree_dirty_before_run": null,
+  "github_run_id": null,
+  "github_run_attempt": null,
+  "recorded_at": "2026-11-28T03:49:38.142135+07:00",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+  "remote_ci": "not_observed_by_this_script",
+  "live_engine_conformance": "not_run",
+  "complete": true,
+  "all_requested_gates_passed": false,
+  "checks": [
+    {
+      "name": "build",
+      "command": [
+        "cargo",
+        "build",
+        "--workspace",
+        "--locked"
+      ],
+      "exit_code": 101,
+      "status": "failed",
+      "elapsed_seconds": 0.068,
+      "log": "build.txt"
+    },
+    {
+      "name": "format",
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "exit_code": 1,
+      "status": "failed",
+      "elapsed_seconds": 0.149,
+      "log": "format.txt"
+    },
+    {
+      "name": "clippy",
+      "command": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--locked",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 101,
+      "status": "failed",
+      "elapsed_seconds": 0.07,
+      "log": "clippy.txt"
+    },
+    {
+      "name": "tests",
+      "command": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--locked"
+      ],
+      "exit_code": 101,
+      "status": "failed",
+      "elapsed_seconds": 0.047,
+      "log": "tests.txt"
+    },
+    {
+      "name": "structure",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "scripts/check_structure.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.04,
+      "log": "structure.txt"
+    },
+    {
+      "name": "architecture_negative",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "scripts/test_architecture.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.069,
+      "log": "architecture_negative.txt"
+    },
+    {
+      "name": "schema_v1",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "scripts/check_schema.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.174,
+      "log": "schema_v1.txt"
+    },
+    {
+      "name": "correctness_v2",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "scripts/test_correctness.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.342,
+      "log": "correctness_v2.txt"
+    },
+    {
+      "name": "audit_runtime_v3",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "scripts/test_audit_runtime.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.513,
+      "log": "audit_runtime_v3.txt"
+    },
+    {
+      "name": "verification_dispatch_v4",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "scripts/test_verification_dispatch.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.554,
+      "log": "verification_dispatch_v4.txt"
+    },
+    {
+      "name": "maintenance_v5",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "scripts/test_maintenance.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.408,
+      "log": "maintenance_v5.txt"
+    },
+    {
+      "name": "release_version",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "scripts/check_release_version.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.03,
+      "log": "release_version.txt"
+    },
+    {
+      "name": "contract",
+      "command": [
+        "cargo",
+        "run",
+        "-p",
+        "harness-cli",
+        "--locked",
+        "--",
+        "check-contract",
+        "examples/contract.json"
+      ],
+      "exit_code": 101,
+      "status": "failed",
+      "elapsed_seconds": 0.057,
+      "log": "contract.txt"
+    },
+    {
+      "name": "engines",
+      "command": [
+        "cargo",
+        "run",
+        "-p",
+        "harness-cli",
+        "--locked",
+        "--",
+        "engines"
+      ],
+      "exit_code": 101,
+      "status": "failed",
+      "elapsed_seconds": 0.047,
+      "log": "engines.txt"
+    },
+    {
+      "name": "third_party_notices",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "scripts/third_party_notices.py",
+        "--check"
+      ],
+      "exit_code": 1,
+      "status": "failed",
+      "elapsed_seconds": 0.081,
+      "log": "third_party_notices.txt"
+    },
+    {
+      "name": "supply_chain",
+      "command": [
+        "cargo",
+        "deny",
+        "--locked",
+        "check"
+      ],
+      "exit_code": 101,
+      "status": "failed",
+      "elapsed_seconds": 0.024,
+      "log": "supply_chain.txt"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "counts": {
+    "passed": 23,
+    "unavailable": 12,
+    "failed": 0
+  },
+  "total_tests": 330,
+  "tests_by_gate": {
+    "code_boundaries_negative": 41,
+    "rubric_negative": 31,
+    "sqlite_query_contract": 5,
+    "native_plan_negative": 10,
+    "ci_evidence_negative": 25,
+    "architecture_negative": 22,
+    "schema_v1": 25,
+    "correctness_v2": 24,
+    "audit_runtime_v3": 16,
+    "verification_dispatch_v4": 23,
+    "maintenance_v5": 25,
+    "accounting_v6": 18,
+    "native_lifecycle_v8": 15,
+    "native_fault_plan": 3,
+    "release_version_negative": 11,
+    "benchmark_oracles": 25,
+    "native_guardian_component": 11
+  },
+  "all_log_hashes_verified": true
+}

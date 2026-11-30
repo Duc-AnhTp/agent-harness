@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "verified": true,
+  "expected": "accepted",
+  "actual": "accepted",
+  "run_id": "native-w4-t4-n4",
+  "run_state": "accepted",
+  "database": "/workspace/scratch/8f58e417c482/native/rust-agent-harness/.audit/native-implementation/native-benchmark-final/workers-4-trial-4/operation-4/state.sqlite3",
+  "schema_versions": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "schema_user_version": 7,
+  "migration_source_verified": false,
+  "contract_sha256": "bbe746a95f5adbc023551c8ff811ab09d650fff05e1014ce4e70a9352888fc3a",
+  "policy_sha256": "045653b465301d92b9a08e1a55249f65da4c5f79db358be1bc2cf90c50f90666",
+  "snapshot": {
+    "manifest_sha256": "73947fd11c29573da9ba172d274cf4fcccd8ff416d47ec0068e0e68dbef3793a",
+    "files": 2,
+    "entries": 2,
+    "bytes": 4,
+    "actual_value_sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+    "oracle_observed": true,
+    "base": {
+      "commit": "e59a01614f3084fe9580f2f990ea30120bf79a6c",
+      "tree": "3a7c3775daf1ded01bb4f14a3e4e5e969c281265"
+    }
+  },
+  "decision": {
+    "outcome": "accepted",
+    "verification_id": "native-w4-t4-n4:verification-1",
+    "decision_id": "native-w4-t4-n4:verification-1:decision",
+    "artifact_sha256": "11642d53cac7d5a5f5efb57fb34605ea9f16faedfba473f1ef47c29d600127f0",
+    "checker_receipt_sha256": "6939dbfc1bc65d8e3a1494427826a355d31aa7003c37ebfd53fd5c10ec0a87e3",
+    "native_verification_effect_sha256": "3185689754d05d23baeb1485ae4241031e9cedf8e9ca3bbe639187d7a1302bf5",
+    "exact_coverage": [
+      "value.txt"
+    ],
+    "checker_sha256": "4f61d6d2d12c1e0eb8e20ddcbb88dbb4d05530da8c0c8fbcd5ae143bc0841a70"
+  },
+  "accounting": {
+    "charged_tokens": 0,
+    "token_limit": 1000,
+    "over_limit": false,
+    "owners": [
+      {
+        "owner": "native-w4-t4-n4:attempt-1",
+        "role": "builder",
+        "state": "settled",
+        "reserved_tokens": 100,
+        "observed_tokens": 0,
+        "charged_tokens": 0,
+        "usage_complete": true
+      },
+      {
+        "owner": "native-w4-t4-n4:verification-1",
+        "role": "verification",
+        "state": "settled",
+        "reserved_tokens": 10,
+        "observed_tokens": 0,
+        "charged_tokens": 0,
+        "usage_complete": true
+      }
+    ],
+    "currency_cost": "not_reported; fixture and checker are explicitly unmetered"
+  },
+  "operations": [
+    {
+      "operation_id": "native-w4-t4-n4:attempt-1:native-builder",
+      "role": "builder",
+      "state": "terminal",
+      "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:2752:start:587183:group:2752",
+      "request_digest": "aa7d2c788fa7234e0ef3c506fc46f1e9371122dc1e9b99cbaed5356b35b40bb0",
+      "effect_digest": "73947fd11c29573da9ba172d274cf4fcccd8ff416d47ec0068e0e68dbef3793a",
+      "usage_complete": 1,
+      "observed_tokens": 0,
+      "teardown_confirmed": 1,
+      "quarantined": 0
+    },
+    {
+      "operation_id": "native-w4-t4-n4:verification-1:native-checker",
+      "role": "verification",
+      "state": "terminal",
+      "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:2785:start:587188:group:2785",
+      "request_digest": "6dcf4cfb65ca19dca98f3b84e6e950da42d47a9e5824f7d2bbdc9342d9fc93dc",
+      "effect_digest": "3185689754d05d23baeb1485ae4241031e9cedf8e9ca3bbe639187d7a1302bf5",
+      "usage_complete": 1,
+      "observed_tokens": 0,
+      "teardown_confirmed": 1,
+      "quarantined": 0
+    }
+  ],
+  "counts": {
+    "attempts": 1,
+    "verifications": 1,
+    "native_operations": 2,
+    "decisions": 1,
+    "events": 17
+  },
+  "scope": "independent read-only oracle for controlled Linux native file fixture",
+  "limitations": [
+    "No live provider, authenticated network transport, sandbox containment, remote CI, or three-OS claim.",
+    "Process receipt preimages are checked; executable/argv/request preimages are not retained and only request digest bindings are checked.",
+    "Hashes bind the supplied records and bytes; they do not authenticate against an administrator replacing all inputs.",
+    "Incomplete means no valid terminal acceptance; it does not prove an unrecorded process is absent."
+  ],
+  "recorded_at": "2026-11-27T22:19:39.045486+00:00"
+}

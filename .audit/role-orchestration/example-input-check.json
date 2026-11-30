@@ -1,0 +1,9 @@
+{
+  "scope": "independent Python example-data consistency calculation only; not Rust parser execution",
+  "policy_digest": "ecb556bb540a532e321ec12ca7eb623c583a2d33dd3792763df93e497effa9d4",
+  "contract_digest": "de4652833f27ba0d4ba3a943f8fc35abc608457919c6819972afae55b3cac164",
+  "routes_digest": "852acb2734742f6be773c5dabf840fa44a125651f4725faa61b41e83112aaec5",
+  "plan_digest": "7da957afd69a23c5c9f31ca9f0b169e6fbd3adcc57e08b0513bc5ef953c7f090",
+  "step_count": 2,
+  "status": "passed"
+}

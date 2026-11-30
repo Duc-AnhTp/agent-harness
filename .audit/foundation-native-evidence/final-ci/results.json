@@ -1,0 +1,569 @@
+{
+  "schema_version": 2,
+  "stage": "Architecture excellence candidate; no release acceptance",
+  "requested_gates": [
+    "build",
+    "format",
+    "clippy",
+    "tests",
+    "structure",
+    "code_boundaries",
+    "code_boundaries_negative",
+    "rubric_definition",
+    "rubric_negative",
+    "sqlite_query_contract",
+    "native_plan",
+    "native_plan_negative",
+    "ci_evidence_negative",
+    "architecture_negative",
+    "schema_v1",
+    "correctness_v2",
+    "audit_runtime_v3",
+    "verification_dispatch_v4",
+    "maintenance_v5",
+    "accounting_v6",
+    "native_lifecycle_v8",
+    "native_fault_plan",
+    "release_version",
+    "release_version_negative",
+    "benchmark_oracles",
+    "contract",
+    "engines",
+    "third_party_notices",
+    "native_guardian_component",
+    "native_fixture_capability",
+    "native_oracle_negative",
+    "native_fault_matrix",
+    "native_controller_conformance",
+    "supply_chain",
+    "source_unchanged"
+  ],
+  "native_binary": null,
+  "source_before_sha256": "b18800a3595fb499299c22adf057d2f5b25d8b24fd9980b01a0cf523050d45d5",
+  "source_after_sha256": "b18800a3595fb499299c22adf057d2f5b25d8b24fd9980b01a0cf523050d45d5",
+  "offline": true,
+  "advisory_freshness": "cached_snapshot_no_refresh",
+  "advisory_snapshots_before": [],
+  "cargo_deny": null,
+  "commit": null,
+  "git_worktree_dirty_before_run": null,
+  "github_run_id": null,
+  "github_run_attempt": null,
+  "recorded_at": "2026-11-28T16:20:47.127085+07:00",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "toolchain_channel": "1.100.0",
+  "rustc": null,
+  "cargo": null,
+  "remote_ci": "not_observed_by_this_script",
+  "live_engine_conformance": "not_run",
+  "native_gate_scope": "required_fixture_and_controller",
+  "production_accepted": false,
+  "os_scope": "only the platform recorded by this run; no inference to other OSes",
+  "running_gate": null,
+  "complete": true,
+  "all_requested_gates_passed": false,
+  "checks": [
+    {
+      "name": "build",
+      "command": [
+        "cargo",
+        "build",
+        "--workspace",
+        "--locked",
+        "--message-format=json-render-diagnostics"
+      ],
+      "exit_code": 125,
+      "status": "unavailable",
+      "elapsed_seconds": 0.0,
+      "log": "build.txt",
+      "log_bytes": 60,
+      "log_sha256": "e6aa132ded9fa5117a0ada31d6d5c43211d3a06e1f53e5ceba1ea03f9776adfe"
+    },
+    {
+      "name": "format",
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "exit_code": 125,
+      "status": "unavailable",
+      "elapsed_seconds": 0.0,
+      "log": "format.txt",
+      "log_bytes": 60,
+      "log_sha256": "e6aa132ded9fa5117a0ada31d6d5c43211d3a06e1f53e5ceba1ea03f9776adfe"
+    },
+    {
+      "name": "clippy",
+      "command": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--locked",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 125,
+      "status": "unavailable",
+      "elapsed_seconds": 0.0,
+      "log": "clippy.txt",
+      "log_bytes": 60,
+      "log_sha256": "e6aa132ded9fa5117a0ada31d6d5c43211d3a06e1f53e5ceba1ea03f9776adfe"
+    },
+    {
+      "name": "tests",
+      "command": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--locked"
+      ],
+      "exit_code": 125,
+      "status": "unavailable",
+      "elapsed_seconds": 0.0,
+      "log": "tests.txt",
+      "log_bytes": 60,
+      "log_sha256": "e6aa132ded9fa5117a0ada31d6d5c43211d3a06e1f53e5ceba1ea03f9776adfe"
+    },
+    {
+      "name": "structure",
+      "command": [
+        "/usr/bin/python3",
+        "scripts/check_structure.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.044,
+      "log": "structure.txt",
+      "log_bytes": 121,
+      "log_sha256": "215eb7c333afb1b33deb92883f9c28118bd389f8155e2c9b8642f9e28274b399"
+    },
+    {
+      "name": "code_boundaries",
+      "command": [
+        "/usr/bin/python3",
+        "scripts/check_code_boundaries.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.06,
+      "log": "code_boundaries.txt",
+      "log_bytes": 152,
+      "log_sha256": "dd3069551ae8b64075a38b1658b24b6df4c870632ca74ff2a32db5506afb445f"
+    },
+    {
+      "name": "code_boundaries_negative",
+      "command": [
+        "/usr/bin/python3",
+        "scripts/test_code_boundaries.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.8,
+      "log": "code_boundaries_negative.txt",
+      "log_bytes": 4927,
+      "log_sha256": "fc58e15fadae4705627317dd75fe33dd9c6025b22e3c0e35060b78e4b03ce2b5"
+    },
+    {
+      "name": "rubric_definition",
+      "command": [
+        "/usr/bin/python3",
+        "scripts/check_architecture_rubric.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.052,
+      "log": "rubric_definition.txt",
+      "log_bytes": 83,
+      "log_sha256": "4861ece01379aed8b9d50d625a4864b32df6fe3bdea1d308a94cf3137e1f7c31"
+    },
+    {
+      "name": "rubric_negative",
+      "command": [
+        "/usr/bin/python3",
+        "scripts/test_architecture_rubric.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.158,
+      "log": "rubric_negative.txt",
+      "log_bytes": 3415,
+      "log_sha256": "5deb241b0e56a7b6e8c4a840d6384d596884719a96e4f7157c5c3b024e9b3b43"
+    },
+    {
+      "name": "sqlite_query_contract",
+      "command": [
+        "/usr/bin/python3",
+        "scripts/test_sqlite_query_contract.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.45,
+      "log": "sqlite_query_contract.txt",
+      "log_bytes": 780,
+      "log_sha256": "c700fd8d162e3ecfb1692dc96128a7e19488f0748d2558645201800582ef85ad"
+    },
+    {
+      "name": "native_plan",
+      "command": [
+        "/usr/bin/python3",
+        "scripts/check_native_plan.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.027,
+      "log": "native_plan.txt",
+      "log_bytes": 120,
+      "log_sha256": "43bed1b6c7374bd4acb5a753accfc87389a3491de8b367489f2f5d903934146a"
+    },
+    {
+      "name": "native_plan_negative",
+      "command": [
+        "/usr/bin/python3",
+        "scripts/test_native_plan.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.047,
+      "log": "native_plan_negative.txt",
+      "log_bytes": 1175,
+      "log_sha256": "3d8b0e23b23853057cee69d96f3794d288367e2d83ca6f04a9512d907d6a390c"
+    },
+    {
+      "name": "ci_evidence_negative",
+      "command": [
+        "/usr/bin/python3",
+        "scripts/test_ci_evidence.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 8.26,
+      "log": "ci_evidence_negative.txt",
+      "log_bytes": 3701,
+      "log_sha256": "9e9796a4059a1993a07f4d769c333331088c5e90878219fc9775250b2892ec43"
+    },
+    {
+      "name": "architecture_negative",
+      "command": [
+        "/usr/bin/python3",
+        "scripts/test_architecture.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.09,
+      "log": "architecture_negative.txt",
+      "log_bytes": 3127,
+      "log_sha256": "617eb3e282108d816cc9e9f5383f4aa9a5a213aff4657aa8b0f1f8085a61c026"
+    },
+    {
+      "name": "schema_v1",
+      "command": [
+        "/usr/bin/python3",
+        "scripts/check_schema.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 2.035,
+      "log": "schema_v1.txt",
+      "log_bytes": 3839,
+      "log_sha256": "fb63a745e2ac51ad719787b6a5727ae340bd629ae30f5a09e068d21b57c0389a"
+    },
+    {
+      "name": "correctness_v2",
+      "command": [
+        "/usr/bin/python3",
+        "scripts/test_correctness.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 2.615,
+      "log": "correctness_v2.txt",
+      "log_bytes": 3171,
+      "log_sha256": "46f71cd3088162b9db2d8a24fb826142795563683c00da846d6a9ce6537731f5"
+    },
+    {
+      "name": "audit_runtime_v3",
+      "command": [
+        "/usr/bin/python3",
+        "scripts/test_audit_runtime.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 1.109,
+      "log": "audit_runtime_v3.txt",
+      "log_bytes": 2022,
+      "log_sha256": "0a1757844ba78ca4717849cb5fa7f0af34ee7f71a5b41e319ade907e3cf11fa9"
+    },
+    {
+      "name": "verification_dispatch_v4",
+      "command": [
+        "/usr/bin/python3",
+        "scripts/test_verification_dispatch.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 1.188,
+      "log": "verification_dispatch_v4.txt",
+      "log_bytes": 3405,
+      "log_sha256": "2b74e22dfba20d3167d0c2d5cb45ffb6f89ee2afc924fea7bb7bf4fb52ba5446"
+    },
+    {
+      "name": "maintenance_v5",
+      "command": [
+        "/usr/bin/python3",
+        "scripts/test_maintenance.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 1.151,
+      "log": "maintenance_v5.txt",
+      "log_bytes": 3576,
+      "log_sha256": "ab86c703c598809ab41752701591d27d9f10b64b3f9d123c938209a2e26801c9"
+    },
+    {
+      "name": "accounting_v6",
+      "command": [
+        "/usr/bin/python3",
+        "scripts/test_accounting_invariants.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.926,
+      "log": "accounting_v6.txt",
+      "log_bytes": 2955,
+      "log_sha256": "6b2aa11601c4b3b05c52d2afb299cc9e5ec33a795f68175b54f2a0177118566f"
+    },
+    {
+      "name": "native_lifecycle_v8",
+      "command": [
+        "/usr/bin/python3",
+        "scripts/test_native_lifecycle_guards.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 1.09,
+      "log": "native_lifecycle_v8.txt",
+      "log_bytes": 2566,
+      "log_sha256": "c4fe5fbc4d36132e4aaf109f9cd528cfe738d02a8cc74d77fbeb0da6995bb43b"
+    },
+    {
+      "name": "native_fault_plan",
+      "command": [
+        "/usr/bin/python3",
+        "scripts/test_native_fault_plan.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.053,
+      "log": "native_fault_plan.txt",
+      "log_bytes": 529,
+      "log_sha256": "cd3552cbda5b3ce1ee9463388fd607baceb3d3df0a8075e19d14037501b4afed"
+    },
+    {
+      "name": "release_version",
+      "command": [
+        "/usr/bin/python3",
+        "scripts/check_release_version.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.033,
+      "log": "release_version.txt",
+      "log_bytes": 87,
+      "log_sha256": "278210a11a8f7f4cb34db67af94c92e41ded9731cb386940b4226025ecb430fd"
+    },
+    {
+      "name": "release_version_negative",
+      "command": [
+        "/usr/bin/python3",
+        "scripts/test_release_version.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.058,
+      "log": "release_version_negative.txt",
+      "log_bytes": 1619,
+      "log_sha256": "99173167062688322619f84228c5362656af1ad9c820ca7c8ddb4f9d6078f549"
+    },
+    {
+      "name": "benchmark_oracles",
+      "command": [
+        "/usr/bin/python3",
+        "scripts/test_benchmark_cli.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.372,
+      "log": "benchmark_oracles.txt",
+      "log_bytes": 3752,
+      "log_sha256": "c579dee8073a64c2027409e3a2a180f66863a2f2aa4825db07bf741fd49e90d5"
+    },
+    {
+      "name": "contract",
+      "command": [
+        "cargo",
+        "run",
+        "-p",
+        "harness-cli",
+        "--locked",
+        "--",
+        "check-contract",
+        "examples/contract.json"
+      ],
+      "exit_code": 125,
+      "status": "unavailable",
+      "elapsed_seconds": 0.0,
+      "log": "contract.txt",
+      "log_bytes": 60,
+      "log_sha256": "e6aa132ded9fa5117a0ada31d6d5c43211d3a06e1f53e5ceba1ea03f9776adfe"
+    },
+    {
+      "name": "engines",
+      "command": [
+        "cargo",
+        "run",
+        "-p",
+        "harness-cli",
+        "--locked",
+        "--",
+        "engines"
+      ],
+      "exit_code": 125,
+      "status": "unavailable",
+      "elapsed_seconds": 0.0,
+      "log": "engines.txt",
+      "log_bytes": 60,
+      "log_sha256": "e6aa132ded9fa5117a0ada31d6d5c43211d3a06e1f53e5ceba1ea03f9776adfe"
+    },
+    {
+      "name": "third_party_notices",
+      "command": [
+        "/usr/bin/python3",
+        "scripts/third_party_notices.py",
+        "--check"
+      ],
+      "exit_code": 125,
+      "status": "unavailable",
+      "elapsed_seconds": 0.0,
+      "log": "third_party_notices.txt",
+      "log_bytes": 60,
+      "log_sha256": "e6aa132ded9fa5117a0ada31d6d5c43211d3a06e1f53e5ceba1ea03f9776adfe"
+    },
+    {
+      "name": "native_guardian_component",
+      "command": [
+        "/usr/bin/python3",
+        "scripts/test_native_guardian.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 4.134,
+      "log": "native_guardian_component.txt",
+      "log_bytes": 1499,
+      "log_sha256": "230cafb835e3bbf01da0c87e531904ddbfa3f4365f73c1d666ddae72d257b74d"
+    },
+    {
+      "name": "native_fixture_capability",
+      "command": [
+        "/usr/bin/python3",
+        "scripts/check_native_capability.py",
+        "--binary",
+        "/mnt/data/foundation-current-work/rust-agent-harness/target/debug/harness",
+        "--require",
+        "fixture"
+      ],
+      "exit_code": 125,
+      "status": "unavailable",
+      "elapsed_seconds": 0.0,
+      "log": "native_fixture_capability.txt",
+      "log_bytes": 60,
+      "log_sha256": "e6aa132ded9fa5117a0ada31d6d5c43211d3a06e1f53e5ceba1ea03f9776adfe"
+    },
+    {
+      "name": "native_oracle_negative",
+      "command": [
+        "/usr/bin/python3",
+        "scripts/test_native_oracle.py",
+        "--binary",
+        "/mnt/data/foundation-current-work/rust-agent-harness/target/debug/harness",
+        "--output-dir",
+        "/mnt/data/foundation-current-work/rust-agent-harness/.audit/foundation-native-evidence/final-ci/native-oracle"
+      ],
+      "exit_code": 125,
+      "status": "unavailable",
+      "elapsed_seconds": 0.0,
+      "log": "native_oracle_negative.txt",
+      "log_bytes": 60,
+      "log_sha256": "e6aa132ded9fa5117a0ada31d6d5c43211d3a06e1f53e5ceba1ea03f9776adfe"
+    },
+    {
+      "name": "native_fault_matrix",
+      "command": [
+        "/usr/bin/python3",
+        "scripts/run_native_fault_matrix.py",
+        "--binary",
+        "/mnt/data/foundation-current-work/rust-agent-harness/target/debug/harness",
+        "--output-dir",
+        "/mnt/data/foundation-current-work/rust-agent-harness/.audit/foundation-native-evidence/final-ci/native-faults"
+      ],
+      "exit_code": 125,
+      "status": "unavailable",
+      "elapsed_seconds": 0.0,
+      "log": "native_fault_matrix.txt",
+      "log_bytes": 60,
+      "log_sha256": "e6aa132ded9fa5117a0ada31d6d5c43211d3a06e1f53e5ceba1ea03f9776adfe"
+    },
+    {
+      "name": "native_controller_conformance",
+      "command": [
+        "/usr/bin/python3",
+        "scripts/check_native_capability.py",
+        "--binary",
+        "/mnt/data/foundation-current-work/rust-agent-harness/target/debug/harness",
+        "--require",
+        "controller",
+        "--test-controller"
+      ],
+      "exit_code": 125,
+      "status": "unavailable",
+      "elapsed_seconds": 0.0,
+      "log": "native_controller_conformance.txt",
+      "log_bytes": 60,
+      "log_sha256": "e6aa132ded9fa5117a0ada31d6d5c43211d3a06e1f53e5ceba1ea03f9776adfe"
+    },
+    {
+      "name": "supply_chain",
+      "command": [
+        "cargo",
+        "deny",
+        "--locked",
+        "--offline",
+        "check"
+      ],
+      "exit_code": 125,
+      "status": "unavailable",
+      "elapsed_seconds": 0.0,
+      "log": "supply_chain.txt",
+      "log_bytes": 60,
+      "log_sha256": "e6aa132ded9fa5117a0ada31d6d5c43211d3a06e1f53e5ceba1ea03f9776adfe"
+    },
+    {
+      "name": "source_unchanged",
+      "command": [
+        "internal",
+        "sha256_before_after"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0,
+      "log": "source_unchanged.txt",
+      "log_bytes": 36,
+      "log_sha256": "b2a1c81c37bbecf2be6947e813dfa822adbd3efac3f45e22cba1ba3d0f37b135"
+    }
+  ],
+  "advisory_snapshots_after": []
+}

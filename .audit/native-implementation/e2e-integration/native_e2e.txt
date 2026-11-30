@@ -1,0 +1,18 @@
+   Compiling harness-application v0.2.1 (/workspace/scratch/8f58e417c482/native/rust-agent-harness/crates/harness-application)
+   Compiling harness-adapters v0.2.1 (/workspace/scratch/8f58e417c482/native/rust-agent-harness/crates/harness-adapters)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.51s
+     Running tests/native_e2e.rs (/workspace/scratch/8f58e417c482/build/native/debug/build/harness-adapters/a14c38f127c15a1c/out/native_e2e-a14c38f127c15a1c)
+
+running 9 tests
+test authorization_denial_has_no_run_process_or_execution_workspace ... ok
+test malformed_stage_profile_is_denied_before_native_claim_or_spawn ... ok
+test native_builder_candidate_cannot_downgrade_to_synthetic_checker ... ok
+test preparation_failures_release_only_unclaimed_reservations ... ok
+test malformed_real_checker_output_quarantines_without_evidence_or_decision ... ok
+test native_pass_binds_real_git_candidate_checker_and_durable_terminal_receipts ... ok
+test candidate_mutation_after_freeze_is_rejected_by_independent_collector ... ok
+test builder_exit_zero_does_not_accept_failed_or_missing_candidate_behavior ... ok
+test corrupt_binding_on_real_supervisor_receipt_never_freezes_or_accepts ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.61s
+

@@ -1,0 +1,7 @@
+{
+  "exit_code": 124,
+  "available": true,
+  "partial_output": "spawned\n\nCI timeout: Command '['/usr/bin/python3', '-I', '-S', '-c', \"import subprocess,sys,time;p=subprocess.Popen([sys.executable,'-I','-S','-c',sys.argv[1],sys.argv[2]]);print('spawned',flush=True);time.sleep(10)\", \"import time,pathlib,sys;time.sleep(1.5);pathlib.Path(sys.argv[1]).write_text('late')\", '/tmp/tmpr4lehh9c/late']' timed out after 0.7 seconds",
+  "descendant_effect_after_timeout": false,
+  "source_sha256": "6de2fe0e500153574b698e51fee0b26efae2e7404f17361a84f0018bb29e9c21"
+}

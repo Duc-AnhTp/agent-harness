@@ -1,0 +1,957 @@
+--- a/IMPLEMENTATION_STATUS.md
++++ b/IMPLEMENTATION_STATUS.md
+@@ -2,6 +2,8 @@
+ <!-- workspace-version: 0.2.1 -->
+ 
+ **S1.1 Correctness Hardening — 0.2.1 candidate, chưa nghiệm thu Rust.**
++
++**Refactor loop 1:** [audit state](.audit/REFACTOR_LOOP_STATE.md) is the latest authority for verification. Authorization intake check and Codex terminal error guard changed in Rust source, pending native compile/test. Migration 0003 rejection guard verified through direct SQLite tests. Existing Rust/S1 receipts remain historical.
+ 
+ | Thành phần | Trạng thái mã và bằng chứng |
+ |---|---|
+@@ -20,6 +22,6 @@
+ 
+ ## Bằng chứng bản hiện tại
+ 
+-Xem [validation/results.json](validation/results.json) và các log kèm theo. Trong môi trường bàn giao chỉ chạy được Python/SQLite/static architecture checks. **Không có rustc/cargo và không thể tải toolchain từ môi trường này.** Rustfmt, Cargo tests, Clippy, cargo-deny, live adapters và CI Windows/macOS/Linux chưa được xác minh cho candidate này. Log 74 Rust tests của S1 là lịch sử trong `validation/s1-baseline/`, không dùng để nghiệm thu 0.2.1.
++Xem [audit round 1 receipt](.audit/round-1/ci/results.json) cho lần chạy mới nhất; [validation/results.json](validation/results.json) là receipt của candidate S1.1 trước vòng này. Trong môi trường bàn giao chỉ chạy được Python/SQLite/static architecture checks. **Không có rustc/cargo và không thể tải toolchain từ môi trường này.** Rustfmt, Cargo tests, Clippy, cargo-deny, live adapters và CI Windows/macOS/Linux chưa được xác minh cho candidate này. Log 74 Rust tests của S1 là lịch sử trong `validation/s1-baseline/`, không dùng để nghiệm thu 0.2.1.
+ 
+ Xem [review S1.1](docs/S1_1_REVIEW.md) cho ma trận task, rủi ro và gate còn mở.
+--- a/README.md
++++ b/README.md
+@@ -2,6 +2,8 @@
+ <!-- workspace-version: 0.2.1 -->
+ 
+ **S1.1 Correctness Hardening — 0.2.1 candidate.**
++
++**Refactor loop 1 — blocked at mechanical verification.** See [audit state](.audit/REFACTOR_LOOP_STATE.md). The original archive is preserved separately. New authorization and Codex fixes are source candidates, not compiled. Forward migration `0003_rejection_guard.sql` and partial SQLite fault/benchmark harnesses are added. No production execution is enabled.
+ 
+ Nền tảng local-first Rust điều phối SDLC, với Codex, Claude Code và Google Antigravity (`agy`) là các coding engine dự kiến. Harness sở hữu policy, durable state, candidate, verification và acceptance; engine không tự nghiệm thu. Giữ modular monolith, năm Cargo crate và ports/adapters.
+ 
+@@ -22,9 +24,10 @@
+ ```sh
+ python scripts/check_schema.py
+ python scripts/test_correctness.py
++python scripts/test_audit_runtime.py
+ python scripts/test_architecture.py
+ python scripts/check_release_version.py
+-cargo fmt --all
++cargo fmt --all -- --check
+ python scripts/ci.py --output-dir ci-results --with-supply-chain
+ ```
+ 
+@@ -38,12 +41,12 @@
+ cargo run -p harness-cli --locked -- status --database demo.sqlite3 --run RUN_ID_FROM_DEMO
+ ```
+ 
+-Demo không gọi agent/vendor, không push/merge/deploy. Các scenario `fail`, `missing`, `stale`, `denied`, `unknown` không được trả trạng thái accepted.
++Denied demo now returns an error envelope on stderr and no run is registered (Rust regression pending). Demo không gọi agent/vendor, không push/merge/deploy. Các scenario `fail`, `missing`, `stale`, `denied`, `unknown` không được trả trạng thái accepted.
+ 
+ ## Migration và lưu dữ liệu
+ 
+ - Sao lưu DB bằng SQLite backup API khi writer đã dừng; giữ cả WAL nếu dùng phương pháp copy file khi cần. Không copy riêng file DB đang hoạt động.
+-- Schema v1 giữ nguyên digest. Runner kiểm lịch sử và chạy migration 0002 trong transaction, không reset DB. V1 còn run/attempt/operation chưa được giải quyết sẽ bị từ chối migration. Phải đối soát trên bản cũ trước; không cưỡng bức sửa trạng thái bằng SQL.
++- Schema v1 giữ nguyên digest. Runner kiểm lịch sử và chạy migration 0002/0003 trong transaction, không reset DB. V1 còn run/attempt/operation chưa được giải quyết sẽ bị từ chối migration. Phải đối soát trên bản cũ trước; không cưỡng bức sửa trạng thái bằng SQL.
+ - SQLite là local file, WAL, FULL, foreign keys, recursive triggers. Một connection được tái sử dụng cho mỗi store; mọi lệnh qua blocking worker. Không giữ transaction qua model/CLI/network.
+ - Default tối đa 4 builder attempts/run (lượt đầu + tối đa 3 lượt nữa) và 3 verification runs/candidate. Đây là giới hạn foundation cố định, chưa có cấu hình project-specific.
+ 
+--- a/apps/harness-cli/tests/cli.rs
++++ b/apps/harness-cli/tests/cli.rs
+@@ -47,12 +47,11 @@
+     }
+ }
+ #[test]
+-fn failed_missing_stale_denied_and_unknown_are_distinct_non_successes() {
++fn failed_missing_stale_and_unknown_are_distinct_non_successes() {
+     for (scenario, expected, status, budget) in [
+         ("fail", 2, "needs_repair", 120),
+         ("missing", 3, "blocked", 120),
+         ("stale", 3, "blocked", 120),
+-        ("denied", 3, "ready", 0),
+         ("unknown", 3, "outcome_unknown", 500),
+     ] {
+         let dir = tempfile::tempdir().unwrap();
+@@ -101,3 +100,14 @@
+         );
+     }
+ }
++
++#[test]
++fn denied_demo_has_no_success_or_registered_run_response() {
++    let dir = tempfile::tempdir().unwrap();
++    let output = harness(&["demo", "--scenario", "denied"], dir.path());
++    assert_eq!(output.status.code(), Some(3));
++    assert!(output.stdout.is_empty(), "a denied request must not return a RunView");
++    let error: serde_json::Value = serde_json::from_slice(&output.stderr).unwrap();
++    assert!(error["error"].as_str().unwrap().contains("AuthorizationDenied"));
++    assert!(error.get("run_id").is_none());
++}
+--- a/crates/harness-adapters/src/engine_protocol/codex.rs
++++ b/crates/harness-adapters/src/engine_protocol/codex.rs
+@@ -14,6 +14,9 @@
+         ]);
+     }
+     if kind == "error" {
++        // An unclassified error is terminal for this offline contract. A later
++        // successful completion cannot rehabilitate it without a new invocation.
++        decoder.turn_open = false;
+         decoder.terminal = Some(CompletionStatus::Failed);
+         return Ok(vec![decoder.classify_error(Some(value))]);
+     }
+@@ -32,7 +35,7 @@
+             Ok(vec![diagnostic("turn_started")])
+         }
+         "turn.completed" => {
+-            if !decoder.turn_open {
++            if !decoder.turn_open || decoder.terminal.is_some() {
+                 return Err(protocol_failure("Codex completion has no active turn"));
+             }
+             decoder.turn_open = false;
+--- a/crates/harness-adapters/src/sqlite/mod.rs
++++ b/crates/harness-adapters/src/sqlite/mod.rs
+@@ -17,6 +17,7 @@
+ const MIGRATIONS: &[&str] = &[
+     include_str!("../../../../migrations/0001_foundation.sql"),
+     include_str!("../../../../migrations/0002_correctness.sql"),
++    include_str!("../../../../migrations/0003_rejection_guard.sql"),
+ ];
+ 
+ #[derive(Clone)]
+--- a/crates/harness-adapters/src/sqlite/writes.rs
++++ b/crates/harness-adapters/src/sqlite/writes.rs
+@@ -7,8 +7,10 @@
+ impl StateStore for SqliteStore {
+     fn create_run(
+         &self,
++        principal: &AuthenticatedPrincipal,
+         registration: RunRegistration,
+     ) -> BoxFuture<'_, Result<RunView, StoreError>> {
++        let principal = principal.id().clone();
+         self.perform(move |connection| {
+             let canonical = contract_bytes(&registration.contract)?;
+             if digest_bytes(&canonical)? != *registration.contract.digest() {
+@@ -23,6 +25,9 @@
+                 .transaction_with_behavior(TransactionBehavior::Immediate)
+                 .map_err(db)?;
+             let policy = current_policy(&tx, registration.scope.project_id())?;
++            if policy.owner != principal {
++                return Err(StoreError::AuthorizationDenied("intake principal is not the project owner"));
++            }
+             let contract = &registration.contract;
+             let scope = &registration.scope;
+             let inserted = tx
+--- a/crates/harness-adapters/tests/crash_recovery.rs
++++ b/crates/harness-adapters/tests/crash_recovery.rs
+@@ -26,7 +26,7 @@
+         .await
+         .expect("install fixture policy");
+     store
+-        .create_run(synthetic::registration(
++        .create_run(&owner(), synthetic::registration(
+             &scope("crash-attempt"),
+             synthetic::contract().expect("fixture contract"),
+         ))
+--- a/crates/harness-adapters/tests/engine_conformance.rs
++++ b/crates/harness-adapters/tests/engine_conformance.rs
+@@ -614,3 +614,19 @@
+     assert_eq!(second_delta.input_tokens,Some(40));
+     assert!(ledger.apply(&first,&sample("event",Some(20),Some(2))).unwrap().duplicate);
+ }
++
++#[test]
++fn codex_error_cannot_be_overwritten_by_success() {
++    let mut decoder = StreamDecoder::new(EngineKind::Codex, "fixture-error", 0);
++    for line in [
++        r#"{"type":"thread.started","thread_id":"fixture-session"}"#,
++        r#"{"type":"turn.started"}"#,
++        r#"{"type":"error","message":"unclassified engine error"}"#,
++    ] {
++        decoder.stdout_line(line).unwrap();
++    }
++    assert!(decoder.stdout_line(r#"{"type":"turn.completed","usage":{"input_tokens":10,"output_tokens":2}}"#).is_err());
++    let outcome = decoder.finish(Some(0), Termination::Confirmed);
++    assert_eq!(outcome.status, CompletionStatus::ProtocolError);
++    assert!(outcome.failure.is_some());
++}
+--- a/crates/harness-adapters/tests/persistence.rs
++++ b/crates/harness-adapters/tests/persistence.rs
+@@ -22,7 +22,7 @@
+         let scope = synthetic::scope("run-1", "attempt-1").unwrap();
+         let contract = synthetic::contract().unwrap();
+         store
+-            .create_run(synthetic::registration(&scope, contract.clone()))
++            .create_run(&AuthenticatedPrincipal::local_owner(PrincipalId::new("local-owner").unwrap()), synthetic::registration(&scope, contract.clone()))
+             .await
+             .unwrap();
+         Self {
+@@ -436,7 +436,7 @@
+     let mut registration = synthetic::registration(&scope, f.contract.clone());
+     registration.title = "changed definition".into();
+     assert_eq!(
+-        f.store.create_run(registration).await.unwrap_err(),
++        f.store.create_run(&AuthenticatedPrincipal::local_owner(PrincipalId::new("local-owner").unwrap()), registration).await.unwrap_err(),
+         StoreError::Conflict
+     );
+     assert_eq!(f.count("runs"), 1);
+--- a/crates/harness-adapters/tests/review_regressions.rs
++++ b/crates/harness-adapters/tests/review_regressions.rs
+@@ -13,7 +13,7 @@
+     let scope = synthetic::scope("review-run", "review-attempt").unwrap();
+     let contract = synthetic::contract().unwrap();
+     let view = store
+-        .create_run(synthetic::registration(&scope, contract.clone()))
++        .create_run(&AuthenticatedPrincipal::local_owner(PrincipalId::new("local-owner").unwrap()), synthetic::registration(&scope, contract.clone()))
+         .await
+         .unwrap();
+     let grant = Authorizer::new(&store)
+@@ -99,3 +99,68 @@
+         "journal records the applied recovery decision"
+     );
+ }
++
++#[tokio::test]
++async fn denied_registration_leaves_no_business_state() {
++    use harness_application::persistence::StoreError;
++    let directory = tempfile::tempdir().unwrap();
++    let path = directory.path().join("denied.db");
++    let store = SqliteStore::open(&path).unwrap();
++    store.install_policy(synthetic::policy()).await.unwrap();
++    let scope = synthetic::scope("denied-run", "denied-attempt").unwrap();
++    let principal = AuthenticatedPrincipal::local_owner(PrincipalId::new("untrusted").unwrap());
++    let result = store.create_run(&principal, synthetic::registration(&scope, synthetic::contract().unwrap())).await;
++    assert!(matches!(result, Err(StoreError::AuthorizationDenied(_))));
++    let connection = rusqlite::Connection::open(path).unwrap();
++    for table in ["contracts", "requirements", "tasks", "runs", "events", "attempts", "budget_reservations"] {
++        let rows: i64 = connection.query_row(&format!("SELECT count(*) FROM {table}"), [], |row| row.get(0)).unwrap();
++        assert_eq!(rows, 0, "denied intake changed {table}");
++    }
++}
++
++#[tokio::test]
++async fn run_executor_denial_precedes_registration_and_dispatch() {
++    use harness_adapters::engine_protocol::WatchCancellation;
++    use harness_adapters::synthetic::Scenario;
++    use harness_application::authorization::PolicyRepository;
++    use harness_application::execution::{EngineSelection, ExecutionRequest, SessionScope};
++    use harness_application::persistence::StoreError;
++    use harness_application::run_executor::{RunCommand, RunExecutor};
++    use std::sync::Arc;
++    use std::time::{Duration, Instant};
++
++    let directory = tempfile::tempdir().unwrap();
++    let path = directory.path().join("denied-executor.db");
++    let store = SqliteStore::open(&path).unwrap();
++    store.install_policy(synthetic::policy()).await.unwrap();
++    let scope = synthetic::scope("denied-executor-run", "denied-executor-attempt").unwrap();
++    let policy = store.current_policy(scope.project_id()).await.unwrap();
++    let engine = EngineId::new("synthetic").unwrap();
++    let command = RunCommand {
++        registration: synthetic::registration(&scope, synthetic::contract().unwrap()),
++        request: ExecutionRequest {
++            scope: scope.clone(),
++            selection: EngineSelection { engine_id: engine.clone(), model: None, reasoning_effort: None, auth_profile: "fixture".into() },
++            session_scope: SessionScope { engine_id: engine, engine_version: "fixture".into(), auth_profile: "fixture".into(), project_id: scope.project_id().clone(), workspace_id: "fixture".into(), role: harness_domain::policy::Role::Builder, policy_digest: policy.digest },
++            resume: None,
++            prompt: "synthetic fixture".into(),
++            deadline: Instant::now() + Duration::from_secs(60),
++            cancellation: Arc::new(WatchCancellation::new()),
++        },
++        boundary: ExecutionBoundary::Synthetic,
++        builder_tokens: 500,
++        verification_tokens: 20,
++        verification_id: VerificationId::new("denied-qa").unwrap(),
++        verifier_execution_id: InvocationId::new("denied-qa-execution").unwrap(),
++        verifier_profile: "synthetic".into(),
++    };
++    let principal = AuthenticatedPrincipal::local_owner(PrincipalId::new("untrusted").unwrap());
++    let stages = synthetic::SyntheticStages(Scenario::Pass);
++    let result = RunExecutor::new(&store,&store).run_once(&principal,command,&stages,&stages).await;
++    assert!(matches!(result, Err(StoreError::AuthorizationDenied(_))));
++    let connection = rusqlite::Connection::open(path).unwrap();
++    for table in ["contracts", "requirements", "tasks", "runs", "events", "attempts", "dispatch_claims", "budget_reservations"] {
++        let rows: i64 = connection.query_row(&format!("SELECT count(*) FROM {table}"), [], |row| row.get(0)).unwrap();
++        assert_eq!(rows, 0, "denied executor changed {table}");
++    }
++}
+--- a/crates/harness-application/src/persistence.rs
++++ b/crates/harness-application/src/persistence.rs
+@@ -12,6 +12,7 @@
+     Conflict,
+     Invalid(String),
+     AuthorizationChanged,
++    AuthorizationDenied(&'static str),
+     BudgetExceeded,
+     AttemptLimitExceeded,
+     Unavailable(String),
+@@ -110,6 +111,7 @@
+ pub trait StateStore: Send + Sync {
+     fn create_run(
+         &self,
++        principal: &AuthenticatedPrincipal,
+         registration: RunRegistration,
+     ) -> BoxFuture<'_, Result<RunView, StoreError>>;
+     fn load_run(&self, run: &RunId) -> BoxFuture<'_, Result<RunView, StoreError>>;
+--- a/crates/harness-application/src/run_executor.rs
++++ b/crates/harness-application/src/run_executor.rs
+@@ -1,6 +1,6 @@
+ //! Single application orchestration entry point for the sequential S1.1 slice.
+ //! UI/transport code supplies commands and trusted providers, not transitions.
+-use crate::authorization::{AuthenticatedPrincipal, Authorizer, ExecutionBoundary, PolicyRepository};
++use crate::authorization::{AuthenticatedPrincipal, AuthorizationError, Authorizer, ExecutionBoundary, PolicyRepository};
+ use crate::execution::{BoxFuture, DispatchPermit, ExecutionRequest};
+ use crate::persistence::{RunRegistration, RunView, StateStore, StoreError, VerificationLease, VerificationRequest};
+ use crate::verification::VerificationCommit;
+@@ -45,11 +45,22 @@
+         command.request.validate().map_err(|e| StoreError::Invalid(e.to_string()))?;
+         let contract = command.registration.contract.clone();
+         let scope = command.request.scope.clone();
+-        let view = self.store.create_run(command.registration).await?;
+-        let grant = match Authorizer::new(self.policies).authorize_attempt(principal, scope, command.request.selection.engine_id.clone(), command.builder_tokens, command.boundary).await {
+-            Ok(grant) => grant,
+-            Err(error) => return Ok(RunResult { view, detail: Some(error.to_string()) }),
+-        };
++        // Reject an unauthorized execution request before registering any business
++        // state. The store independently checks intake authority in its transaction.
++        let grant = Authorizer::new(self.policies)
++            .authorize_attempt(
++                principal,
++                scope,
++                command.request.selection.engine_id.clone(),
++                command.builder_tokens,
++                command.boundary,
++            )
++            .await
++            .map_err(|error| match error {
++                AuthorizationError::Store(error) => error,
++                AuthorizationError::Denied(reason) => StoreError::AuthorizationDenied(reason),
++            })?;
++        let view = self.store.create_run(principal, command.registration).await?;
+         let lease = self.store.begin_attempt(grant, view.revision, view.fence).await?;
+         // A failed claim may have lost its acknowledgement. Do not start a
+         // second invocation; the caller must load durable state and reconcile.
+--- a/docs/ARCHITECTURE.md
++++ b/docs/ARCHITECTURE.md
+@@ -1,4 +1,6 @@
+ # Kiến trúc Rust Agent Harness
++
++**Refactor loop 1 addendum (unverified Rust candidate):** `RunExecutor` now authorizes execution before registration; SQLite registration independently validates authenticated project owner inside its write transaction. Codex error cannot be followed by success in the offline decoder. Migration 0003 guards new rejected decisions against missing/invalid observations. Historical data is not retroactively validated. See [audit state](../.audit/REFACTOR_LOOP_STATE.md); native verification is blocked.
+ 
+ **S1.1 addendum (0.2.1 candidate):** thông tin mới này ưu tiên hơn các mô tả S1 phía dưới. `RunExecutor` ở application nối create/authorize/reserve/claim/freeze/verify/commit; CLI là composition root. `runs.fence` là epoch builder tăng mỗi attempt, kết hợp CAS và unique unresolved owner. `VerificationRun` là phase độc lập, không gộp lifecycle với builder step; final decision chỉ xuất hiện khi có kết quả đủ căn cứ. Budget QA và builder tách, usage session key gồm engine/account/project/native session/epoch. Store dùng một connection/blocking worker mỗi instance, migration 0001/0002 tiến và fail-closed. Các boundary này chưa thay native OS supervisor. Xem [S1.1 review](S1_1_REVIEW.md).
+ 
+--- a/docs/ROADMAP.md
++++ b/docs/ROADMAP.md
+@@ -1,4 +1,6 @@
+ # Lộ trình triển khai Rust Agent Harness
++
++**Refactor loop 1 gate:** [audit state](../.audit/REFACTOR_LOOP_STATE.md) must be resumed at phase 4 on the pinned Rust toolchain. Do not close the candidate or increase scores until build, Rust tests, lint, native/runtime evidence and valid performance comparisons exist. Native process supervision/reconciliation, verifier claim, terminal accounting and live conformance remain M1 work.
+ 
+ **Điều chỉnh S1.1:** trước M1 phải đóng correctness/format/build/test/clippy/supply-chain gate trên đúng candidate và ghi commit/OS. M0 có thể khảo sát CLI song song, không bật execution. M1-A: supervisor kiểm permit, effective sandbox, process tree, native session/accounting và recovery. M1-B: candidate/checker thật + verifier dispatch ownership; M1-C: crash/reconcile và matrix packaging. Không xem các bảng delivery ở 0002 là broker. Chi tiết [S1.1 review](S1_1_REVIEW.md).
+ 
+--- /dev/null
++++ b/migrations/0003_rejection_guard.sql
+@@ -0,0 +1,42 @@
++-- A product rejection is a final decision, not an infrastructure failure.
++-- New decisions must have a complete set of observations and at least one
++-- genuine mismatch. Historical records are preserved; the migration does not
++-- retroactively certify them. Rust uses canonical tagged ResultRecord JSON.
++CREATE TRIGGER rejection_requires_complete_mismatch
++BEFORE INSERT ON acceptance_decisions WHEN NEW.outcome='rejected' BEGIN
++    SELECT CASE WHEN NOT EXISTS (
++        SELECT 1 FROM evidence e JOIN invocations i ON i.invocation_id=e.invocation_id
++        WHERE e.candidate_id=NEW.candidate_id AND e.contract_digest=NEW.contract_digest
++          AND i.verification_id=NEW.verification_id AND e.result='failed'
++          AND EXISTS(SELECT 1 FROM json_each(NEW.evidence_ids_json) j WHERE j.value=e.evidence_id)
++    ) THEN RAISE(ABORT,'rejection requires failed evidence') END;
++    SELECT CASE WHEN EXISTS (
++        SELECT 1 FROM requirements q WHERE q.contract_digest=NEW.contract_digest
++          AND NOT EXISTS (
++              SELECT 1 FROM evidence e JOIN invocations i ON i.invocation_id=e.invocation_id
++              WHERE e.candidate_id=NEW.candidate_id AND e.contract_digest=q.contract_digest
++                AND e.criterion_id=q.criterion_id AND i.verification_id=NEW.verification_id
++                AND EXISTS(SELECT 1 FROM json_each(NEW.evidence_ids_json) j WHERE j.value=e.evidence_id)
++                AND json_type(i.observed_json)='object' AND json_type(q.expected_json)='object'
++                AND (SELECT count(*) FROM json_each(i.observed_json))=2
++                AND (SELECT count(DISTINCT key) FROM json_each(i.observed_json))=2
++                AND (SELECT count(*) FROM json_each(q.expected_json))=2
++                AND (SELECT count(DISTINCT key) FROM json_each(q.expected_json))=2
++                AND NOT EXISTS(SELECT 1 FROM json_each(i.coverage_json) actual WHERE actual.type!='text' OR length(trim(actual.value))=0 OR actual.value!=trim(actual.value))
++                AND json_array_length(i.coverage_json)=(SELECT count(DISTINCT value) FROM json_each(i.coverage_json))
++                AND (
++                    (json_extract(i.observed_json,'$.kind')='exit_code' AND json_type(i.observed_json,'$.value')='integer' AND json_extract(i.observed_json,'$.value') BETWEEN -2147483648 AND 2147483647) OR
++                    (json_extract(i.observed_json,'$.kind')='boolean' AND json_type(i.observed_json,'$.value') IN ('true','false')) OR
++                    (json_extract(i.observed_json,'$.kind')='exact_text' AND json_type(i.observed_json,'$.value')='text')
++                )
++                AND (
++                    (json_extract(q.expected_json,'$.kind')='exit_code' AND json_type(q.expected_json,'$.value')='integer' AND json_extract(q.expected_json,'$.value') BETWEEN -2147483648 AND 2147483647) OR
++                    (json_extract(q.expected_json,'$.kind')='boolean' AND json_type(q.expected_json,'$.value') IN ('true','false')) OR
++                    (json_extract(q.expected_json,'$.kind')='exact_text' AND json_type(q.expected_json,'$.value')='text')
++                )
++                AND NOT EXISTS(SELECT 1 FROM json_each(q.coverage_json) required WHERE NOT EXISTS(SELECT 1 FROM json_each(i.coverage_json) actual WHERE actual.type='text' AND actual.value=required.value))
++                AND e.result=CASE WHEN json_extract(i.observed_json,'$.kind')=json_extract(q.expected_json,'$.kind')
++                  AND json_extract(i.observed_json,'$.value') IS json_extract(q.expected_json,'$.value') THEN 'passed' ELSE 'failed' END
++          )
++    ) THEN RAISE(ABORT,'rejection requires complete valid checker observations') END;
++END;
+--- /dev/null
++++ b/scripts/benchmark_cli_path.py
+@@ -0,0 +1,83 @@
++"""Benchmark the compiled Rust CLI + real auth/store + synthetic stage path.
++
++Use the same binary build profile and parameters for baseline and candidate.
++Each measured operation executes demo(pass) then reopens status in a separate
++process. Includes OS process launch and local persistence. Does not exercise a
++native coding agent or OS sandbox, so it is not the final production benchmark.
++"""
++import argparse
++import concurrent.futures
++import hashlib
++import json
++import platform
++import statistics
++import subprocess
++import tempfile
++import time
++from pathlib import Path
++
++from benchmark_sql_path import percentile
++
++
++def invoke(binary, args):
++    result = subprocess.run([str(binary), *args], capture_output=True, text=True, encoding='utf-8', timeout=60, check=True)
++    return json.loads(result.stdout)
++
++
++def accepted(binary, database):
++    t0 = time.perf_counter_ns()
++    result = invoke(binary,['demo','--scenario','pass','--database',str(database)])
++    restored = invoke(binary,['status','--database',str(database),'--run',result['run_id']])
++    for value in (result,restored):
++        if value.get('accepted') is not True or value.get('status') != 'accepted' or value.get('charged_tokens') != 120:
++            raise RuntimeError('nonaccepted or accounting mismatch')
++    for field in ('run_id','revision','events','evidence','decisions','charged_tokens'):
++        if result[field] != restored[field]:
++            raise RuntimeError(f'reopen mismatch: {field}')
++    return result['run_id'],(time.perf_counter_ns()-t0)/1e6
++
++
++def trial(binary, workers, operations):
++    with tempfile.TemporaryDirectory() as temp:
++        database=Path(temp)/'bench.sqlite3'
++        accepted(binary,database)  # initialize DB and policy before measurement
++        start=time.perf_counter()
++        with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
++            samples=list(pool.map(lambda _: accepted(binary,database), range(operations)))
++        elapsed=time.perf_counter()-start
++        if len({r[0] for r in samples})!=operations:
++            raise RuntimeError('duplicate run identity')
++        timings=[r[1] for r in samples]
++        return {'ops_sec':operations/elapsed,'p50_ms':percentile(timings,.5),'p95_ms':percentile(timings,.95),'p99_ms':percentile(timings,.99)}
++
++
++def main():
++    parser=argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--binary',required=True,type=Path)
++    parser.add_argument('--operations',default=80,type=int)
++    parser.add_argument('--trials',default=5,type=int)
++    parser.add_argument('--output',required=True,type=Path)
++    args=parser.parse_args()
++    if args.operations<4 or args.trials<3:
++        parser.error('at least 4 operations and 3 trials')
++    binary=args.binary.resolve()
++    if not binary.is_file():
++        parser.error('compiled release binary not found; build Rust first')
++    report={'scope':'compiled Rust synthetic CLI auth/persistence; no live coding engine, no sandbox or native protocol execution','platform':platform.platform(),'binary_sha256':hashlib.sha256(binary.read_bytes()).hexdigest(),'operations':args.operations,'trials':{},'median':{}}
++    for workers in (1,4):
++        rows=[trial(binary,workers,args.operations) for _ in range(args.trials)]
++        report['trials'][str(workers)]=rows
++        report['median'][str(workers)]={k:statistics.median(r[k] for r in rows) for k in rows[0]}
++    try:
++        import resource
++        rss=resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
++        report['child_peak_rss_bytes']=int(rss if platform.system()=='Darwin' else rss*1024)
++    except ImportError:
++        report['child_peak_rss_bytes']=None
++    report['allocation_footprint']='not measured; separate allocator profile required'
++    args.output.parent.mkdir(parents=True,exist_ok=True)
++    args.output.write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
++    print(json.dumps(report['median'],indent=2))
++
++if __name__=='__main__':
++    main()
+--- /dev/null
++++ b/scripts/benchmark_sql_path.py
+@@ -0,0 +1,184 @@
++"""Partial, reproducible persistence benchmark: real SQLite WAL/FULL and adapter SQL.
++
++This is NOT a Rust, authorization, engine, allocator, or end-to-end benchmark.
++Fixture contracts/checker observations are synthetic. Setup/migrations are excluded.
++Each operation registers, reserves/claims, freezes, verifies, commits and reads back
++one distinct run. Contention uses distinct connections to the same local DB.
++"""
++import argparse
++import concurrent.futures
++import hashlib
++import json
++import math
++import platform
++import sqlite3
++import statistics
++import tempfile
++import threading
++import time
++import tracemalloc
++from contextlib import contextmanager
++from pathlib import Path
++
++from test_correctness import (QUERIES, ROOT, seed, connect, POLICY, CONTRACT,
++                              CHECKER, MANIFEST, EXPECTED, COVERAGE, ARTIFACT, ARTIFACT_BYTES)
++
++
++@contextmanager
++def transaction(db):
++    db.execute('BEGIN IMMEDIATE')
++    try:
++        yield
++        db.commit()
++    except BaseException:
++        db.rollback()
++        raise
++
++
++def configure(db):
++    db.execute('PRAGMA busy_timeout=10000')
++    mode = db.execute('PRAGMA journal_mode=WAL').fetchone()[0]
++    if mode != 'wal':
++        raise RuntimeError('WAL required')
++    db.execute('PRAGMA synchronous=FULL')
++    if db.execute('PRAGMA synchronous').fetchone()[0] != 2:
++        raise RuntimeError('FULL durability required')
++
++
++def q(db, name, args):
++    cur = db.execute(QUERIES[name], args)
++    if cur.rowcount != 1:
++        raise RuntimeError(f'{name} affected {cur.rowcount} rows')
++
++
++def event(db, r, kind):
++    db.execute('INSERT INTO events(run_id,run_sequence,event_type,payload_json) SELECT ?,COALESCE(MAX(run_sequence),0)+1,?,? FROM events WHERE run_id=?', (r,kind,'{}',r))
++
++
++def accepted_run(db, ident):
++    r,s,a,c,v,i,e,d = (f'{ident}:{x}' for x in 'rsacvied')
++    with transaction(db):
++        # The Rust principal/contract validation is NOT exercised here.
++        head = db.execute('SELECT policy_digest FROM project_policy_heads WHERE project_id=?', ('p',)).fetchone()
++        if head != (POLICY,):
++            raise RuntimeError('unexpected policy')
++        q(db,'INSERT_RUN',(r,'p','task',1,CONTRACT,POLICY,1000))
++        event(db,r,'run_registered')
++    with transaction(db):
++        q(db,'START_RUN',(r,0,1)); q(db,'START_STEP',(s,r)); q(db,'INSERT_ATTEMPT',(a,r,s,'fake',2))
++        db.execute('INSERT INTO attempt_authorizations VALUES (?,?,?,?)',(a,POLICY,'owner','synthetic'))
++        q(db,'RESERVE_BUDGET',(a,r,s,100)); event(db,r,'dispatch_intent')
++    with transaction(db):
++        db.execute('INSERT INTO dispatch_claims VALUES (?,?,?,?,?,?,?)',(a,'fake','account',ident,'1','builder',POLICY))
++        event(db,r,'dispatch_claimed')
++    with transaction(db):
++        active = db.execute(QUERIES['ASSERT_ACTIVE_ATTEMPT'],(a,r,s,2)).fetchone()[0]
++        if active != 1:
++            raise RuntimeError('invalid owner')
++        q(db,'COMPLETE_ATTEMPT',(a,)); q(db,'INSERT_CANDIDATE',(c,r,s,a,CONTRACT,MANIFEST,'{}'))
++        q(db,'SETTLE_BUDGET',(10,'settled',a,r)); q(db,'AWAIT_VERIFICATION',(c,r,1,2)); q(db,'COMPLETE_STEP',(s,r)); event(db,r,'candidate_frozen')
++    with transaction(db):
++        q(db,'TRANSITION_RUN',('awaiting_verification',r,2,2))
++        db.execute("INSERT INTO verification_runs(verification_id,candidate_id,run_id,contract_digest,verifier_execution_id,verifier_profile,policy_digest,state,reserved_tokens,budget_state) VALUES(?,?,?,?,?,?,?,'running',?,'held')",(v,c,r,CONTRACT,v+':exec','synthetic',POLICY,20))
++        event(db,r,'verification_started')
++    with transaction(db):
++        db.execute(QUERIES['INSERT_ARTIFACT'],(ARTIFACT,len(ARTIFACT_BYTES),ARTIFACT_BYTES))
++        stored = db.execute(QUERIES['SELECT_ARTIFACT_CONTENT'],(ARTIFACT,)).fetchone()[0]
++        if hashlib.sha256(stored).hexdigest() != ARTIFACT:
++            raise RuntimeError('artifact hash mismatch')
++        db.execute('INSERT INTO verification_observations VALUES (?,?,?,?,?,?,?,?)',(v,e,i,'unit',ARTIFACT,EXPECTED,COVERAGE,CHECKER))
++        q(db,'INSERT_INVOCATION',(i,c,r,s,a,CONTRACT,'unit','checker','1.0',CHECKER,EXPECTED,COVERAGE,ARTIFACT,v))
++        q(db,'INSERT_EVIDENCE',(e,i,c,CONTRACT,'unit',ARTIFACT,'passed'))
++        q(db,'INSERT_DECISION',(d,r,c,CONTRACT,'accepted',json.dumps([e]),'[]',v))
++        db.execute("UPDATE verification_runs SET state='accepted',observed_tokens=4,budget_state='settled',report_json='{}' WHERE verification_id=?",(v,))
++        q(db,'TRANSITION_RUN',('accepted',r,3,2)); event(db,r,'accepted')
++    row = db.execute('SELECT state,revision,fence,current_candidate_id FROM runs WHERE run_id=?',(r,)).fetchone()
++    charge = db.execute('SELECT charged FROM run_charged_tokens WHERE run_id=?',(r,)).fetchone()
++    if row != ('accepted',4,2,c) or charge != (14,):
++        raise RuntimeError(f'acceptance/budget mismatch: {row} {charge}')
++
++
++def percentile(values, fraction):
++    return sorted(values)[max(0, math.ceil(fraction*len(values))-1)]
++
++
++def trial(workers, operations, *, memory=False):
++    with tempfile.TemporaryDirectory() as temp:
++        path = Path(temp)/'benchmark.sqlite3'
++        with connect(path) as db:
++            configure(db); seed(db)
++            # Keep the same workload on every candidate; apply its new migration
++            # when present, before the timed section. Baseline only has v1/v2.
++            migration = ROOT / 'migrations/0003_rejection_guard.sql'
++            if migration.exists():
++                db.executescript('BEGIN IMMEDIATE;\n' + migration.read_text(encoding='utf-8') + '\nPRAGMA user_version=3;\nCOMMIT;')
++            accepted_run(db,'warmup')
++        db.close()
++        barrier = threading.Barrier(workers+1)
++        go = threading.Event()
++        def worker(index):
++            db = connect(path)
++            try:
++                configure(db)
++                barrier.wait(timeout=30)
++                if not go.wait(timeout=30):
++                    raise RuntimeError('benchmark start timeout')
++                samples = []
++                for ident in range(index,operations,workers):
++                    start = time.perf_counter_ns()
++                    accepted_run(db,f'run-{ident}')
++                    samples.append((time.perf_counter_ns()-start)/1e6)
++                return samples
++            finally:
++                db.close()
++        if memory:
++            tracemalloc.start()
++        with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
++            futures = [pool.submit(worker,i) for i in range(workers)]
++            barrier.wait(timeout=30)
++            started = time.perf_counter()
++            go.set()
++            samples = [value for future in futures for value in future.result()]
++            elapsed = time.perf_counter()-started
++        peak = None
++        if memory:
++            _,peak = tracemalloc.get_traced_memory(); tracemalloc.stop()
++        with connect(path) as db:
++            accepted = db.execute("SELECT COUNT(*) FROM runs WHERE state='accepted'").fetchone()[0]
++            integrity = db.execute('PRAGMA integrity_check').fetchone()[0]
++            violations = list(db.execute('PRAGMA foreign_key_check'))
++            if accepted != operations+1 or integrity!='ok' or violations:
++                raise RuntimeError(f'postcondition failed: {accepted}, {integrity}, {violations}')
++        db.close()
++        if len(samples) != operations:
++            raise RuntimeError('missing samples')
++        return {'workers':workers,'operations':operations,'seconds':elapsed,'ops_sec':operations/elapsed,'p50_ms':percentile(samples,.5),'p95_ms':percentile(samples,.95),'p99_ms':percentile(samples,.99),'python_tracemalloc_peak_bytes':peak}
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--operations',type=int,default=80)
++    parser.add_argument('--trials',type=int,default=5)
++    parser.add_argument('--output',type=Path,required=True)
++    args=parser.parse_args()
++    if args.operations<4 or args.trials<3:
++        parser.error('at least 4 operations and 3 trials required')
++    data={'scope':'partial SQLite path via production query constants; synthetic input; excludes Rust/engine/auth runtime', 'platform':platform.platform(),'python':platform.python_version(),'sqlite':sqlite3.sqlite_version,'query_sha256':hashlib.sha256((ROOT/'crates/harness-adapters/src/sqlite/queries.rs').read_bytes()).hexdigest(),'schema_sha256':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted((ROOT/'migrations').glob('*.sql'))},'trials':{},'median':{}}
++    for workers in (1,4):
++        rows=[trial(workers,args.operations) for _ in range(args.trials)]
++        data['trials'][str(workers)]=rows
++        data['median'][str(workers)]={k:statistics.median(r[k] for r in rows) for k in ('ops_sec','p50_ms','p95_ms','p99_ms')}
++    # Trace allocations in a separate run to avoid distorting the timing trials.
++    data['memory_trial']=trial(1,args.operations,memory=True)
++    try:
++        import resource
++        rss=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
++        data['process_peak_rss_bytes']=int(rss if platform.system()=='Darwin' else rss*1024)
++    except ImportError:
++        data['process_peak_rss_bytes']=None
++    args.output.parent.mkdir(parents=True,exist_ok=True)
++    args.output.write_text(json.dumps(data,indent=2)+'\n',encoding='utf-8')
++    print(json.dumps({'median':data['median'],'memory_trial':data['memory_trial'],'rss_bytes':data['process_peak_rss_bytes']},indent=2))
++
++if __name__=='__main__':
++    main()
+--- a/scripts/ci.py
++++ b/scripts/ci.py
+@@ -31,6 +31,7 @@
+     output = Path(args.output_dir).resolve()
+     output.mkdir(parents=True, exist_ok=True)
+     commands = [
++        ("build", ["cargo", "build", "--workspace", "--locked"]),
+         ("format", ["cargo", "fmt", "--all", "--", "--check"]),
+         ("clippy", ["cargo", "clippy", "--workspace", "--all-targets", "--locked", "--", "-D", "warnings"]),
+         ("tests", ["cargo", "test", "--workspace", "--locked"]),
+@@ -38,6 +39,7 @@
+         ("architecture_negative", [sys.executable, "scripts/test_architecture.py"]),
+         ("schema_v1", [sys.executable, "scripts/check_schema.py"]),
+         ("correctness_v2", [sys.executable, "scripts/test_correctness.py"]),
++        ("audit_runtime_v3", [sys.executable, "scripts/test_audit_runtime.py"]),
+         ("release_version", [sys.executable, "scripts/check_release_version.py"]),
+         ("contract", ["cargo", "run", "-p", "harness-cli", "--locked", "--", "check-contract", "examples/contract.json"]),
+         ("engines", ["cargo", "run", "-p", "harness-cli", "--locked", "--", "engines"]),
+@@ -46,10 +48,12 @@
+     if args.with_supply_chain:
+         commands.append(("supply_chain", ["cargo", "deny", "--locked", "check"]))
+     results = []
++    git_status = version(["git", "status", "--porcelain", "--untracked-files=normal"])
+     report = {
+         "schema_version":1,
+-        "stage":"S1.1 Correctness Hardening candidate",
++        "stage":"S1.1 refactor loop 1 candidate (unverified Rust)",
+         "commit":os.getenv("GITHUB_SHA") or version(["git","rev-parse","HEAD"]),
++        "git_worktree_dirty_before_run":None if git_status is None else bool(git_status),
+         "github_run_id":os.getenv("GITHUB_RUN_ID"),
+         "github_run_attempt":os.getenv("GITHUB_RUN_ATTEMPT"),
+         "recorded_at":datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=7))).isoformat(),
+--- /dev/null
++++ b/scripts/test_audit_runtime.py
+@@ -0,0 +1,233 @@
++"""Independent V1 SQL and process-fault tests for round 1.
++
++No Rust runtime, engine, or sandbox claims. The subprocess is a Python SQLite
++client using actual adapter SQL. Crash gates exit abruptly without close/Drop.
++"""
++import concurrent.futures
++import json
++import os
++import sqlite3
++import subprocess
++import sys
++import tempfile
++import threading
++import unittest
++from pathlib import Path
++
++from test_correctness import ROOT, QUERIES, connect, seed, POLICY, CONTRACT, MANIFEST, ARTIFACT, ARTIFACT_BYTES, COVERAGE, CHECKER
++from benchmark_sql_path import configure, transaction, q, event
++
++V3 = (ROOT/'migrations/0003_rejection_guard.sql').read_text(encoding='utf-8')
++EXPECTED = '{"kind":"exit_code","value":0}'
++MISMATCH = '{"kind":"exit_code","value":1}'
++
++
++def migrate_v3(db):
++    try:
++        db.executescript('BEGIN IMMEDIATE;\n'+V3+'\nPRAGMA user_version=3;\nCOMMIT;')
++    except sqlite3.DatabaseError:
++        db.rollback()
++        raise
++
++
++def start(db):
++    q(db,'START_RUN',('r',0,1)); q(db,'START_STEP',('s','r'))
++    q(db,'INSERT_ATTEMPT',('a','r','s','fake',2))
++    db.execute('INSERT INTO attempt_authorizations VALUES (?,?,?,?)',('a',POLICY,'owner','synthetic'))
++    q(db,'RESERVE_BUDGET',('a','r','s',100)); event(db,'r','dispatch_intent')
++
++
++def claim(db):
++    db.execute('INSERT INTO dispatch_claims VALUES (?,?,?,?,?,?,?)',('a','fake','account','workspace','1','builder',POLICY))
++    event(db,'r','dispatch_claimed')
++
++
++def freeze_and_qa(db):
++    with transaction(db): start(db)
++    with transaction(db): claim(db)
++    with transaction(db):
++        q(db,'COMPLETE_ATTEMPT',('a',)); q(db,'INSERT_CANDIDATE',('c','r','s','a',CONTRACT,MANIFEST,'{}'))
++        q(db,'SETTLE_BUDGET',(10,'settled','a','r')); q(db,'AWAIT_VERIFICATION',('c','r',1,2)); q(db,'COMPLETE_STEP',('s','r'))
++    with transaction(db):
++        q(db,'TRANSITION_RUN',('awaiting_verification','r',2,2))
++        db.execute("INSERT INTO verification_runs(verification_id,candidate_id,run_id,contract_digest,verifier_execution_id,verifier_profile,policy_digest,state,reserved_tokens,budget_state) VALUES(?,?,?,?,?,?,?,'running',?,'held')",('v','c','r',CONTRACT,'verify-exec','synthetic',POLICY,20))
++
++
++def observe(db, actual=MISMATCH, coverage=COVERAGE, result='failed', criterion='unit'):
++    invocation,evidence=f'i:{criterion}',f'e:{criterion}'
++    db.execute(QUERIES['INSERT_ARTIFACT'],(ARTIFACT,len(ARTIFACT_BYTES),ARTIFACT_BYTES))
++    db.execute('INSERT INTO verification_observations VALUES (?,?,?,?,?,?,?,?)',('v',evidence,invocation,criterion,ARTIFACT,actual,coverage,CHECKER))
++    q(db,'INSERT_INVOCATION',(invocation,'c','r','s','a',CONTRACT,criterion,'checker','1.0',CHECKER,actual,coverage,ARTIFACT,'v'))
++    q(db,'INSERT_EVIDENCE',(evidence,invocation,'c',CONTRACT,criterion,ARTIFACT,result))
++    return evidence
++
++
++def reject(db, evidence):
++    q(db,'INSERT_DECISION',('d','r','c',CONTRACT,'rejected',json.dumps(evidence),'["unexpected result"]','v'))
++
++
++def crash_child(path, mode):
++    db=connect(path); configure(db)
++    db.execute('BEGIN IMMEDIATE'); start(db); claim(db)
++    if mode=='committed':
++        db.commit()
++    elif mode!='uncommitted':
++        raise RuntimeError('unknown crash mode')
++    os._exit(77)
++
++
++class RejectionTests(unittest.TestCase):
++    def setup_case(self, *, extra=(), upgrade=True):
++        temp=tempfile.TemporaryDirectory(); self.addCleanup(temp.cleanup)
++        db=connect(Path(temp.name)/'test.sqlite3'); self.addCleanup(db.close)
++        configure(db); seed(db,expected=EXPECTED,extra_requirements=extra)
++        if upgrade: migrate_v3(db)
++        freeze_and_qa(db)
++        return db
++
++    def assert_rejection_blocked(self, db, evidence):
++        with self.assertRaises(sqlite3.IntegrityError), transaction(db):
++            reject(db,evidence)
++        self.assertEqual(db.execute('SELECT count(*) FROM acceptance_decisions').fetchone()[0],0)
++        self.assertEqual(db.execute('SELECT state FROM runs').fetchone()[0],'awaiting_verification')
++
++    def test_empty_rejection_rejected(self):
++        self.assert_rejection_blocked(self.setup_case(),[])
++
++    def test_passing_observation_labeled_failed_rejected(self):
++        db=self.setup_case()
++        with transaction(db): e=observe(db,actual=EXPECTED)
++        self.assert_rejection_blocked(db,[e])
++
++    def test_skipped_checker_rejected(self):
++        db=self.setup_case()
++        with transaction(db): e=observe(db,actual='{"kind":"skipped"}')
++        self.assert_rejection_blocked(db,[e])
++
++    def test_checker_error_rejected(self):
++        db=self.setup_case()
++        with transaction(db): e=observe(db,actual='{"kind":"error","value":"timeout"}')
++        self.assert_rejection_blocked(db,[e])
++
++    def test_malformed_observation_rejected(self):
++        db=self.setup_case()
++        with transaction(db): e=observe(db,actual='{"kind":"exit_code","value":"1"}')
++        self.assert_rejection_blocked(db,[e])
++
++    def test_out_of_range_exit_code_rejected(self):
++        db=self.setup_case()
++        with transaction(db): e=observe(db,actual='{"kind":"exit_code","value":2147483648}')
++        self.assert_rejection_blocked(db,[e])
++
++    def test_duplicate_json_key_rejected(self):
++        db=self.setup_case()
++        with transaction(db): e=observe(db,actual='{"kind":"exit_code","value":1,"value":0}')
++        self.assert_rejection_blocked(db,[e])
++
++    def test_unknown_json_field_rejected(self):
++        db=self.setup_case()
++        with transaction(db): e=observe(db,actual='{"kind":"exit_code","value":1,"extra":true}')
++        self.assert_rejection_blocked(db,[e])
++
++    def test_duplicate_coverage_target_rejected(self):
++        db=self.setup_case()
++        # The pre-existing invocation guard already rejects duplicate coverage
++        # before decision insertion. Assert the entire transaction rolls back.
++        with self.assertRaises(sqlite3.IntegrityError), transaction(db):
++            observe(db,coverage='["unit:fixture","unit:fixture"]')
++        self.assertEqual(db.execute('SELECT count(*) FROM evidence').fetchone()[0],0)
++        self.assertEqual(db.execute('SELECT count(*) FROM verification_observations').fetchone()[0],0)
++        self.assert_rejection_blocked(db,[])
++
++    def test_incomplete_coverage_rejected(self):
++        db=self.setup_case()
++        with transaction(db): e=observe(db,coverage='[]')
++        self.assert_rejection_blocked(db,[e])
++
++    def test_missing_other_criterion_rejected(self):
++        db=self.setup_case(extra=('other',))
++        with transaction(db): e=observe(db)
++        self.assert_rejection_blocked(db,[e])
++
++    def test_complete_verified_mismatch_allows_repair(self):
++        db=self.setup_case(extra=('other',))
++        with transaction(db):
++            e=observe(db); e2=observe(db,actual=EXPECTED,result='passed',criterion='other')
++            reject(db,[e,e2])
++            db.execute("UPDATE verification_runs SET state='rejected',observed_tokens=4,budget_state='settled',report_json='{}' WHERE verification_id='v'")
++            q(db,'TRANSITION_RUN',('needs_repair','r',3,2))
++            q(db,'TRANSITION_SCOPED_STEP',('retryable','s','r'))
++        self.assertEqual(db.execute('SELECT state FROM runs').fetchone()[0],'needs_repair')
++        self.assertEqual(db.execute('SELECT count(*) FROM evidence').fetchone()[0],2)
++        self.assertEqual(db.execute('PRAGMA integrity_check').fetchone()[0],'ok')
++
++    def test_forward_migration_preserves_historical_rejection_without_claiming_validity(self):
++        db=self.setup_case(upgrade=False)
++        with transaction(db):
++            reject(db,[])
++            db.execute("UPDATE verification_runs SET state='rejected',observed_tokens=4,budget_state='settled',report_json='{}' WHERE verification_id='v'")
++            q(db,'TRANSITION_RUN',('needs_repair','r',3,2))
++        before=db.execute('SELECT * FROM acceptance_decisions').fetchall()
++        migrate_v3(db)
++        self.assertEqual(db.execute('PRAGMA user_version').fetchone()[0],3)
++        self.assertEqual(db.execute('SELECT * FROM acceptance_decisions').fetchall(),before)
++        self.assertEqual(list(db.execute('PRAGMA foreign_key_check')),[])
++
++
++class ProcessFaultTests(unittest.TestCase):
++    def setup_db(self):
++        temp=tempfile.TemporaryDirectory(); self.addCleanup(temp.cleanup)
++        path=Path(temp.name)/'crash.sqlite3'
++        db=connect(path); configure(db); seed(db,expected=EXPECTED); migrate_v3(db)
++        db.close(); return path
++
++    def run_crash(self,path,mode):
++        result=subprocess.run([sys.executable,str(Path(__file__).resolve()),'--crash-child',str(path),mode],capture_output=True,timeout=30)
++        self.assertEqual(result.returncode,77,result.stderr.decode(errors='replace'))
++
++    def read(self,path):
++        db=connect(path)
++        try:
++            return (db.execute('SELECT state,revision,fence FROM runs').fetchone(),db.execute('SELECT count(*) FROM dispatch_claims').fetchone()[0],db.execute("SELECT COALESCE((SELECT charged FROM run_charged_tokens WHERE run_id='r'),0)").fetchone(),db.execute('SELECT count(*) FROM events').fetchone()[0],db.execute('PRAGMA integrity_check').fetchone()[0],list(db.execute('PRAGMA foreign_key_check')))
++        finally: db.close()
++
++    def test_repeated_abrupt_exit_before_commit_has_no_partial_intent(self):
++        path=self.setup_db(); baseline=self.read(path)
++        for _ in range(3):
++            self.run_crash(path,'uncommitted')
++            self.assertEqual(self.read(path),baseline)
++        self.assertEqual(baseline,(('ready',0,1),0,(0,),0,'ok',[]))
++
++    def test_abrupt_exit_after_commit_retains_claim_and_budget_across_reopen(self):
++        path=self.setup_db(); self.run_crash(path,'committed')
++        expected=(('running',1,2),1,(100,),2,'ok',[])
++        for _ in range(3): self.assertEqual(self.read(path),expected)
++        db=connect(path); self.addCleanup(db.close)
++        with self.assertRaises(sqlite3.IntegrityError),transaction(db): claim(db)
++        self.assertEqual(self.read(path),expected)
++
++    def test_two_concurrent_claimers_exactly_one_commit(self):
++        path=self.setup_db()
++        db=connect(path)
++        with transaction(db): start(db)
++        db.close()
++        barrier=threading.Barrier(2)
++        def worker():
++            db=connect(path)
++            try:
++                configure(db); barrier.wait(timeout=10)
++                try:
++                    with transaction(db): claim(db)
++                    return 'claimed'
++                except sqlite3.IntegrityError: return 'rejected'
++            finally: db.close()
++        with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
++            a,b=pool.submit(worker),pool.submit(worker)
++            outcomes=sorted([a.result(timeout=30),b.result(timeout=30)])
++        self.assertEqual(outcomes,['claimed','rejected'])
++        self.assertEqual(self.read(path),(('running',1,2),1,(100,),2,'ok',[]))
++
++
++if __name__=='__main__':
++    if len(sys.argv)>1 and sys.argv[1]=='--crash-child': crash_child(Path(sys.argv[2]),sys.argv[3])
++    else: unittest.main(verbosity=2)
+--- a/scripts/test_correctness.py
++++ b/scripts/test_correctness.py
+@@ -39,7 +39,7 @@
+         raise
+ 
+ 
+-def seed(db, *, migrate_now=True):
++def seed(db, *, migrate_now=True, expected=EXPECTED, extra_requirements=()):
+     db.executescript(SQL)
+     db.execute('PRAGMA user_version=1')
+     db.execute("INSERT INTO projects VALUES ('p')")
+@@ -47,7 +47,9 @@
+     db.execute("INSERT INTO policies VALUES (?, 'p', 1, ?)", (POLICY, policy))
+     db.execute("INSERT INTO project_policy_heads VALUES ('p', ?)", (POLICY,))
+     db.execute("INSERT INTO contracts VALUES (?, 'contract', 1, '{}')", (CONTRACT,))
+-    db.execute("INSERT INTO requirements VALUES (?, 'unit', 'checker', '1.0', ?, ?, ?)", (CONTRACT, CHECKER, EXPECTED, COVERAGE))
++    db.execute("INSERT INTO requirements VALUES (?, 'unit', 'checker', '1.0', ?, ?, ?)", (CONTRACT, CHECKER, expected, COVERAGE))
++    for criterion in extra_requirements:
++        db.execute("INSERT INTO requirements VALUES (?, ?, 'checker', '1.0', ?, ?, ?)", (CONTRACT, criterion, CHECKER, expected, COVERAGE))
+     db.execute("INSERT INTO tasks VALUES ('p', 'task', 1, ?, 'fixture', 'active')", (CONTRACT,))
+     db.execute(QUERIES['INSERT_RUN'], ('r', 'p', 'task', 1, CONTRACT, POLICY, 1000))
+     db.commit()

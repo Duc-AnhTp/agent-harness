@@ -1,0 +1,186 @@
+{
+  "scope": "historical fixture v7 to v8 to v9 copy replay; no Rust execution",
+  "cases": [
+    {
+      "case": "scenario-pass",
+      "run_id": "scenario-pass",
+      "actual": "accepted",
+      "v8_v9_business_rows_equal": true,
+      "history_preserved": true,
+      "oracle_equivalent": true,
+      "source_unchanged": true
+    },
+    {
+      "case": "scenario-fail",
+      "run_id": "scenario-fail",
+      "actual": "rejected",
+      "v8_v9_business_rows_equal": true,
+      "history_preserved": true,
+      "oracle_equivalent": true,
+      "source_unchanged": true
+    },
+    {
+      "case": "scenario-missing",
+      "run_id": "scenario-missing",
+      "actual": "rejected",
+      "v8_v9_business_rows_equal": true,
+      "history_preserved": true,
+      "oracle_equivalent": true,
+      "source_unchanged": true
+    },
+    {
+      "case": "scenario-malformed-checker",
+      "run_id": "scenario-malformed-checker",
+      "actual": "incomplete",
+      "v8_v9_business_rows_equal": true,
+      "history_preserved": true,
+      "oracle_equivalent": true,
+      "source_unchanged": true
+    },
+    {
+      "case": "crash-after-intent-1",
+      "run_id": "crash-after-intent-1",
+      "actual": "incomplete",
+      "v8_v9_business_rows_equal": true,
+      "history_preserved": true,
+      "oracle_equivalent": true,
+      "source_unchanged": true
+    },
+    {
+      "case": "crash-after-intent-2",
+      "run_id": "crash-after-intent-2",
+      "actual": "incomplete",
+      "v8_v9_business_rows_equal": true,
+      "history_preserved": true,
+      "oracle_equivalent": true,
+      "source_unchanged": true
+    },
+    {
+      "case": "crash-after-claim-1",
+      "run_id": "crash-after-claim-1",
+      "actual": "incomplete",
+      "v8_v9_business_rows_equal": true,
+      "history_preserved": true,
+      "oracle_equivalent": true,
+      "source_unchanged": true
+    },
+    {
+      "case": "crash-after-claim-2",
+      "run_id": "crash-after-claim-2",
+      "actual": "incomplete",
+      "v8_v9_business_rows_equal": true,
+      "history_preserved": true,
+      "oracle_equivalent": true,
+      "source_unchanged": true
+    },
+    {
+      "case": "crash-after-spawn-1",
+      "run_id": "crash-after-spawn-1",
+      "actual": "incomplete",
+      "v8_v9_business_rows_equal": true,
+      "history_preserved": true,
+      "oracle_equivalent": true,
+      "source_unchanged": true
+    },
+    {
+      "case": "crash-after-spawn-2",
+      "run_id": "crash-after-spawn-2",
+      "actual": "incomplete",
+      "v8_v9_business_rows_equal": true,
+      "history_preserved": true,
+      "oracle_equivalent": true,
+      "source_unchanged": true
+    },
+    {
+      "case": "crash-after-exit-1",
+      "run_id": "crash-after-exit-1",
+      "actual": "incomplete",
+      "v8_v9_business_rows_equal": true,
+      "history_preserved": true,
+      "oracle_equivalent": true,
+      "source_unchanged": true
+    },
+    {
+      "case": "crash-after-exit-2",
+      "run_id": "crash-after-exit-2",
+      "actual": "incomplete",
+      "v8_v9_business_rows_equal": true,
+      "history_preserved": true,
+      "oracle_equivalent": true,
+      "source_unchanged": true
+    },
+    {
+      "case": "crash-after-effect-1",
+      "run_id": "crash-after-effect-1",
+      "actual": "incomplete",
+      "v8_v9_business_rows_equal": true,
+      "history_preserved": true,
+      "oracle_equivalent": true,
+      "source_unchanged": true
+    },
+    {
+      "case": "crash-after-effect-2",
+      "run_id": "crash-after-effect-2",
+      "actual": "incomplete",
+      "v8_v9_business_rows_equal": true,
+      "history_preserved": true,
+      "oracle_equivalent": true,
+      "source_unchanged": true
+    },
+    {
+      "case": "crash-after-usage-1",
+      "run_id": "crash-after-usage-1",
+      "actual": "incomplete",
+      "v8_v9_business_rows_equal": true,
+      "history_preserved": true,
+      "oracle_equivalent": true,
+      "source_unchanged": true
+    },
+    {
+      "case": "crash-after-usage-2",
+      "run_id": "crash-after-usage-2",
+      "actual": "incomplete",
+      "v8_v9_business_rows_equal": true,
+      "history_preserved": true,
+      "oracle_equivalent": true,
+      "source_unchanged": true
+    },
+    {
+      "case": "crash-after-freeze-1",
+      "run_id": "crash-after-freeze-1",
+      "actual": "incomplete",
+      "v8_v9_business_rows_equal": true,
+      "history_preserved": true,
+      "oracle_equivalent": true,
+      "source_unchanged": true
+    },
+    {
+      "case": "crash-after-freeze-2",
+      "run_id": "crash-after-freeze-2",
+      "actual": "incomplete",
+      "v8_v9_business_rows_equal": true,
+      "history_preserved": true,
+      "oracle_equivalent": true,
+      "source_unchanged": true
+    },
+    {
+      "case": "crash-after-decision-1",
+      "run_id": "crash-after-decision-1",
+      "actual": "accepted",
+      "v8_v9_business_rows_equal": true,
+      "history_preserved": true,
+      "oracle_equivalent": true,
+      "source_unchanged": true
+    },
+    {
+      "case": "crash-after-decision-2",
+      "run_id": "crash-after-decision-2",
+      "actual": "accepted",
+      "v8_v9_business_rows_equal": true,
+      "history_preserved": true,
+      "oracle_equivalent": true,
+      "source_unchanged": true
+    }
+  ],
+  "passed": 20
+}

@@ -1,0 +1,15 @@
+[package]
+name = "harness-protocol"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+description = "Versioned public DTOs; intentionally separate from domain state"
+
+[dependencies]
+serde.workspace = true
+
+[lints]
+workspace = true
+

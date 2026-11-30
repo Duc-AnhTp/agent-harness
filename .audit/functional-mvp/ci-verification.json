@@ -1,0 +1,12 @@
+{
+  "source_sha256": "0a8b297b7db36c4cdfea6fdc8220fb21301d68a53df6c7c2784f68ec19fbc6df",
+  "gate_status_counts": {
+    "unavailable": 14,
+    "passed": 23
+  },
+  "test_count": 362,
+  "all_gate_log_hashes_verified": true,
+  "rust_tests_executed": false,
+  "os_mechanism_only": true,
+  "first_receipt_complete": false
+}

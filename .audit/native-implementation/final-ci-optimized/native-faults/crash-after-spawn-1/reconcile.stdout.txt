@@ -1,0 +1,30 @@
+{
+  "inventory": [
+    {
+      "inventory": "MissingIdentity",
+      "operation_id": "crash-after-spawn-1:attempt-1:native-builder"
+    }
+  ],
+  "operations": [
+    {
+      "effect_digest": null,
+      "fence": 2,
+      "observations": 1,
+      "observed_tokens": null,
+      "operation_id": "crash-after-spawn-1:attempt-1:native-builder",
+      "process_identity": null,
+      "profile": "controlled-fixture",
+      "quarantined": true,
+      "request_digest": "433a417fcbb066a8d7de74cd60d568acf41c613ee5c747d183f3796e1656a64c",
+      "revision": 1,
+      "role": "builder",
+      "state": "OutcomeUnknown",
+      "teardown_confirmed": false,
+      "usage_complete": false
+    }
+  ],
+  "reconciliation": "no_automatic_retry_or_inferred_effect",
+  "run_id": "crash-after-spawn-1",
+  "schema_version": 1,
+  "state": "Running"
+}

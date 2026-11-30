@@ -1,0 +1,1 @@
+PASS: native E2E work plan {"implemented_local": 17, "parallel_pairs": 7, "phases": 6, "verified": 1, "work_items": 23}

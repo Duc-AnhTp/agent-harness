@@ -1,0 +1,587 @@
+{
+  "schema_version": 1,
+  "source_sha256": "ddc376ac6780cdb66abdef8af5c1a28ae90ef2f3b57350353ba8bb23e856198b",
+  "rubric_sha256": "7c0a263730a2cb4743ee2707fc2e88d7e65171a8fdb3fcc06cc9e7617ac7d7d2",
+  "reviewer": "AI author source/diff review; independent authorized review pending",
+  "scope": "architecture foundation candidate; targeted source audit and current available gates, not exhaustive independent certification",
+  "ci_receipts": [
+    {
+      "path": ".audit/architecture-excellence/final-ci-retry/results.json",
+      "sha256": "39512d1189722853c1289077bd34fecb673d61da13a77fde43f66603af4589a5"
+    }
+  ],
+  "checks": [
+    {
+      "id": "KISS-01",
+      "status": "partial",
+      "rationale": "Driver now encodes exit digest/bytes together; process_receipt owns canonical metadata. Other unmetered usage callers still encode independently, Linux transport remains complex; keep AD-01 open. Golden Rust test uncompiled. ADR 043.",
+      "evidence": [
+        {
+          "path": "crates/harness-application/src/native_run/driver.rs",
+          "sha256": "3a7b70dc5b719b95601dec6a1fdac6cd63ab937d67ba52043017e56d011d238a"
+        },
+        {
+          "path": "crates/harness-adapters/src/native_control/linux.rs",
+          "sha256": "7c1a46bcf6ef4239d6007d486059578b31b9cc8a5b963976e1ee793b0239022b"
+        },
+        {
+          "path": "docs/ADR.md",
+          "sha256": "eefe58c5827d976cbc8c22bfb6bc77112979a1c700b07bc95a5135bece22b3e7"
+        },
+        {
+          "path": "crates/harness-adapters/src/process_receipt.rs",
+          "sha256": "23097387920be846d25d4ef4d78d19019a40cf313239feeb512ad995606f01e0"
+        }
+      ],
+      "debt_id": "AD-01",
+      "owner": "application/native execution and adapter transport",
+      "exit_criteria": "Remove repeated encoding only with receipt equality tests; separate transport on verified behavior.",
+      "existing_debt": true
+    },
+    {
+      "id": "KISS-02",
+      "status": "pass",
+      "rationale": "Current CLI and controller explicitly construct concrete ports; NativeWorkflowStore composes real capability traits, not a new DI container. Boundary suite passed; wiring compilation not asserted.",
+      "evidence": [
+        {
+          "path": "apps/harness-cli/src/native.rs",
+          "sha256": "8af0c893a5dca91aab421aac25b1660043ed7a5c754176c818c035f95f5a7aef"
+        },
+        {
+          "path": "crates/harness-application/src/persistence.rs",
+          "sha256": "af6d82944403c995721358ff7b4f1ce323ab7021d55deb35c7de4df827539b4f"
+        },
+        {
+          "path": ".audit/architecture-excellence/final-ci-retry/code_boundaries_negative.txt",
+          "sha256": "c531513c76372aae4c6afd7d8e2cc8bb3355371408491c22b4a05cde80fa5579"
+        }
+      ]
+    },
+    {
+      "id": "KISS-03",
+      "status": "unverified",
+      "rationale": "Required current-source gates unavailable: build, clippy, tests. Historical evidence cannot satisfy current acceptance.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-excellence/final-ci-retry/results.json",
+          "sha256": "39512d1189722853c1289077bd34fecb673d61da13a77fde43f66603af4589a5"
+        }
+      ]
+    },
+    {
+      "id": "YAGNI-01",
+      "status": "partial",
+      "rationale": "Existing continuation schema and port have no live resume application caller. No continuation functionality added in this refactor.",
+      "evidence": [
+        {
+          "path": "crates/harness-application/src/native_journal.rs",
+          "sha256": "dd028a6e255a098236524ecbc960280ba56a4bc22d92cea6521c7c4cd14f65ed"
+        },
+        {
+          "path": "crates/harness-adapters/src/sqlite/native/continuation.rs",
+          "sha256": "a20ae397b8cddeb3aae50b241802fc41f18c1eabeb285c0c0ff968a6ee50e9c8"
+        },
+        {
+          "path": "docs/ADR.md",
+          "sha256": "eefe58c5827d976cbc8c22bfb6bc77112979a1c700b07bc95a5135bece22b3e7"
+        }
+      ],
+      "debt_id": "AD-02",
+      "owner": "application continuation",
+      "exit_criteria": "Prove actual live resume requirement and caller, or decommission unused surface with reviewed compatibility ADR and immutable history.",
+      "existing_debt": true
+    },
+    {
+      "id": "YAGNI-02",
+      "status": "pass",
+      "rationale": "All workspace manifests and lockfile are byte identical; dependency graph unchanged, architecture negatives passed.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-strengthening/source-preservation.json",
+          "sha256": "ee0a77830caa639c15b2944a2caa4022224a5cc034e9d4511faf5054f791234e"
+        },
+        {
+          "path": ".audit/architecture-excellence/final-ci-retry/structure.txt",
+          "sha256": "215eb7c333afb1b33deb92883f9c28118bd389f8155e2c9b8642f9e28274b399"
+        },
+        {
+          "path": ".audit/architecture-excellence/final-ci-retry/architecture_negative.txt",
+          "sha256": "c0923c318320f63d280de5e07475edf5c2b2ad9679c83f9d71d50547529f666f"
+        }
+      ]
+    },
+    {
+      "id": "YAGNI-03",
+      "status": "unverified",
+      "rationale": "Required current-source gates unavailable: clippy, tests. Historical evidence cannot satisfy current acceptance.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-excellence/final-ci-retry/results.json",
+          "sha256": "39512d1189722853c1289077bd34fecb673d61da13a77fde43f66603af4589a5"
+        }
+      ]
+    },
+    {
+      "id": "ROT-01",
+      "status": "pass",
+      "rationale": "One encode contract serves actual driver caller; backup_snapshot shares the same validation and destination creation invariant for backup_to and backup_existing. No framework or speculative adapter introduced. ADR 043.",
+      "evidence": [
+        {
+          "path": "crates/harness-application/src/native_run.rs",
+          "sha256": "e8f00e352604f037ae16c91714205255a25e2ce15a11a18a186b18ae22e406ef"
+        },
+        {
+          "path": "crates/harness-application/src/persistence.rs",
+          "sha256": "af6d82944403c995721358ff7b4f1ce323ab7021d55deb35c7de4df827539b4f"
+        },
+        {
+          "path": "crates/harness-adapters/src/sqlite/native/receipt.rs",
+          "sha256": "26392ccfda2cf70997a61d2a4c2a11f565fe19a1a0181329e78c834569b60d48"
+        },
+        {
+          "path": ".audit/architecture-strengthening/source-preservation.json",
+          "sha256": "ee0a77830caa639c15b2944a2caa4022224a5cc034e9d4511faf5054f791234e"
+        },
+        {
+          "path": "docs/ADR.md",
+          "sha256": "eefe58c5827d976cbc8c22bfb6bc77112979a1c700b07bc95a5135bece22b3e7"
+        },
+        {
+          "path": "crates/harness-adapters/src/sqlite/native_backup.rs",
+          "sha256": "bb15032c72959a412886364869c472ae114f3ad2cb4485b0b9867569996b462a"
+        },
+        {
+          "path": "crates/harness-application/src/native_run/stages.rs",
+          "sha256": "a6a92835c9da20173d18e810f6755b6e3582cdce33f1159c1d91ce9590bf26ca"
+        }
+      ]
+    },
+    {
+      "id": "ROT-02",
+      "status": "pass",
+      "rationale": "Native observation and terminal assertion source bodies and accounting SQL preserved; lifecycle v8 SQL tests and guard pass. Scope is source/SQLite, not Rust integration.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-strengthening/source-preservation.json",
+          "sha256": "ee0a77830caa639c15b2944a2caa4022224a5cc034e9d4511faf5054f791234e"
+        },
+        {
+          "path": ".audit/architecture-excellence/final-ci-retry/native_lifecycle_v8.txt",
+          "sha256": "c66b0c6c62b6070bfba2deb927a18be3a03f4b6273ddf789455576ec6281b93b"
+        },
+        {
+          "path": ".audit/architecture-excellence/final-ci-retry/code_boundaries.txt",
+          "sha256": "dd3069551ae8b64075a38b1658b24b6df4c870632ca74ff2a32db5506afb445f"
+        }
+      ]
+    },
+    {
+      "id": "ROT-03",
+      "status": "unverified",
+      "rationale": "Required current-source gates unavailable: tests, native_fault_matrix. Historical evidence cannot satisfy current acceptance.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-excellence/final-ci-retry/results.json",
+          "sha256": "39512d1189722853c1289077bd34fecb673d61da13a77fde43f66603af4589a5"
+        }
+      ]
+    },
+    {
+      "id": "SOC-01",
+      "status": "pass",
+      "rationale": "Five-crate inward dependency and targeted direct core IO checks pass; no manifest changes. Static targeted check, not exhaustive semantic proof.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-strengthening/source-preservation.json",
+          "sha256": "ee0a77830caa639c15b2944a2caa4022224a5cc034e9d4511faf5054f791234e"
+        },
+        {
+          "path": ".audit/architecture-excellence/final-ci-retry/structure.txt",
+          "sha256": "215eb7c333afb1b33deb92883f9c28118bd389f8155e2c9b8642f9e28274b399"
+        },
+        {
+          "path": ".audit/architecture-excellence/final-ci-retry/architecture_negative.txt",
+          "sha256": "c0923c318320f63d280de5e07475edf5c2b2ad9679c83f9d71d50547529f666f"
+        },
+        {
+          "path": ".audit/architecture-excellence/final-ci-retry/code_boundaries_negative.txt",
+          "sha256": "c531513c76372aae4c6afd7d8e2cc8bb3355371408491c22b4a05cde80fa5579"
+        }
+      ]
+    },
+    {
+      "id": "SOC-02",
+      "status": "partial",
+      "rationale": "Reconciliation loop moved to NativeReconciler; CLI still performs fixture setup/provisioning. No new workflow transition in presentation.",
+      "evidence": [
+        {
+          "path": "apps/harness-cli/src/native.rs",
+          "sha256": "8af0c893a5dca91aab421aac25b1660043ed7a5c754176c818c035f95f5a7aef"
+        },
+        {
+          "path": "crates/harness-application/src/native_recovery.rs",
+          "sha256": "1e4136f83b86f92eadf38ec4ae95c132499f76e2486c543760f9f629841e0fe2"
+        }
+      ],
+      "debt_id": "AD-03",
+      "owner": "CLI / application",
+      "exit_criteria": "Move only actual domain transitions into application use cases; leave fixture provisioning and explicit composition at CLI, validate with binary regression.",
+      "existing_debt": true
+    },
+    {
+      "id": "SOC-03",
+      "status": "unverified",
+      "rationale": "Required current-source gates unavailable: tests. Historical evidence cannot satisfy current acceptance.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-excellence/final-ci-retry/results.json",
+          "sha256": "39512d1189722853c1289077bd34fecb673d61da13a77fde43f66603af4589a5"
+        }
+      ]
+    },
+    {
+      "id": "SRP-01",
+      "status": "partial",
+      "rationale": "Generic process receipt extracted from checker, and existing observation/metering boundaries retained. Linux transport and controlled fixture still span responsibilities; AD-04 remains open.",
+      "evidence": [
+        {
+          "path": "crates/harness-adapters/src/sqlite/native/observations.rs",
+          "sha256": "2139c943fd5bd874d3809a1a14bc865cd9e8923418cc4af7ac8b9ce18e1ea27b"
+        },
+        {
+          "path": "crates/harness-adapters/src/native_control/linux.rs",
+          "sha256": "7c1a46bcf6ef4239d6007d486059578b31b9cc8a5b963976e1ee793b0239022b"
+        },
+        {
+          "path": "crates/harness-adapters/src/native_fixture.rs",
+          "sha256": "e7da557bb668c1ff669544700beb65004e38269d5b7746d6fda92a5371f5265a"
+        },
+        {
+          "path": "crates/harness-adapters/src/process_receipt.rs",
+          "sha256": "23097387920be846d25d4ef4d78d19019a40cf313239feeb512ad995606f01e0"
+        }
+      ],
+      "debt_id": "AD-04",
+      "owner": "adapter transport / fixture",
+      "exit_criteria": "Extract transport authentication/framing and fixture roles when independent contract tests and real usage establish boundaries.",
+      "existing_debt": true
+    },
+    {
+      "id": "SRP-02",
+      "status": "pass",
+      "rationale": "Receipt validation module has no SQLite connection; extracted bodies preserved and boundary guard passed. No transaction fragmentation.",
+      "evidence": [
+        {
+          "path": "crates/harness-adapters/src/sqlite/native/receipt.rs",
+          "sha256": "26392ccfda2cf70997a61d2a4c2a11f565fe19a1a0181329e78c834569b60d48"
+        },
+        {
+          "path": ".audit/architecture-strengthening/source-preservation.json",
+          "sha256": "ee0a77830caa639c15b2944a2caa4022224a5cc034e9d4511faf5054f791234e"
+        },
+        {
+          "path": ".audit/architecture-excellence/final-ci-retry/code_boundaries.txt",
+          "sha256": "dd3069551ae8b64075a38b1658b24b6df4c870632ca74ff2a32db5506afb445f"
+        }
+      ]
+    },
+    {
+      "id": "SRP-03",
+      "status": "unverified",
+      "rationale": "Required current-source gates unavailable: tests. Historical evidence cannot satisfy current acceptance.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-excellence/final-ci-retry/results.json",
+          "sha256": "39512d1189722853c1289077bd34fecb673d61da13a77fde43f66603af4589a5"
+        }
+      ]
+    },
+    {
+      "id": "COH-01",
+      "status": "pass",
+      "rationale": "NativeWorkflowStore provides seven required workflow operations; abandonment separated; inventory reader cannot write. Shared VerificationStart enum still includes Claim (ADR 042), no claim of type-level impossibility.",
+      "evidence": [
+        {
+          "path": "crates/harness-application/src/persistence.rs",
+          "sha256": "af6d82944403c995721358ff7b4f1ce323ab7021d55deb35c7de4df827539b4f"
+        },
+        {
+          "path": "crates/harness-application/src/maintenance.rs",
+          "sha256": "04b8e18617af8d536aaf5d25e98cd7a1ccff907227efa067497dd8764ee06b83"
+        },
+        {
+          "path": "crates/harness-application/src/native_run.rs",
+          "sha256": "e8f00e352604f037ae16c91714205255a25e2ce15a11a18a186b18ae22e406ef"
+        },
+        {
+          "path": "crates/harness-application/src/native_recovery.rs",
+          "sha256": "1e4136f83b86f92eadf38ec4ae95c132499f76e2486c543760f9f629841e0fe2"
+        },
+        {
+          "path": "docs/ADR.md",
+          "sha256": "eefe58c5827d976cbc8c22bfb6bc77112979a1c700b07bc95a5135bece22b3e7"
+        },
+        {
+          "path": ".audit/architecture-excellence/final-ci-retry/code_boundaries.txt",
+          "sha256": "dd3069551ae8b64075a38b1658b24b6df4c870632ca74ff2a32db5506afb445f"
+        }
+      ]
+    },
+    {
+      "id": "COH-02",
+      "status": "partial",
+      "rationale": "Controlled fixture remains shared Builder/Checker/codec implementation despite separate interfaces; no new common utils bucket.",
+      "evidence": [
+        {
+          "path": "crates/harness-adapters/src/native_fixture.rs",
+          "sha256": "e7da557bb668c1ff669544700beb65004e38269d5b7746d6fda92a5371f5265a"
+        },
+        {
+          "path": "crates/harness-application/src/native_run/stages.rs",
+          "sha256": "a6a92835c9da20173d18e810f6755b6e3582cdce33f1159c1d91ce9590bf26ca"
+        }
+      ],
+      "debt_id": "AD-05",
+      "owner": "native fixture / production composition",
+      "exit_criteria": "Verify independent production adapters and restrict visibility/capabilities according to real caller needs.",
+      "existing_debt": true
+    },
+    {
+      "id": "COH-03",
+      "status": "unverified",
+      "rationale": "Required current-source gates unavailable: tests, native_controller_conformance. Historical evidence cannot satisfy current acceptance.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-excellence/final-ci-retry/results.json",
+          "sha256": "39512d1189722853c1289077bd34fecb673d61da13a77fde43f66603af4589a5"
+        }
+      ]
+    },
+    {
+      "id": "COMP-01",
+      "status": "pass",
+      "rationale": "Native workflow uses seven operations, abandonment-only port; StateStore retained for synthetic caller. Boundary tests pass, no generic forwarding framework.",
+      "evidence": [
+        {
+          "path": "crates/harness-application/src/persistence.rs",
+          "sha256": "af6d82944403c995721358ff7b4f1ce323ab7021d55deb35c7de4df827539b4f"
+        },
+        {
+          "path": "crates/harness-application/src/native_run.rs",
+          "sha256": "e8f00e352604f037ae16c91714205255a25e2ce15a11a18a186b18ae22e406ef"
+        },
+        {
+          "path": "crates/harness-application/src/run_executor.rs",
+          "sha256": "5aa139e322dbb6613b7824d48f1888a5c47f4f27ae6bbb78b68e44499e878372"
+        },
+        {
+          "path": ".audit/architecture-excellence/final-ci-retry/code_boundaries_negative.txt",
+          "sha256": "c531513c76372aae4c6afd7d8e2cc8bb3355371408491c22b4a05cde80fa5579"
+        }
+      ]
+    },
+    {
+      "id": "COMP-02",
+      "status": "unverified",
+      "rationale": "Required current-source gates unavailable: native_oracle_negative. Historical evidence cannot satisfy current acceptance.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-excellence/final-ci-retry/results.json",
+          "sha256": "39512d1189722853c1289077bd34fecb673d61da13a77fde43f66603af4589a5"
+        }
+      ]
+    },
+    {
+      "id": "COMP-03",
+      "status": "unverified",
+      "rationale": "Required current-source gates unavailable: tests. Historical evidence cannot satisfy current acceptance.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-excellence/final-ci-retry/results.json",
+          "sha256": "39512d1189722853c1289077bd34fecb673d61da13a77fde43f66603af4589a5"
+        }
+      ]
+    },
+    {
+      "id": "DIP-01",
+      "status": "pass",
+      "rationale": "Manifest graph and targeted direct IO checks passed; domain dependency unchanged. Scope limited to static check.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-strengthening/source-preservation.json",
+          "sha256": "ee0a77830caa639c15b2944a2caa4022224a5cc034e9d4511faf5054f791234e"
+        },
+        {
+          "path": ".audit/architecture-excellence/final-ci-retry/structure.txt",
+          "sha256": "215eb7c333afb1b33deb92883f9c28118bd389f8155e2c9b8642f9e28274b399"
+        },
+        {
+          "path": ".audit/architecture-excellence/final-ci-retry/architecture_negative.txt",
+          "sha256": "c0923c318320f63d280de5e07475edf5c2b2ad9679c83f9d71d50547529f666f"
+        },
+        {
+          "path": ".audit/architecture-excellence/final-ci-retry/code_boundaries_negative.txt",
+          "sha256": "c531513c76372aae4c6afd7d8e2cc8bb3355371408491c22b4a05cde80fa5579"
+        }
+      ]
+    },
+    {
+      "id": "DIP-02",
+      "status": "partial",
+      "rationale": "Linux boot ID, PID namespace and teardown semantics remain visible in application. No general abstraction before second actual backend.",
+      "evidence": [
+        {
+          "path": "crates/harness-application/src/native_process/identity.rs",
+          "sha256": "0ba869607467ff825063fd463d67ea7146daa1e2157f5ddf6077eabce8f60a42"
+        },
+        {
+          "path": "crates/harness-application/src/native_run/driver.rs",
+          "sha256": "3a7b70dc5b719b95601dec6a1fdac6cd63ab937d67ba52043017e56d011d238a"
+        },
+        {
+          "path": "crates/harness-application/src/native_recovery.rs",
+          "sha256": "1e4136f83b86f92eadf38ec4ae95c132499f76e2486c543760f9f629841e0fe2"
+        }
+      ],
+      "debt_id": "AD-06",
+      "owner": "application process contract",
+      "exit_criteria": "Introduce versioned neutral identity with second real backend, preserve historical receipts and run cross-platform contract suite.",
+      "existing_debt": true
+    },
+    {
+      "id": "DIP-03",
+      "status": "unverified",
+      "rationale": "Required current-source gates unavailable: tests, native_fault_matrix. Historical evidence cannot satisfy current acceptance.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-excellence/final-ci-retry/results.json",
+          "sha256": "39512d1189722853c1289077bd34fecb673d61da13a77fde43f66603af4589a5"
+        }
+      ]
+    },
+    {
+      "id": "CQS-01",
+      "status": "unverified",
+      "rationale": "Required current-source gates unavailable: tests. Historical evidence cannot satisfy current acceptance.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-excellence/final-ci-retry/results.json",
+          "sha256": "39512d1189722853c1289077bd34fecb673d61da13a77fde43f66603af4589a5"
+        }
+      ]
+    },
+    {
+      "id": "CQS-02",
+      "status": "pass",
+      "rationale": "Status/inspect retain read-only capability; native backup now delegates to backup_existing, with explicit migrate command separate. Static guard and SQLite v7 read-only backup probe pass; Rust integration unverified.",
+      "evidence": [
+        {
+          "path": "apps/harness-cli/src/main.rs",
+          "sha256": "251b6c818c9bc8d8ab7c943d9e94d8a847fea6e7de137f32650aac76ac4d95f0"
+        },
+        {
+          "path": "apps/harness-cli/src/native.rs",
+          "sha256": "8af0c893a5dca91aab421aac25b1660043ed7a5c754176c818c035f95f5a7aef"
+        },
+        {
+          "path": "crates/harness-adapters/src/sqlite/mod.rs",
+          "sha256": "9824aab3771b364df5128c86ef92f434a71f842da0c8e161c123d56af060388a"
+        },
+        {
+          "path": "crates/harness-application/src/native_recovery.rs",
+          "sha256": "1e4136f83b86f92eadf38ec4ae95c132499f76e2486c543760f9f629841e0fe2"
+        },
+        {
+          "path": ".audit/architecture-excellence/final-ci-retry/code_boundaries_negative.txt",
+          "sha256": "c531513c76372aae4c6afd7d8e2cc8bb3355371408491c22b4a05cde80fa5579"
+        },
+        {
+          "path": "crates/harness-adapters/src/sqlite/native_backup.rs",
+          "sha256": "bb15032c72959a412886364869c472ae114f3ad2cb4485b0b9867569996b462a"
+        },
+        {
+          "path": "scripts/test_sqlite_query_contract.py",
+          "sha256": "90ac2c0fd4d05803070adf146b196426f740c361339b5d00565cf09843420b81"
+        }
+      ]
+    },
+    {
+      "id": "CQS-03",
+      "status": "unverified",
+      "rationale": "Required current-source gates unavailable: tests. Historical evidence cannot satisfy current acceptance.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-excellence/final-ci-retry/results.json",
+          "sha256": "39512d1189722853c1289077bd34fecb673d61da13a77fde43f66603af4589a5"
+        }
+      ]
+    },
+    {
+      "id": "FAST-01",
+      "status": "unverified",
+      "rationale": "Required current-source gates unavailable: tests. Historical evidence cannot satisfy current acceptance.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-excellence/final-ci-retry/results.json",
+          "sha256": "39512d1189722853c1289077bd34fecb673d61da13a77fde43f66603af4589a5"
+        }
+      ]
+    },
+    {
+      "id": "FAST-02",
+      "status": "unverified",
+      "rationale": "Required current-source gates unavailable: native_fault_matrix. Historical evidence cannot satisfy current acceptance.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-excellence/final-ci-retry/results.json",
+          "sha256": "39512d1189722853c1289077bd34fecb673d61da13a77fde43f66603af4589a5"
+        }
+      ]
+    },
+    {
+      "id": "FAST-03",
+      "status": "unverified",
+      "rationale": "Required current-source gates unavailable: clippy, tests. Historical evidence cannot satisfy current acceptance.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-excellence/final-ci-retry/results.json",
+          "sha256": "39512d1189722853c1289077bd34fecb673d61da13a77fde43f66603af4589a5"
+        }
+      ]
+    },
+    {
+      "id": "POLA-01",
+      "status": "unverified",
+      "rationale": "Required current-source gates unavailable: tests. Historical evidence cannot satisfy current acceptance.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-excellence/final-ci-retry/results.json",
+          "sha256": "39512d1189722853c1289077bd34fecb673d61da13a77fde43f66603af4589a5"
+        }
+      ]
+    },
+    {
+      "id": "POLA-02",
+      "status": "unverified",
+      "rationale": "Required current-source gates unavailable: tests. Historical evidence cannot satisfy current acceptance.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-excellence/final-ci-retry/results.json",
+          "sha256": "39512d1189722853c1289077bd34fecb673d61da13a77fde43f66603af4589a5"
+        }
+      ]
+    },
+    {
+      "id": "POLA-03",
+      "status": "unverified",
+      "rationale": "Required current-source gates unavailable: native_oracle_negative, native_fault_matrix. Historical evidence cannot satisfy current acceptance.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-excellence/final-ci-retry/results.json",
+          "sha256": "39512d1189722853c1289077bd34fecb673d61da13a77fde43f66603af4589a5"
+        }
+      ]
+    }
+  ],
+  "benchmark_receipt": null
+}

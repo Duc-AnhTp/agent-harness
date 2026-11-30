@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "retrieved_on": "2026-11-28",
+  "timezone": "Asia/Bangkok",
+  "purpose": "Reference provenance only; this is not a dependency resolver or a build attestation.",
+  "verification_method": "GitHub REST commits/default branch and license endpoint, then selected raw files at the exact commit; SHA-256 over fetched bytes.",
+  "references": [
+    {
+      "repository": "https://github.com/openai/symphony",
+      "commit": "be10a1b79df723d6d7612b5651c8522704dafb2e",
+      "commit_date": "2026-09-15T22:12:07Z",
+      "license_spdx": "Apache-2.0",
+      "mode": "reference_only_no_source_copied",
+      "built": false,
+      "review_scope": "SPEC and selected source responsibilities; not a full repository or security audit",
+      "decision": "Build Rust outer harness; do not embed Elixir runtime; preserve stronger durable evidence/budget and trusted-policy boundaries.",
+      "files": [
+        {
+          "path": "SPEC.md",
+          "url": "https://github.com/openai/symphony/blob/be10a1b79df723d6d7612b5651c8522704dafb2e/SPEC.md",
+          "sha256": "c6638056502ecd2e60eb04e1f1a627a4964506fcdf4d39873e78aa5834de85d5",
+          "bytes": 92077,
+          "retrieval": "verified"
+        },
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/openai/symphony/blob/be10a1b79df723d6d7612b5651c8522704dafb2e/LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "bytes": 11357,
+          "retrieval": "verified"
+        },
+        {
+          "path": "NOTICE",
+          "url": "https://github.com/openai/symphony/blob/be10a1b79df723d6d7612b5651c8522704dafb2e/NOTICE",
+          "sha256": "38c76eb8701e52953f63154a77b407667a6ee34c3a2a8785c8f8b2cd5494d09d",
+          "bytes": 551,
+          "retrieval": "verified"
+        },
+        {
+          "path": "elixir/lib/symphony_elixir/orchestrator.ex",
+          "url": "https://github.com/openai/symphony/blob/be10a1b79df723d6d7612b5651c8522704dafb2e/elixir/lib/symphony_elixir/orchestrator.ex",
+          "sha256": "ffa6fd2ca66f775b93ca561adb60a61a416f8fb604ff247128d3638169fdab22",
+          "bytes": 65267,
+          "retrieval": "verified"
+        },
+        {
+          "path": "elixir/lib/symphony_elixir/agent_runner.ex",
+          "url": "https://github.com/openai/symphony/blob/be10a1b79df723d6d7612b5651c8522704dafb2e/elixir/lib/symphony_elixir/agent_runner.ex",
+          "sha256": "4b4ab877427c76e5778034c7c89a41e9ec884fb1b142f3c6754550f3ba25be39",
+          "bytes": 7694,
+          "retrieval": "verified"
+        },
+        {
+          "path": "elixir/lib/symphony_elixir/workspace.ex",
+          "url": "https://github.com/openai/symphony/blob/be10a1b79df723d6d7612b5651c8522704dafb2e/elixir/lib/symphony_elixir/workspace.ex",
+          "sha256": "b72132293f572fa0c7caa38adda941452072e8639f2c39b4c8a569d69084c6e5",
+          "bytes": 18395,
+          "retrieval": "verified"
+        },
+        {
+          "path": "elixir/lib/symphony_elixir/codex/app_server.ex",
+          "url": "https://github.com/openai/symphony/blob/be10a1b79df723d6d7612b5651c8522704dafb2e/elixir/lib/symphony_elixir/codex/app_server.ex",
+          "sha256": "40b87a197e96755a5343ffb7f211fb3c68e90b4dcdb7658f62d971f07f7e4e6e",
+          "bytes": 29818,
+          "retrieval": "verified"
+        },
+        {
+          "path": "elixir/lib/symphony_elixir/workflow_store.ex",
+          "url": "https://github.com/openai/symphony/blob/be10a1b79df723d6d7612b5651c8522704dafb2e/elixir/lib/symphony_elixir/workflow_store.ex",
+          "sha256": "5863443cbc9c027785c117050323e552ee9b8d47ff5f5b97f3f03bf4aed5a42c",
+          "bytes": 4552,
+          "retrieval": "verified"
+        },
+        {
+          "path": "elixir/lib/symphony_elixir/path_safety.ex",
+          "url": "https://github.com/openai/symphony/blob/be10a1b79df723d6d7612b5651c8522704dafb2e/elixir/lib/symphony_elixir/path_safety.ex",
+          "sha256": "93881b60274584426c62f687be1252d490794f24a7b60b5607ad2c88b0586612",
+          "bytes": 1707,
+          "retrieval": "verified"
+        }
+      ]
+    },
+    {
+      "repository": "https://github.com/openai/codex",
+      "commit": "18c09f20ce44d9e2dfb3c77b49a5800231c5ad47",
+      "commit_date": "2026-11-27T17:04:35Z",
+      "license_spdx": "Apache-2.0",
+      "mode": "reference_only_no_source_copied",
+      "built": false,
+      "review_scope": "selected source/docs; retrieved files listed below; not a whole-repository audit",
+      "files": [
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/openai/codex/blob/18c09f20ce44d9e2dfb3c77b49a5800231c5ad47/LICENSE",
+          "sha256": "d17f227e4df5da1600391338865ce0f3055211760a36688f816941d58232d8dc",
+          "bytes": 10926,
+          "retrieval": "verified"
+        },
+        {
+          "path": "codex-rs/app-server-client/README.md",
+          "url": "https://github.com/openai/codex/blob/18c09f20ce44d9e2dfb3c77b49a5800231c5ad47/codex-rs/app-server-client/README.md",
+          "sha256": "8ced7c68ae2f21a9d650b3c71250bf9d7c710b3172c524016dd03c5fe8630491",
+          "bytes": 2378,
+          "retrieval": "verified"
+        },
+        {
+          "path": "codex-rs/app-server-client/src/lib.rs",
+          "url": "https://github.com/openai/codex/blob/18c09f20ce44d9e2dfb3c77b49a5800231c5ad47/codex-rs/app-server-client/src/lib.rs",
+          "sha256": "f1420eded6add0e985b0251e7cbed955831ee15887d25901f1dd04f2f96ceec3",
+          "bytes": 88983,
+          "retrieval": "verified"
+        }
+      ],
+      "decision": "Use official CLI/App Server boundary; avoid internal crate dependency."
+    },
+    {
+      "repository": "https://github.com/aaif-goose/goose",
+      "commit": "c546eaa1cd02696e4cd628e203df51429e158175",
+      "commit_date": "2026-11-26T23:01:24Z",
+      "license_spdx": "Apache-2.0",
+      "mode": "reference_only_no_source_copied",
+      "built": false,
+      "review_scope": "selected source/docs; retrieved files listed below; not a whole-repository audit",
+      "files": [
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/aaif-goose/goose/blob/c546eaa1cd02696e4cd628e203df51429e158175/LICENSE",
+          "sha256": "44459b86c2e96fdbfd8a6b5c33d30d4b04b5293fcb2ec96fe4dcc4e0f90b8962",
+          "bytes": 11341,
+          "retrieval": "verified"
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/aaif-goose/goose/blob/c546eaa1cd02696e4cd628e203df51429e158175/README.md",
+          "sha256": "a6b9891ec9a3a9d96882c46bb0d7c68d3b5bcf636f997d7c632a4697b587b202",
+          "bytes": 5753,
+          "retrieval": "verified"
+        },
+        {
+          "path": "crates/goose/src/providers/base.rs",
+          "url": "https://github.com/aaif-goose/goose/blob/c546eaa1cd02696e4cd628e203df51429e158175/crates/goose/src/providers/base.rs",
+          "sha256": "95792f8da33c24a0247aa8dd1b524cab7e42f90cb54ef31e42944b23996610e7",
+          "bytes": 1903,
+          "retrieval": "verified"
+        }
+      ],
+      "decision": "Reference provider/session capability; no alpha runtime dependency in S1."
+    },
+    {
+      "repository": "https://github.com/OpenHands/software-agent-sdk",
+      "commit": "cf8158bc25f5552c50ad131a5f0ce2dbc297789b",
+      "commit_date": "2026-11-27T14:19:34Z",
+      "license_spdx": "MIT",
+      "mode": "reference_only_no_source_copied",
+      "built": false,
+      "review_scope": "selected source/docs; retrieved files listed below; not a whole-repository audit",
+      "files": [
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/OpenHands/software-agent-sdk/blob/cf8158bc25f5552c50ad131a5f0ce2dbc297789b/LICENSE",
+          "sha256": "14a9b631c658eee682c6c2973525fbdf808c3457176bc47513052c559cc5ce86",
+          "bytes": 1079,
+          "retrieval": "verified"
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/OpenHands/software-agent-sdk/blob/cf8158bc25f5552c50ad131a5f0ce2dbc297789b/README.md",
+          "sha256": "95094c9745c7cc58136d4eaa1688fb6038aafefec2be05344293f6df7e55dbf8",
+          "bytes": 10835,
+          "retrieval": "verified"
+        },
+        {
+          "path": "openhands-sdk/openhands/sdk/conversation/conversation.py",
+          "url": "https://github.com/OpenHands/software-agent-sdk/blob/cf8158bc25f5552c50ad131a5f0ce2dbc297789b/openhands-sdk/openhands/sdk/conversation/conversation.py",
+          "sha256": "4c482186ecb5105c472c6410e167b00c4d9c841762d3086850571f38d37f46c2",
+          "bytes": 10284,
+          "retrieval": "verified"
+        }
+      ],
+      "decision": "Reference core/workspace/transport separation; optional adapter later."
+    },
+    {
+      "repository": "https://github.com/agentclientprotocol/rust-sdk",
+      "commit": "4656755a625c6747ecde84b3358a0a9e8af9f9b0",
+      "commit_date": "2026-11-25T12:56:32Z",
+      "license_spdx": "Apache-2.0",
+      "mode": "reference_only_no_source_copied",
+      "built": false,
+      "review_scope": "selected source/docs; retrieved files listed below; not a whole-repository audit",
+      "files": [
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/agentclientprotocol/rust-sdk/blob/4656755a625c6747ecde84b3358a0a9e8af9f9b0/LICENSE",
+          "sha256": "6ed4f049cce59e05197d585bdf8a39980b45d546d6ea718ee344555f3a867c3a",
+          "bytes": 10783,
+          "retrieval": "verified"
+        },
+        {
+          "path": "README.md",
+          "url": "https://github.com/agentclientprotocol/rust-sdk/blob/4656755a625c6747ecde84b3358a0a9e8af9f9b0/README.md",
+          "sha256": "99b052b942a764608f8b147a516159ccc961f63b46df88adf84e451e6873e4b5",
+          "bytes": 6351,
+          "retrieval": "verified"
+        }
+      ],
+      "decision": "Candidate ACP transport dependency only after engine-specific capability and conformance checks."
+    },
+    {
+      "repository": "https://github.com/agentclientprotocol/agent-client-protocol",
+      "commit": "927e31867b31b1e3c961c7edee7e3680b90be718",
+      "commit_date": "2026-11-26T14:01:32Z",
+      "license_spdx": "Apache-2.0",
+      "mode": "reference_only_no_source_copied",
+      "built": false,
+      "review_scope": "selected source/docs; retrieved files listed below; not a whole-repository audit",
+      "files": [
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/agentclientprotocol/agent-client-protocol/blob/927e31867b31b1e3c961c7edee7e3680b90be718/LICENSE",
+          "sha256": "f250d08cee4549b22b3b4aaaf3a743473336fd280316df5d0340717e5127a221",
+          "bytes": 10782,
+          "retrieval": "verified"
+        },
+        {
+          "path": "docs/protocol/v1/overview.mdx",
+          "url": "https://github.com/agentclientprotocol/agent-client-protocol/blob/927e31867b31b1e3c961c7edee7e3680b90be718/docs/protocol/v1/overview.mdx",
+          "sha256": "f2c9854cf121f6ac86f55d9c7291c70203ec995d1d6ae991f2c36195a884490c",
+          "bytes": 8938,
+          "retrieval": "verified"
+        }
+      ],
+      "decision": "Reference protocol negotiation/session/cancellation; no implicit acceptance or isolation authority."
+    },
+    {
+      "repository": "https://github.com/langchain-ai/langgraph",
+      "commit": "3e3dbd42c5329dd404669ccd923c005c814bee3a",
+      "commit_date": "2026-11-25T20:48:14Z",
+      "license_spdx": "MIT",
+      "mode": "reference_only_no_source_copied",
+      "built": false,
+      "review_scope": "selected source/docs; retrieved files listed below; not a whole-repository audit",
+      "files": [
+        {
+          "path": "LICENSE",
+          "url": "https://github.com/langchain-ai/langgraph/blob/3e3dbd42c5329dd404669ccd923c005c814bee3a/LICENSE",
+          "sha256": "d9bb52f2e3540d60ff50d8f0f5b6ba649b7fd346948c4c3d086c8afb120763c7",
+          "bytes": 1072,
+          "retrieval": "verified"
+        },
+        {
+          "path": "libs/checkpoint/README.md",
+          "url": "https://github.com/langchain-ai/langgraph/blob/3e3dbd42c5329dd404669ccd923c005c814bee3a/libs/checkpoint/README.md",
+          "sha256": "efedc0a489d4ab9147d69c8575a9cfd2344d01040322ec6330302887c65aa80e",
+          "bytes": 6100,
+          "retrieval": "verified"
+        }
+      ],
+      "decision": "Reference checkpoint/retry semantics; implement minimal Rust transaction state machine."
+    }
+  ],
+  "unlocked_context_sources": [
+    "OpenHands/automation",
+    "OpenHands/OpenHands",
+    "langchain-ai/langgraphjs",
+    "temporalio/temporal",
+    "Official hosted documentation URLs in docs/RESEARCH.md; revalidate before use."
+  ]
+}

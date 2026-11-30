@@ -1,0 +1,30 @@
+{
+  "patch_paths": [
+    ".audit/REFACTOR_LOOP_STATE.md",
+    "IMPLEMENTATION_STATUS.md",
+    "README.md",
+    "docs/ADR.md",
+    "docs/ARCHITECTURE_RUBRIC.md",
+    "docs/ARCHITECTURE_SNAPSHOT_VERIFIER_REPORT.md",
+    "docs/ENGINEERING_PRINCIPLES.md",
+    "scripts/test_benchmark_cli.py",
+    "scripts/test_native_snapshot.py",
+    "scripts/verify_native_run.py"
+  ],
+  "input_archive_sha256": "c2fed9ddefb74d9b1216d0336e9a06cef24ed95388cbb5d291646666273ff548",
+  "patch_sha256": "e86a3ad53c6eaa3f439b44cf7d16638c5e990ab6a3132cba3af5ca3235fe120f",
+  "git_apply_check": "passed",
+  "applied_bytes_equal": true,
+  "historical_original_regular_files_unchanged": 9137,
+  "changed_original_paths": [
+    ".audit/REFACTOR_LOOP_STATE.md",
+    "IMPLEMENTATION_STATUS.md",
+    "README.md",
+    "docs/ADR.md",
+    "docs/ARCHITECTURE_RUBRIC.md",
+    "docs/ENGINEERING_PRINCIPLES.md",
+    "scripts/test_benchmark_cli.py",
+    "scripts/verify_native_run.py"
+  ],
+  "missing_original_paths": []
+}

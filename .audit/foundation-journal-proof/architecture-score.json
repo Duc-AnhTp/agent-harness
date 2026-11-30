@@ -1,0 +1,395 @@
+{
+  "schema_version": 1,
+  "source_sha256": "460d372bb5b346abb780f6be55aa80f9e78a0dc1e59b70a354e58e2a637c29da",
+  "scope": "Scoped native journal projection and receipt output refactor; unchanged Rust static assessment, current component gates and historical replay only",
+  "principles": [
+    {
+      "id": "KISS",
+      "lower": 5.0,
+      "upper": 8.0,
+      "score": null
+    },
+    {
+      "id": "YAGNI",
+      "lower": 5.0,
+      "upper": 8.0,
+      "score": null
+    },
+    {
+      "id": "ROT",
+      "lower": 7.0,
+      "upper": 10.0,
+      "score": null
+    },
+    {
+      "id": "SOC",
+      "lower": 5.5,
+      "upper": 8.5,
+      "score": null
+    },
+    {
+      "id": "SRP",
+      "lower": 5.0,
+      "upper": 8.0,
+      "score": null
+    },
+    {
+      "id": "COH",
+      "lower": 5.5,
+      "upper": 8.5,
+      "score": null
+    },
+    {
+      "id": "COMP",
+      "lower": 4.0,
+      "upper": 10.0,
+      "score": null
+    },
+    {
+      "id": "DIP",
+      "lower": 5.5,
+      "upper": 8.5,
+      "score": null
+    },
+    {
+      "id": "CQS",
+      "lower": 3.0,
+      "upper": 10.0,
+      "score": null
+    },
+    {
+      "id": "FAST",
+      "lower": 0.0,
+      "upper": 10.0,
+      "score": null
+    },
+    {
+      "id": "POLA",
+      "lower": 0.0,
+      "upper": 10.0,
+      "score": null
+    }
+  ],
+  "indicators": [
+    {
+      "id": "KISS-01",
+      "claimed_status": "partial",
+      "status": "partial",
+      "missing_gates": [],
+      "weight": 4
+    },
+    {
+      "id": "KISS-02",
+      "claimed_status": "pass",
+      "status": "pass",
+      "missing_gates": [],
+      "weight": 3
+    },
+    {
+      "id": "KISS-03",
+      "claimed_status": "unverified",
+      "status": "unverified",
+      "missing_gates": [
+        "build",
+        "clippy",
+        "tests"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "YAGNI-01",
+      "claimed_status": "partial",
+      "status": "partial",
+      "missing_gates": [],
+      "weight": 4
+    },
+    {
+      "id": "YAGNI-02",
+      "claimed_status": "pass",
+      "status": "pass",
+      "missing_gates": [],
+      "weight": 3
+    },
+    {
+      "id": "YAGNI-03",
+      "claimed_status": "unverified",
+      "status": "unverified",
+      "missing_gates": [
+        "clippy",
+        "tests"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "ROT-01",
+      "claimed_status": "pass",
+      "status": "pass",
+      "missing_gates": [],
+      "weight": 4
+    },
+    {
+      "id": "ROT-02",
+      "claimed_status": "pass",
+      "status": "pass",
+      "missing_gates": [],
+      "weight": 3
+    },
+    {
+      "id": "ROT-03",
+      "claimed_status": "unverified",
+      "status": "unverified",
+      "missing_gates": [
+        "tests",
+        "native_fault_matrix"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "SOC-01",
+      "claimed_status": "pass",
+      "status": "pass",
+      "missing_gates": [],
+      "weight": 4
+    },
+    {
+      "id": "SOC-02",
+      "claimed_status": "partial",
+      "status": "partial",
+      "missing_gates": [],
+      "weight": 3
+    },
+    {
+      "id": "SOC-03",
+      "claimed_status": "unverified",
+      "status": "unverified",
+      "missing_gates": [
+        "tests"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "SRP-01",
+      "claimed_status": "partial",
+      "status": "partial",
+      "missing_gates": [],
+      "weight": 4
+    },
+    {
+      "id": "SRP-02",
+      "claimed_status": "pass",
+      "status": "pass",
+      "missing_gates": [],
+      "weight": 3
+    },
+    {
+      "id": "SRP-03",
+      "claimed_status": "unverified",
+      "status": "unverified",
+      "missing_gates": [
+        "tests"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "COH-01",
+      "claimed_status": "pass",
+      "status": "pass",
+      "missing_gates": [],
+      "weight": 4
+    },
+    {
+      "id": "COH-02",
+      "claimed_status": "partial",
+      "status": "partial",
+      "missing_gates": [],
+      "weight": 3
+    },
+    {
+      "id": "COH-03",
+      "claimed_status": "unverified",
+      "status": "unverified",
+      "missing_gates": [
+        "tests",
+        "native_controller_conformance"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "COMP-01",
+      "claimed_status": "pass",
+      "status": "pass",
+      "missing_gates": [],
+      "weight": 4
+    },
+    {
+      "id": "COMP-02",
+      "claimed_status": "unverified",
+      "status": "unverified",
+      "missing_gates": [
+        "native_oracle_negative"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "COMP-03",
+      "claimed_status": "unverified",
+      "status": "unverified",
+      "missing_gates": [
+        "tests"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "DIP-01",
+      "claimed_status": "pass",
+      "status": "pass",
+      "missing_gates": [],
+      "weight": 4
+    },
+    {
+      "id": "DIP-02",
+      "claimed_status": "partial",
+      "status": "partial",
+      "missing_gates": [],
+      "weight": 3
+    },
+    {
+      "id": "DIP-03",
+      "claimed_status": "unverified",
+      "status": "unverified",
+      "missing_gates": [
+        "tests",
+        "native_fault_matrix"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "CQS-01",
+      "claimed_status": "unverified",
+      "status": "unverified",
+      "missing_gates": [
+        "tests"
+      ],
+      "weight": 4
+    },
+    {
+      "id": "CQS-02",
+      "claimed_status": "pass",
+      "status": "pass",
+      "missing_gates": [],
+      "weight": 3
+    },
+    {
+      "id": "CQS-03",
+      "claimed_status": "unverified",
+      "status": "unverified",
+      "missing_gates": [
+        "tests"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "FAST-01",
+      "claimed_status": "unverified",
+      "status": "unverified",
+      "missing_gates": [
+        "tests"
+      ],
+      "weight": 4
+    },
+    {
+      "id": "FAST-02",
+      "claimed_status": "unverified",
+      "status": "unverified",
+      "missing_gates": [
+        "native_fault_matrix"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "FAST-03",
+      "claimed_status": "unverified",
+      "status": "unverified",
+      "missing_gates": [
+        "clippy",
+        "tests"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "POLA-01",
+      "claimed_status": "unverified",
+      "status": "unverified",
+      "missing_gates": [
+        "tests"
+      ],
+      "weight": 4
+    },
+    {
+      "id": "POLA-02",
+      "claimed_status": "unverified",
+      "status": "unverified",
+      "missing_gates": [
+        "tests"
+      ],
+      "weight": 3
+    },
+    {
+      "id": "POLA-03",
+      "claimed_status": "unverified",
+      "status": "unverified",
+      "missing_gates": [
+        "native_oracle_negative",
+        "native_fault_matrix"
+      ],
+      "weight": 3
+    }
+  ],
+  "score": null,
+  "score_interval": [
+    4.1364,
+    9.0455
+  ],
+  "confirmed_failures": [],
+  "active_hard_caps": [],
+  "existing_debt": [
+    "KISS-01",
+    "YAGNI-01",
+    "SOC-02",
+    "SRP-01",
+    "COH-02",
+    "DIP-02"
+  ],
+  "missing_mandatory_gates": [
+    "build",
+    "clippy",
+    "contract",
+    "engines",
+    "format",
+    "native_controller_conformance",
+    "native_fault_matrix",
+    "native_fixture_capability",
+    "native_oracle_negative",
+    "supply_chain",
+    "tests",
+    "third_party_notices"
+  ],
+  "compiled_benchmark": {
+    "status": "unverified",
+    "reason": "no current compiled comparison receipt"
+  },
+  "blockers": [
+    "compiled_benchmark_not_passed",
+    "unverified_indicators",
+    "mandatory_gates_not_passed",
+    "score_threshold_not_met"
+  ],
+  "adjudication": "blocked",
+  "merge_approved": false,
+  "production_accepted": false,
+  "external_requirements_not_verified_by_tool": [
+    "same-commit protected remote CI on Linux Windows macOS",
+    "independent authorized reviewer approval with actual diff and evidence",
+    "paired benchmark <=3 percent degradation on every critical metric and retained raw data"
+  ]
+}

@@ -1,0 +1,1263 @@
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -36,6 +36,14 @@
+       - name: Show command receipts
+         if: always()
+         run: python -c "from pathlib import Path; p=Path('ci-results/results.json'); print(p.read_text() if p.exists() else 'No receipt generated')"
++      - name: Upload local gate receipts (including failures)
++        if: always()
++        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
++        with:
++          name: core-${{ matrix.os }}-${{ github.sha }}-${{ github.run_attempt }}
++          path: ci-results/
++          if-no-files-found: warn
++          retention-days: 14
+   supply-chain:
+     runs-on: ubuntu-latest
+     timeout-minutes: 25
+@@ -45,5 +53,23 @@
+         run: rustup toolchain install 1.100.0 --profile minimal
+       - name: Install pinned governance tool
+         run: cargo install cargo-deny --version '=0.22.1' --locked
++      - name: Record supply-chain toolchain identity
++        shell: bash
++        run: |
++          mkdir -p supply-chain-results
++          git rev-parse HEAD > supply-chain-results/commit.txt
++          rustc --version > supply-chain-results/rustc.txt
++          cargo deny --version > supply-chain-results/cargo-deny-version.txt
+       - name: Advisory, license, dependency and source checks
+-        run: cargo deny --locked check
++        shell: bash
++        run: |
++          set -o pipefail
++          cargo deny --locked check 2>&1 | tee supply-chain-results/cargo-deny.txt
++      - name: Upload supply-chain receipt (including failure)
++        if: always()
++        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
++        with:
++          name: supply-chain-${{ github.sha }}-${{ github.run_attempt }}
++          path: supply-chain-results/
++          if-no-files-found: warn
++          retention-days: 14
+--- a/IMPLEMENTATION_STATUS.md
++++ b/IMPLEMENTATION_STATUS.md
+@@ -1,4 +1,6 @@
+ # Trạng thái hiện thực và kiểm chứng
++
++**G0 native E2E addendum (28/11/2026):** đã viết [kế hoạch chi tiết](docs/NATIVE_E2E_IMPLEMENTATION_PLAN.md), [machine-checkable work items](planning/native_e2e_work_items.json), `check_native_plan.py`, 10 planning negatives, 3 CI receipt/source-binding checks và bổ sung retention artifact cho workflow ba OS. Thay đổi này là **tooling local; chưa build Rust hoặc chạy GitHub Actions của source mới**, không làm thay đổi bảng trạng thái native/runtime ở dưới. Kết quả 20/20, 113 Rust và 174 Python là bằng chứng **của source trước addendum**; không cộng số test mới vào số cũ khi chưa rerun toàn bộ.
+ <!-- workspace-version: 0.2.1 -->
+ 
+ **S1.1 — 0.2.1 compiled architecture candidate, Linux local verified; chưa production.**
+--- a/README.md
++++ b/README.md
+@@ -10,6 +10,13 @@
+ Nền tảng local-first Rust điều phối SDLC, với Codex, Claude Code và Google Antigravity (`agy`) là các coding engine dự kiến. Harness sở hữu policy, durable state, candidate, verification và acceptance; engine không tự nghiệm thu. Giữ modular monolith, năm Cargo crate và ports/adapters.
+ 
+ Execution/checker hiện vẫn synthetic. Native supervisor, sandbox, live engine, claimed-unknown reconciliation và CI Windows/macOS chưa có bằng chứng vận hành. Candidate chưa được nghiệm thu production; vòng 1 vẫn chờ các gate toàn hệ thống.
++
++## Kế hoạch native end-to-end đang thực hiện (G0)
++
++- [Kế hoạch thực thi chi tiết](docs/NATIVE_E2E_IMPLEMENTATION_PLAN.md): durable ownership, ProcessSupervisor, typed crash reconciliation, live accounting và checker độc lập, kèm fault matrix, từng PR và rollback.
++- [23 work item / dependency graph / phạm vi song song](planning/native_e2e_work_items.json); `python scripts/check_native_plan.py` và `python scripts/test_native_plan.py` chạy validation planning fail-closed.
++- GitHub workflow đã được bổ sung bước upload per-OS/supply-chain logs kể cả khi gate lỗi; **chưa có remote CI pass cho những thay đổi mới**. Rust/Cargo không có tại môi trường chỉnh sửa G0 này; kết quả 20/20 của lần trước vẫn là lịch sử của source cũ.
++- **Native dispatch vẫn tắt.** Những thay đổi tooling mới không làm candidate đạt production.
+ 
+ ## Đọc trước khi triển khai
+ 
+--- a/docs/ADR.md
++++ b/docs/ADR.md
+@@ -38,6 +38,7 @@
+ | 029 | Bounded admission trước blocking pool, permit sống đến khi operation kết thúc | Tránh queue không giới hạn; lost ACK không đồng nghĩa transaction bị hủy | Daemon workload đo được mới thay default 64 hoặc chuyển actor/backend |
+ | 030 | Release benchmark ghép cặp AB/BA, pin source/binary và giữ mọi receipt | So sánh có oracle acceptance/reopen; không chọn lại mẫu để che regression | Live-engine/native workload và allocator profile là gate riêng |
+ | 031 | Mở schema hiện hành bằng snapshot đọc; migration lấy writer lock và đọc lại history | Tránh status reader tranh writer reservation; vẫn giữ digest/FK và concurrent-upgrade safety | Thay migration protocol hoặc persistence backend cần conformance mới |
++| 032 (proposed) | Một controller local, durable claim trước effect, OS-specific ProcessSupervisor trong adapters, immutable candidate/checker khác quyền, typed reconciliation | Gắn DB authority với side effect thật; không tuyên bố exactly-once hoặc sandbox chỉ bằng trait | Chỉ chấp nhận sau G0/G1 ADR review và native fault gates; xem [M1 plan](NATIVE_E2E_IMPLEMENTATION_PLAN.md) |
+ 
+ Mỗi thay đổi lớn cần ADR riêng ghi context, phương án đã so, lý do, tác động migration và test cần đạt. Không mở lại quyết định chỉ vì một framework mới xuất hiện.
+ 
+--- a/docs/ARCHITECTURE.md
++++ b/docs/ARCHITECTURE.md
+@@ -1,4 +1,6 @@
+ # Kiến trúc Rust Agent Harness
++
++**M1 design proposal (chưa implemented):** [Native end-to-end authority/supervisor/recovery/accounting/verification](NATIVE_E2E_IMPLEMENTATION_PLAN.md). Giữ nguyên năm crate; giới hạn trách nhiệm bằng narrow ports theo use case, không tách crate thứ sáu hoặc tạo distributed controller khi chưa có bằng chứng nhu cầu.
+ 
+ **Current: S1.1 compiled architecture continuation (0.2.1).** Năm crate và dependency direction được giữ. Application sở hữu các port `StateStore`, `AccountingStore`, `MaintenanceStore`; adapter engine và SQLite dùng cùng accounting types. SQLite transaction đã chia theo registration/dispatch/verification/recovery/accounting/maintenance và có bounded admission trước blocking pool. `ExecutionOwner` làm rõ Builder ownership trong domain bằng exact scope+epoch; persisted execution vẫn dùng revision/fence/claim riêng. Migration 0006 bảo vệ usage arithmetic và projections tại DB.
+ 
+--- a/docs/ROADMAP.md
++++ b/docs/ROADMAP.md
+@@ -1,4 +1,6 @@
+ # Lộ trình triển khai Rust Agent Harness
++
++**M1 native executable plan (G0):** [Thiết kế/PR/test/rollback chi tiết](NATIVE_E2E_IMPLEMENTATION_PLAN.md) và [23 tasks có phụ thuộc, write scope và acceptance](../planning/native_e2e_work_items.json). Hiện mới có hardening CI/tooling local; native execution, reconciliation và real checker chưa triển khai. Không dùng kết quả build/source cũ để nghiệm thu addendum mới.
+ 
+ **Current checkpoint — Round 1 / Phase 4:** các cổng local Rust/SQLite/architecture đã được thực thi; không còn blocker thiếu compiler. Xem [review hiện hành](ROUND1_COMPILED_REVIEW.md) và [audit state](../.audit/REFACTOR_LOOP_STATE.md) cho receipt và benchmark của đúng source. Vòng tổng thể vẫn chờ native supervisor, real checker, claimed-unknown reconciliation, terminal usage/continuation authority, live-engine conformance và remote CI ba OS.
+ 
+--- a/scripts/ci.py
++++ b/scripts/ci.py
+@@ -20,9 +20,10 @@
+ def source_binding():
+     """Bind verification to executable/config/test inputs, not mutable receipts."""
+     directories = ('crates', 'apps', 'scripts', 'migrations', 'configs', 'workflows',
+-                   'fixtures', 'examples', 'references', '.github')
++                   'fixtures', 'examples', 'references', 'planning', '.github')
+     names = ('Cargo.toml', 'Cargo.lock', 'rust-toolchain.toml', 'rustfmt.toml',
+-             'deny.toml', 'THIRD_PARTY_NOTICES.md', 'LICENSE', 'NOTICE')
++             'deny.toml', 'THIRD_PARTY_NOTICES.md', 'LICENSE', 'NOTICE',
++             'AGENTS.md', 'CLAUDE.md')
+     paths = {ROOT / name for name in names if (ROOT / name).is_file()}
+     for name in directories:
+         paths.update(path for path in (ROOT / name).rglob('*')
+@@ -33,7 +34,7 @@
+             for path in sorted(paths)]
+     digest = hashlib.sha256(json.dumps(rows, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+     return {'sha256': digest, 'files': rows,
+-            'scope': 'source, tests, manifests, migrations, fixtures, tooling and dependency notices; excludes prose/status/receipts'}
++            'scope': 'source, tests, execution instructions, native plan, manifests, migrations, fixtures, tooling and dependency notices; excludes general prose/status/receipts'}
+ 
+ 
+ def version(command):
+@@ -68,6 +69,9 @@
+         ("clippy", ["cargo", "clippy", "--workspace", "--all-targets", "--locked", "--", "-D", "warnings"]),
+         ("tests", ["cargo", "test", "--workspace", "--locked"]),
+         ("structure", [sys.executable, "scripts/check_structure.py"]),
++        ("native_plan", [sys.executable, "scripts/check_native_plan.py"]),
++        ("native_plan_negative", [sys.executable, "scripts/test_native_plan.py"]),
++        ("ci_evidence_negative", [sys.executable, "scripts/test_ci_evidence.py"]),
+         ("architecture_negative", [sys.executable, "scripts/test_architecture.py"]),
+         ("schema_v1", [sys.executable, "scripts/check_schema.py"]),
+         ("correctness_v2", [sys.executable, "scripts/test_correctness.py"]),
+@@ -93,7 +97,7 @@
+     git_status = version(["git", "status", "--porcelain", "--untracked-files=normal"])
+     report = {
+         "schema_version":1,
+-        "stage":"S1.1 refactor loop 1 compiled architecture continuation",
++        "stage":"S1.1 native E2E G0 plan and CI evidence hardening",
+         "source_before_sha256":binding_before['sha256'],
+         "source_after_sha256":None,
+         "offline":args.offline,
+--- /dev/null
++++ b/docs/NATIVE_E2E_IMPLEMENTATION_PLAN.md
+@@ -0,0 +1,226 @@
++# Kế hoạch thực thi Native End-to-End — Rust Agent Harness
++
++**Baseline:** S1.1 v0.2.1 Round 1 compiled maintenance candidate, 28/11/2026 (Asia/Bangkok).  
++**Trạng thái:** Thiết kế và một số cải thiện tooling local được triển khai; **native E2E chưa triển khai và chưa được nghiệm thu**.  
++**Nguồn trạng thái:** [Audit loop](../.audit/REFACTOR_LOOP_STATE.md) · [Review hiện hành](ROUND1_COMPILED_REVIEW.md) · [Work items kiểm chứng bằng máy](../planning/native_e2e_work_items.json).  
++**Nguyên tắc:** Không nâng điểm hoặc gỡ hard-cap chỉ vì tài liệu đã hoàn thành. Mọi bước phải có source SHA, lệnh thực thi, output, expected/actual, reviewer và rollback.
++
++## 1. Mục tiêu, phạm vi, chống scope creep
++
++### Năng lực tối thiểu phải đạt
++
++Trên **một repository fixture an toàn**, **một controller local**, **một engine thực** (ưu tiên Codex nếu live probe tương thích), **một worktree cô lập** và **một checker thực độc lập**, hệ thống phải:
++
++1. Xác thực principal/policy, scope, budget và phép toán trước khi ghi state; từ chối là zero-side-effect.
++2. Persist intent, revision/epoch/fence, reservation và claim hợp lệ **trước** khi tạo process.
++3. Supervisor spawn bằng argv và cwd cố định, giới hạn tài nguyên, thu/giới hạn stdout-stderr, quản lý cây process, timeout/cancel, đóng handle; không cho child đọc credential/control DB.
++4. Tạo candidate từ Git snapshot bất biến; ghi digest/manifest do trusted collector tự tính. Đầu ra Builder chưa đáng tin.
++5. Chạy checker không cùng authority/credential/worktree ghi với Builder; lập evidence có invocation identity, checker/version/environment, contract/candidate digest.
++6. Chỉ `Accepted` khi toàn bộ mandatory checks hoàn tất, không skip, không stale, không có conflict; terminal usage có receipt có nguồn; không lấy câu "DONE" hay exit 0 làm bằng chứng nghiệm thu.
++7. Sau kill/restart/mất ACK, **không spawn lại mù**. Đối soát process/effect/usage/permit; nếu chưa chứng minh được thì giữ `OutcomeUnknown / NeedsReview`, cô lập tài nguyên và ngăn retry.
++8. Chạy 1-worker/4-worker benchmark bằng release binary native, đo latency, throughput, RSS/allocator, budget, lỗi và false completion; không dùng synthetic benchmark làm proxy cho kết quả production.
++
++### Ngoài phạm vi lát M1 đầu tiên
++
++Không thêm TUI/Web/REST/MCP, remote worker, multi-engine routing, tự push/merge/deploy, full LLM benchmark, API key broker hoặc nâng lên distributed orchestration ở lát này. Giữ engine còn lại ở chế độ offline conformance cho tới khi profile đầu tiên có chứng cứ vận hành. Không tự cho phép toàn bộ OS chỉ vì Linux pass. Không tự cài toolchain, engine hoặc cấp credential trên máy người dùng.
++
++## 2. Hiện trạng đúng từ source
++
++- Năm crate: `harness-domain` không IO; `harness-application` sở hữu port; `harness-adapters` sở hữu SQLite và offline engine; `harness-protocol` là DTO; `harness-cli` là composition root. **Không tách crate thứ sáu chỉ để có tên đẹp.**
++- `crates/harness-application/src/run_executor.rs::RunExecutor::run_once` là luồng sequential, dùng `ImplementationStage` và `VerificationStage` synthetic; chưa có native stage.
++- Domain đã có `ExecutionOwner` scope+epoch; DB có current owner/revision/fence và Builder/QA claim. Chưa hydrate aggregate từ persisted state, chưa có domain `VerificationOwner` riêng.
++- `crates/harness-adapters/src/sqlite/{registration,dispatch,verification,recovery,accounting,maintenance,store}.rs` đã chia transaction theo hành vi; `StateStore` vẫn tương đối rộng, còn một số trách nhiệm chỉ nên nhìn thấy qua use-case hẹp.
++- `0006_accounting_invariants.sql` kiểm invariant tại SQLite; `AccountingStore` đã ở application; chưa nối terminal receipt live engine.
++- `SqliteStore` giới hạn 64 operation/instance và clone, không phải global multi-process admission; không dùng nhiều process như nhiều controller cạnh tranh DB để thay daemon.
++- CLI synthetic, Rust/Python local và scoped release benchmark đạt ở vòng trước. **Chưa có remote CI run của đúng phiên bản này, chưa có native E2E, crash reconciliation hoặc hệ thống production.**
++
++## 3. Kiến trúc đích: modular monolith + process isolation
++
++```mermaid
++flowchart TB
++  CLI[CLI / tương lai TUI-Web] --> APP[Application command handler]
++  APP --> AUTH[Policy/authorization]
++  APP --> OWN[Owner/epoch/attempt + use-case coordinator]
++  APP --> ST[(Durable Sqlite journal / claims / usage)]
++  OWN --> ST
++  OWN --> SUP[ProcessSupervisor port]
++  SUP --> OS[OS adapter: Linux / Windows / macOS]
++  OS --> ENG[Engine process trong workspace cô lập]
++  ENG --> SNAP[Candidate collector: Git/tree + bytes hash]
++  SNAP --> VER[Verification coordinator]
++  VER --> CHECK[Independent checker process, read-only candidate]
++  CHECK --> EVD[Trusted evidence collector]
++  EVD --> ST
++  ENG --> USG[Terminal usage decoder + accounting port]
++  USG --> ST
++  ST --> REC[Recovery reconciler / manual-review queue]
++  REC --> OWN
++```
++
++Các node là **ranh giới trách nhiệm mục tiêu**, không phải service đã triển khai. Một controller là authority duy nhất đối với SQLite và dispatch; worker/CLI không được mở DB trực tiếp khi daemon được bật. Process supervisor thuộc adapter OS, không phải domain. Mọi external side effect chạy **ngoài transaction**, nhưng có durable intent trước I/O.
++
++### 3.1. Bản đồ sở hữu thay đổi, không tăng crate
++
++| Crate/module | Trách nhiệm cần thêm/sửa | Giới hạn phụ thuộc |
++|---|---|---|
++| `harness-domain/src/task.rs`, `scope.rs`, `identifiers.rs` | `ExecutionOwner` sau hydration, `VerificationOwner`, typed attempt/verification/effect identity; tập invariant thuần | Không Tokio, filesystem, rusqlite, command spawn |
++| `harness-application/src/execution.rs` | `ProcessSupervisor` port, request/receipt/event/cancellation; `DispatchPermit` move-only | Domain + `std`, BoxFuture; không gọi `std::process::Command` tại application |
++| `harness-application/src/run_executor.rs` | Tách use cases: prepare, dispatch, collect, finalize, reconcile. Điều phối **không** mượn DB transaction trong khi chờ engine | Chỉ gọi port cần thiết theo tình huống |
++| `harness-application/src/persistence.rs` | Tiến dần từ `StateStore` rộng sang `RunReader`, `DispatchJournal`, `VerificationJournal`, `RecoveryJournal`; có adapter tương thích giai đoạn chuyển tiếp | Không đổi toàn bộ public API một lần |
++| `harness-application/src/accounting.rs` | Typed usage observation/terminal receipt/continuation grant, không tự chứng nhận đủ hóa đơn | Không chấp nhận `None` như `0` |
++| `harness-adapters/src/sqlite/*` + migrations | Forward-only operation intents, observations, claims, CAS, settlement và reconcile receipt | Atomic short transactions; không DB lock qua engine |
++| `harness-adapters/src/native/*` (mới, trong crate hiện có) | OS ProcessSupervisor, process group/job object, output pipe bounds, isolation conformance | OS-specific code/tính năng gate riêng |
++| `harness-adapters/src/engine_protocol/*` | Live decoder/version probe, terminal event semantics, cancellation/quota | Input từ child không tin cậy |
++| `harness-adapters/src/git/*` (mới) | Snapshot, detached worktree, content hash, safe candidate collector; chặn hooks/filters trong trusted context | Builder không quản lý credential của broker |
++| `harness-adapters/src/checker/*` (mới) | Checker process ở read-only snapshot, bounded evidence collector | Không dùng claim/credential của builder |
++| `harness-cli` | `native probe`, `native run` chỉ bật theo capability; `status`, `reconcile` fail-closed | Không cho CLI tự mint principal và effect authority từ input không tin |
++| `harness-protocol` | DTO versioned cho identity, receipt, reconcile; tránh serialize thẳng aggregate | Đảm bảo backward compatibility hoặc migration rõ ràng |
++
++**Quy tắc refactor:** tạo interface khi ít nhất một behavior/test chứng minh ranh giới thực; không triển khai DI container/phần mềm workflow mới. Không tự đổi SQLite sang PostgreSQL/Temporal; đánh giá sau khi single-controller profile đạt và có benchmark. Không dọn code cũ nếu chưa chứng minh dead/unreferenced và không phá bất biến đã kiểm.
++
++### 3.2. Durable authority model
++
++`OwnerToken = (project_id, run_id, step_id, attempt_id | verification_id, epoch, revision, fence, policy_digest, scope_digest)`. Đây là **bản mô tả**, không phải cấu trúc đã có đủ trường. Không tin token tự tạo từ payload. Token được mint từ transaction kiểm current owner; application không sử dụng một lease reloadable làm quyền spawn. `VerificationOwner` mang candidate/contract/checker profile và claim identity riêng. Đối với mỗi logical operation, tối đa một durable claim hợp lệ; **không suy ra tối đa một OS side effect trong mọi crash**.
++
++Trong SQLite: `BEGIN IMMEDIATE`; CAS expected revision/fence/current policy/attempt, reserve budget và append intent; commit; transaction thứ hai claim nếu permit hợp lệ; chỉ sau claim mới spawn. Nếu ACK về claim bị mất thì đọc durable operation state trước, **không chạy lại** vì caller không nhận được permit. Stale owner không được ghi observation/settlement. Stale process cũng không được giữ quyền ghi filesystem/control-state thông qua cơ chế isolation ngoài DB.
++
++### 3.3. Trạng thái operation và crash transition
++
++| Trạng thái bền | Ý nghĩa | Hành động hợp lệ |
++|---|---|---|
++| `Prepared` | Intent/reservation đã commit, chưa claim | Claim dưới CAS hoặc cancel có chứng minh zero effect |
++| `Claimed` | Một owner được trao quyền dispatch, không chắc child đã spawn | Spawn một lần; sau crash cần kiểm inventory, không tự replay |
++| `RunningObserved` | Process identity và môi trường được quan sát/ghi nhận | Heartbeat, bounded output, cancel/timeout hoặc collect |
++| `ExitedObserved` | Exit code đã biết, effect/usage vẫn có thể chưa biết | Collect workspace snapshot, usage, checker; không coi exit 0 là accepted |
++| `EffectConfirmed` | Digest/candidate/provider receipt xác minh từ nguồn đáng tin | Finalize/settle sau CAS hiện hành |
++| `OutcomeUnknown` | Không chứng minh được đã/không có side effect | Quarantine, reconcile bằng chứng độc lập hoặc `NeedsReview`; không retry mù |
++| `TerminalConfirmed` | Outcome, ledger và journal đạt invariant | Chỉ read/observe/reopen, không tự dispatch lại |
++
++Lưu các observation bất biến (timestamp, process/session/worktree identities, policy/owner, attempt/candidate, digest, resource/usage, collector identity). Vừa spawn xong nhưng controller chết trước khi persist PID là **vùng bất định**: dùng OS-owned group/job + workspace quarantine để điều tra. PID riêng lẻ dễ tái sử dụng, không là chứng cứ ownership đủ mạnh; thêm process start marker/OS handle/lifetime và scoped process group khi được nền tảng hỗ trợ.
++
++### 3.4. Supervisor contract / isolation
++
++Input `SpawnRequest`: durable claim ID, owner, approved `EngineProfile`, exact absolute executable path/version/digest (nếu hỗ trợ), argv array, cwd under isolated worktree, filtered env, deadlines, stdout/stderr byte ceilings, policy/capability ID. Output: `SpawnReceipt` (operation identity, OS process identity, profile/attestation), event stream bounded, `ExitObserved`, `CancelAck/TeardownObservation` hoặc `OutcomeUnknown`. Không chứa credential plaintext trong receipt.
++
++- Linux: process group/session, signal escalation TERM→KILL, descendants, inherited file descriptors, resource/network/fs controls theo profile có kiểm chứng; không gắn nhãn sandbox nếu chỉ dùng cwd và env.
++- Windows: Job Objects với kill-on-close/process tree nếu phù hợp, handle inheritance đóng, path/ACL/credential boundary; thử child/grandchild và launcher thoát sớm.
++- macOS: process-group cleanup/containment mechanism phù hợp và kiểm chứng; nếu không đạt attestation thì capability từ chối, không giả đồng nhất với Linux.
++- stdout/stderr luôn bounded; backpressure và log redaction; không chặn blocking pool bằng pipe writer; không giữ DB lock qua `wait()`; timeout/cancellation chỉ hoàn tất khi thu được teardown observation hoặc để trạng thái unknown/quarantine.
++
++## 4. Accounting: bất biến và tiếp diễn
++
++- **Ledger:** `Total(n) = Baseline + Σ Delta(i)` theo identity/sequence đã xác minh, dùng arithmetic checked. Không âm, không wrap/truncate, không nhận replay trùng event. DB kiểm đúng như v6 (nâng schema forward-only khi cần).
++- **Reservation:** quyền chi tiêu được reserve *trước* dispatch; observed actual vượt estimate vẫn được ghi đúng (không cắt xuống limit để “trông hợp lệ”), sau đó chính sách chặn dispatch mới.
++- **Terminal completeness:** provider receipt có engine version/session/turn ID, sequence hoặc dấu hiệu terminal, provenance, chi phí/token nếu nguồn hỗ trợ. Log stream chưa terminal = partial/pending; missing terminal receipt = unknown, không suy ra `0`.
++- **Continuation:** grant riêng ràng buộc engine/model/profile, session ID, project/run/attempt scope, worktree snapshot digest, policy/revision/epoch/expiry; không chuyển quyền hoặc reset budget khi retry/restore.
++- **Reconciliation:** tách effect evidence khỏi usage evidence. Effect known nhưng usage unknown không được tự quyết toán như đủ. Synthetic trusted maintenance chỉ giữ cho synthetic, tuyệt đối không áp lên native/claimed unknown.
++
++## 5. Checker độc lập và candidate provenance
++
++1. Thu source từ base commit/tree cố định và tạo working worktree disposable. Không tin artifact path do engine cung cấp; trusted collector tự duyệt diff/tree trong root cho phép, kiểm symlink, mount/path traversal và digest bytes.
++2. Builder chỉ nhận write permission của worktree. Không cấp quyền sửa test oracle/acceptance contract, DB, checker config hoặc delivery credential. Nếu nguồn dự án có test do builder sửa, checker phải sử dụng *policy-owned* oracle và ghi rõ test scope.
++3. Freeze candidate (tree/content SHA và manifest) trước khi checker chạy. Sau freeze không cho mutate candidate; hash lại trước/sau. Nếu checker cần build output, dùng working copy riêng, không biến verified snapshot.
++4. Checker chạy quy trình kiểm tra độc lập (ví dụ `cargo test --locked` cho fixture Rust) trong process/sandbox khác. Tất cả expected requirement IDs phải có observation của đúng checker/version/contract/candidate. Skip/timeout/error/incomplete/malformed => **không Accepted**.
++5. Collector ghi immutable `EvidenceReceipt` kèm config/environment/process/exit/output artifact digest, chỉ có trusted coordinator mới commit decision. Nếu checker có khả năng đọc trực tiếp DB/credential của Builder thì chưa đạt độc lập.
++6. No-claim hoặc mismatched revision/replayed verifier ID/candidate-policy đổi/contract stale => deny trước process spawn và không làm biến đổi business state.
++
++**Acceptance oracle:** đối chiếu độc lập DB transaction/log, process/effect trace, source snapshots và số attempt; engine không tự grade kết quả của nó. Một test "pass" nhờ mock checker không đóng gate này.
++
++## 6. Các gate, trình tự và công việc song song
++
++Manifest chính thức gồm 23 work item (`planning/native_e2e_work_items.json`), trong đó **21 item native/follow-up còn planned**, `Q-02` đã `verified` ở phạm vi validator local và `Q-01` mới `implemented_local` (chờ CI remote). Tất cả các item phải có acceptance và rollback; checker từ chối thiếu ID, cycle, prerequisite hoặc scope conflict ở cặp song song đã công bố.
++
++| Cổng | Hạng mục theo thứ tự triển khai | Bằng chứng phải có / điều kiện qua |
++|---|---|---|
++| **G0 — baseline + thiết kế quyền** | `Q-01` CI receipts, `Q-02` plan guard, `G0-01` baseline, `G0-02` ADR, `Q-03` fresh-DB race, `Q-04` backup/restore | Source/toolchain/fixture pinned, test cũ xanh, ADR rõ unknown, backup không mất dữ liệu |
++| **G1 — durable ownership** | `G1-01` hydrate Builder owner, `G1-02` VerificationOwner, `G1-03` migration native intent/claim | Stale epoch/fence/scope deny, rollback atomic, migration forward không rewrite 0001–0006 |
++| **G2 — native supervision** | `G2-01` port, `G2-02` Linux lifecycle, `G2-03` isolation, `G2-04` one-engine live conformance | Claim trước spawn, cleanup descendants, path/secret deny, malformed engine fail closed |
++| **G3 — recovery + usage** | `G3-01` typed reconciliation, `G3-02` terminal usage/ledger, `G3-03` continuation | Crash/lost ACK không duplicate; partial usage không biến thành complete; no session hijack |
++| **G4 — real verification** | `G4-01` immutable Git, `G4-02` checker process, `G4-03` one native E2E | Run thực hoàn tất mà independent oracle có thể kiểm từ bytes/journal; không mock để pass |
++| **G5 — system gate** | `G5-01` fault matrix, `G5-02` native 3 OS/daemon, `G5-03` benchmark, `G5-04` release decision | Zero hard blocker, 3 OS CI cùng commit, performance/allocator/provenance + human review; profile rõ phạm vi |
++
++### Các luồng có thể làm song song sau khi prerequisite đã verified
++
++- `Q-01` (workflow artifacts) // `Q-02` (manifest/validator): không chung write scope.
++- `Q-03` (fresh DB startup) // `Q-04` (backup restore): test file khác nhau. Có thể bắt đầu sau `G0-01`.
++- `G1-01` (domain hydration) // `G1-03` (SQLite intent schema): không sửa cùng module; xác nhận signature chung qua ADR trước khi ghép.
++- `G2-03` (sandbox) // `G2-04` (engine live adapter): sau Linux supervisor API ổn định.
++- `G3-01` (reconciliation) // `G3-02` (accounting): phân module/tables tách biệt; phần settlement tích hợp chạy sau khi hai nhánh ổn.
++- `G4-01` (Git source snapshot) // `G1-03` (intent migration): kết nối interface sau khi có contract.
++- `G5-01` (fault suite) // `G5-03` (performance benchmark): cùng candidate binary được đóng băng; không cùng sửa code runtime đang đo.
++
++**Đồng bộ bắt buộc:** mỗi nhánh chỉ có một owner theo module; đưa tới PR riêng, compile/lint/unit/negative tests trước merge; rebase + chạy lại integration/CI sau mỗi merge; không cộng gộp "đều xanh riêng" thành hệ thống xanh. `parallel_pairs` dùng logical write scopes, **không thay thế kiểm tra xung đột dòng code hoặc tài nguyên trên CI**. Các cặp không được khai báo song song mặc định là tuần tự.
++
++### Bó PR triển khai để tránh big-bang refactor
++
++| PR | Scope | Không thực hiện trong PR | Exit gate |
++|---|---|---|---|
++| PR-00 | CI receipts + plan manifest/validator/doc | Không native runtime | Python plan guard, CI workflow check |
++| PR-01 | Baseline, ADR + fresh DB/backup tests | Không sửa migration cũ | G0 receipts |
++| PR-02 | Domain hydration + VerificationOwner | Không spawn | G1 domain negative + Rust tests |
++| PR-03 | 0007 intents/claims & transactional journal | Không bật engine | Rust SQLite crash/CAS/rollback |
++| PR-04 | ProcessSupervisor port + Linux implementation | Không mở sandboxless profile | Child/grandchild cleanup tests |
++| PR-05 | Isolation + Codex live probe | Không kích hoạt engine khác | Secrets/path/IO/live version tests |
++| PR-06 | Claim/effect reconciliation | Không tự retry unknown | Durable crash matrix |
++| PR-07 | Live accounting + continuation grant | Không dùng synthetic receipt cho native | Token replay/overflow/terminal/reopen |
++| PR-08 | Git snapshot + checker real | Không push/merge/deploy | Real candidate/evidence oracle |
++| PR-09 | Orchestrator E2E feature flag | Không bỏ kiểm soát deny | Deterministic run/reopen acceptance |
++| PR-10 | Fault, three OS, daemon boundary, benchmark | Không hứa production đa engine | G5 toàn bộ hard gates |
++
++## 7. Fault injection matrix (phải có actual observations)
++
++| Fault | Expected invariant / oracle |
++|---|---|
++| Denied authorization / budget insufficient | Không có run/claim/native process/output mutation |
++| Two controllers or clients tranh claim | Không có hai durable active claims, không ai tự spawn bằng stale permit |
++| Crash trước intent commit | Không có effect, không có leaked reservation |
++| Crash sau intent, trước claim | Safe abandonment có zero-effect proof; không phá attempt counter |
++| Crash sau claim, trước spawn receipt | Unknown/quarantine; kiểm OS inventory/workspace, không blind retry |
++| Crash sau spawn, trước persist process identity | Unknown; orphan controlled/quarantined, không orphan tiếp tục ghi trusted state |
++| Lost ACK sau claim hoặc sau terminal | Reload durable state, không gọi lại engine/charge lần nữa |
++| Parent timeout nhưng grandchild sống | Gate fail, không gọi cancel completed |
++| Child exit 0 nhưng không có candidate/evidence | Không Accepted |
++| Engine phát error rồi completed | Error sticky, không overwrite terminal failure |
++| Invalid framing, quota, unauthorized CLI login | Fail closed, redact secret, không Accepted |
++| Partial terminal usage, duplicate event, integer overflow | Pending/unknown hoặc reject; ledger/budget không sai |
++| Policy/contract/owner/worktree/engine đổi giữa dispatch và ACK | Reject stale, quarantine/result không tự bind lại |
++| Checker timeout, skip, malformed JSON hoặc bị builder sửa | Không Accepted, giữ source/candidate/evidence để đối soát |
++| Symlink/path traversal/git hooks/filters đọc credential | Isolation/allowlist deny; secrets không vào log/artifact |
++| SQLite busy/disk full/kill giữa transaction | Atomic commit/rollback; no fabricated success |
++| Backup khi WAL có writer | Restore snapshot nhất quán và FK/digest/ledger valid |
++| Two new-database starters / migration conflict | Một history hợp lệ; WAL/FULL, digest/FK; không deadlock |
++| Windows Job Object / macOS process cleanup failure | Capability unsupported/blocked, không báo green |
++| Production telemetry partial failure | Không ảnh hưởng correctness; still retain local journal; alert nếu evidence thiếu |
++
++## 8. Nghiệm thu định lượng và quy tắc chứng cứ
++
++**Mechanical:** `cargo fmt --all -- --check`; `cargo clippy --workspace --all-targets --locked -- -D warnings`; `cargo test --workspace --locked`; `cargo build --release --workspace --locked`; Python SQL/plan negatives; `python scripts/ci.py --output-dir <fresh> --with-supply-chain` trên Rust 1.100.0. Không hạ assertion, sửa snapshot để tránh lỗi hoặc xóa test failing. Rust toolchain và OS bắt buộc ghi trong receipt.
++
++**Ownership:** no unauthorized execution; no stale authoritative writes; exactly one durable claim per operation. **Không tuyên bố exactly-once external effect** khi không có remote idempotency.
++
++**Recovery:** mỗi kill point được fault-inject lặp theo plan tiền đăng ký; mỗi trường hợp có state trước/sau, process inventory, effect/ledger evidence và không blind retry. Thời gian phục hồi inventory mục tiêu `<30s` chỉ là target cho fixture chuẩn, chưa xác nhận.
++
++**Verification:** độc lập thật, đầy đủ mandatory requirement coverage và provenance; false acceptance mục tiêu 0 *quan sát* trong toàn bộ fault suite, đồng thời báo số case và confidence interval, không suy diễn xác suất tuyệt đối bằng 0.
++
++**Performance:** so sánh paired AB/BA dưới workload native đã khóa, ghi mọi trial kể cả fail, multi-run trên phần cứng được nêu; user rubric yêu cầu ≤3% degradation trên metrics then chốt. Ghi riêng throughput, p50/p95/p99, total process RSS, Rust allocator, spawn latency, SQLite lock waits, tokens, terminal delay, success/error/quarantine rate. Định nghĩa phép non-inferiority/CI trước khi đo; pass point estimate không đủ suy rộng toàn OS.
++
++**Security:** không child nào đọc `trusted.db`, credentials, control socket hoặc release broker; no secrets in receipts; thông tin trên stdout phải được coi là untrusted. Chứng cứ OS-specific, không ghi “sandboxed” nếu chưa có test chặn truy cập thật.
++
++**Remote CI:** commit SHA thống nhất trên Ubuntu/Windows/macOS, artifact receipt cho mọi matrix job; supply-chain advisory thực (phân biệt cached snapshot với fresh). Không coi workflow file tồn tại là CI đã chạy.
++
++**Release:** `G5-04` mới được kết luận nếu tất cả prerequisite đã `verified`, mỗi receipt tồn tại, rubric hard caps được giải tỏa bằng evidence, reviewer nhận xét cụ thể theo OS/engine/version/profile. M1 có thể release theo profile hẹp; không hứa M5 deployment.
++
++## 9. Cách theo dõi và tiếp tục công việc
++
++1. Mỗi vòng đọc `.audit/REFACTOR_LOOP_STATE.md`, source fingerprint, `planning/native_e2e_work_items.json`; xác định prerequisite chưa verified.
++2. Một Builder branch chỉ sửa `write_scopes` được phân, tạo test dương/âm, chạy local CI và lưu raw receipts; không nâng status bằng cách sửa JSON thủ công mà thiếu file bằng chứng.
++3. Reviewer kiểm domain invariants, crash/lost ACK, side effects, auth, security, performance và dependency contract trên đúng diff; chặn khi missing evidence.
++4. Merge sequential ở integration branch; xây lại release binary, chạy regression tests, remeasure những số chịu ảnh hưởng, đối chiếu nguồn sau CI. Không dùng receipt của source cũ để chấp nhận source mới.
++5. Nếu gate fail: lưu log, rollback slice có thể rollback, giữ forward-only migration, đánh dấu `blocked` với root-cause, không loại test để tạo xanh.
++6. Khi toàn bộ gate đạt, cập nhật implementation status/audit, source SHA, compiler, OS, CI run, security attestation, benchmark. Dọn file tạm do task tạo, không xóa dữ liệu người dùng.
++
++### Ghi chú về bản thay đổi kèm kế hoạch này
++
++Các thay đổi **đã được viết ở local source**: `scripts/check_native_plan.py`, `scripts/test_native_plan.py`, `planning/native_e2e_work_items.json`, CI bổ sung hai plan gates và source fingerprint gắn execution instructions/plan, GitHub Actions upload per-OS/supply-chain logs `if: always()`, tài liệu này và cập nhật roadmap/status. Đây là **tooling/hardening**; native runtime và chương trình migration mới **chưa được sửa** trong lượt này. Không được hiểu trạng thái `implemented_local` của `Q-01` hoặc `verified` local của `Q-02` là remote CI pass hay M1 đã xong.
++
++**Toolchain exception của lượt này:** môi trường thao tác bản source không có Cargo/rustc và không truy cập được Rust distribution DNS. Do đó không thể chạy full Rust/Clippy/remote CI; tiếp tục ở vòng G0 chứ không tự chuyển G1. Các Python/structure/SQL tests đã chạy được được ghi riêng, có đường dẫn log; mọi Rust trước đó là **bằng chứng lịch sử từ candidate nguồn cũ**.
+--- /dev/null
++++ b/planning/native_e2e_work_items.json
+@@ -0,0 +1,606 @@
++{
++  "schema_version": 1,
++  "name": "Native end-to-end execution and independent verification",
++  "source_baseline": "Rust Agent Harness S1.1 v0.2.1 Round 1 compiled maintenance candidate",
++  "release_policy": "No transition to production or native dispatch without recorded evidence for all required gates",
++  "status": "planned",
++  "work_items": [
++    {
++      "id": "Q-01",
++      "phase": "G0",
++      "title": "Persist cross-OS CI and supply-chain receipts",
++      "lane": "quality",
++      "priority": "P1",
++      "depends_on": [],
++      "write_scopes": [
++        "infra.ci"
++      ],
++      "deliverables": [
++        "GitHub Actions artifacts for each OS and supply chain"
++      ],
++      "acceptance": [
++        "Every matrix job uploads its receipt even after failure",
++        "SHA/run ID and per-command exit codes retained"
++      ],
++      "rollback": "Revert additive workflow steps",
++      "status": "implemented_local",
++      "evidence": [
++        "validation/native_plan_validation_20261128.txt"
++      ]
++    },
++    {
++      "id": "Q-02",
++      "phase": "G0",
++      "title": "Machine-validate dependency-ordered native plan",
++      "lane": "quality",
++      "priority": "P1",
++      "depends_on": [],
++      "write_scopes": [
++        "planning.manifest",
++        "scripts.plan_gate"
++      ],
++      "deliverables": [
++        "Native work manifest and fail-closed validator"
++      ],
++      "acceptance": [
++        "Unknown prerequisites, dependency cycles and unsafe parallel resource overlaps fail",
++        "Unproven work cannot be marked verified"
++      ],
++      "rollback": "Remove additive plan gate without touching runtime",
++      "status": "verified",
++      "evidence": [
++        "validation/native_plan_validation_20261128.txt"
++      ]
++    },
++    {
++      "id": "G0-01",
++      "phase": "G0",
++      "title": "Lock baseline commit, toolchain, runtime fixture and evidence contract",
++      "lane": "quality",
++      "priority": "P0",
++      "depends_on": [
++        "Q-02"
++      ],
++      "write_scopes": [
++        "audit.baseline"
++      ],
++      "deliverables": [
++        "Clean commit SHA, Rust 1.100.0, exact build/test receipts, synthetic comparator and immutable native fixtures"
++      ],
++      "acceptance": [
++        "Reproducible baseline on supported OS",
++        "Source SHA, fixture SHA, binary SHA and CI run ID recorded"
++      ],
++      "rollback": "No production mutation; preserve baseline in audit",
++      "status": "planned",
++      "evidence": []
++    },
++    {
++      "id": "G0-02",
++      "phase": "G0",
++      "title": "Approve authoritative execution state/identity ADR",
++      "lane": "architecture",
++      "priority": "P0",
++      "depends_on": [
++        "G0-01"
++      ],
++      "write_scopes": [
++        "docs.authority_adr"
++      ],
++      "deliverables": [
++        "State transitions, owner/epoch/claim semantics, error taxonomy, risk model"
++      ],
++      "acceptance": [
++        "Single durable claim authority defined for builder and checker",
++        "No unsupported exactly-once or OS sandbox claims"
++      ],
++      "rollback": "ADR supersession, no schema/code rollback",
++      "status": "planned",
++      "evidence": []
++    },
++    {
++      "id": "Q-03",
++      "phase": "G0",
++      "title": "Real Rust concurrent fresh-database / WAL-startup regression",
++      "lane": "quality",
++      "priority": "P2",
++      "depends_on": [
++        "G0-01"
++      ],
++      "write_scopes": [
++        "tests.sqlite_startup"
++      ],
++      "deliverables": [
++        "Two independent processes starting on a missing DB, competing WAL/migration, digest/FK assertions"
++      ],
++      "acceptance": [
++        "No SQLITE_BUSY regression, exactly one migration history and valid WAL/FULL/FK",
++        "Rerun both Windows and Linux Rust integration tests"
++      ],
++      "rollback": "Revert test-only changes; repair implementation separately if red",
++      "status": "planned",
++      "evidence": []
++    },
++    {
++      "id": "Q-04",
++      "phase": "G0",
++      "title": "Backup/restore and corruption drill",
++      "lane": "quality",
++      "priority": "P1",
++      "depends_on": [
++        "G0-01"
++      ],
++      "write_scopes": [
++        "tests.sqlite_backup"
++      ],
++      "deliverables": [
++        "Online SQLite backup API fixture, WAL, restore and corruption negative cases"
++      ],
++      "acceptance": [
++        "Restored schema/ledger/journal hashes and FK/integrity checks match source",
++        "Corruption or partial restore fails closed"
++      ],
++      "rollback": "No automated restore to user database; remove drill artifacts",
++      "status": "planned",
++      "evidence": []
++    },
++    {
++      "id": "G1-01",
++      "phase": "G1",
++      "title": "Hydrate aggregate and align persisted Builder ExecutionOwner",
++      "lane": "ownership",
++      "priority": "P0",
++      "depends_on": [
++        "G0-02"
++      ],
++      "write_scopes": [
++        "domain.builder_owner",
++        "application.execution_owner"
++      ],
++      "deliverables": [
++        "Typed owner projection from persisted epoch/revision/attempt/scope",
++        "No public authority minted from stale DB snapshots"
++      ],
++      "acceptance": [
++        "Stale epoch/scope/attempt cannot freeze or record failure",
++        "Interrupted reload never reclaims dispatch authority"
++      ],
++      "rollback": "Keep migration additive; retain old read adapter until conformance",
++      "status": "planned",
++      "evidence": []
++    },
++    {
++      "id": "G1-02",
++      "phase": "G1",
++      "title": "Separate immutable VerificationOwner from reloadable QA lease",
++      "lane": "ownership",
++      "priority": "P0",
++      "depends_on": [
++        "G1-01"
++      ],
++      "write_scopes": [
++        "domain.verification_owner",
++        "application.verification"
++      ],
++      "deliverables": [
++        "Move-only verification authority tied to claim, candidate and contract"
++      ],
++      "acceptance": [
++        "Replay and policy rotation rejected before independent checker spawn",
++        "Only one checker permit per durable claim"
++      ],
++      "rollback": "Keep old entry disabled, preserve one-time claims",
++      "status": "planned",
++      "evidence": []
++    },
++    {
++      "id": "G1-03",
++      "phase": "G1",
++      "title": "Forward-only native operation intent/claim/reconciliation schema",
++      "lane": "persistence",
++      "priority": "P0",
++      "depends_on": [
++        "G0-02"
++      ],
++      "write_scopes": [
++        "sqlite.native_ops",
++        "migrations.native_ops"
++      ],
++      "deliverables": [
++        "Migration 0007 intent + claim + process/effect observation model",
++        "CAS predicates, idempotency and index plan"
++      ],
++      "acceptance": [
++        "Intent committed before spawn; duplicate/replayed claim denied",
++        "Upgrade v1-v6 preserves bytes/history; crash boundaries tested"
++      ],
++      "rollback": "Transaction rollback before deployment; forward migration after deployment",
++      "status": "planned",
++      "evidence": []
++    },
++    {
++      "id": "G2-01",
++      "phase": "G2",
++      "title": "Introduce narrow ProcessSupervisor and ExecutionDriver ports",
++      "lane": "runtime",
++      "priority": "P0",
++      "depends_on": [
++        "G1-03"
++      ],
++      "write_scopes": [
++        "application.supervisor_port"
++      ],
++      "deliverables": [
++        "Spawn request/receipt, handle identity, deadline/cancel/result, bounded stdout/stderr"
++      ],
++      "acceptance": [
++        "No shell interpolation; explicit program/argv/env/CWD",
++        "Unauthorized or unclaimed request cannot reach spawn"
++      ],
++      "rollback": "Keep native capability behind disabled feature/capability flag",
++      "status": "planned",
++      "evidence": []
++    },
++    {
++      "id": "G2-02",
++      "phase": "G2",
++      "title": "Implement Linux process lifecycle and durable process receipt",
++      "lane": "runtime",
++      "priority": "P0",
++      "depends_on": [
++        "G2-01"
++      ],
++      "write_scopes": [
++        "adapters.native_linux",
++        "tests.process_linux"
++      ],
++      "deliverables": [
++        "Process groups, timeout, cancellation, stdout limits, create/exit receipts"
++      ],
++      "acceptance": [
++        "Parent/child cleanup under kill/timeout",
++        "Crash between spawn and registration is detected/quarantined"
++      ],
++      "rollback": "Disable native profile; no implicit retry",
++      "status": "planned",
++      "evidence": []
++    },
++    {
++      "id": "G2-03",
++      "phase": "G2",
++      "title": "Enforce isolated workspace and capability containment",
++      "lane": "runtime",
++      "priority": "P0",
++      "depends_on": [
++        "G2-02"
++      ],
++      "write_scopes": [
++        "adapters.sandbox",
++        "tests.sandbox"
++      ],
++      "deliverables": [
++        "Read/write allowlists, worktree containment, secrets boundary, verified OS support matrix"
++      ],
++      "acceptance": [
++        "Attempts to access trusted SQLite/credentials/control socket fail",
++        "If isolation cannot be attested, native capability stays disabled"
++      ],
++      "rollback": "Fail closed; quarantine worktree and disable profile",
++      "status": "planned",
++      "evidence": []
++    },
++    {
++      "id": "G2-04",
++      "phase": "G2",
++      "title": "Pin one live engine and capture protocol conformance",
++      "lane": "engine",
++      "priority": "P0",
++      "depends_on": [
++        "G2-02"
++      ],
++      "write_scopes": [
++        "adapters.engine_live",
++        "tests.engine_capture"
++      ],
++      "deliverables": [
++        "Versioned Codex profile (subject to live probe), bounded decoder, error/quota/terminal fixtures"
++      ],
++      "acceptance": [
++        "Malformed and contradictory terminal events fail closed",
++        "Live capture binds executable version and session identity"
++      ],
++      "rollback": "Disable live adapter; retain offline fixtures",
++      "status": "planned",
++      "evidence": []
++    },
++    {
++      "id": "G3-01",
++      "phase": "G3",
++      "title": "Implement typed claimed-unknown reconciliation",
++      "lane": "recovery",
++      "priority": "P0",
++      "depends_on": [
++        "G1-03",
++        "G2-02"
++      ],
++      "write_scopes": [
++        "application.reconciliation",
++        "sqlite.reconciliation"
++      ],
++      "deliverables": [
++        "Immutable observation, manual-review decision, no-effect/known-effect/unknown classifications"
++      ],
++      "acceptance": [
++        "Unknown is never silently retried or converted to failed",
++        "Crash + lost ACK + duplicate/restarted controller tests"
++      ],
++      "rollback": "Keep unknown quarantined; never auto-reconcile",
++      "status": "planned",
++      "evidence": []
++    },
++    {
++      "id": "G3-02",
++      "phase": "G3",
++      "title": "Bind live engine usage to atomic accounting settlement",
++      "lane": "accounting",
++      "priority": "P0",
++      "depends_on": [
++        "G1-03",
++        "G2-04"
++      ],
++      "write_scopes": [
++        "application.live_accounting",
++        "sqlite.live_accounting"
++      ],
++      "deliverables": [
++        "Provider terminal receipts, sequence/dedup, reserved vs observed invariants, bounded unknown usage"
++      ],
++      "acceptance": [
++        "Partial usage remains pending or unknown, not complete",
++        "No replay, integer overflow, double charge, or budget reset after reopen"
++      ],
++      "rollback": "Block further dispatch and leave reserved usage for reconciliation",
++      "status": "planned",
++      "evidence": []
++    },
++    {
++      "id": "G3-03",
++      "phase": "G3",
++      "title": "Session continuation grant tied to identity, workspace and model",
++      "lane": "accounting",
++      "priority": "P0",
++      "depends_on": [
++        "G3-01",
++        "G3-02"
++      ],
++      "write_scopes": [
++        "application.continuation",
++        "sqlite.continuation"
++      ],
++      "deliverables": [
++        "ContinuationGrant policy and auditable session binding"
++      ],
++      "acceptance": [
++        "Engine/model/worktree/policy change fails continuation",
++        "Budget and sequence remain monotonic across resume"
++      ],
++      "rollback": "Disable continuation; start fresh session with explicit accounting",
++      "status": "planned",
++      "evidence": []
++    },
++    {
++      "id": "G4-01",
++      "phase": "G4",
++      "title": "Create immutable source snapshot and candidate manifest",
++      "lane": "verification",
++      "priority": "P0",
++      "depends_on": [
++        "G0-02"
++      ],
++      "write_scopes": [
++        "adapters.git_snapshot",
++        "tests.git_snapshot"
++      ],
++      "deliverables": [
++        "Pinned base/head/tree digest and isolated writable worktree",
++        "Candidate checksum, toolchain and environment provenance"
++      ],
++      "acceptance": [
++        "Dirty/changed source cannot reuse stale evidence",
++        "No Git hooks/filters execute with broker credentials"
++      ],
++      "rollback": "Discard disposable worktree; leave original repository untouched",
++      "status": "planned",
++      "evidence": []
++    },
++    {
++      "id": "G4-02",
++      "phase": "G4",
++      "title": "Build independent checker subprocess and evidence collector",
++      "lane": "verification",
++      "priority": "P0",
++      "depends_on": [
++        "G1-02",
++        "G2-03",
++        "G4-01"
++      ],
++      "write_scopes": [
++        "adapters.checker",
++        "application.checker",
++        "tests.checker"
++      ],
++      "deliverables": [
++        "Distinct read-only checker profile, allowlisted commands and bounded artifact hashing"
++      ],
++      "acceptance": [
++        "Checker cannot mutate candidate or use builder authority",
++        "Fail/skip/timeout/missing evidence cannot be accepted"
++      ],
++      "rollback": "Disable real verification profile; preserve original evidence",
++      "status": "planned",
++      "evidence": []
++    },
++    {
++      "id": "G4-03",
++      "phase": "G4",
++      "title": "Wire one real native end-to-end local run",
++      "lane": "integration",
++      "priority": "P0",
++      "depends_on": [
++        "G1-01",
++        "G1-02",
++        "G2-04",
++        "G3-01",
++        "G3-02",
++        "G4-02"
++      ],
++      "write_scopes": [
++        "application.orchestration",
++        "cli.native_command",
++        "tests.native_e2e"
++      ],
++      "deliverables": [
++        "Authorize -> reserve -> claim -> spawn -> candidate -> checker -> decision -> settle -> reopen"
++      ],
++      "acceptance": [
++        "Independent oracle verifies exact candidate, contract and persisted decision",
++        "Denied/unknown/stale never accepted and never cause an unauthorized side effect"
++      ],
++      "rollback": "Native dispatch feature remains off by default until complete",
++      "status": "planned",
++      "evidence": []
++    },
++    {
++      "id": "G5-01",
++      "phase": "G5",
++      "title": "Run native fault matrix and threat-model gates",
++      "lane": "quality",
++      "priority": "P0",
++      "depends_on": [
++        "G4-03",
++        "G3-03"
++      ],
++      "write_scopes": [
++        "tests.native_faults",
++        "audit.faults"
++      ],
++      "deliverables": [
++        "Kill at all intent/claim/spawn/effect/ACK/settlement transitions, leak/secret/path escapes"
++      ],
++      "acceptance": [
++        "No duplicate effect without observable authorization",
++        "Every injected failure has durable terminal or quarantined recoverable state"
++      ],
++      "rollback": "Disable affected capability; preserve failed evidence",
++      "status": "planned",
++      "evidence": []
++    },
++    {
++      "id": "G5-02",
++      "phase": "G5",
++      "title": "Cross-platform native profiles and authenticated daemon boundary",
++      "lane": "runtime",
++      "priority": "P0",
++      "depends_on": [
++        "G5-01"
++      ],
++      "write_scopes": [
++        "adapters.native_windows_macos",
++        "application.daemon",
++        "tests.cross_os"
++      ],
++      "deliverables": [
++        "Verified Linux/macOS/Windows process handling, Job Objects where needed, daemon restart tests"
++      ],
++      "acceptance": [
++        "Three OS CI receipts on identical commit; capability refusal where isolation cannot be enforced",
++        "Transport authentication and single-controller DB ownership confirmed"
++      ],
++      "rollback": "Disable unsupported OS profile; do not generalize Linux evidence",
++      "status": "planned",
++      "evidence": []
++    },
++    {
++      "id": "G5-03",
++      "phase": "G5",
++      "title": "Native/live benchmark, correctness and allocator profile",
++      "lane": "quality",
++      "priority": "P0",
++      "depends_on": [
++        "G4-03"
++      ],
++      "write_scopes": [
++        "bench.native",
++        "audit.performance"
++      ],
++      "deliverables": [
++        "Locked AB/BA benchmark (latency, RSS, tokens, false completion), raw outcomes and profile"
++      ],
++      "acceptance": [
++        "All user-mandated <=3% non-regression gates measured against pinned comparator",
++        "No passing average can hide critical tail/memory/failure regression"
++      ],
++      "rollback": "Revert optimization only, never weaken correctness guard",
++      "status": "planned",
++      "evidence": []
++    },
++    {
++      "id": "G5-04",
++      "phase": "G5",
++      "title": "Production-readiness adjudication and bounded release profile",
++      "lane": "architecture",
++      "priority": "P0",
++      "depends_on": [
++        "Q-03",
++        "Q-04",
++        "G5-02",
++        "G5-03",
++        "Q-01"
++      ],
++      "write_scopes": [
++        "docs.release_evidence",
++        "audit.release"
++      ],
++      "deliverables": [
++        "Human review of CI/profiles/backup/threat model with explicit exclusions"
++      ],
++      "acceptance": [
++        "No blocker or unproven hard gate is masked by a score",
++        "Signed-off scope limited to tested OS/engine/capabilities"
++      ],
++      "rollback": "Candidate remains blocked; no deployment on failed gate",
++      "status": "planned",
++      "evidence": []
++    }
++  ],
++  "parallel_pairs": [
++    [
++      "Q-01",
++      "Q-02"
++    ],
++    [
++      "Q-03",
++      "Q-04"
++    ],
++    [
++      "G1-01",
++      "G1-03"
++    ],
++    [
++      "G2-03",
++      "G2-04"
++    ],
++    [
++      "G3-01",
++      "G3-02"
++    ],
++    [
++      "G4-01",
++      "G1-03"
++    ],
++    [
++      "G5-01",
++      "G5-03"
++    ]
++  ]
++}
+--- /dev/null
++++ b/scripts/check_native_plan.py
+@@ -0,0 +1,136 @@
++"""Fail-closed structural validation for the native E2E work plan.
++
++This validates *planning metadata*, not native-runtime correctness or remote CI.
++It deliberately requires explicit independent evidence before a task is marked
++verified, and checks that declared parallel tasks have no overlapping write scope.
++"""
++from __future__ import annotations
++
++import argparse
++import json
++import sys
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parents[1]
++PLAN = ROOT / "planning/native_e2e_work_items.json"
++STATUSES = {"planned", "in_progress", "implemented_local", "blocked", "verified"}
++PHASES = {"G0", "G1", "G2", "G3", "G4", "G5"}
++PRIORITIES = {"P0", "P1", "P2"}
++
++
++class PlanError(ValueError):
++    pass
++
++
++def validate(document: dict, root: Path = ROOT) -> dict:
++    if not isinstance(document, dict) or document.get("schema_version") != 1:
++        raise PlanError("unsupported plan schema")
++    items = document.get("work_items")
++    if not isinstance(items, list) or not items:
++        raise PlanError("work_items must be a nonempty array")
++    index = {}
++    required = ("id", "phase", "title", "lane", "priority", "depends_on", "write_scopes", "deliverables", "acceptance", "rollback", "status", "evidence")
++    for item in items:
++        if not isinstance(item, dict) or any(k not in item for k in required):
++            raise PlanError("missing required work item fields")
++        ident = item["id"]
++        if not isinstance(ident, str) or not ident or ident in index:
++            raise PlanError(f"duplicate/invalid work ID: {ident!r}")
++        index[ident] = item
++        if item["phase"] not in PHASES or item["priority"] not in PRIORITIES or item["status"] not in STATUSES:
++            raise PlanError(f"invalid phase/priority/status for {ident}")
++        if not all(isinstance(item[k], str) and item[k].strip() for k in ("title", "lane", "rollback")):
++            raise PlanError(f"missing title/lane/rollback for {ident}")
++        for field in ("depends_on", "write_scopes", "deliverables", "acceptance", "evidence"):
++            value = item[field]
++            if not isinstance(value, list) or any(not isinstance(x, str) or not x.strip() for x in value):
++                raise PlanError(f"invalid {field} for {ident}")
++            if len(set(value)) != len(value):
++                raise PlanError(f"duplicate {field} for {ident}")
++        if not item["write_scopes"] or not item["deliverables"] or not item["acceptance"]:
++            raise PlanError(f"missing scope/deliverable/acceptance for {ident}")
++        if item["status"] == "verified":
++            if not item["evidence"]:
++                raise PlanError(f"unproven task marked verified: {ident}")
++            for evidence in item["evidence"]:
++                # Evidence is a checked-in local receipt, not an arbitrary URL or
++                # a missing reference to an earlier session's environment.
++                path = (root / evidence).resolve()
++                if not path.is_relative_to(root.resolve()) or not path.is_file():
++                    raise PlanError(f"verified task has missing/outside evidence: {ident}: {evidence}")
++        elif item["evidence"] and item["status"] == "planned":
++            raise PlanError(f"planned task claims evidence: {ident}")
++    for ident, item in index.items():
++        for prerequisite in item["depends_on"]:
++            if prerequisite not in index or prerequisite == ident:
++                raise PlanError(f"unknown/self prerequisite: {ident} -> {prerequisite}")
++    completed, visiting = set(), set()
++
++    def walk(ident: str) -> None:
++        if ident in visiting:
++            raise PlanError(f"dependency cycle at {ident}")
++        if ident in completed:
++            return
++        visiting.add(ident)
++        for prerequisite in index[ident]["depends_on"]:
++            walk(prerequisite)
++        visiting.remove(ident)
++        completed.add(ident)
++
++    for ident in index:
++        walk(ident)
++    for ident, item in index.items():
++        if item["status"] in ("in_progress", "verified"):
++            for prerequisite in item["depends_on"]:
++                if index[prerequisite]["status"] != "verified":
++                    raise PlanError(f"task active/verified before prerequisite passed: {ident} -> {prerequisite}")
++    pairs = document.get("parallel_pairs", [])
++    if not isinstance(pairs, list):
++        raise PlanError("parallel_pairs must be a list")
++    seen_pairs = set()
++    for pair in pairs:
++        if not isinstance(pair, list) or len(pair) != 2 or not all(isinstance(x, str) for x in pair):
++            raise PlanError("invalid parallel pair")
++        a, b = pair
++        if a not in index or b not in index or a == b:
++            raise PlanError(f"unknown/self parallel pairing: {pair}")
++        key = tuple(sorted(pair))
++        if key in seen_pairs:
++            raise PlanError(f"repeated parallel pair: {pair}")
++        seen_pairs.add(key)
++        if set(index[a]["write_scopes"]) & set(index[b]["write_scopes"]):
++            raise PlanError(f"parallel write-scope conflict: {a} / {b}")
++        # Dependence may also be transitive; concurrent tasks must be independent.
++        def ancestors(ident: str) -> set[str]:
++            found = set()
++            stack = list(index[ident]["depends_on"])
++            while stack:
++                prev = stack.pop()
++                if prev not in found:
++                    found.add(prev)
++                    stack.extend(index[prev]["depends_on"])
++            return found
++        if a in ancestors(b) or b in ancestors(a):
++            raise PlanError(f"parallel tasks have dependency: {a} / {b}")
++    return {"work_items": len(items), "phases": len({i['phase'] for i in items}),
++            "verified": sum(i["status"] == "verified" for i in items),
++            "implemented_local": sum(i["status"] == "implemented_local" for i in items),
++            "parallel_pairs": len(pairs)}
++
++
++def main(argv=None) -> int:
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--plan", type=Path, default=PLAN)
++    parser.add_argument("--root", type=Path, default=ROOT)
++    args = parser.parse_args(argv)
++    try:
++        summary = validate(json.loads(args.plan.read_text(encoding="utf-8")), root=args.root)
++    except (PlanError, ValueError, OSError) as error:
++        print(f"FAIL: native E2E work plan: {error}", file=sys.stderr)
++        return 1
++    print("PASS: native E2E work plan " + json.dumps(summary, sort_keys=True))
++    return 0
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+--- /dev/null
++++ b/scripts/test_ci_evidence.py
+@@ -0,0 +1,54 @@
++"""Regressions for source-binding and retention of native CI receipts."""
++from pathlib import Path
++from tempfile import TemporaryDirectory
++from unittest.mock import patch
++import re
++import unittest
++
++import ci
++
++
++class CIEvidenceTests(unittest.TestCase):
++    def test_source_binding_tracks_execution_instructions_and_native_plan(self):
++        with TemporaryDirectory() as temporary:
++            root = Path(temporary)
++            (root / 'planning').mkdir()
++            (root / 'docs').mkdir()
++            (root / '.audit').mkdir()
++            (root / 'planning/native_e2e_work_items.json').write_text('{"a":1}\n')
++            (root / 'AGENTS.md').write_text('no untrusted dispatch\n')
++            (root / 'CLAUDE.md').write_text('obey AGENTS\n')
++            with patch.object(ci, 'ROOT', root):
++                baseline = ci.source_binding()
++                paths = {entry['path'] for entry in baseline['files']}
++                self.assertTrue({'planning/native_e2e_work_items.json', 'AGENTS.md', 'CLAUDE.md'} <= paths)
++                (root / 'AGENTS.md').write_text('changed auth instructions\n')
++                self.assertNotEqual(baseline['sha256'], ci.source_binding()['sha256'])
++                (root / 'AGENTS.md').write_text('no untrusted dispatch\n')
++                (root / 'planning/native_e2e_work_items.json').write_text('{"a":2}\n')
++                self.assertNotEqual(baseline['sha256'], ci.source_binding()['sha256'])
++                # Prose/status and generated receipts must not invalidate a source test.
++                (root / 'planning/native_e2e_work_items.json').write_text('{"a":1}\n')
++                (root / 'docs/ROADMAP.md').write_text('plan updated\n')
++                (root / '.audit/receipt.txt').write_text('observed\n')
++                self.assertEqual(baseline['sha256'], ci.source_binding()['sha256'])
++
++    def test_all_ci_artifact_uses_are_commit_pinned(self):
++        workflow = (ci.ROOT / '.github/workflows/ci.yml').read_text(encoding='utf-8')
++        uses = re.findall(r'^\s*(?:-\s*)?uses:\s*([^\s#]+)', workflow, flags=re.M)
++        self.assertGreaterEqual(len(uses), 4)
++        for action in uses:
++            self.assertRegex(action, r'^[^@\s]+@[a-f0-9]{40}$')
++
++    def test_matrix_and_supply_chain_receipts_retained_on_failure(self):
++        workflow = (ci.ROOT / '.github/workflows/ci.yml').read_text(encoding='utf-8')
++        self.assertIn('name: core-${{ matrix.os }}-${{ github.sha }}-${{ github.run_attempt }}', workflow)
++        self.assertIn('name: supply-chain-${{ github.sha }}-${{ github.run_attempt }}', workflow)
++        self.assertEqual(workflow.count('uses: actions/upload-artifact@'), 2)
++        self.assertEqual(len(re.findall(r'if: always\(\)\n\s*uses: actions/upload-artifact@', workflow)), 2)
++        self.assertIn('set -o pipefail', workflow)
++        self.assertIn('2>&1 | tee supply-chain-results/cargo-deny.txt', workflow)
++
++
++if __name__ == '__main__':
++    unittest.main(verbosity=2)
+--- /dev/null
++++ b/scripts/test_native_plan.py
+@@ -0,0 +1,88 @@
++"""Fail-closed regression tests for native E2E planning metadata."""
++import copy
++import json
++import tempfile
++import unittest
++from pathlib import Path
++
++from check_native_plan import PLAN, PlanError, validate
++
++
++class NativePlanTests(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        cls.document = json.loads(PLAN.read_text(encoding="utf-8"))
++
++    def mutate(self):
++        return copy.deepcopy(self.document)
++
++    def test_valid_candidate(self):
++        result = validate(self.mutate())
++        self.assertGreaterEqual(result["work_items"], 20)
++        self.assertEqual(result["phases"], 6)
++
++    def test_unknown_prerequisite_rejected(self):
++        data = self.mutate()
++        data["work_items"][-1]["depends_on"].append("G-ABSENT")
++        with self.assertRaisesRegex(PlanError, "unknown/self prerequisite"):
++            validate(data)
++
++    def test_cycle_rejected(self):
++        data = self.mutate()
++        # G0-01 depends on Q-02; create a cycle back through Q-02.
++        data["work_items"][1]["depends_on"].append("G0-01")
++        with self.assertRaisesRegex(PlanError, "cycle"):
++            validate(data)
++
++    def test_parallel_write_conflict_rejected(self):
++        data = self.mutate()
++        data["work_items"][1]["write_scopes"].append("infra.ci")
++        with self.assertRaisesRegex(PlanError, "parallel write-scope conflict"):
++            validate(data)
++
++    def test_parallel_transitive_dependency_rejected(self):
++        data = self.mutate()
++        data["parallel_pairs"].append(["G0-02", "G5-04"])
++        with self.assertRaisesRegex(PlanError, "parallel tasks have dependency"):
++            validate(data)
++
++    def test_verified_without_receipt_rejected(self):
++        data = self.mutate()
++        data["work_items"][1]["status"] = "verified"
++        data["work_items"][1]["evidence"] = []
++        with self.assertRaisesRegex(PlanError, "unproven task marked verified"):
++            validate(data)
++
++    def test_verified_with_missing_or_outside_receipt_rejected(self):
++        for reference in ("missing-proof.txt", "../outside-evidence.txt"):
++            data = self.mutate()
++            data["work_items"][1]["status"] = "verified"
++            data["work_items"][1]["evidence"] = [reference]
++            with self.assertRaisesRegex(PlanError, "missing/outside evidence"):
++                validate(data)
++
++    def test_active_without_verified_dependencies_rejected(self):
++        data = self.mutate()
++        next(item for item in data["work_items"] if item["id"] == "G0-02")["status"] = "in_progress"
++        with self.assertRaisesRegex(PlanError, "before prerequisite passed"):
++            validate(data)
++
++    def test_duplicate_id_rejected(self):
++        data = self.mutate()
++        data["work_items"].append(copy.deepcopy(data["work_items"][0]))
++        with self.assertRaisesRegex(PlanError, "duplicate/invalid work ID"):
++            validate(data)
++
++    def test_existing_local_receipt_accepted(self):
++        with tempfile.TemporaryDirectory() as folder:
++            root = Path(folder)
++            (root / "receipt.txt").write_text("local gate observed\n", encoding="utf-8")
++            data = self.mutate()
++            data["work_items"][1]["status"] = "verified"
++            data["work_items"][1]["evidence"] = ["receipt.txt"]
++            # A verified prerequisite is not the same as certifying all native gates.
++            self.assertEqual(validate(data, root)["verified"], 1)
++
++
++if __name__ == "__main__":
++    unittest.main(verbosity=2)

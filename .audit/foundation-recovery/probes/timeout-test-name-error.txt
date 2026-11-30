@@ -1,0 +1,11 @@
+CiEvidenceTests (unittest.loader._FailedTest.CiEvidenceTests) ... ERROR
+
+======================================================================
+ERROR: CiEvidenceTests (unittest.loader._FailedTest.CiEvidenceTests)
+----------------------------------------------------------------------
+AttributeError: module '__main__' has no attribute 'CiEvidenceTests'. Did you mean: 'CIEvidenceTests'?
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

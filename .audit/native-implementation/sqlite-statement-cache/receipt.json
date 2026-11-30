@@ -1,0 +1,70 @@
+{
+  "scope": "Bounded SQL preparation reuse on each existing SqliteStore connection, only sqlite/mod.rs changed. No cached result/authorization, new indexes, skipped checks, altered SQL predicates, migration edits or reduced durability.",
+  "rationale": {
+    "baseline_receipt": ".audit/native-implementation/benchmark_cli.json",
+    "diagnostic": ".audit/native-implementation/benchmark_cli_phase_diagnostic.json",
+    "target": "run_view repeats five SELECTs per call; policy/lease checks and event append repeat within a demo; schema_history repeats identical digest SELECT for each migration.",
+    "changed_statements": 9,
+    "mechanism": "rusqlite0.43 prepare_cached uses bounded connection LRU, retains compiled statements, clears bindings on drop. Every query rebinds all parameters and executes against its current transaction snapshot. Policy parsing and digest equality still run on every call.",
+    "verification": "Existing policy rotation, stale owner/fence, rollback/reopen, schema-history and multiprocess startup tests exercise stale-result/authority risks.",
+    "performance_claim": "Pending root fixed 6x200 AB/BA comparison; this receipt claims semantic validation only."
+  },
+  "source_before": {
+    "crates/harness-adapters/src/sqlite/mod.rs": "384ace0a400c3ab4696f428f4a61f846e7e00bce56ab2f94c9fe4216b5421ec7",
+    "Cargo.lock": "84731dc5f470a386b03b8fbc2eed37eb0bfa85985171b54a6f69fbf2ec640177",
+    "crates/harness-adapters/Cargo.toml": "2386e228afdc1a167d7290bba158eca1c1ec7fdd58509415419ca59d92329412",
+    "migrations/0001_foundation.sql": "bb3d272fd049053a21824beb18b7c6952311203ac2a387dd47fea1b9679201bf",
+    "migrations/0002_correctness.sql": "5caf314ffe28ad0a626159e774607f04e39c72714eb9bb8ac4a337f2afdb1256",
+    "migrations/0003_rejection_guard.sql": "42f450d4a7154f7a2f51fe4e04583e083153caab9e87cc5b6c017de8888fbea1",
+    "migrations/0004_verification_dispatch.sql": "6afa05b90664a399c475d1a9a283439fb6792c448186e23f6f795d22f81f909b",
+    "migrations/0005_maintenance.sql": "cc9d7f8f5e10fe45c23917334f19ed79f42df7c58664d6a1f5216443ace8aeaf",
+    "migrations/0006_accounting_invariants.sql": "01f7df768bceb33a8e6f51f633b3499c9b69db9bbaf9597c5ca10cd705518707",
+    "migrations/0007_native_journal.sql": "face47d260706b62ccbe6094653cfbc6b1a9c35774eb4f73e734a1b44fe2d329"
+  },
+  "gates": [
+    {
+      "name": "adapter-tests",
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "harness-adapters",
+        "--locked"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 16.193,
+      "log": ".audit/native-implementation/sqlite-statement-cache/adapter-tests.log"
+    },
+    {
+      "name": "adapters-clippy",
+      "command": [
+        "cargo",
+        "clippy",
+        "-p",
+        "harness-adapters",
+        "--all-targets",
+        "--locked",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.932,
+      "log": ".audit/native-implementation/sqlite-statement-cache/adapters-clippy.log"
+    }
+  ],
+  "source_after": {
+    "crates/harness-adapters/src/sqlite/mod.rs": "384ace0a400c3ab4696f428f4a61f846e7e00bce56ab2f94c9fe4216b5421ec7",
+    "Cargo.lock": "84731dc5f470a386b03b8fbc2eed37eb0bfa85985171b54a6f69fbf2ec640177",
+    "crates/harness-adapters/Cargo.toml": "2386e228afdc1a167d7290bba158eca1c1ec7fdd58509415419ca59d92329412",
+    "migrations/0001_foundation.sql": "bb3d272fd049053a21824beb18b7c6952311203ac2a387dd47fea1b9679201bf",
+    "migrations/0002_correctness.sql": "5caf314ffe28ad0a626159e774607f04e39c72714eb9bb8ac4a337f2afdb1256",
+    "migrations/0003_rejection_guard.sql": "42f450d4a7154f7a2f51fe4e04583e083153caab9e87cc5b6c017de8888fbea1",
+    "migrations/0004_verification_dispatch.sql": "6afa05b90664a399c475d1a9a283439fb6792c448186e23f6f795d22f81f909b",
+    "migrations/0005_maintenance.sql": "cc9d7f8f5e10fe45c23917334f19ed79f42df7c58664d6a1f5216443ace8aeaf",
+    "migrations/0006_accounting_invariants.sql": "01f7df768bceb33a8e6f51f633b3499c9b69db9bbaf9597c5ca10cd705518707",
+    "migrations/0007_native_journal.sql": "face47d260706b62ccbe6094653cfbc6b1a9c35774eb4f73e734a1b44fe2d329"
+  },
+  "source_unchanged": true,
+  "all_requested_passed": true
+}

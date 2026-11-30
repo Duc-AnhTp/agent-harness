@@ -1,0 +1,25 @@
+{
+  "run_id": "native-w1-t4-n0",
+  "elapsed_ms": 163.141205,
+  "exit_code": 0,
+  "oracle_exit_code": 0,
+  "accepted": true,
+  "false_completion": false,
+  "charged_tokens": 0,
+  "sampled_tree_rss_peak_bytes": 9117696,
+  "rss_samples": 31,
+  "stdout_sha256": "5b90d56989ff7abc58e2ba0b1a9b964f967fd771f29cba43c3ba5ab298ab6460",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "oracle_command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "/workspace/scratch/8f58e417c482/native/rust-agent-harness/scripts/verify_native_run.py",
+    "--database",
+    "/workspace/scratch/8f58e417c482/native/rust-agent-harness/.audit/native-implementation/native-benchmark-final/workers-1-trial-4/operation-0/state.sqlite3",
+    "--run",
+    "native-w1-t4-n0",
+    "--candidate-root",
+    "/workspace/scratch/8f58e417c482/native/rust-agent-harness/.audit/native-implementation/native-benchmark-final/workers-1-trial-4/operation-0/execution/candidate",
+    "--expect",
+    "accepted"
+  ]
+}

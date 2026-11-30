@@ -1,0 +1,30 @@
+test_all_ci_artifact_uses_are_commit_pinned (__main__.CIEvidenceTests.test_all_ci_artifact_uses_are_commit_pinned) ... ok
+test_attested_binary_path_cannot_be_substituted_with_identical_bytes (__main__.CIEvidenceTests.test_attested_binary_path_cannot_be_substituted_with_identical_bytes) ... ok
+test_binding_tracks_build_configuration_and_governance (__main__.CIEvidenceTests.test_binding_tracks_build_configuration_and_governance) ... ok
+test_capability_false_remains_unavailable (__main__.CIEvidenceTests.test_capability_false_remains_unavailable) ... ok
+test_capability_invalid_boolean_is_failed_not_available (__main__.CIEvidenceTests.test_capability_invalid_boolean_is_failed_not_available) ... ok
+test_changed_attested_binary_cannot_start_native_gate (__main__.CIEvidenceTests.test_changed_attested_binary_cannot_start_native_gate) ... ok
+test_cleanup_failure_does_not_erase_timeout_output (__main__.CIEvidenceTests.test_cleanup_failure_does_not_erase_timeout_output) ... ok
+test_controller_zero_or_incomplete_test_cases_cannot_pass (__main__.CIEvidenceTests.test_controller_zero_or_incomplete_test_cases_cannot_pass) ... ok
+test_existing_receipts_are_not_overwritten (__main__.CIEvidenceTests.test_existing_receipts_are_not_overwritten) ... ok
+test_gate_plan_is_ordered_and_does_not_mutate_environment (__main__.CIEvidenceTests.test_gate_plan_is_ordered_and_does_not_mutate_environment) ... ok
+test_invalid_toolchain_pin_precedes_receipt_creation (__main__.CIEvidenceTests.test_invalid_toolchain_pin_precedes_receipt_creation) ... ok
+test_matrix_and_supply_chain_receipts_retained_on_failure (__main__.CIEvidenceTests.test_matrix_and_supply_chain_receipts_retained_on_failure) ... ok
+test_native_gate_never_runs_leftover_binary_without_build (__main__.CIEvidenceTests.test_native_gate_never_runs_leftover_binary_without_build) ... ok
+test_native_gate_rechecks_binary_after_execution (__main__.CIEvidenceTests.test_native_gate_rechecks_binary_after_execution) ... ok
+test_non_posix_keeps_existing_direct_child_execution (__main__.CIEvidenceTests.test_non_posix_keeps_existing_direct_child_execution) ... ok
+test_required_capability_unavailable_is_not_passed (__main__.CIEvidenceTests.test_required_capability_unavailable_is_not_passed) ... ok
+test_restricted_capability_requires_both_containment_flags (__main__.CIEvidenceTests.test_restricted_capability_requires_both_containment_flags) ... ok
+test_sigchld_ignore_cannot_create_false_success_or_spawn (__main__.CIEvidenceTests.test_sigchld_ignore_cannot_create_false_success_or_spawn) ... ok
+test_sigterm_unwinds_active_owned_gate (__main__.CIEvidenceTests.test_sigterm_unwinds_active_owned_gate) ... ok
+test_source_binding_tracks_execution_instructions_and_native_plan (__main__.CIEvidenceTests.test_source_binding_tracks_execution_instructions_and_native_plan) ... ok
+test_success_requires_cargo_executable_artifact (__main__.CIEvidenceTests.test_success_requires_cargo_executable_artifact) ... ok
+test_timeout_cleans_group_even_when_leader_exited_with_inherited_pipe (__main__.CIEvidenceTests.test_timeout_cleans_group_even_when_leader_exited_with_inherited_pipe) ... ok
+test_timeout_retains_partial_output_and_stays_failure (__main__.CIEvidenceTests.test_timeout_retains_partial_output_and_stays_failure) ... ok
+test_timeout_stops_gate_descendants_and_preserves_partial_output (__main__.CIEvidenceTests.test_timeout_stops_gate_descendants_and_preserves_partial_output) ... ok
+test_wrong_or_missing_toolchain_stops_rust_gates_before_execution (__main__.CIEvidenceTests.test_wrong_or_missing_toolchain_stops_rust_gates_before_execution) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 8.147s
+
+OK

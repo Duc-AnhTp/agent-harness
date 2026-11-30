@@ -1,0 +1,3 @@
+{"type":"system","subtype":"init","session_id":"claude-fixture-session","capabilities":[]}
+{"type":"result","subtype":"success","session_id":"claude-fixture-session","is_error":false,"result":"Synthetic builder says DONE; this is not evidence.","usage":{"input_tokens":12,"output_tokens":2},"modelUsage":{"fixture-model":{"inputTokens":112,"outputTokens":7}},"permission_denials":[]}
+{"type":"system","subtype":"task_notification","session_id":"claude-fixture-session","message":"synthetic diagnostic after result"}

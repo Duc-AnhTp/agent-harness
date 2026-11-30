@@ -1,0 +1,11 @@
+test_controller_death_after_spawn_stops_child_and_grandchild (__main__.GuardianTests.test_controller_death_after_spawn_stops_child_and_grandchild) ... ok
+test_deadline_without_controller_monitor (__main__.GuardianTests.test_deadline_without_controller_monitor) ... ok
+test_guardian_inventory_accepts_unrelated_non_utf8_comm (__main__.GuardianTests.test_guardian_inventory_accepts_unrelated_non_utf8_comm) ... ok
+test_invalid_parent_start_never_spawns_worker (__main__.GuardianTests.test_invalid_parent_start_never_spawns_worker) ... ok
+test_launcher_exit_stops_remaining_in_group (__main__.GuardianTests.test_launcher_exit_stops_remaining_in_group) ... ok
+test_success_preserves_literal_argv_stdin_and_exit_status (__main__.GuardianTests.test_success_preserves_literal_argv_stdin_and_exit_status) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 3.624s
+
+OK

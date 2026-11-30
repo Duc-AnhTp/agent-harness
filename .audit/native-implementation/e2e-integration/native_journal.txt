@@ -1,0 +1,24 @@
+   Compiling harness-adapters v0.2.1 (/workspace/scratch/8f58e417c482/native/rust-agent-harness/crates/harness-adapters)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.62s
+     Running tests/native_journal.rs (/workspace/scratch/8f58e417c482/build/native/debug/build/harness-adapters/e0ac3ef699dafc88/out/native_journal-e0ac3ef699dafc88)
+
+running 16 tests
+test native_crash_helper ... ignored, invoked by abrupt_exit_reopens_native_claim_boundaries
+test known_identity_reconciliation_requires_exact_process_and_preserves_usage_unknown ... ok
+test continuation_is_model_scope_and_expiry_bound_without_minting_spawn_authority ... ok
+test native_preclaim_abandonment_is_zero_effect_and_can_never_claim ... ok
+test lost_spawn_receipt_quarantines_and_never_allows_blind_retry ... ok
+test native_intent_claim_and_terminal_survive_reopen_and_exact_replay ... ok
+test abrupt_exit_reopens_native_claim_boundaries ... ok
+test concurrent_claims_have_one_winner_and_failed_journal_rolls_back ... ok
+test observation_rollback_keeps_receipt_ledger_and_projection_atomic ... ok
+test native_checker_has_distinct_claim_and_can_be_abandoned_only_before_claim ... ok
+test partial_usage_keeps_each_component_high_water_and_rejects_regression ... ok
+test provider_usage_missing_counter_overflow_and_replay_do_not_fabricate_zero ... ok
+test stale_policy_principal_and_bare_pid_fail_without_mutation ... ok
+test sql_guards_prevent_native_settlement_and_candidate_before_proofs ... ok
+test terminal_receipt_must_match_existing_ledger_session_and_components ... ok
+test real_process_inventory_reconciles_owned_group_without_accepting_or_replaying ... ok
+
+test result: ok. 15 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 1.14s
+

@@ -1,0 +1,33 @@
+[
+  {
+    "probe": "inline-extra-method",
+    "path": "crates/harness-application/src/native_journal.rs",
+    "result": "accepted",
+    "mutation": "append fn hidden_command(&self); on same line after load_native signature"
+  },
+  {
+    "probe": "return-authority",
+    "path": "crates/harness-application/src/native_journal.rs",
+    "result": "accepted"
+  },
+  {
+    "probe": "inline-writer-field",
+    "path": "crates/harness-application/src/native_recovery.rs",
+    "result": "accepted"
+  },
+  {
+    "probe": "fat-port-in-new-caller",
+    "path": "crates/harness-application/src/authorization.rs",
+    "result": "accepted"
+  },
+  {
+    "probe": "domain-std-io",
+    "path": "crates/harness-domain/src/lib.rs",
+    "result": "accepted"
+  },
+  {
+    "probe": "historical-migration-edit",
+    "path": "migrations/0001_foundation.sql",
+    "result": "accepted"
+  }
+]

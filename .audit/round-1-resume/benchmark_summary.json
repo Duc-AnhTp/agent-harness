@@ -1,0 +1,166 @@
+{
+  "1": {
+    "scope": "SQLite-only; same accepted-run workload; candidate includes atomic QA reservation + claim; not Rust/full-path",
+    "workers": 1,
+    "operations_per_trial": 200,
+    "trials_per_configuration": 5,
+    "summaries": {
+      "baseline": {
+        "ops_sec": 358.7678454876207,
+        "p50_ms": 2.620084,
+        "p95_ms": 4.71706,
+        "p99_ms": 7.842233,
+        "sample_count": 1000,
+        "trial_p99_min_ms": 4.765373,
+        "trial_p99_max_ms": 8.366108
+      },
+      "previous": {
+        "ops_sec": 358.71548504594085,
+        "p50_ms": 2.609783,
+        "p95_ms": 4.15162,
+        "p99_ms": 6.650082,
+        "sample_count": 1000,
+        "trial_p99_min_ms": 4.534521,
+        "trial_p99_max_ms": 6.703287
+      },
+      "candidate": {
+        "ops_sec": 345.0467331204987,
+        "p50_ms": 2.650244,
+        "p95_ms": 4.36149,
+        "p99_ms": 6.251453,
+        "sample_count": 1000,
+        "trial_p99_min_ms": 4.690438,
+        "trial_p99_max_ms": 6.874732
+      }
+    },
+    "memory": {
+      "baseline": {
+        "workers": 1,
+        "operations": 200,
+        "seconds": 0.7119755989997429,
+        "ops_sec": 280.9085034388548,
+        "p50_ms": 3.178023,
+        "p95_ms": 4.714978,
+        "p99_ms": 9.756292,
+        "python_tracemalloc_peak_bytes": 64187,
+        "peak_rss_bytes": 106184704
+      },
+      "previous": {
+        "workers": 1,
+        "operations": 200,
+        "seconds": 0.6225586040000053,
+        "ops_sec": 321.25489667154017,
+        "p50_ms": 2.925079,
+        "p95_ms": 4.325924,
+        "p99_ms": 5.128214,
+        "python_tracemalloc_peak_bytes": 64175,
+        "peak_rss_bytes": 106184704
+      },
+      "candidate": {
+        "workers": 1,
+        "operations": 200,
+        "seconds": 0.702427064999938,
+        "ops_sec": 284.72706984890686,
+        "p50_ms": 3.248704,
+        "p95_ms": 5.224542,
+        "p99_ms": 6.995623,
+        "python_tracemalloc_peak_bytes": 64279,
+        "peak_rss_bytes": 106446848
+      }
+    },
+    "deltas": {
+      "baseline": {
+        "metrics": {
+          "ops_sec": -3.8245100668018117,
+          "p50_ms": 1.1511081324110162,
+          "p95_ms": -7.537957965342823,
+          "p99_ms": -20.284783683422823,
+          "python_tracemalloc_peak_bytes": 0.14333120413791978,
+          "peak_rss_bytes": 0.24687548217867672
+        },
+        "over_threshold": [
+          "ops_sec"
+        ]
+      },
+      "previous": {
+        "metrics": {
+          "ops_sec": -3.810471667731774,
+          "p50_ms": 1.5503587846192435,
+          "p95_ms": 5.055135103887154,
+          "p99_ms": -5.994347137373657,
+          "python_tracemalloc_peak_bytes": 0.16205687573043193,
+          "peak_rss_bytes": 0.24687548217867672
+        },
+        "over_threshold": [
+          "ops_sec",
+          "p95_ms"
+        ]
+      }
+    },
+    "full_path_gate": "not_run",
+    "partial_zero_regression_passed": false
+  },
+  "4": {
+    "scope": "SQLite-only; same accepted-run workload; candidate includes atomic QA reservation + claim; not Rust/full-path",
+    "workers": 4,
+    "operations_per_trial": 200,
+    "trials_per_configuration": 5,
+    "summaries": {
+      "baseline": {
+        "ops_sec": 294.94185861280306,
+        "p50_ms": 2.666268,
+        "p95_ms": 4.44753,
+        "p99_ms": 236.46716,
+        "sample_count": 1000,
+        "trial_p99_min_ms": 185.889254,
+        "trial_p99_max_ms": 236.46716
+      },
+      "previous": {
+        "ops_sec": 290.4161552130447,
+        "p50_ms": 2.680371,
+        "p95_ms": 4.728082,
+        "p99_ms": 188.796095,
+        "sample_count": 1000,
+        "trial_p99_min_ms": 106.393114,
+        "trial_p99_max_ms": 188.796095
+      },
+      "candidate": {
+        "ops_sec": 289.3510430755887,
+        "p50_ms": 2.783222,
+        "p95_ms": 4.648848,
+        "p99_ms": 188.200389,
+        "sample_count": 1000,
+        "trial_p99_min_ms": 139.545138,
+        "trial_p99_max_ms": 188.200389
+      }
+    },
+    "memory": {},
+    "deltas": {
+      "baseline": {
+        "metrics": {
+          "ops_sec": -1.895565303449842,
+          "p50_ms": 4.386430771400307,
+          "p95_ms": 4.52651246871858,
+          "p99_ms": -20.41161698732289
+        },
+        "over_threshold": [
+          "p50_ms",
+          "p95_ms"
+        ]
+      },
+      "previous": {
+        "metrics": {
+          "ops_sec": -0.3667537491757966,
+          "p50_ms": 3.8371926871317408,
+          "p95_ms": -1.67581695918132,
+          "p99_ms": -0.3155287719271982
+        },
+        "over_threshold": [
+          "p50_ms"
+        ]
+      }
+    },
+    "full_path_gate": "not_run",
+    "partial_zero_regression_passed": false
+  }
+}

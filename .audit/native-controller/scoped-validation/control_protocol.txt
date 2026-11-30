@@ -1,0 +1,9 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s
+     Running unittests src/lib.rs (/workspace/scratch/8f58e417c482/build/native/debug/build/harness-adapters/aa132b1917564d61/out/harness_adapters-aa132b1917564d61)
+
+running 2 tests
+test native_control::linux::tests::owned_lock_excludes_other_handles_and_releases_after_drop ... ok
+test native_control::linux::tests::hmac_sha256_rfc4231_vectors_and_nonce_domain_separation ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 0.00s
+

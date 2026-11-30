@@ -1,0 +1,88 @@
+{
+  "scope": "Linux controlled-native fixture integration and namespace-bound recovery; no live model or sandbox certification",
+  "source_before": {
+    "crates/harness-adapters/tests/native_e2e.rs": "0cdf638e17dc99ce9a20db96c72c1934751d3998404486b1625f7945c4b38591",
+    "crates/harness-application/src/native_recovery.rs": "3e6eb28acc1ce1f4ad3911bada3bf45760ef8924ba6cefd7b5732c965e63388f",
+    "crates/harness-application/src/native_run.rs": "c08d386c272aa158a5173b76b5fa74331b202d42ff41171969810bc6b9dcffd2",
+    "crates/harness-application/src/native_process.rs": "33e1e358fb07fb2fd1c75aad045bd438c0ffb897b9996e1109759c743ab72742",
+    "crates/harness-adapters/src/native_process/linux.rs": "93c911cd3621b3dd88f045f8d70778ea1c57bc0bca19e5e0253c7e3f05d0a986",
+    "crates/harness-adapters/src/native_fixture.rs": "4ad18c14d13f67e33a5e4283c1337e251aa2e2d0ca595635f18a1cdcda41f89d",
+    "crates/harness-adapters/src/checker.rs": "6be0b650efd3ffe9e1770728ca380c64db4b1a85a2024fb9f2e1fc1114400024"
+  },
+  "gates": [
+    {
+      "name": "native_e2e",
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "harness-adapters",
+        "--test",
+        "native_e2e",
+        "--locked"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 5.197,
+      "log": ".audit/native-implementation/e2e-integration/native_e2e.txt"
+    },
+    {
+      "name": "native_journal",
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "harness-adapters",
+        "--test",
+        "native_journal",
+        "--locked"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.807,
+      "log": ".audit/native-implementation/e2e-integration/native_journal.txt"
+    },
+    {
+      "name": "recovery",
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "harness-application",
+        "--lib",
+        "native_recovery",
+        "--locked"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.307,
+      "log": ".audit/native-implementation/e2e-integration/recovery.txt"
+    },
+    {
+      "name": "clippy",
+      "command": [
+        "cargo",
+        "clippy",
+        "-p",
+        "harness-adapters",
+        "--test",
+        "native_e2e",
+        "--locked",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.489,
+      "log": ".audit/native-implementation/e2e-integration/clippy.txt"
+    }
+  ],
+  "source_after": {
+    "crates/harness-adapters/tests/native_e2e.rs": "0cdf638e17dc99ce9a20db96c72c1934751d3998404486b1625f7945c4b38591",
+    "crates/harness-application/src/native_recovery.rs": "3e6eb28acc1ce1f4ad3911bada3bf45760ef8924ba6cefd7b5732c965e63388f",
+    "crates/harness-application/src/native_run.rs": "c08d386c272aa158a5173b76b5fa74331b202d42ff41171969810bc6b9dcffd2",
+    "crates/harness-application/src/native_process.rs": "33e1e358fb07fb2fd1c75aad045bd438c0ffb897b9996e1109759c743ab72742",
+    "crates/harness-adapters/src/native_process/linux.rs": "93c911cd3621b3dd88f045f8d70778ea1c57bc0bca19e5e0253c7e3f05d0a986",
+    "crates/harness-adapters/src/native_fixture.rs": "4ad18c14d13f67e33a5e4283c1337e251aa2e2d0ca595635f18a1cdcda41f89d",
+    "crates/harness-adapters/src/checker.rs": "6be0b650efd3ffe9e1770728ca380c64db4b1a85a2024fb9f2e1fc1114400024"
+  },
+  "source_unchanged": true,
+  "all_requested_passed": true
+}

@@ -1,0 +1,8 @@
+test_checker_requires_finished_builder_and_separate_progression (__main__.FaultPlanTests.test_checker_requires_finished_builder_and_separate_progression) ... ok
+test_new_plan_has_32_predeclared_cases (__main__.FaultPlanTests.test_new_plan_has_32_predeclared_cases) ... ok
+test_validator_detects_wrong_role_or_fabricated_terminal_proof (__main__.FaultPlanTests.test_validator_detects_wrong_role_or_fabricated_terminal_proof) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK

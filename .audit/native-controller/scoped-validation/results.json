@@ -1,0 +1,137 @@
+{
+  "scope": "supervisor and local controller source verification; no whole-project or OS security certification",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "source_before": {
+    "crates/harness-application/src/native_process.rs": "33e1e358fb07fb2fd1c75aad045bd438c0ffb897b9996e1109759c743ab72742",
+    "apps/harness-cli/src/native_controller.rs": "3abce129b5499c44184cfe4471c2fabfa002bbb8064ca56be3fe7aa239d9d8db",
+    "crates/harness-adapters/src/native_control.rs": "fde099d52901445b550985c1a90f8a2fb26735315b32e443c00937ddfabe5774",
+    "crates/harness-adapters/tests/native_control.rs": "3d30d971d04729be371d0a3e27e0fc320053526e36182fa0c1acfb210f5ed7c9",
+    "crates/harness-adapters/tests/native_process.rs": "ab8853c8ae050057310f57b9840bf85fc9ea65f677959a704dd19c6a4e33ab28",
+    "crates/harness-adapters/src/native_process/io.rs": "ce2b407c92928c2110b4b27510d140cd5370c6985d4a779ee22543c2dc22112e",
+    "crates/harness-adapters/src/native_process/linux.rs": "6b7ae65e142d725db0b2447443867f10081db20cbd849cbbf714ea35a5bc3a5e",
+    "crates/harness-adapters/src/native_process/mod.rs": "c3808be97b8f9b7e6c184020b55aa78e86eef24735f6ebc5cf5f98ce0d5298de",
+    "crates/harness-adapters/src/native_process/sandbox.rs": "bb38eb298af71cc0bfd746bc36a3909134888bea85f1cfe9f97309492b659039",
+    "crates/harness-adapters/src/native_control/linux.rs": "fb098f15eadaa754f12567532887a21860ea257ee831585b54237cd5248dd968"
+  },
+  "results": [
+    {
+      "name": "supervisor",
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "harness-adapters",
+        "--test",
+        "native_process",
+        "--locked",
+        "--offline"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 4.95466498299993,
+      "output": "supervisor.txt"
+    },
+    {
+      "name": "control_core",
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "harness-adapters",
+        "--test",
+        "native_control",
+        "--locked",
+        "--offline"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.3648587950001456,
+      "output": "control_core.txt"
+    },
+    {
+      "name": "cleanup_guard",
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "harness-adapters",
+        "--lib",
+        "native_process",
+        "--locked",
+        "--offline"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.06404282899984537,
+      "output": "cleanup_guard.txt"
+    },
+    {
+      "name": "control_protocol",
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "harness-adapters",
+        "--lib",
+        "native_control",
+        "--locked",
+        "--offline"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.1143480359996829,
+      "output": "control_protocol.txt"
+    },
+    {
+      "name": "controller_composition",
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "harness-cli",
+        "--bin",
+        "harness",
+        "native_controller",
+        "--locked",
+        "--offline"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.7368298170003982,
+      "output": "controller_composition.txt"
+    },
+    {
+      "name": "scoped_clippy",
+      "command": [
+        "cargo",
+        "clippy",
+        "-p",
+        "harness-adapters",
+        "--test",
+        "native_process",
+        "--test",
+        "native_control",
+        "--locked",
+        "--offline",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.9665028549998169,
+      "output": "scoped_clippy.txt"
+    }
+  ],
+  "socket_runtime": "blocked: AF_UNIX socket creation denied EPERM",
+  "cross_os": "not executed",
+  "restricted_sandbox": "blocked: bubblewrap namespace/network setup denied",
+  "source_after": {
+    "crates/harness-application/src/native_process.rs": "33e1e358fb07fb2fd1c75aad045bd438c0ffb897b9996e1109759c743ab72742",
+    "apps/harness-cli/src/native_controller.rs": "3abce129b5499c44184cfe4471c2fabfa002bbb8064ca56be3fe7aa239d9d8db",
+    "crates/harness-adapters/src/native_control.rs": "fde099d52901445b550985c1a90f8a2fb26735315b32e443c00937ddfabe5774",
+    "crates/harness-adapters/tests/native_control.rs": "3d30d971d04729be371d0a3e27e0fc320053526e36182fa0c1acfb210f5ed7c9",
+    "crates/harness-adapters/tests/native_process.rs": "ab8853c8ae050057310f57b9840bf85fc9ea65f677959a704dd19c6a4e33ab28",
+    "crates/harness-adapters/src/native_process/io.rs": "ce2b407c92928c2110b4b27510d140cd5370c6985d4a779ee22543c2dc22112e",
+    "crates/harness-adapters/src/native_process/linux.rs": "6b7ae65e142d725db0b2447443867f10081db20cbd849cbbf714ea35a5bc3a5e",
+    "crates/harness-adapters/src/native_process/mod.rs": "c3808be97b8f9b7e6c184020b55aa78e86eef24735f6ebc5cf5f98ce0d5298de",
+    "crates/harness-adapters/src/native_process/sandbox.rs": "bb38eb298af71cc0bfd746bc36a3909134888bea85f1cfe9f97309492b659039",
+    "crates/harness-adapters/src/native_control/linux.rs": "fb098f15eadaa754f12567532887a21860ea257ee831585b54237cd5248dd968"
+  },
+  "source_unchanged": true,
+  "runnable_requested_checks_passed": true
+}

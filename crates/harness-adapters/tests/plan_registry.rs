@@ -1,0 +1,143 @@
+//! Rust integration for the trusted local approval command. SQL alone cannot
+//! prove caller authentication, byte validation or idempotent command replies.
+use harness_adapters::records::digest_bytes;
+use harness_adapters::sqlite::SqliteStore;
+use harness_adapters::synthetic;
+use harness_application::authorization::{AuthenticatedPrincipal, Authorizer, ExecutionBoundary};
+use harness_application::persistence::{BuilderLifecycleStore, RunRegistrationStore, StoreError};
+use harness_domain::{EngineId, ExecutionScope, PrincipalId};
+use serde_json::{json, Value};
+use std::path::PathBuf;
+use tempfile::TempDir;
+
+fn principal(id: &str) -> AuthenticatedPrincipal {
+    AuthenticatedPrincipal::local_owner(PrincipalId::new(id).unwrap())
+}
+
+struct Fixture {
+    _directory: TempDir,
+    database: PathBuf,
+    store: SqliteStore,
+    scope: ExecutionScope,
+    plan: Value,
+    routes: Vec<u8>,
+}
+
+impl Fixture {
+    async fn new() -> Self {
+        let directory = tempfile::tempdir().unwrap();
+        let database = directory.path().join("state.db");
+        let store = SqliteStore::open(&database).unwrap();
+        let policy = store.install_policy(synthetic::policy()).await.unwrap();
+        let scope = synthetic::scope("plan-run", "plan-attempt").unwrap();
+        let contract = synthetic::contract().unwrap();
+        store.create_run(&principal("local-owner"), synthetic::registration(&scope, contract.clone()))
+            .await.unwrap();
+        let selection = json!({"engine":"synthetic","model":null,"reasoning_effort":null,"auth_profile":"test-profile"});
+        let routes = serde_json::to_vec(&json!({"schema_version":1,"project_id":scope.project_id().as_str(),
+            "planner":selection,"builder":selection,"evaluator":selection})).unwrap();
+        let plan = json!({"schema_version":1,"project_id":scope.project_id().as_str(),"task_id":scope.task_id().as_str(),
+            "task_version":scope.task_version(),"plan_revision":1,"policy_digest":policy.digest.as_str(),
+            "contract_digest":contract.digest().as_str(),"routes_digest":digest_bytes(&routes).unwrap().as_str(),
+            "steps":[{"id":"S01","objective":"One complete synthetic task","depends_on":[],
+                "proposed_paths":["fixture.txt"],"criteria":["behavior"]}]});
+        Self { _directory: directory, database, store, scope, plan, routes }
+    }
+
+    async fn approve(&self, who: &str, plan: &Value, routes: &[u8]) -> Result<Value, StoreError> {
+        SqliteStore::approve_plan_existing(self.database.clone(), principal(who), self.scope.run_id().clone(),
+            serde_json::to_vec(plan).unwrap(), routes.to_vec()).await
+    }
+
+    fn counts(&self) -> (i64, i64, i64) {
+        rusqlite::Connection::open(&self.database).unwrap().query_row(
+            "SELECT (SELECT count(*) FROM policy_role_routes),(SELECT count(*) FROM approved_plans), \
+             (SELECT count(*) FROM attempts)", [], |r| Ok((r.get(0)?,r.get(1)?,r.get(2)?))).unwrap()
+    }
+}
+
+#[tokio::test]
+async fn exact_replay_and_inspection_do_not_create_execution_authority() {
+    let f = Fixture::new().await;
+    let first = f.approve("local-owner", &f.plan, &f.routes).await.unwrap();
+    assert_eq!(first["approved"], true);
+    assert_eq!(first["replayed"], false);
+    assert_eq!(first["execution_authorized"], false);
+    // Reopen the database in the next command after a lost response.
+    let repeated = f.approve("local-owner", &f.plan, &f.routes).await.unwrap();
+    assert_eq!(repeated["replayed"], true);
+    assert_eq!(first["plan_digest"], repeated["plan_digest"]);
+    let report = SqliteStore::inspect_plan_step(f.database.clone(), f.scope.run_id().clone(), "S01".into()).await.unwrap();
+    assert_eq!(report["plan_digest"], first["plan_digest"]);
+    assert_eq!(report["execution_authorized"], false);
+    assert!(report["dependencies_satisfied"].is_null());
+    assert!(report["builder"].get("auth_profile").is_none());
+    assert_eq!(f.counts(), (1, 1, 0));
+}
+
+#[tokio::test]
+async fn denies_wrong_owner_forged_digest_and_multiple_steps_without_rows() {
+    let f = Fixture::new().await;
+    assert!(matches!(f.approve("intruder", &f.plan, &f.routes).await, Err(StoreError::AuthorizationDenied(_))));
+    let mut forged = f.plan.clone();
+    forged["policy_digest"] = json!("0".repeat(64));
+    assert!(f.approve("local-owner", &forged, &f.routes).await.is_err());
+    let mut multi = f.plan.clone();
+    let mut step = multi["steps"][0].clone();
+    step["id"] = json!("S02");
+    step["depends_on"] = json!(["S01"]);
+    multi["steps"].as_array_mut().unwrap().push(step);
+    assert!(f.approve("local-owner", &multi, &f.routes).await.is_err());
+    assert_eq!(f.counts(), (0, 0, 0));
+}
+
+#[tokio::test]
+async fn same_revision_conflict_and_route_binding_are_enforced() {
+    let f = Fixture::new().await;
+    f.approve("local-owner", &f.plan, &f.routes).await.unwrap();
+    let mut changed = f.plan.clone();
+    changed["steps"][0]["objective"] = json!("Different objective");
+    assert!(matches!(f.approve("local-owner", &changed, &f.routes).await, Err(StoreError::Conflict)));
+    changed["plan_revision"] = json!(2);
+    let mut routes = f.routes.clone();
+    routes.push(b' ');
+    changed["routes_digest"] = json!(digest_bytes(&routes).unwrap().as_str());
+    assert!(matches!(f.approve("local-owner", &changed, &routes).await, Err(StoreError::Conflict)));
+    changed["routes_digest"] = f.plan["routes_digest"].clone();
+    f.approve("local-owner", &changed, &f.routes).await.unwrap();
+    assert!(matches!(f.approve("local-owner", &f.plan, &f.routes).await, Err(StoreError::Conflict)));
+    assert_eq!(f.counts(), (1, 2, 0));
+}
+
+#[tokio::test]
+async fn legacy_reservation_cannot_bypass_approved_task() {
+    let f = Fixture::new().await;
+    let grant = Authorizer::new(&f.store).authorize_attempt(&principal("local-owner"), f.scope.clone(),
+        EngineId::new("synthetic").unwrap(), 10, ExecutionBoundary::Synthetic).await.unwrap();
+    f.approve("local-owner", &f.plan, &f.routes).await.unwrap();
+    assert!(matches!(f.store.begin_attempt(grant, 0, 1).await, Err(StoreError::Conflict)));
+    assert_eq!(f.counts(), (1, 1, 0));
+}
+
+#[tokio::test]
+async fn rotated_policy_does_not_replay_or_inspect_old_approval() {
+    let f = Fixture::new().await;
+    f.approve("local-owner", &f.plan, &f.routes).await.unwrap();
+    let mut policy = synthetic::policy();
+    policy.revision = 2;
+    f.store.install_policy(policy).await.unwrap();
+    assert!(matches!(f.approve("local-owner", &f.plan, &f.routes).await, Err(StoreError::AuthorizationChanged)));
+    assert!(matches!(SqliteStore::inspect_plan_step(f.database.clone(), f.scope.run_id().clone(), "S01".into()).await,
+        Err(StoreError::AuthorizationChanged)));
+    assert_eq!(f.counts(), (1, 1, 0));
+}
+
+#[tokio::test]
+async fn missing_database_is_not_created() {
+    let f = Fixture::new().await;
+    let missing = f.database.with_file_name("missing.db");
+    assert!(SqliteStore::approve_plan_existing(missing.clone(), principal("local-owner"), f.scope.run_id().clone(),
+        serde_json::to_vec(&f.plan).unwrap(), f.routes.clone()).await.is_err());
+    assert!(SqliteStore::inspect_plan_step(missing.clone(), f.scope.run_id().clone(), "S01".into()).await.is_err());
+    assert!(!missing.exists());
+}

@@ -1,0 +1,17 @@
+{
+  "files": [
+    ".audit/REFACTOR_LOOP_STATE.md",
+    "IMPLEMENTATION_STATUS.md",
+    "README.md",
+    "crates/harness-adapters/src/native_process/guardian.py",
+    "docs/ADR.md",
+    "docs/ROADMAP.md",
+    "docs/RUNTIME_INTEGRATION_REPORT.md",
+    "scripts/test_native_guardian.py",
+    "scripts/test_native_lifecycle_guards.py"
+  ],
+  "git_apply_check": "passed",
+  "git_apply": "passed",
+  "byte_comparison": "passed",
+  "patch_sha256": "087fb96687ed9bb03493441651efab1f51cb749ece6dfdedb2a3d74c3f5078c1"
+}

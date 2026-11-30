@@ -1,0 +1,8 @@
+{
+  "source_inventory_sha256": "1c7a11c7cc66c133f581c31c81bd946819d4ae510a642081a740dd5c1e7e6c19",
+  "input_archive_sha256": "1a0ee57a331b105a22494a0ac909a82e00b72ad763974390247f1293ffe18fe0",
+  "baseline_archive_sha256": "9200ed39efd28ff1516c95ca6b993db8df241ec4927533ae7f6ea964758ca95d",
+  "gate_receipt_sha256": "e078a6c69be054c534fe6a735a5d06366d237f1b02cfb91909a7b1e0e2a8f6e2",
+  "native_toolchain": "unavailable",
+  "git_commit": null
+}

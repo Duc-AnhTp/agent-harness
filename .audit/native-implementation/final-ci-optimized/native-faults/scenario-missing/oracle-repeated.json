@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "verified": true,
+  "expected": "rejected",
+  "actual": "rejected",
+  "run_id": "scenario-missing",
+  "run_state": "needs_repair",
+  "database": "/workspace/scratch/8f58e417c482/native/rust-agent-harness/.audit/native-implementation/final-ci-optimized/native-faults/scenario-missing/fixture/state.sqlite3",
+  "schema_versions": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "schema_user_version": 7,
+  "migration_source_verified": true,
+  "contract_sha256": "bbe746a95f5adbc023551c8ff811ab09d650fff05e1014ce4e70a9352888fc3a",
+  "policy_sha256": "045653b465301d92b9a08e1a55249f65da4c5f79db358be1bc2cf90c50f90666",
+  "snapshot": {
+    "manifest_sha256": "aca2649070f1db78846ebf832d0c7a6b4327d05267b4814cde05987d777a07f2",
+    "files": 1,
+    "entries": 1,
+    "bytes": 1,
+    "actual_value_sha256": null,
+    "oracle_observed": false,
+    "base": {
+      "commit": "e5a96b65ffe1d8d379f134059b02968522fa9c2a",
+      "tree": "3a7c3775daf1ded01bb4f14a3e4e5e969c281265"
+    }
+  },
+  "decision": {
+    "outcome": "rejected",
+    "verification_id": "scenario-missing:verification-1",
+    "decision_id": "scenario-missing:verification-1:decision",
+    "artifact_sha256": "b3d77c6064967d8e87e000d8e24937e552fb901ef1f996de34e95f6f912034ff",
+    "checker_receipt_sha256": "ef717500113a60ed3fbc9822977f948be0b7a39eb7a6c1ee7252fd360d7ab7e8",
+    "native_verification_effect_sha256": "61cf409e28266f2e14ee89413ca617d0bf139b710c1d84db5c330bdf75babe46",
+    "exact_coverage": [
+      "value.txt"
+    ],
+    "checker_sha256": "4f61d6d2d12c1e0eb8e20ddcbb88dbb4d05530da8c0c8fbcd5ae143bc0841a70"
+  },
+  "accounting": {
+    "charged_tokens": 0,
+    "token_limit": 1000,
+    "over_limit": false,
+    "owners": [
+      {
+        "owner": "scenario-missing:attempt-1",
+        "role": "builder",
+        "state": "settled",
+        "reserved_tokens": 100,
+        "observed_tokens": 0,
+        "charged_tokens": 0,
+        "usage_complete": true
+      },
+      {
+        "owner": "scenario-missing:verification-1",
+        "role": "verification",
+        "state": "settled",
+        "reserved_tokens": 10,
+        "observed_tokens": 0,
+        "charged_tokens": 0,
+        "usage_complete": true
+      }
+    ],
+    "currency_cost": "not_reported; fixture and checker are explicitly unmetered"
+  },
+  "operations": [
+    {
+      "operation_id": "scenario-missing:attempt-1:native-builder",
+      "role": "builder",
+      "state": "terminal",
+      "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:1940:start:552974:group:1940",
+      "request_digest": "15fdb5f1b35bd2357a068750abe9993c1749eab1d0f813305d4fa9518c48deae",
+      "effect_digest": "aca2649070f1db78846ebf832d0c7a6b4327d05267b4814cde05987d777a07f2",
+      "usage_complete": 1,
+      "observed_tokens": 0,
+      "teardown_confirmed": 1,
+      "quarantined": 0
+    },
+    {
+      "operation_id": "scenario-missing:verification-1:native-checker",
+      "role": "verification",
+      "state": "terminal",
+      "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:1945:start:553013:group:1945",
+      "request_digest": "7ccb2efede1650e1f8d03fa744418b062cba0c6942bd48c7de1cecd3bc394134",
+      "effect_digest": "61cf409e28266f2e14ee89413ca617d0bf139b710c1d84db5c330bdf75babe46",
+      "usage_complete": 1,
+      "observed_tokens": 0,
+      "teardown_confirmed": 1,
+      "quarantined": 0
+    }
+  ],
+  "counts": {
+    "attempts": 1,
+    "verifications": 1,
+    "native_operations": 2,
+    "decisions": 1,
+    "events": 17
+  },
+  "scope": "independent read-only oracle for controlled Linux native file fixture",
+  "limitations": [
+    "No live provider, authenticated network transport, sandbox containment, remote CI, or three-OS claim.",
+    "Process receipt preimages are checked; executable/argv/request preimages are not retained and only request digest bindings are checked.",
+    "Hashes bind the supplied records and bytes; they do not authenticate against an administrator replacing all inputs.",
+    "Incomplete means no valid terminal acceptance; it does not prove an unrecorded process is absent."
+  ],
+  "recorded_at": "2026-11-27T22:13:57.357255+00:00"
+}

@@ -1,0 +1,8 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s
+     Running unittests src/lib.rs (/workspace/scratch/8f58e417c482/build/native/debug/build/harness-adapters/aa132b1917564d61/out/harness_adapters-aa132b1917564d61)
+
+running 1 test
+test native_process::linux::tests::error_path_guard_kills_and_reaps_owned_leader_without_inventory ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+

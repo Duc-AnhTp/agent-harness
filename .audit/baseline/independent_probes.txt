@@ -1,0 +1,21 @@
+[ownership regression]
+PASS old epoch/current epoch: 0 1
+PASS second unresolved attempt rejected: attempt requires new current epoch
+[unknown outcome recovery]
+Run and reserved charge: ('outcome_unknown', 2, 2, None) 100
+Attempt outcome correction rejected: terminal or unresolved attempt requires preserved history
+Budget correction rejected: historical attempt cannot settle budget
+Run recovery rejected: invalid run transition; reconciliation requires an explicit use case
+[accepted QA with unknown budget]
+Accepted run: ('accepted', 4, 2, 'c') QA budget: ('unknown', 20, None)
+Later QA settlement rejected: immutable verification history
+[usage scope transfer]
+ACCEPTED transfer across workspace/version: [('a', 'workspace', '1'), ('a2', 'different-workspace', 'different-version')] ('a2', 8, 2)
+[rejection evidence integrity]
+ACCEPTED direct-SQL rejection without observations/evidence: ('needs_repair', 4, 2, 'c') 0 0
+[delivery policy rotation]
+Accepted under rotated QA policy: ('aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 'eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee')
+New-policy operation insert rejected: FOREIGN KEY constraint failed
+Historical-policy operation dispatch rejected: delivery requires accepted candidate and current consumed approval
+[direct SQL accounting integrity]
+ACCEPTED direct SQL inconsistent cumulative totals/delta: (100, 50, 0, 0) known_tokens= 0

@@ -1,0 +1,11 @@
+   Compiling harness-adapters v0.2.1 (/workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.58s
+     Running tests/accounting_invariants.rs (/workspace/scratch/8f58e417c482/build/current/debug/build/harness-adapters/d18fe63dfd23c76d/out/accounting_invariants-d18fe63dfd23c76d)
+
+running 3 tests
+test native_migrator_refuses_undercharged_history_without_partial_schema_changes ... ok
+test native_accounting_keeps_nulls_replay_and_overflow_atomic_after_upgrade ... ok
+test native_migrator_preserves_valid_v5_usage_and_migration_digests ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+

@@ -1,0 +1,31 @@
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.03s
+     Running `target/debug/harness engines`
+{
+  "engines": [
+    {
+      "executable": "codex",
+      "execution_enabled": false,
+      "id": "codex",
+      "implementation": "offline_protocol_only",
+      "local_capabilities": "unprobed",
+      "planned_transport": "exec-jsonl; app-server later"
+    },
+    {
+      "executable": "claude",
+      "execution_enabled": false,
+      "id": "claude",
+      "implementation": "offline_protocol_only",
+      "local_capabilities": "unprobed",
+      "planned_transport": "print-stream-json"
+    },
+    {
+      "executable": "agy",
+      "execution_enabled": false,
+      "id": "agy",
+      "implementation": "offline_protocol_only",
+      "local_capabilities": "unprobed",
+      "planned_transport": "headless-stream-json; ACP later"
+    }
+  ],
+  "schema_version": 2
+}

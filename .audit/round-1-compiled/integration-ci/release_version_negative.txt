@@ -1,0 +1,15 @@
+test_actual_maintenance_candidate_stale_direct_pin_is_rejected (__main__.ReleaseVersionTests.test_actual_maintenance_candidate_stale_direct_pin_is_rejected) ... ok
+test_inherited_alias_resolves_from_workspace_root (__main__.ReleaseVersionTests.test_inherited_alias_resolves_from_workspace_root) ... ok
+test_internal_registry_dependency_is_rejected (__main__.ReleaseVersionTests.test_internal_registry_dependency_is_rejected) ... ok
+test_missing_workspace_alias_fails_closed (__main__.ReleaseVersionTests.test_missing_workspace_alias_fails_closed) ... ok
+test_registry_lockfile_cannot_impersonate_workspace_package (__main__.ReleaseVersionTests.test_registry_lockfile_cannot_impersonate_workspace_package) ... ok
+test_stale_or_duplicate_release_markers_are_rejected (__main__.ReleaseVersionTests.test_stale_or_duplicate_release_markers_are_rejected) ... ok
+test_target_dev_build_aliases_cannot_hide_stale_pins (__main__.ReleaseVersionTests.test_target_dev_build_aliases_cannot_hide_stale_pins) ... ok
+test_unpinned_path_dependency_is_rejected (__main__.ReleaseVersionTests.test_unpinned_path_dependency_is_rejected) ... ok
+test_unused_workspace_alias_still_requires_current_pin (__main__.ReleaseVersionTests.test_unused_workspace_alias_still_requires_current_pin) ... ok
+test_workspace_inheritance_is_valid (__main__.ReleaseVersionTests.test_workspace_inheritance_is_valid) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.009s
+
+OK

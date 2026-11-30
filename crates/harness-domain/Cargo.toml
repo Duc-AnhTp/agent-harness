@@ -1,0 +1,13 @@
+[package]
+name = "harness-domain"
+version.workspace = true
+edition = "2021"
+rust-version = "1.100"
+publish = false
+license.workspace = true
+description = "Pure domain rules for scoped execution, evidence and acceptance"
+
+[dependencies]
+
+[lints]
+workspace = true

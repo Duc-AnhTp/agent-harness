@@ -1,0 +1,62 @@
+{
+  "scope": "Linux Q-03: six initially nonexistent SQLite databases; two independent Rust test executables per database, distinct PIDs, pre-open readiness and post-open hold barriers, bounded timeouts and RAII child kill/wait cleanup; both children and parent reopen validate migration digests, FK, integrity, WAL/FULL. No Windows/macOS or power-loss claim.",
+  "source_before": {
+    "crates/harness-adapters/src/sqlite/startup_tests.rs": "f6e5a015e1048cf8f0b058edaff13feda5bd10c54b70a5d02836117505440eb9",
+    "crates/harness-adapters/src/sqlite/mod.rs": "f17633bbc0e1e84893735e1d1c3fd214ea4b0ddf6728cd35324c8fdac0515661",
+    "crates/harness-adapters/src/native_control/linux.rs": "7c1a46bcf6ef4239d6007d486059578b31b9cc8a5b963976e1ee793b0239022b",
+    "migrations/0001_foundation.sql": "bb3d272fd049053a21824beb18b7c6952311203ac2a387dd47fea1b9679201bf",
+    "migrations/0002_correctness.sql": "5caf314ffe28ad0a626159e774607f04e39c72714eb9bb8ac4a337f2afdb1256",
+    "migrations/0003_rejection_guard.sql": "42f450d4a7154f7a2f51fe4e04583e083153caab9e87cc5b6c017de8888fbea1",
+    "migrations/0004_verification_dispatch.sql": "6afa05b90664a399c475d1a9a283439fb6792c448186e23f6f795d22f81f909b",
+    "migrations/0005_maintenance.sql": "cc9d7f8f5e10fe45c23917334f19ed79f42df7c58664d6a1f5216443ace8aeaf",
+    "migrations/0006_accounting_invariants.sql": "01f7df768bceb33a8e6f51f633b3499c9b69db9bbaf9597c5ca10cd705518707",
+    "migrations/0007_native_journal.sql": "face47d260706b62ccbe6094653cfbc6b1a9c35774eb4f73e734a1b44fe2d329"
+  },
+  "gates": [
+    {
+      "name": "adapter-lib",
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "harness-adapters",
+        "--lib",
+        "--locked"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.652,
+      "log": ".audit/native-implementation/fresh-db-two-processes-final/adapter-lib.log"
+    },
+    {
+      "name": "adapters-clippy",
+      "command": [
+        "cargo",
+        "clippy",
+        "-p",
+        "harness-adapters",
+        "--all-targets",
+        "--locked",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.583,
+      "log": ".audit/native-implementation/fresh-db-two-processes-final/adapters-clippy.log"
+    }
+  ],
+  "source_after": {
+    "crates/harness-adapters/src/sqlite/startup_tests.rs": "f6e5a015e1048cf8f0b058edaff13feda5bd10c54b70a5d02836117505440eb9",
+    "crates/harness-adapters/src/sqlite/mod.rs": "f17633bbc0e1e84893735e1d1c3fd214ea4b0ddf6728cd35324c8fdac0515661",
+    "crates/harness-adapters/src/native_control/linux.rs": "7c1a46bcf6ef4239d6007d486059578b31b9cc8a5b963976e1ee793b0239022b",
+    "migrations/0001_foundation.sql": "bb3d272fd049053a21824beb18b7c6952311203ac2a387dd47fea1b9679201bf",
+    "migrations/0002_correctness.sql": "5caf314ffe28ad0a626159e774607f04e39c72714eb9bb8ac4a337f2afdb1256",
+    "migrations/0003_rejection_guard.sql": "42f450d4a7154f7a2f51fe4e04583e083153caab9e87cc5b6c017de8888fbea1",
+    "migrations/0004_verification_dispatch.sql": "6afa05b90664a399c475d1a9a283439fb6792c448186e23f6f795d22f81f909b",
+    "migrations/0005_maintenance.sql": "cc9d7f8f5e10fe45c23917334f19ed79f42df7c58664d6a1f5216443ace8aeaf",
+    "migrations/0006_accounting_invariants.sql": "01f7df768bceb33a8e6f51f633b3499c9b69db9bbaf9597c5ca10cd705518707",
+    "migrations/0007_native_journal.sql": "face47d260706b62ccbe6094653cfbc6b1a9c35774eb4f73e734a1b44fe2d329"
+  },
+  "source_unchanged": true,
+  "all_requested_passed": true
+}

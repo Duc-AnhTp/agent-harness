@@ -1,0 +1,30 @@
+test_abandonment_after_lost_reservation_ack_and_reopen (__main__.MaintenanceTests.test_abandonment_after_lost_reservation_ack_and_reopen) ... ok
+test_abandonment_does_not_reset_attempt_limit_or_epoch (__main__.MaintenanceTests.test_abandonment_does_not_reset_attempt_limit_or_epoch) ... ok
+test_abandonment_journal_failure_rolls_back_all (__main__.MaintenanceTests.test_abandonment_journal_failure_rolls_back_all) ... ok
+test_budget_query_has_scoped_indexes (__main__.MaintenanceTests.test_budget_query_has_scoped_indexes) ... ok
+test_builder_actual_cannot_be_below_observed_lower_bound (__main__.MaintenanceTests.test_builder_actual_cannot_be_below_observed_lower_bound) ... ok
+test_claim_abandon_contention_has_one_winner (__main__.MaintenanceTests.test_claim_abandon_contention_has_one_winner) ... ok
+test_claimed_builder_cannot_be_abandoned (__main__.MaintenanceTests.test_claimed_builder_cannot_be_abandoned) ... ok
+test_current_owner_can_abandon_after_policy_rotation (__main__.MaintenanceTests.test_current_owner_can_abandon_after_policy_rotation) ... ok
+test_duplicate_settlement_and_stale_revision_are_rejected (__main__.MaintenanceTests.test_duplicate_settlement_and_stale_revision_are_rejected) ... ok
+test_existing_other_run_cannot_settle_qa (__main__.MaintenanceTests.test_existing_other_run_cannot_settle_qa) ... ok
+test_forward_migration_keeps_legacy_v4_history_and_charge (__main__.MaintenanceTests.test_forward_migration_keeps_legacy_v4_history_and_charge) ... ok
+test_native_builder_cannot_use_synthetic_attestation (__main__.MaintenanceTests.test_native_builder_cannot_use_synthetic_attestation) ... ok
+test_no_settlement_while_verification_owns_run (__main__.MaintenanceTests.test_no_settlement_while_verification_owns_run) ... ok
+test_over_budget_terminal_actual_blocks_next_reservation (__main__.MaintenanceTests.test_over_budget_terminal_actual_blocks_next_reservation) ... ok
+test_qa_actual_cannot_be_below_observed_lower_bound (__main__.MaintenanceTests.test_qa_actual_cannot_be_below_observed_lower_bound) ... ok
+test_qa_actual_over_reservation_is_not_truncated (__main__.MaintenanceTests.test_qa_actual_over_reservation_is_not_truncated) ... ok
+test_receipt_immutable_even_replace (__main__.MaintenanceTests.test_receipt_immutable_even_replace) ... ok
+test_settlement_journal_failure_rolls_back_record_and_revision (__main__.MaintenanceTests.test_settlement_journal_failure_rolls_back_record_and_revision) ... ok
+test_settlement_owner_policy_scope_and_epoch_checked (__main__.MaintenanceTests.test_settlement_owner_policy_scope_and_epoch_checked) ... ok
+test_settlement_uses_current_not_historical_policy (__main__.MaintenanceTests.test_settlement_uses_current_not_historical_policy) ... ok
+test_terminal_builder_unknown_settlement_does_not_change_execution (__main__.MaintenanceTests.test_terminal_builder_unknown_settlement_does_not_change_execution) ... ok
+test_terminal_qa_unknown_settles_without_mutating_acceptance (__main__.MaintenanceTests.test_terminal_qa_unknown_settles_without_mutating_acceptance) ... ok
+test_token_aggregate_overflow_is_rejected_before_commit (__main__.MaintenanceTests.test_token_aggregate_overflow_is_rejected_before_commit) ... ok
+test_unresolved_execution_does_not_release_budget (__main__.MaintenanceTests.test_unresolved_execution_does_not_release_budget) ... ok
+test_wrong_owner_stale_revision_epoch_and_policy_rejected (__main__.MaintenanceTests.test_wrong_owner_stale_revision_epoch_and_policy_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 3.039s
+
+OK

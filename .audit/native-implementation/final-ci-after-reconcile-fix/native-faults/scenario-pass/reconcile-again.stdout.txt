@@ -1,0 +1,50 @@
+{
+  "inventory": [
+    {
+      "inventory": "NotRequired",
+      "operation_id": "scenario-pass:attempt-1:native-builder"
+    },
+    {
+      "inventory": "NotRequired",
+      "operation_id": "scenario-pass:verification-1:native-checker"
+    }
+  ],
+  "operations": [
+    {
+      "effect_digest": "92bef3f241521ea4175f487fc8b364b631c46e5a0506db703d277b28978ea6f7",
+      "fence": 2,
+      "observations": 4,
+      "observed_tokens": 0,
+      "operation_id": "scenario-pass:attempt-1:native-builder",
+      "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:1768:start:514946:group:1768",
+      "profile": "controlled-fixture",
+      "quarantined": false,
+      "request_digest": "7f8d2b9b71ecf79188a6be9b142a0a1710a0334195477b58338b970bdd9c753d",
+      "revision": 1,
+      "role": "builder",
+      "state": "TerminalConfirmed",
+      "teardown_confirmed": true,
+      "usage_complete": true
+    },
+    {
+      "effect_digest": "ac1053653a4bfa17a7dd0582c75922b7ea26ddd16ea87898c91216c321ebe21c",
+      "fence": 2,
+      "observations": 4,
+      "observed_tokens": 0,
+      "operation_id": "scenario-pass:verification-1:native-checker",
+      "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:1773:start:514984:group:1773",
+      "profile": "native-checker-controlled",
+      "quarantined": false,
+      "request_digest": "00e628e103e9f1a3a0ea69b9e9c436fe5b3901e156853e09ca4f56c3b26cbafd",
+      "revision": 3,
+      "role": "verification",
+      "state": "TerminalConfirmed",
+      "teardown_confirmed": true,
+      "usage_complete": true
+    }
+  ],
+  "reconciliation": "no_automatic_retry_or_inferred_effect",
+  "run_id": "scenario-pass",
+  "schema_version": 1,
+  "state": "Accepted"
+}

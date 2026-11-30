@@ -1,0 +1,50 @@
+{
+  "accepted": true,
+  "candidate": "native-w4-t2-n1:attempt-1:native-candidate",
+  "charged_tokens": 0,
+  "database": "/workspace/scratch/8f58e417c482/native/rust-agent-harness/.audit/native-implementation/native-benchmark-final/workers-4-trial-2/operation-1/state.sqlite3",
+  "decision_count": 1,
+  "detail_code": null,
+  "evidence_count": 1,
+  "live_engine": false,
+  "native_complete": true,
+  "operations": [
+    {
+      "effect_digest": "7760faa46b5592a240e0e2a75e5e5d386dbbd68e49b3f932ef20432a3cebb333",
+      "fence": 2,
+      "observations": 4,
+      "observed_tokens": 0,
+      "operation_id": "native-w4-t2-n1:attempt-1:native-builder",
+      "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:2071:start:587060:group:2071",
+      "profile": "controlled-fixture",
+      "quarantined": false,
+      "request_digest": "da831545b5e0a8c6721c06513129719e658b2fbb26c1d3a775a4f63ab38414d1",
+      "revision": 1,
+      "role": "builder",
+      "state": "TerminalConfirmed",
+      "teardown_confirmed": true,
+      "usage_complete": true
+    },
+    {
+      "effect_digest": "37ee73abedd2e1c73746bba197c489e0a9342164faa65a448c60ce36ec7db41a",
+      "fence": 2,
+      "observations": 4,
+      "observed_tokens": 0,
+      "operation_id": "native-w4-t2-n1:verification-1:native-checker",
+      "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:2086:start:587066:group:2086",
+      "profile": "native-checker-controlled",
+      "quarantined": false,
+      "request_digest": "1824add42510f3c87ae06122d0b297a1ab5084922bcdf50d317a0796887c55ca",
+      "revision": 3,
+      "role": "verification",
+      "state": "TerminalConfirmed",
+      "teardown_confirmed": true,
+      "usage_complete": true
+    }
+  ],
+  "profile": "controlled-native-fixture",
+  "run_id": "native-w4-t2-n1",
+  "schema_version": 1,
+  "security_isolation": false,
+  "state": "Accepted"
+}

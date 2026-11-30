@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "verified": true,
+  "expected": "incomplete",
+  "actual": "incomplete",
+  "run_id": "crash-after-intent-1",
+  "run_state": "running",
+  "database": "/workspace/scratch/8f58e417c482/native/rust-agent-harness/.audit/native-implementation/final-ci-optimized/native-faults/crash-after-intent-1/fixture/state.sqlite3",
+  "schema_versions": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "schema_user_version": 7,
+  "migration_source_verified": true,
+  "contract_sha256": "bbe746a95f5adbc023551c8ff811ab09d650fff05e1014ce4e70a9352888fc3a",
+  "policy_sha256": "045653b465301d92b9a08e1a55249f65da4c5f79db358be1bc2cf90c50f90666",
+  "snapshot": null,
+  "decision": null,
+  "accounting": {
+    "charged_tokens": 100,
+    "token_limit": 1000,
+    "over_limit": false,
+    "owners": [
+      {
+        "owner": "crash-after-intent-1:attempt-1",
+        "role": "builder",
+        "state": "held",
+        "reserved_tokens": 100,
+        "observed_tokens": null,
+        "charged_tokens": 100,
+        "usage_complete": false
+      }
+    ],
+    "currency_cost": "not_reported; fixture and checker are explicitly unmetered"
+  },
+  "operations": [
+    {
+      "operation_id": "crash-after-intent-1:attempt-1:native-builder",
+      "role": "builder",
+      "state": "prepared",
+      "process_identity": null,
+      "request_digest": "40279d0cb25f4f396beae11e29400ca06e219ab1f90f606474c78971cd54577c",
+      "effect_digest": null,
+      "usage_complete": 0,
+      "observed_tokens": null,
+      "teardown_confirmed": 0,
+      "quarantined": 0
+    }
+  ],
+  "counts": {
+    "attempts": 1,
+    "verifications": 0,
+    "native_operations": 1,
+    "decisions": 0,
+    "events": 3
+  },
+  "scope": "independent read-only oracle for controlled Linux native file fixture",
+  "limitations": [
+    "No live provider, authenticated network transport, sandbox containment, remote CI, or three-OS claim.",
+    "Process receipt preimages are checked; executable/argv/request preimages are not retained and only request digest bindings are checked.",
+    "Hashes bind the supplied records and bytes; they do not authenticate against an administrator replacing all inputs.",
+    "Incomplete means no valid terminal acceptance; it does not prove an unrecorded process is absent."
+  ],
+  "recorded_at": "2026-11-27T22:13:58.848153+00:00"
+}

@@ -1,0 +1,142 @@
+{
+  "scope": "partial SQLite path via production query constants; synthetic input; excludes Rust/engine/auth runtime",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "python": "3.13.5",
+  "sqlite": "3.46.1",
+  "query_sha256": "c77d2dfe7a752fcbf0ba056031aa697551af0bffe8cfa8246c60744703d5218d",
+  "schema_sha256": {
+    "0001_foundation.sql": "bb3d272fd049053a21824beb18b7c6952311203ac2a387dd47fea1b9679201bf",
+    "0002_correctness.sql": "5caf314ffe28ad0a626159e774607f04e39c72714eb9bb8ac4a337f2afdb1256"
+  },
+  "trials": {
+    "1": [
+      {
+        "workers": 1,
+        "operations": 80,
+        "seconds": 0.22214107099989633,
+        "ops_sec": 360.13151300615334,
+        "p50_ms": 2.433553,
+        "p95_ms": 4.204155,
+        "p99_ms": 8.129021,
+        "python_tracemalloc_peak_bytes": null
+      },
+      {
+        "workers": 1,
+        "operations": 80,
+        "seconds": 0.22033139700033644,
+        "ops_sec": 363.08942388214354,
+        "p50_ms": 2.444733,
+        "p95_ms": 3.924704,
+        "p99_ms": 6.514311,
+        "python_tracemalloc_peak_bytes": null
+      },
+      {
+        "workers": 1,
+        "operations": 80,
+        "seconds": 0.24988376999954198,
+        "ops_sec": 320.1488436009535,
+        "p50_ms": 2.834075,
+        "p95_ms": 4.625386,
+        "p99_ms": 7.743342,
+        "python_tracemalloc_peak_bytes": null
+      },
+      {
+        "workers": 1,
+        "operations": 80,
+        "seconds": 0.20036759400045412,
+        "ops_sec": 399.2661607735764,
+        "p50_ms": 2.32412,
+        "p95_ms": 3.608846,
+        "p99_ms": 5.72061,
+        "python_tracemalloc_peak_bytes": null
+      },
+      {
+        "workers": 1,
+        "operations": 80,
+        "seconds": 0.22199076800006878,
+        "ops_sec": 360.3753467800752,
+        "p50_ms": 2.35049,
+        "p95_ms": 4.263711,
+        "p99_ms": 7.467361,
+        "python_tracemalloc_peak_bytes": null
+      }
+    ],
+    "4": [
+      {
+        "workers": 4,
+        "operations": 80,
+        "seconds": 0.3991974789996675,
+        "ops_sec": 200.40206716853197,
+        "p50_ms": 2.638638,
+        "p95_ms": 5.733834,
+        "p99_ms": 337.805356,
+        "python_tracemalloc_peak_bytes": null
+      },
+      {
+        "workers": 4,
+        "operations": 80,
+        "seconds": 0.3985086769998816,
+        "ops_sec": 200.74845195911197,
+        "p50_ms": 2.751555,
+        "p95_ms": 4.848079,
+        "p99_ms": 337.023257,
+        "python_tracemalloc_peak_bytes": null
+      },
+      {
+        "workers": 4,
+        "operations": 80,
+        "seconds": 0.2911510479998469,
+        "ops_sec": 274.7714650164751,
+        "p50_ms": 2.639246,
+        "p95_ms": 8.701469,
+        "p99_ms": 232.293421,
+        "python_tracemalloc_peak_bytes": null
+      },
+      {
+        "workers": 4,
+        "operations": 80,
+        "seconds": 0.32928776499920787,
+        "ops_sec": 242.9485954335183,
+        "p50_ms": 2.703892,
+        "p95_ms": 16.609047,
+        "p99_ms": 238.20224,
+        "python_tracemalloc_peak_bytes": null
+      },
+      {
+        "workers": 4,
+        "operations": 80,
+        "seconds": 0.39916879200063704,
+        "ops_sec": 200.41646943148885,
+        "p50_ms": 2.783101,
+        "p95_ms": 12.478722,
+        "p99_ms": 337.550558,
+        "python_tracemalloc_peak_bytes": null
+      }
+    ]
+  },
+  "median": {
+    "1": {
+      "ops_sec": 360.3753467800752,
+      "p50_ms": 2.433553,
+      "p95_ms": 4.204155,
+      "p99_ms": 7.467361
+    },
+    "4": {
+      "ops_sec": 200.74845195911197,
+      "p50_ms": 2.703892,
+      "p95_ms": 8.701469,
+      "p99_ms": 337.023257
+    }
+  },
+  "memory_trial": {
+    "workers": 1,
+    "operations": 80,
+    "seconds": 0.2896130789995368,
+    "ops_sec": 276.23061871500613,
+    "p50_ms": 3.123125,
+    "p95_ms": 5.319713,
+    "p99_ms": 11.690107,
+    "python_tracemalloc_peak_bytes": 31842
+  },
+  "process_peak_rss_bytes": 112345088
+}

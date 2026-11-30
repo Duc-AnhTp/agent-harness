@@ -1,0 +1,21 @@
+{
+  "scope": "buildable maintenance comparator, exactly one manifest resolution fix; not the immutable baseline",
+  "source": "/workspace/scratch/8f58e417c482/baseline/rust-agent-harness",
+  "comparator": "/workspace/scratch/8f58e417c482/comparator/rust-agent-harness",
+  "changes": [
+    {
+      "path": "crates/harness-application/Cargo.toml",
+      "before_sha256": "80d60b69f3f942ddec576dd3faad582ada2e5e4d3a4e275672687fc3c9cdd9d9",
+      "after_sha256": "bcd4593cfc601137de370d5d8dcfa2ffed5318e85af3aefdf7455eb1d7704f2e"
+    }
+  ],
+  "rust_source_changed": false,
+  "lockfile_changed": false,
+  "release_command": [
+    "cargo",
+    "build",
+    "--release",
+    "--workspace",
+    "--locked"
+  ]
+}

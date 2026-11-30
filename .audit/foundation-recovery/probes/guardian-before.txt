@@ -1,0 +1,25 @@
+test_inherited_sigchld_ignore_preserves_worker_error (__main__.GuardianTests.test_inherited_sigchld_ignore_preserves_worker_error) ... FAIL
+test_guardian_reaps_orphan_after_worker_exit (__main__.GuardianTests.test_guardian_reaps_orphan_after_worker_exit) ... FAIL
+
+======================================================================
+FAIL: test_inherited_sigchld_ignore_preserves_worker_error (__main__.GuardianTests.test_inherited_sigchld_ignore_preserves_worker_error)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/closure-next/rust-agent-harness/scripts/test_native_guardian.py", line 91, in test_inherited_sigchld_ignore_preserves_worker_error
+    self.assertEqual(proc.wait(timeout=4), 7)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 7
+
+======================================================================
+FAIL: test_guardian_reaps_orphan_after_worker_exit (__main__.GuardianTests.test_guardian_reaps_orphan_after_worker_exit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/closure-next/rust-agent-harness/scripts/test_native_guardian.py", line 99, in test_guardian_reaps_orphan_after_worker_exit
+    self.assertFalse(Path(f'/proc/{child}').exists(), 'guardian did not reap its descendant')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false : guardian did not reap its descendant
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.131s
+
+FAILED (failures=2)

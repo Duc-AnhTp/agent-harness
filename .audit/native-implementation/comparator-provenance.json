@@ -1,0 +1,12 @@
+{
+  "baseline_binary": "/workspace/scratch/8f58e417c482/build/current/release/harness",
+  "sha256": "7080e1fe2c2a76c1fd4152398a4a5567cf95723dc537719930bff9470e637b62",
+  "recorded_hash_matches": [
+    "/inputs/candidate/binary_sha256"
+  ],
+  "historical_receipt": "/workspace/scratch/8f58e417c482/source/rust-agent-harness/.audit/round-1-compiled/benchmark_cli.json",
+  "g0_build_inputs_compared": 62,
+  "different_build_inputs": [],
+  "same_rust_build_inputs_as_g0": true,
+  "not_a_native_comparator": true
+}

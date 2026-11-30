@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "baseline_archive_sha256": "f75cf4ae0596ca241debc52c25f4037e949e39bf0999c4423d8770d96a5fef27",
+  "patch_sha256": "51817c32d97932e4a15551b84e4a743ef572d6ef5f908cae3a9224ed18eb9ed0",
+  "changed_or_added_paths": [
+    ".audit/REFACTOR_LOOP_STATE.md",
+    "IMPLEMENTATION_STATUS.md",
+    "README.md",
+    "docs/ADR.md",
+    "docs/ARCHITECTURE_FOUNDATION_REFACTOR_NEXT_REPORT.md",
+    "docs/ENGINEERING_PRINCIPLES.md",
+    "scripts/ci.py",
+    "scripts/test_ci_evidence.py"
+  ],
+  "applied_bytes_equal": true
+}

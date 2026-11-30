@@ -1,0 +1,548 @@
+--- /dev/null
++++ b/.gitattributes
+@@ -0,0 +1,2 @@
++# Migration hashes are over exact published bytes, including LF.
++/migrations/*.sql text eol=lf
+--- /dev/null
++++ b/.github/pull_request_template.md
+@@ -0,0 +1,30 @@
++## Scope and evidence
++
++- Work item / requirement and affected caller:
++- Owner module, touched contracts, migration/ADR (or why not needed):
++- Before/after behavior, failure cases and rollback:
++- Commands, actual receipts and source SHA (unavailable is not pass):
++- New abstraction/dependency rationale and simpler alternative considered:
++
++## Mandatory engineering review (reviewer verifies; author checklist alone is not approval)
++
++- [ ] KISS: simplest correct implementation; no unnecessary layers.
++- [ ] YAGNI: concrete current requirement and caller; no speculative scaffolding.
++- [ ] Rule of Three: shared semantics or justified common safety invariant; no premature abstraction.
++- [ ] SoC: domain/application/adapter/composition boundaries remain explicit.
++- [ ] SRP: module has cohesive reasons to change; transaction ownership preserved.
++- [ ] High Cohesion / Low Coupling: narrow dependency and visibility; no unrelated responsibilities.
++- [ ] Composition: explicit minimal capabilities; no fat or forwarding-only abstractions.
++- [ ] DIP: inward dependencies; IO/OS/vendor details at adapters or documented bounded exception.
++- [ ] CQS: query is not a business mutation or authority mint; explicit startup effects disclosed.
++- [ ] Fail Fast: invalid input, authority, capacity and capability denied before effect; unknown retained.
++- [ ] POLA: names, defaults, exit codes, side effects and compatibility match the contract.
++
++## Merge requirements
++
++- [ ] Independent reviewer has inspected actual diff, tests and any rule/guard/ADR changes; every unchecked item is a blocker or explicitly scoped existing debt.
++- [ ] Required architecture/core/supply-chain checks pass on the merge candidate; native/security/performance gates pass when affected and at release.
++- [ ] Historical migrations and evidence retained; temporary task artifacts removed; no weakening of gates.
++- [ ] No unresolved new invariant violation, false success or undocumented behavior change.
++
++Do not approve or merge based solely on this template. Required checks and review must be enforced by repository rules outside the branch being reviewed.
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -17,7 +17,24 @@
+   cancel-in-progress: true
+ 
+ jobs:
++  architecture:
++    runs-on: ubuntu-latest
++    timeout-minutes: 5
++    steps:
++      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
++      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
++        with:
++          python-version: '3.13'
++      - name: Check crate boundaries
++        run: python scripts/check_structure.py
++      - name: Check reviewed engineering contracts
++        run: python scripts/check_code_boundaries.py
++      - name: Exercise architecture negative cases
++        run: python scripts/test_code_boundaries.py
++      - name: Exercise dependency negative cases
++        run: python scripts/test_architecture.py
+   core:
++    needs: architecture
+     strategy:
+       fail-fast: false
+       matrix:
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -6,6 +6,8 @@
+ - Giữ năm crate, module theo capability thực tế. Không tạo abstraction, trait, wrapper, module rỗng hoặc dependency chỉ để chuẩn bị cho tính năng chưa có. Tách theo lý do thay đổi, caller và invariant; không theo số dòng máy móc.
+ - Chỉ composition root lắp ghép adapter; query không cấp authority hay mutation nghiệp vụ. Recovery không cần quyền spawn; Builder và Checker có contract riêng. Thay đổi authority/transaction phải có ADR và negative/cross-transition tests.
+ - Chạy `python scripts/check_structure.py`, `python scripts/check_code_boundaries.py` và `python scripts/test_code_boundaries.py` cùng build/lint/test. Không nới guard, bỏ test hoặc nâng status khi thiếu evidence. Review đủ 11 câu hỏi trong quy chuẩn.
++
++- Mỗi PR phải có evidence theo `.github/pull_request_template.md` và reviewer độc lập; không tự phê duyệt thay đổi của chính mình. Không sửa guard, hash pin, CI hoặc quy tắc để tránh gate. Đổi port phải có review riêng; không rewrite migration đã giao. Khi thiếu compiler hoặc review, dừng ở candidate, không mở scope feature mới.
+ 
+ ## Phạm vi và nguồn sự thật
+ 
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -6,3 +6,5 @@
+ 
+ Đối chiếu `IMPLEMENTATION_STATUS.md` trước khi sử dụng một capability; nhiều tính năng hiện chỉ là thiết kế. Không báo adapter/daemon/sandbox đã hoạt động nếu chưa có evidence thực thi.
+ 
++
++Mọi thay đổi phải qua PR checklist 11 nguyên tắc và gate kiến trúc bắt buộc. Không tự nới guard/policy/acceptance hoặc tự chốt review độc lập; nếu thiếu bằng chứng, giữ BLOCKED.
+--- a/IMPLEMENTATION_STATUS.md
++++ b/IMPLEMENTATION_STATUS.md
+@@ -1,7 +1,9 @@
+ # Trạng thái hiện thực và kiểm chứng
+ <!-- workspace-version: 0.2.1 -->
+ 
+-**Checkpoint hiện hành — Architecture foundation refactor candidate:** đã refactor theo 11 nguyên tắc trong [quy chuẩn kỹ thuật](docs/ENGINEERING_PRINCIPLES.md), tách port, driver, read-only inventory, identity codec và SQLite facade; không thêm tính năng hoặc migration. **20 gate đạt / 8 unavailable / 0 failed; 226 Python/SQLite tests và 71 structural comparisons đạt.** Source chưa compile Rust, native/fault/benchmark chưa chạy lại. Round 1 vẫn BLOCKED. Xem [report](docs/ARCHITECTURE_REFACTOR_REPORT.md), [CI receipt](.audit/architecture-refactor/final-ci/results.json) và [preservation evidence](.audit/architecture-refactor/source-preservation.json).
++**Checkpoint hiện hành — Independent principles audit / governance hardening:** 242 Python/SQLite tests, 20/28 gate đạt, 8 unavailable, 0 failed; 6 guard bypass probes đã bị khóa; 29 boundary tests. Không đổi Rust, Cargo hay migration bytes. CI remote/branch protection chưa xác minh; Rust/native/performance vẫn BLOCKED. Xem [audit 11 nguyên tắc](docs/INDEPENDENT_PRINCIPLES_AUDIT.md) và [quy chuẩn bắt buộc](docs/ENGINEERING_PRINCIPLES.md).
++
++**Checkpoint lịch sử — Architecture foundation refactor candidate:** đã refactor theo 11 nguyên tắc trong [quy chuẩn kỹ thuật](docs/ENGINEERING_PRINCIPLES.md), tách port, driver, read-only inventory, identity codec và SQLite facade; không thêm tính năng hoặc migration. **20 gate đạt / 8 unavailable / 0 failed; 226 Python/SQLite tests và 71 structural comparisons đạt.** Source chưa compile Rust, native/fault/benchmark chưa chạy lại. Round 1 vẫn BLOCKED. Xem [report](docs/ARCHITECTURE_REFACTOR_REPORT.md), [CI receipt](.audit/architecture-refactor/final-ci/results.json) và [preservation evidence](.audit/architecture-refactor/source-preservation.json).
+ 
+ **Checkpoint lịch sử — Independent review repair candidate:** migration 0008, guardian controlled Linux, parser `/proc` dạng bytes, fault plan QA và tối ưu migration-history query đã sửa source. **18 gate đạt / 8 unavailable / 0 failed; 212 Python/SQLite tests đạt; 20/20 historical v7 database copies upgrade + oracle pass.** Không có Rust/Cargo để biên dịch lại, 32 actual native fault cases và benchmark mới chưa chạy. Production và Round 2 vẫn BLOCKED. Các số 199 Rust, 214 Python, 20 fault cases phía dưới là **lịch sử của source v7 trước sửa**, không là nghiệm thu source hiện tại. Xem [báo cáo sửa độc lập](docs/INDEPENDENT_REVIEW_REPAIR_REPORT.md) và [receipt mới](.audit/independent-review-fix/final-ci/results.json).
+ 
+--- a/README.md
++++ b/README.md
+@@ -1,7 +1,9 @@
+ # Rust Agent Harness
+ <!-- workspace-version: 0.2.1 -->
+ 
+-**Checkpoint hiện hành — Architecture foundation refactor candidate:** tách các capability, execution driver, CQS inventory và SQLite module ownership; chưa compile/test Rust hoặc rebenchmark. Tuân thủ [11 nguyên tắc phát triển](docs/ENGINEERING_PRINCIPLES.md) và [báo cáo refactor](docs/ARCHITECTURE_REFACTOR_REPORT.md). Không bật thêm live/native production capability.
++**Checkpoint hiện hành — Independent principles audit / governance hardening:** 242 Python/SQLite tests, 20/28 gate đạt, 8 unavailable, 0 failed; 6 guard bypass probes đã bị khóa; 29 boundary tests. Không đổi Rust, Cargo hay migration bytes. CI remote/branch protection chưa xác minh; Rust/native/performance vẫn BLOCKED. Xem [audit 11 nguyên tắc](docs/INDEPENDENT_PRINCIPLES_AUDIT.md) và [quy chuẩn bắt buộc](docs/ENGINEERING_PRINCIPLES.md).
++
++**Checkpoint lịch sử — Architecture foundation refactor candidate:** tách các capability, execution driver, CQS inventory và SQLite module ownership; chưa compile/test Rust hoặc rebenchmark. Tuân thủ [11 nguyên tắc phát triển](docs/ENGINEERING_PRINCIPLES.md) và [báo cáo refactor](docs/ARCHITECTURE_REFACTOR_REPORT.md). Không bật thêm live/native production capability.
+ 
+ **Checkpoint lịch sử — Independent review repair candidate:** migration 0008, guardian controlled Linux, parser `/proc` dạng bytes, fault plan QA và tối ưu migration-history query đã sửa source. **18 gate đạt / 8 unavailable / 0 failed; 212 Python/SQLite tests đạt; 20/20 historical v7 database copies upgrade + oracle pass.** Không có Rust/Cargo để biên dịch lại, 32 actual native fault cases và benchmark mới chưa chạy. Production và Round 2 vẫn BLOCKED. Các số 199 Rust, 214 Python, 20 fault cases phía dưới là **lịch sử của source v7 trước sửa**, không là nghiệm thu source hiện tại. Xem [báo cáo sửa độc lập](docs/INDEPENDENT_REVIEW_REPAIR_REPORT.md) và [receipt mới](.audit/independent-review-fix/final-ci/results.json).
+ 
+--- a/docs/ADR.md
++++ b/docs/ADR.md
+@@ -111,3 +111,12 @@
+ **Alternative rejected:** big-bang rewrite, thêm crate/service, full CQRS, abstract factory cho engine/OS chưa có, thay SQLite, wrapper chuyển tiếp nhiều tầng; không có nhu cầu hoặc evidence để biện minh. Các tổ hợp capability hiện tại có caller thực; không chia một trait cho mỗi method bằng máy móc.
+ 
+ **Compatibility:** CLI/DTO/schema/migrations/receipt bytes không chủ đích thay đổi; Rust trait import/implementation và NativeRunExecutor/NativeReconciler composition thay đổi trong candidate 0.2.1. Giữ identity_text re-export để giảm breakage. Khôi phục bằng đúng input ZIP, không downgrade DB hoặc rewrite history. Không được dùng guard textual làm chứng minh semantics; compiler, Rust tests, 32 native fault cases và benchmark phải chạy lại trên source cuối. Các native/cross-platform/live/security gates vẫn blocked. Xem [báo cáo](ARCHITECTURE_REFACTOR_REPORT.md).
++
++
++## ADR 041 — Guard chống architecture drift và review độc lập
++
++**Context:** audit riêng trên architecture foundation candidate tái hiện 6 mutation lọt qua guard cũ (method cùng dòng, query return permit, field writer cùng dòng, caller StateStore mới, direct std I/O, sửa migration lịch sử). Manifest dependency không chứng minh purity; source fingerprint cũ không theo dõi `.cargo` và một số build/governance inputs.
++
++**Decision:** gia cố guard hiện có thay vì tạo framework phân tích Rust: pin 14 contract bodies đã review, khóa composition, scan direct std I/O và caller, pin migration bytes + LF checkout; bổ sung PR template 11 nguyên tắc và job architecture chạy trước core; CI và oracle cùng mở rộng input set độc lập. Không sửa runtime Rust, Cargo manifests hoặc migration. Guard textual không chứng minh semantics; không được tự cập nhật pin để hợp thức hóa drift. Bắt buộc review độc lập và repository protection bên ngoài repo, chưa được cấu hình/kiểm chứng trong candidate này.
++
++**Acceptance:** regression probes, toàn bộ available core tests, source unchanged, same-commit remote required checks và reviewer sau khi có compiler. CQS startup migration, Linux contract, fixture coupling và các gate live/performance còn mở. Không nâng trạng thái production. Xem [quy chuẩn](ENGINEERING_PRINCIPLES.md).
+--- a/docs/ENGINEERING_PRINCIPLES.md
++++ b/docs/ENGINEERING_PRINCIPLES.md
+@@ -108,7 +108,7 @@
+ python scripts/ci.py --output-dir .audit/local-review --with-supply-chain
+ ```
+ 
+-`check_code_boundaries.py` là guard cấu trúc/textual có phạm vi hẹp, không phải parser/compiler Rust hoặc công cụ chứng minh purity. Nó khóa membership của các port quan trọng, không để recovery/driver nhận thừa quyền và bảo vệ phân tách startup SQLite. Negative tests phải đi kèm. Việc đổi danh sách method/port có chủ đích phải ghi lý do, call site, ADR nếu đổi authority, update guard và test cùng diff; không hạ guard để làm xanh CI. `check_structure.py` vẫn là manifest/dependency gate.
++`check_code_boundaries.py` là guard cấu trúc/textual có phạm vi hẹp, không phải parser/compiler Rust hoặc công cụ chứng minh purity. Nó khóa membership và fingerprint chữ ký/default body của 14 port, kiểm tra composition field (kể cả field cùng dòng), cảnh báo direct std I/O trong core và giới hạn caller của StateStore, bảo vệ phân tách startup SQLite và pin SHA-256 của từng migration đã giao. Đây là guard chống drift vô tình; không suy ra semantic purity, không chống được người cố tình sửa cả checker và policy. Negative tests phải đi kèm. Việc đổi danh sách method/port có chủ đích phải ghi lý do, call site, ADR nếu đổi authority, update guard và test cùng diff; không hạ guard để làm xanh CI. `check_structure.py` vẫn là manifest/dependency gate.
+ 
+ Reviewer kiểm 11 câu hỏi trước chốt:
+ 
+@@ -125,3 +125,16 @@
+ 11. Tên, default, behavior, backward compatibility có làm người dùng/caller bất ngờ không (POLA)?
+ 
+ Một thay đổi được `verified` chỉ khi có actual receipt trên đúng source, các gate cần thiết và reviewer kết luận theo evidence. Thiếu toolchain/capability => `blocked` hoặc `implemented_local`, không nâng điểm hoặc chứng nhận production. Cập nhật `IMPLEMENTATION_STATUS.md` và `.audit/REFACTOR_LOOP_STATE.md`. Kiểm tra build và test liên quan trước bước refactor kế tiếp; nếu không chạy được, dừng mở rộng scope và lưu candidate để kiểm tiếp.
++
++
++## 5. Chính sách bắt buộc cho mọi thay đổi tiếp theo
++
++- Không phát triển feature mới trên baseline còn chưa build/test được. Chốt compiler, regression, fault và performance evidence trước; task refactor phải có contract trước/sau.
++- Mọi PR dùng [.github/pull_request_template.md](../.github/pull_request_template.md), trả lời đủ 11 mục bằng chứng cụ thể. Reviewer khác tác giả phải đọc diff thật, kiểm test âm và kiểm mọi thay đổi guard. Tự tick checklist không phải approval.
++- Job `architecture` chạy trước `core` và không phụ thuộc Rust; không dùng skip/continue-on-error để bỏ qua lỗi. `core` trên ba OS và `supply-chain` vẫn bắt buộc. Native/live/security/benchmark gates theo profile công bố; release không được chốt nếu còn hard blocker.
++- Đổi port đã pin phải nêu caller, invariant, simpler alternative, impact và test, được duyệt riêng; sửa hash chỉ sau review contract. Không dùng digest mismatch như lý do tự sinh lại toàn bộ hash. Migration đã phát hành bất biến tuyệt đối; migration mới append, review và pin entry mới. Giữ LF khi checkout trên Windows.
++- Không thêm module, dependency, engine abstraction, service, feature flag hoặc exception dự phòng. Mỗi abstraction mới cần use case hiện tại hoặc safety boundary đã chứng minh; ưu tiên concrete implementation, dùng Rule of Three cho duplication cùng semantics. Không xóa API có lịch sử bền mà chưa đánh giá compatibility.
++- Query nghiệp vụ không có hidden mutation hoặc cấp authority. Khoản nợ hiện có: CLI Status/Inspect dùng startup store có thể migrate schema, và parse RunId sau open. Trước khi quảng bá read-only profile, cần đường mở existing-current-schema chỉ đọc/deny migration, validate RunId trước open và test không đổi DB khi denied/invalid input. Không gọi startup migration là CQS tuyệt đối.
++- Các khoản nợ đã ghi nhận (Linux process contract, fixture composition, continuation chưa có live caller, module cohesion) phải được xử lý theo nhu cầu và acceptance; không che bằng wrapper, đổi tên hoặc chấm điểm hình thức.
++- **Enforcement bên ngoài repository:** maintainer phải bật ruleset/branch protection cho nhánh chính, yêu cầu PR và ít nhất một approval độc lập, dismiss stale approvals, yêu cầu approval cho thay đổi mới nhất, require status checks trên merge candidate (`architecture`, các job `core` của cả ba OS, `supply-chain`), hạn chế bypass kể cả maintainer/agent. Thay đổi AGENTS/CLAUDE/quy chuẩn/ADR/guard/CI/migration phải được owner có thẩm quyền review. Không đặt CODEOWNERS giả hoặc suy diễn quyền admin; cấu hình cần người quản trị xác nhận trên repo thật.
++- **Không có green check nào thay thế review ngữ nghĩa.** KISS/YAGNI/Rule of Three/SRP/cohesion/POLA không thể được chứng minh hoàn toàn bằng grep hoặc hash. CI và guard nằm trong chính PR có thể bị sửa, vì vậy phải có kiểm soát merge độc lập. Khi thiếu approval/evidence, giữ BLOCKED, không tự cấp ngoại lệ hoặc nâng trạng thái production.
+--- /dev/null
++++ b/docs/INDEPENDENT_PRINCIPLES_AUDIT.md
+@@ -0,0 +1,64 @@
++# Kiểm định độc lập 11 nguyên tắc kiến trúc — Rust Agent Harness
++
++**Đối tượng:** architecture-foundation-candidate v0.2.1. **Kết luận:** chưa nghiệm thu nền tảng; giữ Round 1/Pha 4 BLOCKED. Đã gia cố tooling/governance, không đổi Rust runtime. Không có chứng nhận của reviewer người thật bên thứ ba; đây là một lượt audit source và negative probes riêng, không dùng điểm tự chấm của lượt trước làm tiêu chí.
++
++## 1. Định danh và thực nghiệm
++
++- ZIP SHA-256 `b9805e57aabd3da8e653bef66d010c6132c26aa47dad26d6e69d37c6e1b65e8e`; 8467/8467 file hashes khớp. Input source fingerprint `d51f48aa50ab5540b12a8304b97d764567c3c598afc8501be3c20c2157ede617` khớp receipt cũ. Kiểm toàn bộ source tree, tập trung domain/application, SQLite, composition root, OS, verification và tooling. 71 file Rust trong `src` (14.778 dòng vật lý, gồm comment/test); số dòng không dùng làm ngưỡng SRP.
++- Chạy lại CI trên ZIP nguyên bản: 20 passed / 8 unavailable / 0 failed; 226 Python/SQLite tests. Negative probes mới chạy trên bản sao cô lập, không sửa input ZIP.
++- Sau gia cố: 20 passed / 8 unavailable / 0 failed; 242 unittest cases đạt. `source_before_sha256 == source_after_sha256 == a09bb429995470d1eb6f0ff079a54b9ecc66e7e6d008aa883f52ece6028bc60e`. 29 boundary tests (1 positive, 28 negative), tăng 15; CI evidence 5 test, tăng 1; 22 manifest guards. Không test nào được xóa/hạ assertion. Guardian component 6 tests và lifecycle v8 15 tests vẫn đạt. Fault plan 3 tests chỉ kiểm projection/plan, không phải 32 native crash executions.
++- Các gate unavailable: build, fmt, Clippy, Rust workspace tests, contract CLI, engine catalog, notices, cargo-deny. `cargo`/`rustc` không có trong PATH, không tìm thấy toolchain tại các vị trí đã kiểm; DNS distribution không trả địa chỉ. Không run remote CI, native binary, live engine, sandbox, allocator hoặc benchmark mới. Không coi receipt lịch sử là hiện hành; regression ≤3% vẫn chưa đạt từ trước. Toàn bộ 106 file thuộc nhóm Rust/migration/Cargo/toolchain đã kiểm hash không đổi. Không thêm crate/dependency/migration.
++- Receipts: `.audit/independent-principles-audit/baseline-ci/`, `final-ci/`, `baseline-guard-probes.json`, `probe-comparison.json`, `summary.json`. CI exit 1 do unavailable là đúng fail-closed, không gọi full gate pass.
++
++## 2. Đánh giá từng nguyên tắc (không chấm điểm hình thức)
++
++| Nguyên tắc | Nhận định trên source hiện tại | Căn cứ và giới hạn / action |
++|---|---|---|
++| KISS | Tốt trong lựa chọn cấu trúc; chưa chốt | Năm crate, một SQLite, không DI framework/CQRS/broker. Driver private deps (`application/native_run/driver.rs:16–39`) giảm orchestration. `ProcessReceiptCodec` có hai method serialize/hash cùng receipt (`adapters/checker.rs:193–203`, `native_fixture.rs:348–354`, driver:140–141); xem hợp nhất thành receipt value khi có correctness/profiling evidence, không refactor chỉ vì hai calls. |
++| YAGNI | Có khoản nợ có kiểm soát | `ContinuationStore` (`native_journal.rs:280–294`) có SQLite implementation và Rust integration tests, chưa có production caller trong `apps` hay application use case thực. Không suy diễn dead code vì có schema/history; không mở rộng trước khi live resume có acceptance. Ba engine offline cố định chưa cần plugin framework. |
++| Rule of Three | Phù hợp hướng hiện tại; review bắt buộc | StateStore chia theo capability, không tách trait mỗi method; Builder/Checker/Inventory tách vì authority, không vì số lần lặp. Không ép hợp nhất synthetic/native vì lifecycle khác. Chỉ dùng chung invariant khi có lý do; hai source-binding implementations cố ý độc lập vì oracle phải tự kiểm. |
++| SoC | Đạt ở manifest/lớp lõi; còn boundary debt | `check_structure` 22 tests pass, `domain/src/lib.rs` và `application/src/lib.rs` forbid unsafe; adapter giữ SQL/process; CLI compose. `apps/harness-cli/src/native.rs:359–420` vẫn phối hợp command reconcile và query bằng boolean; nên chuyển command policy/orchestration về application sau baseline. Không coi việc có trait là isolation OS. |
++| SRP | Cải thiện, chưa đồng nhất | `NativeRunExecutor` 303 dòng và driver riêng; `sqlite/mod.rs` 129 dòng, connection/schema/policy tách. `sqlite/native/observations.rs:68–252,253–419,420+` chứa observation transitions, metering và receipt validation; `native_control/linux.rs:107–359,360–552` gộp lock/transport/auth/framing. Chỉ tách pure validator/transport helpers khi có test, giữ transaction boundary. `NativeFixture` triển khai ba port và dùng shared state (49–63,198–354); fixture hữu ích nhưng không chứng minh isolation. |
++| High Cohesion / Low Coupling | Còn coupling cụ thể | `StateStore` là composition 16 methods; native coordinator dùng 7 method khác nhau (native_run.rs:103–283,292–302), không dùng claim_dispatch/record_failure và các lease inspect; `MaintenanceStore` (maintenance.rs:23–42) còn synthetic settlement không cần cho native (`native_run.rs:124–131`). Giảm capability đúng caller, không tạo wrapper chỉ để đẹp. Guard mới chặn StateStore lan sang caller lõi khác. |
++| Composition | Tốt ở port design, hạn chế ở implementation | `StateStore` method-free, RetryStore tách (persistence.rs:341–359); `NativeRunExecutor` nhận builder/checker riêng. CLI fixture truyền cùng `&stages` cho cả builder/checker/codec (`apps/harness-cli/src/native.rs:314–326`) — hợp lý cho fixture tin cậy, chưa chứng minh độc lập capability/runtime. Trước live cần composition với profile/checker/credential boundary thật. |
++| DIP | Đạt dependency direction; chưa OS-neutral | Domain std-only, application chỉ domain; `native_process/identity.rs:1–55` dùng boot_id/pid_namespace/group; `native_process.rs:150–155`, `driver.rs:147–154`, `native_recovery.rs:44–70` biết Linux semantics/profile strings. Đây là debt đã công bố; không xây generic OS framework trước implementation thứ hai. Đổi contract phải giữ receipt v1 và conformance. |
++| CQS | Đạt phân tách port; chưa đạt read-only CLI nghiêm ngặt | `NativeInventoryReader` chỉ reader/inventory; `NativeReconciler` writer riêng (`native_recovery.rs:30–129`). Nhưng `main.rs:114–120`, `native.rs:359–372` dùng `SqliteStore::open`, chạy `ensure_schema` (`sqlite/mod.rs:58–91`, schema.rs:19–55). Schema v7 có thể migrate khi gọi status; RunId parse sau open. Đây là đường side effect có thật từ source, chưa chạy binary trên candidate này. Cần existing-current-schema read-only hoặc explicit migrate, validate ID trước open; test user_version/business state/bytes không đổi khi denied. Không được quảng bá query read-only vật lý cho tới khi đạt. |
++| Fail Fast | Nhiều guard đúng; còn fail-fast gap | `native_run.rs:73–110` authorize/capability trước registration; `driver.rs:59–83` intent/claim trước spawn, `121–157` binding/teardown/output checks, unknown giữ quarantine. SQL v8 tests pass. Khoảng trống input validation ở CLI nêu trên; `native_fixture.rs:96–125` provision disposable workspace trước native intent (đã authorize/reserve), phải mô tả scope provisioning và test cleanup khi crash trước intent, không nhầm với được phép dispatch sớm. Integrated Rust faults chưa xác minh. |
++| POLA | Khá về trạng thái, còn cần làm rõ side effect | Fixture ghi rõ không live/security isolation; unsupported không success, unknown không retry. Query mở DB có thể migrate, status/reconcile chung `inventory(..., bool)`; phải làm rõ command và query. `NativeRunResult.native_complete` không đồng nghĩa accepted (native_run.rs:285–289); CLI có separate accepted flag. Không đổi CLI/receipt/migration semantics âm thầm. |
++
++`application/` = `crates/harness-application/src/`; `adapters/` = `crates/harness-adapters/src/`; domain tương ứng `crates/harness-domain/src/`. Line refs là source Rust đầu vào, không đổi trong đợt này. Đánh giá không xác nhận một lỗi runtime mới trừ trường hợp guard bypass được probe; CQS side effect là phân tích tĩnh, không phải repro bằng binary mới.
++
++## 3. Audit guard: kết quả mutation trước/sau
++
++| Probe | Guard cũ | Guard sau sửa |
++|---|---|---|
++| Thêm method trên cùng dòng `load_native` | Lọt | Reject |
++| Đổi return query sang NativeDispatchPermit | Lọt | Reject |
++| Gắn observation writer cùng dòng trong inventory reader | Lọt | Reject |
++| Thêm StateStore vào authorization caller | Lọt | Reject |
++| Direct `std::fs` trong domain (không đổi Cargo.toml) | Lọt | Reject |
++| Sửa bytes migration 0001 | Lọt | Reject |
++
++Đây là mutation của từng bản sao, không có nghĩa source thật chứa method/IO đó. Guard cũ kiểm membership theo dòng, field names và crate manifests; không phải compiler. Cả 6 case được tái kiểm bằng negative unittest trên guard mới. Những biến thể khác được test gồm ProcessInventory mặc định Stopped, grouped std import, migration chưa review, CRLF checkout, mất job/skip/ignore lỗi và thiếu nguyên tắc trong PR template. Không thử compile mutation; guard được kỳ vọng phát hiện drift ngay trước compiler.
++
++## 4. Governance thay đổi cụ thể
++
++- Gia cố `scripts/check_code_boundaries.py`: khóa 14 signatures/default body bằng SHA-256 normalized, kiểm toàn bộ composition field, cảnh báo direct std I/O core, giới hạn StateStore caller, pin bytes 8 migrations. Pin không thay thế reviewer; normalization bỏ whitespace/full-line comments, không parse macro/alias/AST, không chứng minh semantics và không nhằm chống attacker sửa chính guard. Không tự regenerate pin để qua gate; migration cũ không được đổi.
++- `.gitattributes`: LF cho `migrations/*.sql`, tránh Git checkout Windows làm đổi digest. Chưa thử checkout Windows. Thêm `.github/pull_request_template.md` với đủ 11 câu, actual evidence, rollback và reviewer độc lập.
++- `.github/workflows/ci.yml`: job `architecture` độc lập Rust, chạy 4 check/test, `core` phụ thuộc job đó. Không bỏ qua fail; remote workflow chưa chạy. CI/oracle fingerprint mở rộng `.cargo`, `.gitattributes`, `build.rs`, `rust-toolchain`, ADR và architecture. 5 test evidence (gồm mutation inputs), hai implementation cho digest khớp.
++- AGENTS.md/CLAUDE.md trỏ quy chuẩn duy nhất, ADR 041, quy trình PR và merge. Không thêm crate/service/engine abstraction. Không thay runtime source để tránh uncompiled debt.
++
++**Điểm giới hạn của chính governance:** textual guard có thể có false positives/negatives, normalization không bảo toàn mọi semantics, PR có thể sửa script/CI và hash cùng lúc. Không có bảo đảm tuyệt đối tất cả code tương lai tuân thủ chỉ nhờ file. Cần bắt buộc repository ruleset/branch protection trên repo thật: require PR, ít nhất một reviewer không phải author, dismiss stale approvals, review latest changes, require architecture + core 3 OS + supply-chain checks (native/release gates theo scope), không cho agent bypass, maintainer owner review guard/policy changes. Không tạo CODEOWNERS với username giả; chưa có repo/admin ID hoặc bằng chứng cấu hình remote. Không approve dựa trên checklist tự tick. Chưa thể tuyên bố cơ chế merge enforcement đã bật.
++
++## 5. Thứ tự khắc phục trước khi phát triển feature
++
++| ID | Priority | Slice / exit evidence |
++|---|---|---|
++| AR-01 | P0 | Biên dịch đúng candidate Rust pin; fmt/clippy/all workspace tests; chạy lại IR probes, 32 actual native fault cases, restore/backup và benchmark. Mọi fail được sửa và giữ log; no new feature while blocked. |
++| AR-02 | P1 | CQS/POLA/Fail Fast: tách open/migrate khỏi query, validate IDs trước IO; existing-current DB read-only path. Test DB v7/invalid ID/denied query không đổi version, business state; test command migration explicit. Không đổi CLI semantics ngoài ADR/test. |
++| AR-03 | P1 | Capability: thay native coordinator dependency bằng composition thực cần hoặc narrow abandonment capability, tách khi có caller/test; không chia một trait/method hoặc wrapper. Kiểm negative compilation / behavioral contract và không tăng authority. |
++| AR-04 | P1 | Tách fixture production composition khi đưa engine/checker thật; kiểm độc lập snapshot/evidence/credential; chuẩn hóa OS identity/teardown chỉ khi có implementation thật thứ hai, migration/receipt compatibility. Không bật live trước security. |
++| AR-05 | P2 | Tách receipt validation/accounting pure logic và transport auth/framing có behavior tests; giữ atomic persistence, không áp line-count threshold. Chưa mở rộng continuation; giữ lịch sử durable. |
++| AR-06 | P0 merge | Maintainer thiết lập ruleset và chạy CI 3 OS trên cùng merge candidate. Reviewer độc lập đối chiếu 11 mục và evidence, không tự sửa checklist thành approve. |
++
++**Adjudication:** kiến trúc tốt hơn và guard chặt hơn, nhưng codebase chưa hoàn toàn tuân thủ 11 nguyên tắc trong mọi hành vi. Không nâng hard caps, không chuyển Round 2, không mở thêm feature. Kiên quyết với nguyên tắc/invariant, không kiên quyết ép thêm pattern. Chỉ chốt khi có compiler/native/benchmark evidence trên source cuối và review độc lập có thẩm quyền.
+--- a/scripts/check_code_boundaries.py
++++ b/scripts/check_code_boundaries.py
+@@ -6,6 +6,7 @@
+ """
+ from pathlib import Path
+ import argparse
++import hashlib
+ import re
+ import sys
+ 
+@@ -39,6 +40,39 @@
+         'ProcessReceiptCodec': {'receipt_digest', 'receipt_bytes'},
+     },
+ }
++# A reviewed port signature/default-body change requires explicit architecture review.
++# Normalization ignores whitespace and full-line comments. This is a drift alarm,
++# not Rust parsing, semantic verification, or a malicious-code security boundary.
++PORT_CONTRACT_SHA256 = {
++    'RunReader': '89a552d0a8e442db58fa294e86895f15807b98dfd10c7dd5ede759c73087cb0b',
++    'RunRegistrationStore': '3bcf073fa8616030c79a8551b8feb22da91326f1cb4eb383144c060554c01107',
++    'BuilderStore': 'cf5cef000f16ddbe925173cede58327db33eb1a37818c336c82dce6563a764cf',
++    'VerificationStore': 'ab7cd7a9cb97582dee698797a61aeb592d5111054e64ef0c9bb51ce0a10be5cb',
++    'RetryStore': 'b448cd2c607f29c50decba98663f3b6d9d1b0a8dd893a7c1f3ac1c3d9cef6207',
++    'NativeDispatchJournal': '345fe27ea9708f8d4ed30504866e1de06c23c6ca221b4d2041a4893d34be573c',
++    'NativeOperationReader': 'df117e4ca1a7e5048ff1b11bc84461b56f6fc8b2acbabff256044548ea206401',
++    'NativeObservationWriter': '1214441f66b364c3f5d9f95969a906f90342c1a5ed61a177604bc937f6fcaa7c',
++    'ContinuationStore': 'faa39bbaaa9eca89a847aec5cc81175fc019c653b998bcd9c7bdc9ce1bd6fba2',
++    'ProcessSupervisor': '50a5385954aaa88fcbe55982ac0a15c91fed3f120bbb85646d57824094d704bf',
++    'ProcessInventory': '5a7b3c3dc4c42b59b9301a7014ee78875479542a9fb1a8d7ceeb89f50f44090a',
++    'NativeBuilderStage': '97467fedd5d7c5936e1c33974ec81ef6f4bd35b5bd869e255dec6cf9a4e7e3ff',
++    'NativeCheckerStage': '5df3404ba1566dbb34f770295718c862ae1d6055fdb578f16e2ebf1f3da51d5f',
++    'ProcessReceiptCodec': 'c39800da59c9db18d55e0e526c3b3379744058f4f5d2475ea5f93e5fcf40ded7',
++}
++# Append-only migration bytes. New migrations require a reviewed entry; never
++# regenerate old hashes merely to make a failing gate green.
++MIGRATION_SHA256 = {
++    'migrations/0001_foundation.sql': 'bb3d272fd049053a21824beb18b7c6952311203ac2a387dd47fea1b9679201bf',
++    'migrations/0002_correctness.sql': '5caf314ffe28ad0a626159e774607f04e39c72714eb9bb8ac4a337f2afdb1256',
++    'migrations/0003_rejection_guard.sql': '42f450d4a7154f7a2f51fe4e04583e083153caab9e87cc5b6c017de8888fbea1',
++    'migrations/0004_verification_dispatch.sql': '6afa05b90664a399c475d1a9a283439fb6792c448186e23f6f795d22f81f909b',
++    'migrations/0005_maintenance.sql': 'cc9d7f8f5e10fe45c23917334f19ed79f42df7c58664d6a1f5216443ace8aeaf',
++    'migrations/0006_accounting_invariants.sql': '01f7df768bceb33a8e6f51f633b3499c9b69db9bbaf9597c5ca10cd705518707',
++    'migrations/0007_native_journal.sql': 'face47d260706b62ccbe6094653cfbc6b1a9c35774eb4f73e734a1b44fe2d329',
++    'migrations/0008_native_lifecycle_guards.sql': '81ce752176e2c65791bd9116fb59b76b8b041f2b8e0260b43462e5cdb657dcb1',
++}
++CORE_SOURCES = ('crates/harness-domain/src', 'crates/harness-application/src')
++STATE_STORE_CALLERS = {'persistence.rs', 'native_run.rs', 'run_executor.rs'}
+ SQLITE_OWNERS = {
+     'connection.rs': {'connect', 'db'},
+     'schema.rs': {'ensure_schema', 'migrate_schema', 'validate_schema_history',
+@@ -51,8 +85,9 @@
+     APP + 'native_run.rs', APP + 'native_run/driver.rs', APP + 'native_recovery.rs',
+     APP + 'native_process/identity.rs', APP + 'execution.rs', APP + 'run_executor.rs',
+     SQLITE + 'mod.rs', 'apps/harness-cli/src/native.rs', 'docs/ENGINEERING_PRINCIPLES.md',
+-    'AGENTS.md', 'CLAUDE.md',
+-}
++    'AGENTS.md', 'CLAUDE.md', '.github/pull_request_template.md', '.github/workflows/ci.yml',
++    '.gitattributes',
++} | set(MIGRATION_SHA256)
+ 
+ 
+ class BoundaryError(ValueError):
+@@ -83,6 +118,15 @@
+     return re.findall(r'(?m)^\s*(?:pub(?:\([^)]*\))?\s+)?(?:async\s+)?fn\s+(\w+)\s*\(', body)
+ 
+ 
++def canonical(text):
++    return re.sub(r'\s+', '', '\n'.join(line for line in text.splitlines()
++                                       if not line.lstrip().startswith('//')))
++
++
++def contract_digest(text):
++    return hashlib.sha256(canonical(text).encode()).hexdigest()
++
++
+ def require_ports(source, expected):
+     for trait, allowed in expected.items():
+         require(re.search(rf'(?m)^pub trait {trait}: Send \+ Sync \{{\s*$', source),
+@@ -91,6 +135,8 @@
+         found = methods(body)
+         require(len(found) == len(allowed) and set(found) == allowed,
+                 f'{trait}: expected {sorted(allowed)}, found {sorted(found)}')
++        require(contract_digest(body) == PORT_CONTRACT_SHA256[trait],
++                f'{trait}: reviewed signature/default-body contract drift')
+ 
+ 
+ def require_fields(source, struct, expected, *, private=False):
+@@ -101,6 +147,11 @@
+     require(len(declared) == len(fields), f'{struct}: unexpected field visibility')
+     require(len(fields) == len(expected) and dict(fields) == expected,
+             f'{struct}: capability fields differ from reviewed composition')
++    # Reject inline extra fields that the line-oriented field scan could miss.
++    expected_body = ''.join(('' if private else 'pub ') + name + ':' + typ + ','
++                            for name, typ in expected.items())
++    require(canonical(body) == canonical(expected_body),
++            f'{struct}: capability fields differ from reviewed composition')
+ 
+ 
+ def reject_names(text, names, label):
+@@ -112,9 +163,56 @@
+                 f'{label}: unexpected capability {name}')
+ 
+ 
++def check_core_sources(root):
++    # This is a focused sentinel for accidental direct std I/O, not a lexer or
++    # compiler. Paths/Instant/atomic cancellation in application are allowed.
++    for directory in CORE_SOURCES:
++        folder = root / directory
++        require(folder.is_dir(), f'missing core source directory: {directory}')
++        paths = sorted(folder.rglob('*.rs'))
++        require(paths, f'empty core source directory: {directory}')
++        modules = 'fs|io|net|process|env|os|thread'
++        if directory.endswith('harness-domain/src'):
++            modules += '|time'
++        direct = rf'\bstd\s*::\s*(?:{modules})\b'
++        grouped = rf'\bstd\s*::\s*\{{[^;]*?\b(?:{modules})\b'
++        for path in paths:
++            code = '\n'.join(line for line in path.read_text(encoding='utf-8').splitlines()
++                             if not line.lstrip().startswith('//'))
++            require(not (re.search(direct, code) or re.search(grouped, code)),
++                    f'{path.relative_to(root)}: direct std I/O or platform coupling in core')
++            if directory.endswith('harness-application/src') and path.relative_to(folder).as_posix() not in STATE_STORE_CALLERS:
++                reject_names(code, {'StateStore'}, str(path.relative_to(root)))
++
++
++def check_governance(root, files):
++    actual = {p.relative_to(root).as_posix() for p in (root / 'migrations').glob('*.sql')}
++    require(actual == set(MIGRATION_SHA256), 'migration inventory differs from reviewed history')
++    for path, expected in MIGRATION_SHA256.items():
++        require(hashlib.sha256((root / path).read_bytes()).hexdigest() == expected,
++                f'{path}: historical migration bytes changed')
++    require('/migrations/*.sql text eol=lf' in files['.gitattributes'].splitlines(),
++            'migration LF checkout policy missing')
++    workflow = files['.github/workflows/ci.yml']
++    require('  architecture:\n' in workflow and '    needs: architecture\n' in workflow,
++            'independent architecture job or core dependency missing')
++    architecture = workflow.split('  architecture:\n', 1)[1].split('  core:\n', 1)[0]
++    require(not re.search(r'(?m)^\s*if:', architecture), 'architecture job must not be conditional')
++    for script in ('check_structure.py', 'check_code_boundaries.py', 'test_code_boundaries.py', 'test_architecture.py'):
++        require(f'run: python scripts/{script}' in architecture,
++                f'architecture workflow does not run {script}')
++    require('continue-on-error:' not in workflow, 'CI must not allow failures')
++    template = files['.github/pull_request_template.md']
++    for principle in ('KISS', 'YAGNI', 'Rule of Three', 'SoC', 'SRP', 'High Cohesion / Low Coupling',
++                      'Composition', 'DIP', 'CQS', 'Fail Fast', 'POLA'):
++        require(f'- [ ] {principle}:' in template, f'PR review missing {principle}')
++
++
+ def check(root=ROOT):
+     root = Path(root)
+     files = {name: (root / name).read_text(encoding='utf-8') for name in REQUIRED_FILES}
++    check_governance(root, files)
++    check_core_sources(root)
+     for path, expected in PORTS.items():
+         require_ports(files[APP + path], expected)
+     persistence = files[APP + 'persistence.rs']
+@@ -181,7 +279,7 @@
+     except (BoundaryError, OSError, ValueError) as error:
+         print(f'FAIL: {error}', file=sys.stderr)
+         return 1
+-    print('PASS: 14 guarded ports, fresh-run composition, CQS inventory, execution driver, SQLite ownership and governance links (textual)')
++    print('PASS: 14 reviewed port contracts, restricted core IO/callers, CQS inventory, execution driver, SQLite ownership, migration bytes and review wiring (textual)')
+     return 0
+ 
+ 
+--- a/scripts/ci.py
++++ b/scripts/ci.py
+@@ -20,10 +20,11 @@
+ def source_binding():
+     """Bind verification to executable/config/test inputs, not mutable receipts."""
+     directories = ('crates', 'apps', 'scripts', 'migrations', 'configs', 'workflows',
+-                   'fixtures', 'examples', 'references', 'planning', '.github')
++                   'fixtures', 'examples', 'references', 'planning', '.github', '.cargo')
+     names = ('Cargo.toml', 'Cargo.lock', 'rust-toolchain.toml', 'rustfmt.toml',
+              'deny.toml', 'THIRD_PARTY_NOTICES.md', 'LICENSE', 'NOTICE',
+-             'AGENTS.md', 'CLAUDE.md', 'docs/ENGINEERING_PRINCIPLES.md')
++             'AGENTS.md', 'CLAUDE.md', 'docs/ENGINEERING_PRINCIPLES.md',
++             'docs/ADR.md', 'docs/ARCHITECTURE.md', '.gitattributes', 'rust-toolchain', 'build.rs')
+     paths = {ROOT / name for name in names if (ROOT / name).is_file()}
+     for name in directories:
+         paths.update(path for path in (ROOT / name).rglob('*')
+@@ -34,7 +35,7 @@
+             for path in sorted(paths)]
+     digest = hashlib.sha256(json.dumps(rows, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+     return {'sha256': digest, 'files': rows,
+-            'scope': 'source, tests, execution instructions, engineering principles, native plan, manifests, migrations, fixtures, tooling and dependency notices; excludes general prose/status/receipts'}
++            'scope': 'source, tests, build configuration, execution instructions, architecture/ADR/principles, native plan, manifests, migrations, fixtures, tooling and dependency notices; excludes status and receipts'}
+ 
+ 
+ def version(command):
+@@ -159,7 +160,7 @@
+     git_status = version(["git", "status", "--porcelain", "--untracked-files=normal"])
+     report = {
+         "schema_version":1,
+-        "stage":"Architecture foundation refactor candidate; controlled fixture scope, no release acceptance",
++        "stage":"Independent engineering audit and governance hardening candidate; no release acceptance",
+         "source_before_sha256":binding_before['sha256'],
+         "source_after_sha256":None,
+         "offline":args.offline,
+--- a/scripts/test_ci_evidence.py
++++ b/scripts/test_ci_evidence.py
+@@ -50,6 +50,22 @@
+                 (root / '.audit/receipt.txt').write_text('observed\n')
+                 self.assertEqual(baseline['sha256'], ci.source_binding()['sha256'])
+ 
++    def test_binding_tracks_build_configuration_and_governance(self):
++        with TemporaryDirectory() as temporary:
++            root = Path(temporary)
++            with patch.object(ci, 'ROOT', root):
++                baseline = ci.source_binding()['sha256']
++                for name in ('.cargo/config.toml', '.gitattributes', 'rust-toolchain', 'build.rs',
++                             'docs/ADR.md', 'docs/ARCHITECTURE.md', '.github/pull_request_template.md'):
++                    with self.subTest(name=name):
++                        path = root / name
++                        path.parent.mkdir(parents=True, exist_ok=True)
++                        path.write_text('input\n', encoding='utf-8')
++                        self.assertNotEqual(baseline, ci.source_binding()['sha256'])
++                        self.assertEqual(ci.source_binding()['sha256'], oracle.source_binding(root)['sha256'])
++                        path.unlink()
++                        self.assertEqual(baseline, ci.source_binding()['sha256'])
++
+     def test_all_ci_artifact_uses_are_commit_pinned(self):
+         workflow = (ci.ROOT / '.github/workflows/ci.yml').read_text(encoding='utf-8')
+         uses = re.findall(r'^\s*(?:-\s*)?uses:\s*([^\s#]+)', workflow, flags=re.M)
+--- a/scripts/test_code_boundaries.py
++++ b/scripts/test_code_boundaries.py
+@@ -12,7 +12,11 @@
+         self.temporary = TemporaryDirectory()
+         self.addCleanup(self.temporary.cleanup)
+         self.root = Path(self.temporary.name)
+-        for name in guard.REQUIRED_FILES:
++        files = set(guard.REQUIRED_FILES)
++        for directory in guard.CORE_SOURCES:
++            files.update(path.relative_to(guard.ROOT).as_posix()
++                         for path in (guard.ROOT / directory).rglob('*.rs'))
++        for name in files:
+             target = self.root / name
+             target.parent.mkdir(parents=True, exist_ok=True)
+             shutil.copyfile(guard.ROOT / name, target)
+@@ -81,5 +85,72 @@
+                     'CLAUDE.md: canonical principles link missing')
+ 
+ 
++    def test_inline_method_cannot_bypass_membership(self):
++        self.reject(guard.APP + 'native_journal.rs',
++                    "    ) -> BoxFuture<'_, Result<NativeOperationView, StoreError>>;\n    fn list_native(",
++                    "    ) -> BoxFuture<'_, Result<NativeOperationView, StoreError>>; fn hidden_command(&self);\n    fn list_native(",
++                    'NativeOperationReader: reviewed signature')
++
++    def test_query_cannot_return_dispatch_authority(self):
++        self.reject(guard.APP + 'native_journal.rs',
++                    "    ) -> BoxFuture<'_, Result<NativeOperationView, StoreError>>;\n    fn list_native(",
++                    "    ) -> BoxFuture<'_, Result<NativeDispatchPermit, StoreError>>;\n    fn list_native(",
++                    'NativeOperationReader: reviewed signature')
++
++    def test_inventory_default_cannot_claim_stopped(self):
++        self.reject(guard.APP + 'native_process.rs', 'ProcessTreeObservation::Unknown\n    }',
++                    'ProcessTreeObservation::Stopped\n    }', 'ProcessInventory: reviewed signature')
++
++    def test_inline_writer_field_cannot_bypass_read_only_inventory(self):
++        self.reject(guard.APP + 'native_recovery.rs', "pub inventory: &'a dyn ProcessInventory,",
++                    "pub inventory: &'a dyn ProcessInventory, pub writer: &'a dyn NativeObservationWriter,",
++                    'NativeInventoryReader: capability fields')
++
++    def test_aggregate_port_cannot_spread_to_other_core_caller(self):
++        self.reject(guard.APP + 'authorization.rs', 'use harness_domain',
++                    'use crate::persistence::StateStore;\nuse harness_domain', 'unexpected capability StateStore')
++
++    def test_direct_std_io_in_domain_is_rejected(self):
++        self.reject('crates/harness-domain/src/lib.rs', 'mod acceptance;',
++                    'pub fn forbidden() { let _ = std::fs::read("ignored"); }\nmod acceptance;',
++                    'direct std I/O')
++
++    def test_grouped_std_io_in_application_is_rejected(self):
++        self.reject(guard.APP + 'authorization.rs', 'use harness_domain',
++                    'use std :: {fs as filesystem};\nuse harness_domain', 'direct std I/O')
++
++    def test_historical_migration_cannot_be_rewritten(self):
++        self.reject('migrations/0001_foundation.sql', '', '-- unauthorized edit\n',
++                    'historical migration bytes changed')
++
++    def test_unreviewed_migration_cannot_be_added(self):
++        (self.root / 'migrations/0009_unreviewed.sql').write_text('SELECT 1;\n')
++        with self.assertRaisesRegex(guard.BoundaryError, 'migration inventory'):
++            guard.check(self.root)
++
++    def test_migration_checkout_eol_is_required(self):
++        self.reject('.gitattributes', '/migrations/*.sql text eol=lf',
++                    '/migrations/*.sql text eol=crlf', 'migration LF')
++
++    def test_ci_must_run_guard_before_core(self):
++        self.reject('.github/workflows/ci.yml', '    needs: architecture',
++                    '    needs: []', 'independent architecture job')
++
++    def test_ci_guard_must_not_be_removed(self):
++        self.reject('.github/workflows/ci.yml', 'run: python scripts/check_code_boundaries.py',
++                    'run: echo skipped', 'does not run check_code_boundaries.py')
++
++    def test_architecture_job_must_not_be_skipped(self):
++        self.reject('.github/workflows/ci.yml', '  architecture:\n',
++                    '  architecture:\n    if: false\n', 'must not be conditional')
++
++    def test_ci_failure_cannot_be_ignored(self):
++        self.reject('.github/workflows/ci.yml', '  architecture:\n',
++                    '  architecture:\n    continue-on-error: true\n', 'CI must not allow failures')
++
++    def test_review_must_include_every_principle(self):
++        self.reject('.github/pull_request_template.md', '- [ ] POLA:', '- [ ] optional:', 'PR review missing POLA')
++
++
+ if __name__ == '__main__':
+     unittest.main(verbosity=2)
+--- a/scripts/verify_native_run.py
++++ b/scripts/verify_native_run.py
+@@ -114,10 +114,11 @@
+     """Independent copy of the documented CI input set, never CI's own result."""
+     root = root.resolve()
+     directories = ("crates", "apps", "scripts", "migrations", "configs", "workflows",
+-                   "fixtures", "examples", "references", "planning", ".github")
++                   "fixtures", "examples", "references", "planning", ".github", ".cargo")
+     names = ("Cargo.toml", "Cargo.lock", "rust-toolchain.toml", "rustfmt.toml",
+              "deny.toml", "THIRD_PARTY_NOTICES.md", "LICENSE", "NOTICE", "AGENTS.md", "CLAUDE.md",
+-             "docs/ENGINEERING_PRINCIPLES.md")
++             "docs/ENGINEERING_PRINCIPLES.md", "docs/ADR.md", "docs/ARCHITECTURE.md",
++             ".gitattributes", "rust-toolchain", "build.rs")
+     paths = {root / name for name in names if (root / name).is_file()}
+     for directory in directories:
+         paths.update(path for path in (root / directory).rglob("*")

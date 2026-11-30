@@ -1,0 +1,27 @@
+{
+  "patch_sha256": "52db4817282272852ebe0e300867280daa52cbbcfdebe63c7d96b9289cf5aa80",
+  "files": [
+    ".audit/REFACTOR_LOOP_STATE.md",
+    "IMPLEMENTATION_STATUS.md",
+    "README.md",
+    "apps/harness-cli/src/main.rs",
+    "apps/harness-cli/tests/cli.rs",
+    "crates/harness-adapters/src/lib.rs",
+    "crates/harness-adapters/src/plan_input.rs",
+    "crates/harness-adapters/tests/plan_input.rs",
+    "crates/harness-application/src/execution.rs",
+    "crates/harness-application/src/lib.rs",
+    "crates/harness-application/src/planning.rs",
+    "docs/ADR.md",
+    "docs/ARCHITECTURE.md",
+    "docs/ROADMAP.md",
+    "docs/ROLE_ORCHESTRATION.md",
+    "docs/ROLE_ORCHESTRATION_REPORT.md",
+    "examples/plan-proposal.json",
+    "examples/planning-policy.json",
+    "examples/role-routes.json"
+  ],
+  "git_apply_check": "passed",
+  "git_apply_and_byte_comparison": "passed",
+  "scope": "temporary local baseline subset; no commit or push"
+}

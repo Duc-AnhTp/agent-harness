@@ -1,0 +1,50 @@
+{
+  "inventory": [
+    {
+      "inventory": "NotRequired",
+      "operation_id": "crash-after-decision-2:attempt-1:native-builder"
+    },
+    {
+      "inventory": "NotRequired",
+      "operation_id": "crash-after-decision-2:verification-1:native-checker"
+    }
+  ],
+  "operations": [
+    {
+      "effect_digest": "482c91ddfa67332560d1cc283b02202556458e0ca081e4d727ca2f87c46ee1de",
+      "fence": 2,
+      "observations": 4,
+      "observed_tokens": 0,
+      "operation_id": "crash-after-decision-2:attempt-1:native-builder",
+      "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:4449:start:504504:group:4449",
+      "profile": "controlled-fixture",
+      "quarantined": false,
+      "request_digest": "d35ae007155a46dce5efedc962d7060d86912674052978746f39382ddc09bb88",
+      "revision": 1,
+      "role": "builder",
+      "state": "TerminalConfirmed",
+      "teardown_confirmed": true,
+      "usage_complete": true
+    },
+    {
+      "effect_digest": "669f597e5b89086fcb1ba296810891ea65b9b831a3149c8bf2bfcda470c61fb8",
+      "fence": 2,
+      "observations": 4,
+      "observed_tokens": 0,
+      "operation_id": "crash-after-decision-2:verification-1:native-checker",
+      "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:4454:start:504542:group:4454",
+      "profile": "native-checker-controlled",
+      "quarantined": false,
+      "request_digest": "a1295c048db3a6f2461f04e8a6be63a7b24dbbcef2d5af5f5837b47e6a9b8fbe",
+      "revision": 3,
+      "role": "verification",
+      "state": "TerminalConfirmed",
+      "teardown_confirmed": true,
+      "usage_complete": true
+    }
+  ],
+  "reconciliation": "no_automatic_retry_or_inferred_effect",
+  "run_id": "crash-after-decision-2",
+  "schema_version": 1,
+  "state": "Accepted"
+}

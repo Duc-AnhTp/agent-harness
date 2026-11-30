@@ -1,0 +1,7 @@
+{
+  "exit_code": 124,
+  "available": true,
+  "partial_output": "\nCI timeout: Command '['/opt/pyvenv/bin/python', '-c', \"import subprocess,sys,time;p=subprocess.Popen([sys.executable,'-c',sys.argv[1],sys.argv[2]]);print('spawned',flush=True);time.sleep(10)\", \"import time,pathlib,sys;time.sleep(1.5);pathlib.Path(sys.argv[1]).write_text('late')\", '/tmp/tmpya5r9piu/late']' timed out after 0.5 seconds",
+  "descendant_effect_after_timeout": false,
+  "expected_no_late_effect": true
+}

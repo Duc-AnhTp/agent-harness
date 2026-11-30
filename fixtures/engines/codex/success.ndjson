@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"codex-fixture-session"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"message-1","type":"agent_message","text":"Synthetic builder says DONE; this is not evidence."}}
+{"type":"turn.completed","usage":{"input_tokens":112,"output_tokens":7,"cached_input_tokens":13}}

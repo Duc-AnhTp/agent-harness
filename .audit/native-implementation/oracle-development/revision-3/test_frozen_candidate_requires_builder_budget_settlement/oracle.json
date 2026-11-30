@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "verified": false,
+  "run_id": "oracle-pass",
+  "expected": "accepted",
+  "error": "builder budget state differs from frozen candidate phase",
+  "error_type": "VerificationError",
+  "scope": "independent read-only oracle for controlled Linux native file fixture"
+}

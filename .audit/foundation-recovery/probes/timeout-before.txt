@@ -1,0 +1,15 @@
+test_timeout_retains_partial_output_and_stays_failure (__main__.CIEvidenceTests.test_timeout_retains_partial_output_and_stays_failure) ... FAIL
+
+======================================================================
+FAIL: test_timeout_retains_partial_output_and_stays_failure (__main__.CIEvidenceTests.test_timeout_retains_partial_output_and_stays_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/closure-next/rust-agent-harness/scripts/test_ci_evidence.py", line 191, in test_timeout_retains_partial_output_and_stays_failure
+    self.assertIn('partial before timeout', output)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'partial before timeout' not found in "Command '['mock']' timed out after 1 seconds"
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

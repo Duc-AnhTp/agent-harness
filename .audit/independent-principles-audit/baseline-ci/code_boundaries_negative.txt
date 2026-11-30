@@ -1,0 +1,19 @@
+test_builder_cannot_collect_checker (__main__.CodeBoundaryTests.test_builder_cannot_collect_checker) ... ok
+test_coordinator_cannot_hold_dispatch_permit (__main__.CodeBoundaryTests.test_coordinator_cannot_hold_dispatch_permit) ... ok
+test_current_boundaries (__main__.CodeBoundaryTests.test_current_boundaries) ... ok
+test_driver_cannot_commit_decision (__main__.CodeBoundaryTests.test_driver_cannot_commit_decision) ... ok
+test_driver_cannot_receive_retry (__main__.CodeBoundaryTests.test_driver_cannot_receive_retry) ... ok
+test_inventory_cannot_spawn (__main__.CodeBoundaryTests.test_inventory_cannot_spawn) ... ok
+test_missing_governance_reference (__main__.CodeBoundaryTests.test_missing_governance_reference) ... ok
+test_native_reader_cannot_claim (__main__.CodeBoundaryTests.test_native_reader_cannot_claim) ... ok
+test_read_only_inventory_cannot_receive_writer (__main__.CodeBoundaryTests.test_read_only_inventory_cannot_receive_writer) ... ok
+test_reader_cannot_inherit_command_capability (__main__.CodeBoundaryTests.test_reader_cannot_inherit_command_capability) ... ok
+test_recovery_cannot_receive_supervisor (__main__.CodeBoundaryTests.test_recovery_cannot_receive_supervisor) ... ok
+test_retry_not_in_fresh_run_composition (__main__.CodeBoundaryTests.test_retry_not_in_fresh_run_composition) ... ok
+test_run_reader_cannot_gain_command (__main__.CodeBoundaryTests.test_run_reader_cannot_gain_command) ... ok
+test_schema_cannot_return_to_sqlite_facade (__main__.CodeBoundaryTests.test_schema_cannot_return_to_sqlite_facade) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.080s
+
+OK

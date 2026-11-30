@@ -1,0 +1,15 @@
+test_incorrect_toolchain_cannot_certify_passed_rust_gate (__main__.RubricTests.test_incorrect_toolchain_cannot_certify_passed_rust_gate) ... FAIL
+
+======================================================================
+FAIL: test_incorrect_toolchain_cannot_certify_passed_rust_gate (__main__.RubricTests.test_incorrect_toolchain_cannot_certify_passed_rust_gate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/closure-next/rust-agent-harness/scripts/test_architecture_rubric.py", line 182, in test_incorrect_toolchain_cannot_certify_passed_rust_gate
+    with self.assertRaisesRegex(score.RubricError, 'pinned toolchain'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: RubricError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+FAILED (failures=1)

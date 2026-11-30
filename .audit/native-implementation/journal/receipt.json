@@ -1,0 +1,91 @@
+{
+  "scope": "native journal, accounting, reconciliation, backup, startup; final integrated CI remains separate",
+  "source_before": {
+    "crates/harness-application/src/native_journal.rs": "278f4efe8ec97cd2d886a2360441299b0af00b92a6f3ad3307159d94534aa9f8",
+    "crates/harness-application/src/native_recovery.rs": "ea35962960f298351a6462d95fee73b4bd7bb395b941e82e1ef6ff1eb9c03248",
+    "crates/harness-adapters/src/sqlite/native.rs": "d1cdba031a327af33b23978db3a0b8899535ccf29370191daa122bb81bb8161d",
+    "crates/harness-adapters/src/sqlite/native_backup.rs": "775e534895480eab77f6754e4b0969bc11e60000de27907a476cc3938a82b41a",
+    "crates/harness-adapters/src/sqlite/native_inventory.rs": "1847c4015a669deda2c93a2a5900f2c89578abbe07e039789278c96a304ad2d5",
+    "crates/harness-adapters/src/sqlite/accounting.rs": "b074908526b9211ff16e1f169c672d2274d8803e992fdbecdc7c7a4e0279eba2",
+    "crates/harness-adapters/src/sqlite/startup_tests.rs": "cb407238f9402f2ac794d12c4e1efc7b5a16441293ad2ed76ff8367c2727685a",
+    "crates/harness-adapters/tests/native_journal.rs": "e86daf6738e84905973141ca390f2e2e68aadd54f158c00393c0b23e38a6f3bd",
+    "crates/harness-adapters/tests/native_backup.rs": "de2d53c9c5c28f79f89ef7778a3808b0369cc35a6562c88f73480f453e457d5e",
+    "crates/harness-adapters/tests/accounting_invariants.rs": "39104bf9138177b9e5faf43ba4fe1e1d6cb23d1ffaa4eeb0703878191c69f064",
+    "migrations/0007_native_journal.sql": "3c5f6aa319e76043683377eb5b639e99ed2ddb7c168c17ee10f98898fd35c251",
+    "crates/harness-adapters/src/sqlite/native/observations.rs": "b894dc24556dfdb0abf9f73ab43bd134aacf8ee91c1e14b956536d7a4378b384",
+    "crates/harness-adapters/src/sqlite/native/queries.rs": "9e2ade11ecaafd68e4ff5c8d29850684c6ea466257c101f32774596660ef31e0",
+    "crates/harness-adapters/src/sqlite/native/continuation.rs": "a20ae397b8cddeb3aae50b241802fc41f18c1eabeb285c0c0ff968a6ee50e9c8"
+  },
+  "gates": [
+    {
+      "name": "tests",
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "harness-adapters",
+        "--test",
+        "native_journal",
+        "--test",
+        "native_backup",
+        "--test",
+        "accounting_invariants",
+        "--lib",
+        "--locked"
+      ],
+      "exit_code": 101,
+      "elapsed_seconds": 5.253,
+      "log": ".audit/native-implementation/journal/tests.txt"
+    },
+    {
+      "name": "clippy",
+      "command": [
+        "cargo",
+        "clippy",
+        "-p",
+        "harness-adapters",
+        "--all-targets",
+        "--locked",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.095,
+      "log": ".audit/native-implementation/journal/clippy.txt"
+    },
+    {
+      "name": "recovery_domain",
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "harness-application",
+        "--lib",
+        "native_recovery",
+        "--locked"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 7.704,
+      "log": ".audit/native-implementation/journal/recovery_domain.txt"
+    }
+  ],
+  "source_after": {
+    "crates/harness-application/src/native_journal.rs": "278f4efe8ec97cd2d886a2360441299b0af00b92a6f3ad3307159d94534aa9f8",
+    "crates/harness-application/src/native_recovery.rs": "ea35962960f298351a6462d95fee73b4bd7bb395b941e82e1ef6ff1eb9c03248",
+    "crates/harness-adapters/src/sqlite/native.rs": "d1cdba031a327af33b23978db3a0b8899535ccf29370191daa122bb81bb8161d",
+    "crates/harness-adapters/src/sqlite/native_backup.rs": "775e534895480eab77f6754e4b0969bc11e60000de27907a476cc3938a82b41a",
+    "crates/harness-adapters/src/sqlite/native_inventory.rs": "1847c4015a669deda2c93a2a5900f2c89578abbe07e039789278c96a304ad2d5",
+    "crates/harness-adapters/src/sqlite/accounting.rs": "b074908526b9211ff16e1f169c672d2274d8803e992fdbecdc7c7a4e0279eba2",
+    "crates/harness-adapters/src/sqlite/startup_tests.rs": "cb407238f9402f2ac794d12c4e1efc7b5a16441293ad2ed76ff8367c2727685a",
+    "crates/harness-adapters/tests/native_journal.rs": "e86daf6738e84905973141ca390f2e2e68aadd54f158c00393c0b23e38a6f3bd",
+    "crates/harness-adapters/tests/native_backup.rs": "de2d53c9c5c28f79f89ef7778a3808b0369cc35a6562c88f73480f453e457d5e",
+    "crates/harness-adapters/tests/accounting_invariants.rs": "39104bf9138177b9e5faf43ba4fe1e1d6cb23d1ffaa4eeb0703878191c69f064",
+    "migrations/0007_native_journal.sql": "3c5f6aa319e76043683377eb5b639e99ed2ddb7c168c17ee10f98898fd35c251",
+    "crates/harness-adapters/src/sqlite/native/observations.rs": "b894dc24556dfdb0abf9f73ab43bd134aacf8ee91c1e14b956536d7a4378b384",
+    "crates/harness-adapters/src/sqlite/native/queries.rs": "9e2ade11ecaafd68e4ff5c8d29850684c6ea466257c101f32774596660ef31e0",
+    "crates/harness-adapters/src/sqlite/native/continuation.rs": "a20ae397b8cddeb3aae50b241802fc41f18c1eabeb285c0c0ff968a6ee50e9c8"
+  },
+  "source_unchanged": true,
+  "all_requested_passed": false
+}

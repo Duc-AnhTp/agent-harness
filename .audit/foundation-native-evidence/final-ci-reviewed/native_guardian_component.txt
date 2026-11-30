@@ -1,0 +1,16 @@
+test_controller_death_after_spawn_stops_child_and_grandchild (__main__.GuardianTests.test_controller_death_after_spawn_stops_child_and_grandchild) ... ok
+test_deadline_without_controller_monitor (__main__.GuardianTests.test_deadline_without_controller_monitor) ... ok
+test_guardian_inventory_accepts_unrelated_non_utf8_comm (__main__.GuardianTests.test_guardian_inventory_accepts_unrelated_non_utf8_comm) ... ok
+test_guardian_reaps_orphan_after_worker_exit (__main__.GuardianTests.test_guardian_reaps_orphan_after_worker_exit) ... ok
+test_inherited_sigchld_ignore_preserves_worker_error (__main__.GuardianTests.test_inherited_sigchld_ignore_preserves_worker_error) ... ok
+test_invalid_parent_start_never_spawns_worker (__main__.GuardianTests.test_invalid_parent_start_never_spawns_worker) ... ok
+test_launcher_exit_stops_remaining_in_group (__main__.GuardianTests.test_launcher_exit_stops_remaining_in_group) ... ok
+test_subreaper_refusal_prevents_spawn (__main__.GuardianTests.test_subreaper_refusal_prevents_spawn) ... ok
+test_success_preserves_literal_argv_stdin_and_exit_status (__main__.GuardianTests.test_success_preserves_literal_argv_stdin_and_exit_status) ... ok
+test_term_resistant_descendant_cannot_report_success (__main__.GuardianTests.test_term_resistant_descendant_cannot_report_success) ... ok
+test_worker_signal_preserved (__main__.GuardianTests.test_worker_signal_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 4.086s
+
+OK

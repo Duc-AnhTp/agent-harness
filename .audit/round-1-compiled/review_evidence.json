@@ -1,0 +1,71 @@
+{
+  "scope": "Separate model-agent Builder/Reviewer passes; not independent human or third-party certification",
+  "reviews": [
+    {
+      "reviewer": "architecture_review",
+      "reviewed": "Original maintenance candidate; Builder ownership and CI evidence binding after edits",
+      "findings": [
+        "Domain lacked active owner binding",
+        "Accounting types/persistence not application-owned",
+        "SQLite admission unbounded",
+        "SQL usage arithmetic not guarded",
+        "CI input inventory omitted examples",
+        "Cached advisory snapshot not identified"
+      ],
+      "disposition": "Implemented targeted fixes; native reconciliation remains out of scope"
+    },
+    {
+      "reviewer": "benchmark_harness",
+      "reviewed": "Domain ownership, static Cargo identities, actual raw benchmark and optimized SQLite startup",
+      "findings": [
+        "Alias without package falsely passed static guard while Cargo metadata failed",
+        "Initial 4W reopen p99+61.6% and whole-operation p99+20.16%; no causal claim from timing alone"
+      ],
+      "disposition": "Alias guard fixed; startup uses DEFERRED current-schema validation and revalidates migration under IMMEDIATE lock; independent30domain+11version+22architecture+7startup tests passed"
+    },
+    {
+      "reviewer": "rust_build_repair",
+      "reviewed": "AccountingStore, bounded admission, migration0006",
+      "findings": [
+        "Need native production migrator evidence for v5-to-v6 and inconsistent legacy data"
+      ],
+      "disposition": "Three native Rust migration/accounting tests added and passed; independent aggregate-overflow probe rejects and rolls back"
+    }
+  ],
+  "known_limits": [
+    "WorkflowRun owner binding is a domain API, not integrated domain hydration in RunExecutor/SQLite",
+    "QA domain owner distinct from Builder still absent; durable QA claim remains in application/SQLite",
+    "Database admission is per store and its clones, not all processes/handles",
+    "Concurrent startup tests cover existing WAL files, not two processes creating a new file and journal mode simultaneously",
+    "No native supervisor/live engine/real checker/claimed-effect reconciliation/remote CI or allocator profile evidence"
+  ],
+  "final_reviews": [
+    {
+      "reviewer": "benchmark_harness",
+      "mode": "read-only independent recalculation, no benchmark rerun",
+      "verdict": "aggregation integrity PASS; scoped 3% point gate PASS",
+      "verified": [
+        "all 6+18 trial rows retained exactly, 24 pairs per worker/version, 19200 samples total",
+        "source report/plan/aggregator/harness/binary/build-input hashes match",
+        "AB/BA balanced; frozen plan timestamp precedes confirmation run",
+        "latency arithmetic and unique run identities valid",
+        "statistics recomputed and equal; comparator differs only by documented manifest repair"
+      ],
+      "limits": [
+        "1W p99 +1.804266807%",
+        "point estimates only, no confidence/non-inferiority conclusion",
+        "synthetic CLI on recorded Linux, not live/native/production or allocator"
+      ]
+    },
+    {
+      "reviewer": "architecture_review",
+      "mode": "read-only final documentation consistency review",
+      "verdict": "ownership/admission/native scope accurate; stale target-design wording corrected by root",
+      "corrections": [
+        "old policy invalidates grant, not permanently an existing run with newly authorized attempt",
+        "DAG/workflow_version/plan_revision and M1+ services marked target design",
+        "status updated to S1.1 compiled candidate and remote CI described as configured, not observed"
+      ]
+    }
+  ]
+}

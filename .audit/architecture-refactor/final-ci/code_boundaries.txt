@@ -1,0 +1,1 @@
+PASS: 14 guarded ports, fresh-run composition, CQS inventory, execution driver, SQLite ownership and governance links (textual)

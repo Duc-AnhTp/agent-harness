@@ -1,0 +1,707 @@
+{
+  "schema_version": 1,
+  "source_sha256": "9ed45920904c50e11a03f7bb22e65b5ad7fc5c140b15fc9770116881b23cf5f7",
+  "rubric_sha256": "7c0a263730a2cb4743ee2707fc2e88d7e65171a8fdb3fcc06cc9e7617ac7d7d2",
+  "reviewer": "AI author static cross-review and separate deterministic Python/SQLite verification; independent authorized review pending",
+  "scope": "architecture foundation continuation; targeted fixture recipe, reply and verification tooling; no exhaustive or compiled certification",
+  "ci_receipts": [
+    {
+      "path": ".audit/architecture-continuation/final-ci-retry/results.json",
+      "sha256": "fb2f0851f62238dfaa6a72728b4f1d26ff3901bbbda3440dc3e21a94973bc9f1"
+    }
+  ],
+  "checks": [
+    {
+      "id": "KISS-01",
+      "status": "partial",
+      "rationale": "One fixed recipe now owns scope, policy and request defaults for two real callers; no generic factory or new dependency. Receipt encode improvement retained. Transport complexity and compiled behavioral validation remain AD-01; partial unchanged.",
+      "evidence": [
+        {
+          "path": "crates/harness-application/src/native_run/driver.rs",
+          "sha256": "3a7b70dc5b719b95601dec6a1fdac6cd63ab937d67ba52043017e56d011d238a"
+        },
+        {
+          "path": "crates/harness-adapters/src/native_control/linux.rs",
+          "sha256": "7c1a46bcf6ef4239d6007d486059578b31b9cc8a5b963976e1ee793b0239022b"
+        },
+        {
+          "path": "docs/ADR.md",
+          "sha256": "5e3aa6530fc76b52c530b8d8afe9109a6544c98a8a2f2325996f54a3ef31a5f3"
+        },
+        {
+          "path": "crates/harness-adapters/src/process_receipt.rs",
+          "sha256": "23097387920be846d25d4ef4d78d19019a40cf313239feeb512ad995606f01e0"
+        },
+        {
+          "path": "apps/harness-cli/src/native_controller.rs",
+          "sha256": "f3c38c6e80920d425b7c8e8860cb54a6e31cd8687def5c9f280e23411e47c5e3"
+        },
+        {
+          "path": "crates/harness-adapters/src/native_fixture.rs",
+          "sha256": "d72d02a64206bc23541b9e359f7e2de1286ee29f8afeafcd9c6d657d47b6dfbf"
+        }
+      ],
+      "debt_id": "AD-01",
+      "owner": "application/native execution and adapter transport",
+      "exit_criteria": "Remove repeated encoding only with receipt equality tests; separate transport on verified behavior.",
+      "existing_debt": true
+    },
+    {
+      "id": "KISS-02",
+      "status": "pass",
+      "rationale": "Current CLI and controller explicitly construct concrete ports; NativeWorkflowStore composes real capability traits, not a new DI container. Boundary suite passed; wiring compilation not asserted.",
+      "evidence": [
+        {
+          "path": "apps/harness-cli/src/native.rs",
+          "sha256": "06a72d2b2ff588acd4045230d791d89d0b084bcf7d9d044200290eab7b440f53"
+        },
+        {
+          "path": "crates/harness-application/src/persistence.rs",
+          "sha256": "af6d82944403c995721358ff7b4f1ce323ab7021d55deb35c7de4df827539b4f"
+        },
+        {
+          "path": ".audit/architecture-continuation/final-ci-retry/code_boundaries_negative.txt",
+          "sha256": "88a27ca92302cceee475fe00352a081f74469cc0c691288779f8f26acdddc818"
+        },
+        {
+          "path": "apps/harness-cli/src/native_controller.rs",
+          "sha256": "f3c38c6e80920d425b7c8e8860cb54a6e31cd8687def5c9f280e23411e47c5e3"
+        },
+        {
+          "path": "crates/harness-adapters/src/native_fixture.rs",
+          "sha256": "d72d02a64206bc23541b9e359f7e2de1286ee29f8afeafcd9c6d657d47b6dfbf"
+        },
+        {
+          "path": "docs/ADR.md",
+          "sha256": "5e3aa6530fc76b52c530b8d8afe9109a6544c98a8a2f2325996f54a3ef31a5f3"
+        }
+      ]
+    },
+    {
+      "id": "KISS-03",
+      "status": "unverified",
+      "rationale": "Current-source mandatory compiled/native evidence is missing. Static changes and component tests cannot substitute for Rust integration or fault execution.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-continuation/final-ci-retry/results.json",
+          "sha256": "fb2f0851f62238dfaa6a72728b4f1d26ff3901bbbda3440dc3e21a94973bc9f1"
+        }
+      ]
+    },
+    {
+      "id": "YAGNI-01",
+      "status": "partial",
+      "rationale": "Existing continuation schema and port have no live resume application caller. No continuation functionality added in this refactor.",
+      "evidence": [
+        {
+          "path": "crates/harness-application/src/native_journal.rs",
+          "sha256": "dd028a6e255a098236524ecbc960280ba56a4bc22d92cea6521c7c4cd14f65ed"
+        },
+        {
+          "path": "crates/harness-adapters/src/sqlite/native/continuation.rs",
+          "sha256": "a20ae397b8cddeb3aae50b241802fc41f18c1eabeb285c0c0ff968a6ee50e9c8"
+        },
+        {
+          "path": "docs/ADR.md",
+          "sha256": "5e3aa6530fc76b52c530b8d8afe9109a6544c98a8a2f2325996f54a3ef31a5f3"
+        }
+      ],
+      "debt_id": "AD-02",
+      "owner": "application continuation",
+      "exit_criteria": "Prove actual live resume requirement and caller, or decommission unused surface with reviewed compatibility ADR and immutable history.",
+      "existing_debt": true
+    },
+    {
+      "id": "YAGNI-02",
+      "status": "pass",
+      "rationale": "All workspace manifests and lockfile are byte identical; dependency graph unchanged, architecture negatives passed.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-continuation/source-preservation.json",
+          "sha256": "9f1b6c256e7d55afbfada64516dfcc16515863e122745a61c7af40088a5415c1"
+        },
+        {
+          "path": ".audit/architecture-continuation/final-ci-retry/structure.txt",
+          "sha256": "215eb7c333afb1b33deb92883f9c28118bd389f8155e2c9b8642f9e28274b399"
+        },
+        {
+          "path": ".audit/architecture-continuation/final-ci-retry/architecture_negative.txt",
+          "sha256": "d671d41b3746b83c284e615fec3e666673af5619140d4f4aff5c74ab6f091481"
+        }
+      ]
+    },
+    {
+      "id": "YAGNI-03",
+      "status": "unverified",
+      "rationale": "Current-source mandatory compiled/native evidence is missing. Static changes and component tests cannot substitute for Rust integration or fault execution.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-continuation/final-ci-retry/results.json",
+          "sha256": "fb2f0851f62238dfaa6a72728b4f1d26ff3901bbbda3440dc3e21a94973bc9f1"
+        }
+      ]
+    },
+    {
+      "id": "ROT-01",
+      "status": "pass",
+      "rationale": "Shared recipe only for same fixture scope/contract/budget invariant across two concrete trusted entry points, not speculative abstraction. Existing receipt and backup shared invariants retained. ADR 045 documents Rule of Three exception.",
+      "evidence": [
+        {
+          "path": "crates/harness-application/src/native_run.rs",
+          "sha256": "e8f00e352604f037ae16c91714205255a25e2ce15a11a18a186b18ae22e406ef"
+        },
+        {
+          "path": "crates/harness-application/src/persistence.rs",
+          "sha256": "af6d82944403c995721358ff7b4f1ce323ab7021d55deb35c7de4df827539b4f"
+        },
+        {
+          "path": "crates/harness-adapters/src/sqlite/native/receipt.rs",
+          "sha256": "26392ccfda2cf70997a61d2a4c2a11f565fe19a1a0181329e78c834569b60d48"
+        },
+        {
+          "path": ".audit/architecture-continuation/source-preservation.json",
+          "sha256": "9f1b6c256e7d55afbfada64516dfcc16515863e122745a61c7af40088a5415c1"
+        },
+        {
+          "path": "docs/ADR.md",
+          "sha256": "5e3aa6530fc76b52c530b8d8afe9109a6544c98a8a2f2325996f54a3ef31a5f3"
+        },
+        {
+          "path": "crates/harness-adapters/src/sqlite/native_backup.rs",
+          "sha256": "bb15032c72959a412886364869c472ae114f3ad2cb4485b0b9867569996b462a"
+        },
+        {
+          "path": "crates/harness-application/src/native_run/stages.rs",
+          "sha256": "a6a92835c9da20173d18e810f6755b6e3582cdce33f1159c1d91ce9590bf26ca"
+        },
+        {
+          "path": "apps/harness-cli/src/native_controller.rs",
+          "sha256": "f3c38c6e80920d425b7c8e8860cb54a6e31cd8687def5c9f280e23411e47c5e3"
+        },
+        {
+          "path": "crates/harness-adapters/src/native_fixture.rs",
+          "sha256": "d72d02a64206bc23541b9e359f7e2de1286ee29f8afeafcd9c6d657d47b6dfbf"
+        }
+      ]
+    },
+    {
+      "id": "ROT-02",
+      "status": "pass",
+      "rationale": "Native observation and terminal assertion source bodies and accounting SQL preserved; lifecycle v8 SQL tests and guard pass. Scope is source/SQLite, not Rust integration.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-continuation/source-preservation.json",
+          "sha256": "9f1b6c256e7d55afbfada64516dfcc16515863e122745a61c7af40088a5415c1"
+        },
+        {
+          "path": ".audit/architecture-continuation/final-ci-retry/native_lifecycle_v8.txt",
+          "sha256": "f8162bd6134844bdd5524bf18f1493ec7f4e4df86dc1dd19b4b6f2cb1964a8d3"
+        },
+        {
+          "path": ".audit/architecture-continuation/final-ci-retry/code_boundaries.txt",
+          "sha256": "dd3069551ae8b64075a38b1658b24b6df4c870632ca74ff2a32db5506afb445f"
+        }
+      ]
+    },
+    {
+      "id": "ROT-03",
+      "status": "unverified",
+      "rationale": "Current-source mandatory compiled/native evidence is missing. Static changes and component tests cannot substitute for Rust integration or fault execution.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-continuation/final-ci-retry/results.json",
+          "sha256": "fb2f0851f62238dfaa6a72728b4f1d26ff3901bbbda3440dc3e21a94973bc9f1"
+        }
+      ]
+    },
+    {
+      "id": "SOC-01",
+      "status": "pass",
+      "rationale": "Five-crate inward dependency and targeted direct core IO checks pass; no manifest changes. Static targeted check, not exhaustive semantic proof.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-continuation/source-preservation.json",
+          "sha256": "9f1b6c256e7d55afbfada64516dfcc16515863e122745a61c7af40088a5415c1"
+        },
+        {
+          "path": ".audit/architecture-continuation/final-ci-retry/structure.txt",
+          "sha256": "215eb7c333afb1b33deb92883f9c28118bd389f8155e2c9b8642f9e28274b399"
+        },
+        {
+          "path": ".audit/architecture-continuation/final-ci-retry/architecture_negative.txt",
+          "sha256": "d671d41b3746b83c284e615fec3e666673af5619140d4f4aff5c74ab6f091481"
+        },
+        {
+          "path": ".audit/architecture-continuation/final-ci-retry/code_boundaries_negative.txt",
+          "sha256": "88a27ca92302cceee475fe00352a081f74469cc0c691288779f8f26acdddc818"
+        }
+      ]
+    },
+    {
+      "id": "SOC-02",
+      "status": "partial",
+      "rationale": "Both CLI and controller delegate fixed fixture recipe to existing adapter and validate typed command before new job admission/fixture IO. CLI provisioning and composition still present; AD-03 remains partial pending compiled tests and further responsibility review.",
+      "evidence": [
+        {
+          "path": "apps/harness-cli/src/native.rs",
+          "sha256": "06a72d2b2ff588acd4045230d791d89d0b084bcf7d9d044200290eab7b440f53"
+        },
+        {
+          "path": "crates/harness-application/src/native_recovery.rs",
+          "sha256": "1e4136f83b86f92eadf38ec4ae95c132499f76e2486c543760f9f629841e0fe2"
+        },
+        {
+          "path": "apps/harness-cli/src/native_controller.rs",
+          "sha256": "f3c38c6e80920d425b7c8e8860cb54a6e31cd8687def5c9f280e23411e47c5e3"
+        },
+        {
+          "path": "crates/harness-adapters/src/native_fixture.rs",
+          "sha256": "d72d02a64206bc23541b9e359f7e2de1286ee29f8afeafcd9c6d657d47b6dfbf"
+        },
+        {
+          "path": "docs/ADR.md",
+          "sha256": "5e3aa6530fc76b52c530b8d8afe9109a6544c98a8a2f2325996f54a3ef31a5f3"
+        }
+      ],
+      "debt_id": "AD-03",
+      "owner": "CLI / application",
+      "exit_criteria": "Move only actual domain transitions into application use cases; leave fixture provisioning and explicit composition at CLI, validate with binary regression.",
+      "existing_debt": true
+    },
+    {
+      "id": "SOC-03",
+      "status": "unverified",
+      "rationale": "Current-source mandatory compiled/native evidence is missing. Static changes and component tests cannot substitute for Rust integration or fault execution.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-continuation/final-ci-retry/results.json",
+          "sha256": "fb2f0851f62238dfaa6a72728b4f1d26ff3901bbbda3440dc3e21a94973bc9f1"
+        }
+      ]
+    },
+    {
+      "id": "SRP-01",
+      "status": "partial",
+      "rationale": "No core or SQL change. Shared recipe and reply classifier reduce duplication and separate transport from command semantics; fixture still has builder/checker/codec and Linux transport remains complex. AD-04 partial unchanged.",
+      "evidence": [
+        {
+          "path": "crates/harness-adapters/src/sqlite/native/observations.rs",
+          "sha256": "2139c943fd5bd874d3809a1a14bc865cd9e8923418cc4af7ac8b9ce18e1ea27b"
+        },
+        {
+          "path": "crates/harness-adapters/src/native_control/linux.rs",
+          "sha256": "7c1a46bcf6ef4239d6007d486059578b31b9cc8a5b963976e1ee793b0239022b"
+        },
+        {
+          "path": "crates/harness-adapters/src/native_fixture.rs",
+          "sha256": "d72d02a64206bc23541b9e359f7e2de1286ee29f8afeafcd9c6d657d47b6dfbf"
+        },
+        {
+          "path": "crates/harness-adapters/src/process_receipt.rs",
+          "sha256": "23097387920be846d25d4ef4d78d19019a40cf313239feeb512ad995606f01e0"
+        },
+        {
+          "path": "apps/harness-cli/src/native_controller.rs",
+          "sha256": "f3c38c6e80920d425b7c8e8860cb54a6e31cd8687def5c9f280e23411e47c5e3"
+        },
+        {
+          "path": "docs/ADR.md",
+          "sha256": "5e3aa6530fc76b52c530b8d8afe9109a6544c98a8a2f2325996f54a3ef31a5f3"
+        }
+      ],
+      "debt_id": "AD-04",
+      "owner": "adapter transport / fixture",
+      "exit_criteria": "Extract transport authentication/framing and fixture roles when independent contract tests and real usage establish boundaries.",
+      "existing_debt": true
+    },
+    {
+      "id": "SRP-02",
+      "status": "pass",
+      "rationale": "Receipt validation module has no SQLite connection; extracted bodies preserved and boundary guard passed. No transaction fragmentation.",
+      "evidence": [
+        {
+          "path": "crates/harness-adapters/src/sqlite/native/receipt.rs",
+          "sha256": "26392ccfda2cf70997a61d2a4c2a11f565fe19a1a0181329e78c834569b60d48"
+        },
+        {
+          "path": ".audit/architecture-continuation/source-preservation.json",
+          "sha256": "9f1b6c256e7d55afbfada64516dfcc16515863e122745a61c7af40088a5415c1"
+        },
+        {
+          "path": ".audit/architecture-continuation/final-ci-retry/code_boundaries.txt",
+          "sha256": "dd3069551ae8b64075a38b1658b24b6df4c870632ca74ff2a32db5506afb445f"
+        }
+      ]
+    },
+    {
+      "id": "SRP-03",
+      "status": "unverified",
+      "rationale": "Current-source mandatory compiled/native evidence is missing. Static changes and component tests cannot substitute for Rust integration or fault execution.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-continuation/final-ci-retry/results.json",
+          "sha256": "fb2f0851f62238dfaa6a72728b4f1d26ff3901bbbda3440dc3e21a94973bc9f1"
+        }
+      ]
+    },
+    {
+      "id": "COH-01",
+      "status": "pass",
+      "rationale": "NativeWorkflowStore provides seven required workflow operations; abandonment separated; inventory reader cannot write. Shared VerificationStart enum still includes Claim (ADR 042), no claim of type-level impossibility.",
+      "evidence": [
+        {
+          "path": "crates/harness-application/src/persistence.rs",
+          "sha256": "af6d82944403c995721358ff7b4f1ce323ab7021d55deb35c7de4df827539b4f"
+        },
+        {
+          "path": "crates/harness-application/src/maintenance.rs",
+          "sha256": "04b8e18617af8d536aaf5d25e98cd7a1ccff907227efa067497dd8764ee06b83"
+        },
+        {
+          "path": "crates/harness-application/src/native_run.rs",
+          "sha256": "e8f00e352604f037ae16c91714205255a25e2ce15a11a18a186b18ae22e406ef"
+        },
+        {
+          "path": "crates/harness-application/src/native_recovery.rs",
+          "sha256": "1e4136f83b86f92eadf38ec4ae95c132499f76e2486c543760f9f629841e0fe2"
+        },
+        {
+          "path": "docs/ADR.md",
+          "sha256": "5e3aa6530fc76b52c530b8d8afe9109a6544c98a8a2f2325996f54a3ef31a5f3"
+        },
+        {
+          "path": ".audit/architecture-continuation/final-ci-retry/code_boundaries.txt",
+          "sha256": "dd3069551ae8b64075a38b1658b24b6df4c870632ca74ff2a32db5506afb445f"
+        }
+      ]
+    },
+    {
+      "id": "COH-02",
+      "status": "partial",
+      "rationale": "Controlled fixture remains shared Builder/Checker/codec implementation despite separate interfaces; no new common utils bucket.",
+      "evidence": [
+        {
+          "path": "crates/harness-adapters/src/native_fixture.rs",
+          "sha256": "d72d02a64206bc23541b9e359f7e2de1286ee29f8afeafcd9c6d657d47b6dfbf"
+        },
+        {
+          "path": "crates/harness-application/src/native_run/stages.rs",
+          "sha256": "a6a92835c9da20173d18e810f6755b6e3582cdce33f1159c1d91ce9590bf26ca"
+        }
+      ],
+      "debt_id": "AD-05",
+      "owner": "native fixture / production composition",
+      "exit_criteria": "Verify independent production adapters and restrict visibility/capabilities according to real caller needs.",
+      "existing_debt": true
+    },
+    {
+      "id": "COH-03",
+      "status": "unverified",
+      "rationale": "Current-source mandatory compiled/native evidence is missing. Static changes and component tests cannot substitute for Rust integration or fault execution.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-continuation/final-ci-retry/results.json",
+          "sha256": "fb2f0851f62238dfaa6a72728b4f1d26ff3901bbbda3440dc3e21a94973bc9f1"
+        }
+      ]
+    },
+    {
+      "id": "COMP-01",
+      "status": "pass",
+      "rationale": "Native workflow uses seven operations, abandonment-only port; StateStore retained for synthetic caller. Boundary tests pass, no generic forwarding framework.",
+      "evidence": [
+        {
+          "path": "crates/harness-application/src/persistence.rs",
+          "sha256": "af6d82944403c995721358ff7b4f1ce323ab7021d55deb35c7de4df827539b4f"
+        },
+        {
+          "path": "crates/harness-application/src/native_run.rs",
+          "sha256": "e8f00e352604f037ae16c91714205255a25e2ce15a11a18a186b18ae22e406ef"
+        },
+        {
+          "path": "crates/harness-application/src/run_executor.rs",
+          "sha256": "5aa139e322dbb6613b7824d48f1888a5c47f4f27ae6bbb78b68e44499e878372"
+        },
+        {
+          "path": ".audit/architecture-continuation/final-ci-retry/code_boundaries_negative.txt",
+          "sha256": "88a27ca92302cceee475fe00352a081f74469cc0c691288779f8f26acdddc818"
+        }
+      ]
+    },
+    {
+      "id": "COMP-02",
+      "status": "unverified",
+      "rationale": "Current-source mandatory compiled/native evidence is missing. Static changes and component tests cannot substitute for Rust integration or fault execution.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-continuation/final-ci-retry/results.json",
+          "sha256": "fb2f0851f62238dfaa6a72728b4f1d26ff3901bbbda3440dc3e21a94973bc9f1"
+        }
+      ]
+    },
+    {
+      "id": "COMP-03",
+      "status": "unverified",
+      "rationale": "Current-source mandatory compiled/native evidence is missing. Static changes and component tests cannot substitute for Rust integration or fault execution.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-continuation/final-ci-retry/results.json",
+          "sha256": "fb2f0851f62238dfaa6a72728b4f1d26ff3901bbbda3440dc3e21a94973bc9f1"
+        }
+      ]
+    },
+    {
+      "id": "DIP-01",
+      "status": "pass",
+      "rationale": "Manifest graph and targeted direct IO checks passed; domain dependency unchanged. Scope limited to static check.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-continuation/source-preservation.json",
+          "sha256": "9f1b6c256e7d55afbfada64516dfcc16515863e122745a61c7af40088a5415c1"
+        },
+        {
+          "path": ".audit/architecture-continuation/final-ci-retry/structure.txt",
+          "sha256": "215eb7c333afb1b33deb92883f9c28118bd389f8155e2c9b8642f9e28274b399"
+        },
+        {
+          "path": ".audit/architecture-continuation/final-ci-retry/architecture_negative.txt",
+          "sha256": "d671d41b3746b83c284e615fec3e666673af5619140d4f4aff5c74ab6f091481"
+        },
+        {
+          "path": ".audit/architecture-continuation/final-ci-retry/code_boundaries_negative.txt",
+          "sha256": "88a27ca92302cceee475fe00352a081f74469cc0c691288779f8f26acdddc818"
+        }
+      ]
+    },
+    {
+      "id": "DIP-02",
+      "status": "partial",
+      "rationale": "Linux boot ID, PID namespace and teardown semantics remain visible in application. No general abstraction before second actual backend.",
+      "evidence": [
+        {
+          "path": "crates/harness-application/src/native_process/identity.rs",
+          "sha256": "0ba869607467ff825063fd463d67ea7146daa1e2157f5ddf6077eabce8f60a42"
+        },
+        {
+          "path": "crates/harness-application/src/native_run/driver.rs",
+          "sha256": "3a7b70dc5b719b95601dec6a1fdac6cd63ab937d67ba52043017e56d011d238a"
+        },
+        {
+          "path": "crates/harness-application/src/native_recovery.rs",
+          "sha256": "1e4136f83b86f92eadf38ec4ae95c132499f76e2486c543760f9f629841e0fe2"
+        }
+      ],
+      "debt_id": "AD-06",
+      "owner": "application process contract",
+      "exit_criteria": "Introduce versioned neutral identity with second real backend, preserve historical receipts and run cross-platform contract suite.",
+      "existing_debt": true
+    },
+    {
+      "id": "DIP-03",
+      "status": "unverified",
+      "rationale": "Current-source mandatory compiled/native evidence is missing. Static changes and component tests cannot substitute for Rust integration or fault execution.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-continuation/final-ci-retry/results.json",
+          "sha256": "fb2f0851f62238dfaa6a72728b4f1d26ff3901bbbda3440dc3e21a94973bc9f1"
+        }
+      ]
+    },
+    {
+      "id": "CQS-01",
+      "status": "unverified",
+      "rationale": "Current-source mandatory compiled/native evidence is missing. Static changes and component tests cannot substitute for Rust integration or fault execution.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-continuation/final-ci-retry/results.json",
+          "sha256": "fb2f0851f62238dfaa6a72728b4f1d26ff3901bbbda3440dc3e21a94973bc9f1"
+        }
+      ]
+    },
+    {
+      "id": "CQS-02",
+      "status": "pass",
+      "rationale": "Status/inspect retain read-only capability; native backup now delegates to backup_existing, with explicit migrate command separate. Static guard and SQLite v7 read-only backup probe pass; Rust integration unverified.",
+      "evidence": [
+        {
+          "path": "apps/harness-cli/src/main.rs",
+          "sha256": "251b6c818c9bc8d8ab7c943d9e94d8a847fea6e7de137f32650aac76ac4d95f0"
+        },
+        {
+          "path": "apps/harness-cli/src/native.rs",
+          "sha256": "06a72d2b2ff588acd4045230d791d89d0b084bcf7d9d044200290eab7b440f53"
+        },
+        {
+          "path": "crates/harness-adapters/src/sqlite/mod.rs",
+          "sha256": "9824aab3771b364df5128c86ef92f434a71f842da0c8e161c123d56af060388a"
+        },
+        {
+          "path": "crates/harness-application/src/native_recovery.rs",
+          "sha256": "1e4136f83b86f92eadf38ec4ae95c132499f76e2486c543760f9f629841e0fe2"
+        },
+        {
+          "path": ".audit/architecture-continuation/final-ci-retry/code_boundaries_negative.txt",
+          "sha256": "88a27ca92302cceee475fe00352a081f74469cc0c691288779f8f26acdddc818"
+        },
+        {
+          "path": "crates/harness-adapters/src/sqlite/native_backup.rs",
+          "sha256": "bb15032c72959a412886364869c472ae114f3ad2cb4485b0b9867569996b462a"
+        },
+        {
+          "path": "scripts/test_sqlite_query_contract.py",
+          "sha256": "90ac2c0fd4d05803070adf146b196426f740c361339b5d00565cf09843420b81"
+        }
+      ]
+    },
+    {
+      "id": "CQS-03",
+      "status": "unverified",
+      "rationale": "Current-source mandatory compiled/native evidence is missing. Static changes and component tests cannot substitute for Rust integration or fault execution.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-continuation/final-ci-retry/results.json",
+          "sha256": "fb2f0851f62238dfaa6a72728b4f1d26ff3901bbbda3440dc3e21a94973bc9f1"
+        }
+      ]
+    },
+    {
+      "id": "FAST-01",
+      "status": "unverified",
+      "rationale": "Current-source mandatory compiled/native evidence is missing. Static changes and component tests cannot substitute for Rust integration or fault execution.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-continuation/final-ci-retry/results.json",
+          "sha256": "fb2f0851f62238dfaa6a72728b4f1d26ff3901bbbda3440dc3e21a94973bc9f1"
+        },
+        {
+          "path": "apps/harness-cli/src/native_controller.rs",
+          "sha256": "f3c38c6e80920d425b7c8e8860cb54a6e31cd8687def5c9f280e23411e47c5e3"
+        },
+        {
+          "path": "crates/harness-adapters/src/native_fixture.rs",
+          "sha256": "d72d02a64206bc23541b9e359f7e2de1286ee29f8afeafcd9c6d657d47b6dfbf"
+        },
+        {
+          "path": "docs/ADR.md",
+          "sha256": "5e3aa6530fc76b52c530b8d8afe9109a6544c98a8a2f2325996f54a3ef31a5f3"
+        }
+      ]
+    },
+    {
+      "id": "FAST-02",
+      "status": "unverified",
+      "rationale": "Current-source mandatory compiled/native evidence is missing. Static changes and component tests cannot substitute for Rust integration or fault execution.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-continuation/final-ci-retry/results.json",
+          "sha256": "fb2f0851f62238dfaa6a72728b4f1d26ff3901bbbda3440dc3e21a94973bc9f1"
+        },
+        {
+          "path": "scripts/check_native_capability.py",
+          "sha256": "a25d46ea0e67afebfe8098b7bf04b020ab41f04929c5476c870138ab14e1d2b5"
+        },
+        {
+          "path": "scripts/ci.py",
+          "sha256": "3db8f54e21983de183fb2fc6755c2b8268a4dba1c915a4a0ef3f666a564a773b"
+        },
+        {
+          "path": "scripts/test_ci_evidence.py",
+          "sha256": "0f431322b7f9d04354e52376bffa296fe456a9e093a4f26b67c6373f2da04869"
+        }
+      ]
+    },
+    {
+      "id": "FAST-03",
+      "status": "unverified",
+      "rationale": "Current-source mandatory compiled/native evidence is missing. Static changes and component tests cannot substitute for Rust integration or fault execution.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-continuation/final-ci-retry/results.json",
+          "sha256": "fb2f0851f62238dfaa6a72728b4f1d26ff3901bbbda3440dc3e21a94973bc9f1"
+        },
+        {
+          "path": "scripts/check_native_capability.py",
+          "sha256": "a25d46ea0e67afebfe8098b7bf04b020ab41f04929c5476c870138ab14e1d2b5"
+        },
+        {
+          "path": "scripts/ci.py",
+          "sha256": "3db8f54e21983de183fb2fc6755c2b8268a4dba1c915a4a0ef3f666a564a773b"
+        },
+        {
+          "path": "scripts/test_ci_evidence.py",
+          "sha256": "0f431322b7f9d04354e52376bffa296fe456a9e093a4f26b67c6373f2da04869"
+        }
+      ]
+    },
+    {
+      "id": "POLA-01",
+      "status": "unverified",
+      "rationale": "Current-source mandatory compiled/native evidence is missing. Static changes and component tests cannot substitute for Rust integration or fault execution.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-continuation/final-ci-retry/results.json",
+          "sha256": "fb2f0851f62238dfaa6a72728b4f1d26ff3901bbbda3440dc3e21a94973bc9f1"
+        },
+        {
+          "path": "apps/harness-cli/src/native_controller.rs",
+          "sha256": "f3c38c6e80920d425b7c8e8860cb54a6e31cd8687def5c9f280e23411e47c5e3"
+        },
+        {
+          "path": "crates/harness-adapters/src/native_fixture.rs",
+          "sha256": "d72d02a64206bc23541b9e359f7e2de1286ee29f8afeafcd9c6d657d47b6dfbf"
+        },
+        {
+          "path": "docs/ADR.md",
+          "sha256": "5e3aa6530fc76b52c530b8d8afe9109a6544c98a8a2f2325996f54a3ef31a5f3"
+        }
+      ]
+    },
+    {
+      "id": "POLA-02",
+      "status": "unverified",
+      "rationale": "Current-source mandatory compiled/native evidence is missing. Static changes and component tests cannot substitute for Rust integration or fault execution.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-continuation/final-ci-retry/results.json",
+          "sha256": "fb2f0851f62238dfaa6a72728b4f1d26ff3901bbbda3440dc3e21a94973bc9f1"
+        },
+        {
+          "path": "apps/harness-cli/src/native_controller.rs",
+          "sha256": "f3c38c6e80920d425b7c8e8860cb54a6e31cd8687def5c9f280e23411e47c5e3"
+        },
+        {
+          "path": "crates/harness-adapters/src/native_fixture.rs",
+          "sha256": "d72d02a64206bc23541b9e359f7e2de1286ee29f8afeafcd9c6d657d47b6dfbf"
+        },
+        {
+          "path": "docs/ADR.md",
+          "sha256": "5e3aa6530fc76b52c530b8d8afe9109a6544c98a8a2f2325996f54a3ef31a5f3"
+        }
+      ]
+    },
+    {
+      "id": "POLA-03",
+      "status": "unverified",
+      "rationale": "Current-source mandatory compiled/native evidence is missing. Static changes and component tests cannot substitute for Rust integration or fault execution.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-continuation/final-ci-retry/results.json",
+          "sha256": "fb2f0851f62238dfaa6a72728b4f1d26ff3901bbbda3440dc3e21a94973bc9f1"
+        },
+        {
+          "path": "scripts/check_native_capability.py",
+          "sha256": "a25d46ea0e67afebfe8098b7bf04b020ab41f04929c5476c870138ab14e1d2b5"
+        },
+        {
+          "path": "scripts/ci.py",
+          "sha256": "3db8f54e21983de183fb2fc6755c2b8268a4dba1c915a4a0ef3f666a564a773b"
+        },
+        {
+          "path": "scripts/test_ci_evidence.py",
+          "sha256": "0f431322b7f9d04354e52376bffa296fe456a9e093a4f26b67c6373f2da04869"
+        }
+      ]
+    }
+  ],
+  "benchmark_receipt": null
+}

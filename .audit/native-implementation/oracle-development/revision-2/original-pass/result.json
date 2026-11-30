@@ -1,0 +1,50 @@
+{
+  "accepted": true,
+  "candidate": "oracle-pass:attempt-1:native-candidate",
+  "charged_tokens": 0,
+  "database": "/workspace/scratch/8f58e417c482/native/rust-agent-harness/.audit/native-implementation/oracle-development/revision-2/original-pass/state.sqlite3",
+  "decision_count": 1,
+  "detail_code": null,
+  "evidence_count": 1,
+  "live_engine": false,
+  "native_complete": true,
+  "operations": [
+    {
+      "effect_digest": "589ddd7cbd6992c57df500a18ddb7fec39e6e79a05d539e22d582556a28d32dd",
+      "fence": 2,
+      "observations": 4,
+      "observed_tokens": 0,
+      "operation_id": "oracle-pass:attempt-1:native-builder",
+      "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:28:start:469562:group:28",
+      "profile": "controlled-fixture",
+      "quarantined": false,
+      "request_digest": "349a321a86019644502e8f58d565ea09eec7dc5c3064d9135e0fbaea02f04581",
+      "revision": 1,
+      "role": "builder",
+      "state": "TerminalConfirmed",
+      "teardown_confirmed": true,
+      "usage_complete": true
+    },
+    {
+      "effect_digest": "7b09ed4c5f286e86806be3004af79e6a7654d02fc431338fc8ccd177bcb6ee2c",
+      "fence": 2,
+      "observations": 4,
+      "observed_tokens": 0,
+      "operation_id": "oracle-pass:verification-1:native-checker",
+      "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:33:start:469602:group:33",
+      "profile": "native-checker-controlled",
+      "quarantined": false,
+      "request_digest": "5bcff5aa5b581950ab20842565e78118868cc1ac525bcf54284c5c04c1c1fed3",
+      "revision": 3,
+      "role": "verification",
+      "state": "TerminalConfirmed",
+      "teardown_confirmed": true,
+      "usage_complete": true
+    }
+  ],
+  "profile": "controlled-native-fixture",
+  "run_id": "oracle-pass",
+  "schema_version": 1,
+  "security_isolation": false,
+  "state": "Accepted"
+}

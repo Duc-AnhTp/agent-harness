@@ -1,0 +1,10 @@
+test_current_schema_snapshot_and_history (__main__.ReadOnlyContractTests.test_current_schema_snapshot_and_history) ... ok
+test_missing_file_not_created (__main__.ReadOnlyContractTests.test_missing_file_not_created) ... ok
+test_old_schema_cannot_be_upgraded_by_read_only_connection (__main__.ReadOnlyContractTests.test_old_schema_cannot_be_upgraded_by_read_only_connection) ... ok
+test_physical_readonly_even_if_query_only_disabled (__main__.ReadOnlyContractTests.test_physical_readonly_even_if_query_only_disabled) ... ok
+test_read_only_backup_preserves_old_schema_and_source_bytes (__main__.ReadOnlyContractTests.test_read_only_backup_preserves_old_schema_and_source_bytes) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.514s
+
+OK

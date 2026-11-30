@@ -1,0 +1,19 @@
+error: failed to select a version for the requirement `harness-domain = "=0.2.0"`
+candidate versions found which didn't match: 0.2.1
+location searched: /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-domain
+required by package `harness-application v0.2.1 (/workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-application)`
+note: offline mode (via `--offline`) can sometimes cause surprising resolution failures
+help: if this error is too confusing you may wish to retry without `--offline`
+Traceback (most recent call last):
+  File "/workspace/scratch/8f58e417c482/source/rust-agent-harness/scripts/third_party_notices.py", line 44, in <module>
+    text = generate()
+           ^^^^^^^^^^
+  File "/workspace/scratch/8f58e417c482/source/rust-agent-harness/scripts/third_party_notices.py", line 16, in generate
+    data = json.loads(subprocess.check_output(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['cargo', 'metadata', '--format-version', '1', '--locked', '--all-features']' returned non-zero exit status 101.

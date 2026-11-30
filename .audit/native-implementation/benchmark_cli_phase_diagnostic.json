@@ -1,0 +1,26 @@
+{
+  "1": {
+    "baseline": {
+      "demo_ms": 11.0346115,
+      "reopen_ms": 5.772758,
+      "latency_ms": 16.8196715
+    },
+    "candidate": {
+      "demo_ms": 12.020370499999999,
+      "reopen_ms": 6.4938555000000004,
+      "latency_ms": 18.593857
+    }
+  },
+  "4": {
+    "baseline": {
+      "demo_ms": 14.1861845,
+      "reopen_ms": 5.9810455000000005,
+      "latency_ms": 20.8997795
+    },
+    "candidate": {
+      "demo_ms": 15.266394,
+      "reopen_ms": 6.619477,
+      "latency_ms": 22.554223
+    }
+  }
+}

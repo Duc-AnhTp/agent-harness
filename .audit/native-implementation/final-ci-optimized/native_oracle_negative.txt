@@ -1,0 +1,31 @@
+test_accepted_candidate_cannot_keep_running_step (__main__.NativeOracleTests.test_accepted_candidate_cannot_keep_running_step) ... ok
+test_budget_projection_is_not_trusted (__main__.NativeOracleTests.test_budget_projection_is_not_trusted) ... ok
+test_builder_reservation_cannot_shrink_behind_settled_zero (__main__.NativeOracleTests.test_builder_reservation_cannot_shrink_behind_settled_zero) ... ok
+test_candidate_symlink_rejected (__main__.NativeOracleTests.test_candidate_symlink_rejected) ... ok
+test_changed_candidate_bytes_rejected (__main__.NativeOracleTests.test_changed_candidate_bytes_rejected) ... ok
+test_checker_artifact_corruption_rejected (__main__.NativeOracleTests.test_checker_artifact_corruption_rejected) ... ok
+test_committed_decision_requires_qa_budget_settlement (__main__.NativeOracleTests.test_committed_decision_requires_qa_budget_settlement) ... ok
+test_completed_run_cannot_masquerade_as_earlier_crash_boundary (__main__.NativeOracleTests.test_completed_run_cannot_masquerade_as_earlier_crash_boundary) ... ok
+test_decision_cannot_use_wrong_verifier_execution (__main__.NativeOracleTests.test_decision_cannot_use_wrong_verifier_execution) ... ok
+test_duplicate_json_key_is_not_silently_overwritten (__main__.NativeOracleTests.test_duplicate_json_key_is_not_silently_overwritten) ... ok
+test_frozen_candidate_requires_builder_budget_settlement (__main__.NativeOracleTests.test_frozen_candidate_requires_builder_budget_settlement) ... ok
+test_incomplete_qa_reservation_cannot_undercharge_its_event (__main__.NativeOracleTests.test_incomplete_qa_reservation_cannot_undercharge_its_event) ... ok
+test_invented_coverage_rejected (__main__.NativeOracleTests.test_invented_coverage_rejected) ... ok
+test_manifest_hash_tampering_rejected (__main__.NativeOracleTests.test_manifest_hash_tampering_rejected) ... ok
+test_missing_independent_checker_claim_rejected (__main__.NativeOracleTests.test_missing_independent_checker_claim_rejected) ... ok
+test_missing_terminal_checker_rejected (__main__.NativeOracleTests.test_missing_terminal_checker_rejected) ... ok
+test_mutually_consistent_qa_claim_revision_can_still_be_stale (__main__.NativeOracleTests.test_mutually_consistent_qa_claim_revision_can_still_be_stale) ... ok
+test_native_effect_digest_tampering_rejected (__main__.NativeOracleTests.test_native_effect_digest_tampering_rejected) ... ok
+test_old_pid_identity_without_namespace_fails_closed (__main__.NativeOracleTests.test_old_pid_identity_without_namespace_fails_closed) ... ok
+test_process_receipt_preimage_corruption_rejected (__main__.NativeOracleTests.test_process_receipt_preimage_corruption_rejected) ... ok
+test_real_pass_fail_missing_and_malformed_classified_independently (__main__.NativeOracleTests.test_real_pass_fail_missing_and_malformed_classified_independently) ... ok
+test_relocated_unchanged_backup_remains_verifiable (__main__.NativeOracleTests.test_relocated_unchanged_backup_remains_verifiable) ... ok
+test_schema_user_version_must_match_migration_history (__main__.NativeOracleTests.test_schema_user_version_must_match_migration_history) ... ok
+test_self_consistent_foreign_owner_policy_is_not_local_authority (__main__.NativeOracleTests.test_self_consistent_foreign_owner_policy_is_not_local_authority) ... ok
+test_unknown_usage_cannot_remain_settled_zero (__main__.NativeOracleTests.test_unknown_usage_cannot_remain_settled_zero) ... ok
+test_wrong_expected_mode_is_failure (__main__.NativeOracleTests.test_wrong_expected_mode_is_failure) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 5.589s
+
+OK

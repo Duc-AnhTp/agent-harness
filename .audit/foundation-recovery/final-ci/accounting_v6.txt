@@ -1,0 +1,23 @@
+test_all_unknown_does_not_fabricate_zero_usage (__main__.AccountingInvariantTests.test_all_unknown_does_not_fabricate_zero_usage) ... ok
+test_arbitrary_baseline_advance_and_nonzero_fresh_baseline_are_rejected (__main__.AccountingInvariantTests.test_arbitrary_baseline_advance_and_nonzero_fresh_baseline_are_rejected) ... ok
+test_cumulative_totals_must_match_both_deltas (__main__.AccountingInvariantTests.test_cumulative_totals_must_match_both_deltas) ... ok
+test_delta_mode_requires_exact_null_safe_equality (__main__.AccountingInvariantTests.test_delta_mode_requires_exact_null_safe_equality) ... ok
+test_duplicate_event_and_changed_replay_are_rejected (__main__.AccountingInvariantTests.test_duplicate_event_and_changed_replay_are_rejected) ... ok
+test_event_atomically_advances_baselines_and_budget_without_adapter_updates (__main__.AccountingInvariantTests.test_event_atomically_advances_baselines_and_budget_without_adapter_updates) ... ok
+test_history_event_replacement_cannot_reset_charge (__main__.AccountingInvariantTests.test_history_event_replacement_cannot_reset_charge) ... ok
+test_legacy_adapter_idempotent_projection_updates_remain_valid (__main__.AccountingInvariantTests.test_legacy_adapter_idempotent_projection_updates_remain_valid) ... ok
+test_migration_refuses_historical_aggregate_overflow_with_valid_attempts (__main__.AccountingInvariantTests.test_migration_refuses_historical_aggregate_overflow_with_valid_attempts) ... ok
+test_missing_side_stays_unknown_without_losing_previous_baseline (__main__.AccountingInvariantTests.test_missing_side_stays_unknown_without_losing_previous_baseline) ... ok
+test_original_v5_accepts_undercharge_and_v6_migration_refuses_it (__main__.AccountingInvariantTests.test_original_v5_accepts_undercharge_and_v6_migration_refuses_it) ... ok
+test_projection_failure_rolls_back_insert_and_counter (__main__.AccountingInvariantTests.test_projection_failure_rolls_back_insert_and_counter) ... ok
+test_regressed_cumulative_counter_is_rejected (__main__.AccountingInvariantTests.test_regressed_cumulative_counter_is_rejected) ... ok
+test_row_and_attempt_overflow_roll_back_all_projections (__main__.AccountingInvariantTests.test_row_and_attempt_overflow_roll_back_all_projections) ... ok
+test_run_overflow_across_distinct_attempts_is_rejected_atomically (__main__.AccountingInvariantTests.test_run_overflow_across_distinct_attempts_is_rejected_atomically) ... ok
+test_two_writers_cannot_double_charge_from_the_same_baseline (__main__.AccountingInvariantTests.test_two_writers_cannot_double_charge_from_the_same_baseline) ... ok
+test_usage_overrun_is_preserved_in_charge (__main__.AccountingInvariantTests.test_usage_overrun_is_preserved_in_charge) ... ok
+test_valid_v5_history_migrates_without_changing_ledger (__main__.AccountingInvariantTests.test_valid_v5_history_migrates_without_changing_ledger) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.851s
+
+OK

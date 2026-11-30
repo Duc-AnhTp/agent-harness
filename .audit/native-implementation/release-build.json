@@ -1,0 +1,21 @@
+{
+  "command": [
+    "cargo",
+    "build",
+    "--release",
+    "--workspace",
+    "--locked"
+  ],
+  "exit_code": 0,
+  "source_before_sha256": "fe7e4609de9e800c87bcbd8cbfca7a2a1c5d729f46abc01785dfd9d8d14c3b7c",
+  "source_after_sha256": "fe7e4609de9e800c87bcbd8cbfca7a2a1c5d729f46abc01785dfd9d8d14c3b7c",
+  "binary": "/workspace/scratch/8f58e417c482/build/native/release/harness",
+  "binary_sha256": "b64ca8f06d9ba9846840b921e83db185a2f2e0b9f6dddf7926741b76402a4804",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "python": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+  "python_executable": "/usr/bin/python3",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+  "git": "git version 2.56.1",
+  "recorded_at": "2026-11-28T05:08:51.594171+07:00"
+}

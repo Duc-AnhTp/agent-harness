@@ -1,0 +1,14 @@
+[package]
+name = "harness-application"
+version.workspace = true
+edition = "2021"
+rust-version = "1.100"
+publish = false
+license.workspace = true
+description = "Application ports and transactional coordination and async execution contracts for Rust Agent Harness"
+
+[dependencies]
+harness-domain.workspace = true
+
+[lints]
+workspace = true

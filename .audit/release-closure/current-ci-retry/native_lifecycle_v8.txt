@@ -1,0 +1,20 @@
+test_claim_projection_without_claim_and_unknown_before_claim_rejected (__main__.NativeLifecycleTests.test_claim_projection_without_claim_and_unknown_before_claim_rejected) ... ok
+test_claimed_operation_cannot_be_abandoned_even_by_current_owner (__main__.NativeLifecycleTests.test_claimed_operation_cannot_be_abandoned_even_by_current_owner) ... ok
+test_current_owner_after_rotation_can_abandon_only_unclaimed_builder (__main__.NativeLifecycleTests.test_current_owner_after_rotation_can_abandon_only_unclaimed_builder) ... ok
+test_current_owner_after_rotation_can_abandon_unclaimed_checker (__main__.NativeLifecycleTests.test_current_owner_after_rotation_can_abandon_unclaimed_checker) ... ok
+test_direct_unclaimed_abandon_requires_receipt (__main__.NativeLifecycleTests.test_direct_unclaimed_abandon_requires_receipt) ... ok
+test_existing_v7_replacement_intent_cannot_claim_after_upgrade (__main__.NativeLifecycleTests.test_existing_v7_replacement_intent_cannot_claim_after_upgrade) ... ok
+test_failure_cancel_and_unknown_cannot_fence_running_native_builder (__main__.NativeLifecycleTests.test_failure_cancel_and_unknown_cannot_fence_running_native_builder) ... ok
+test_normal_preclaim_abandonment_and_no_fake_observations (__main__.NativeLifecycleTests.test_normal_preclaim_abandonment_and_no_fake_observations) ... ok
+test_old_owner_cannot_cleanup_after_rotation (__main__.NativeLifecycleTests.test_old_owner_cannot_cleanup_after_rotation) ... ok
+test_partial_usage_can_be_observed_while_reservation_remains_held (__main__.NativeLifecycleTests.test_partial_usage_can_be_observed_while_reservation_remains_held) ... ok
+test_reservation_cannot_be_released_or_changed_to_unknown_while_running (__main__.NativeLifecycleTests.test_reservation_cannot_be_released_or_changed_to_unknown_while_running) ... ok
+test_run_revision_and_step_cannot_advance_on_claim_or_unknown (__main__.NativeLifecycleTests.test_run_revision_and_step_cannot_advance_on_claim_or_unknown) ... ok
+test_v7_reproduces_failure_bypass_and_v8_blocks_replacement_of_stranded_owner (__main__.NativeLifecycleTests.test_v7_reproduces_failure_bypass_and_v8_blocks_replacement_of_stranded_owner) ... ok
+test_v7_reproduces_stale_policy_abandonment_failure (__main__.NativeLifecycleTests.test_v7_reproduces_stale_policy_abandonment_failure) ... ok
+test_verification_interrupt_cannot_advance_or_release_checker (__main__.NativeLifecycleTests.test_verification_interrupt_cannot_advance_or_release_checker) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 1.154s
+
+OK

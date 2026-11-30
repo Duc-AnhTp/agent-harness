@@ -1,0 +1,226 @@
+{
+  "checks": [
+    {
+      "path": "Cargo.lock",
+      "byte_identical": true
+    },
+    {
+      "path": "Cargo.toml",
+      "byte_identical": true
+    },
+    {
+      "path": "apps/harness-cli/Cargo.toml",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/harness-adapters/Cargo.toml",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/harness-application/Cargo.toml",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/harness-domain/Cargo.toml",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/harness-protocol/Cargo.toml",
+      "byte_identical": true
+    },
+    {
+      "path": "migrations/0001_foundation.sql",
+      "byte_identical": true
+    },
+    {
+      "path": "migrations/0002_correctness.sql",
+      "byte_identical": true
+    },
+    {
+      "path": "migrations/0003_rejection_guard.sql",
+      "byte_identical": true
+    },
+    {
+      "path": "migrations/0004_verification_dispatch.sql",
+      "byte_identical": true
+    },
+    {
+      "path": "migrations/0005_maintenance.sql",
+      "byte_identical": true
+    },
+    {
+      "path": "migrations/0006_accounting_invariants.sql",
+      "byte_identical": true
+    },
+    {
+      "path": "migrations/0007_native_journal.sql",
+      "byte_identical": true
+    },
+    {
+      "path": "migrations/0008_native_lifecycle_guards.sql",
+      "byte_identical": true
+    },
+    {
+      "path": "rust-toolchain.toml",
+      "byte_identical": true
+    },
+    {
+      "function": "observe",
+      "from": "crates/harness-adapters/src/sqlite/native/observations.rs",
+      "to": "crates/harness-adapters/src/sqlite/native/observations.rs",
+      "byte_identical_signature_and_body_excluding_visibility": true
+    },
+    {
+      "function": "assert_native_terminal",
+      "from": "crates/harness-adapters/src/sqlite/native/observations.rs",
+      "to": "crates/harness-adapters/src/sqlite/native/observations.rs",
+      "byte_identical_signature_and_body_excluding_visibility": true
+    },
+    {
+      "function": "record_terminal_usage",
+      "from": "crates/harness-adapters/src/sqlite/native/observations.rs",
+      "to": "crates/harness-adapters/src/sqlite/native/metering.rs",
+      "byte_identical_signature_and_body_excluding_visibility": true
+    },
+    {
+      "function": "record_usage_receipt",
+      "from": "crates/harness-adapters/src/sqlite/native/observations.rs",
+      "to": "crates/harness-adapters/src/sqlite/native/metering.rs",
+      "byte_identical_signature_and_body_excluding_visibility": true
+    },
+    {
+      "function": "observation_payload",
+      "from": "crates/harness-adapters/src/sqlite/native/observations.rs",
+      "to": "crates/harness-adapters/src/sqlite/native/receipt.rs",
+      "byte_identical_signature_and_body_excluding_visibility": true
+    },
+    {
+      "function": "identity",
+      "from": "crates/harness-adapters/src/sqlite/native/observations.rs",
+      "to": "crates/harness-adapters/src/sqlite/native/receipt.rs",
+      "byte_identical_signature_and_body_excluding_visibility": true
+    },
+    {
+      "function": "validate_exit_receipt",
+      "from": "crates/harness-adapters/src/sqlite/native/observations.rs",
+      "to": "crates/harness-adapters/src/sqlite/native/receipt.rs",
+      "byte_identical_signature_and_body_excluding_visibility": true
+    },
+    {
+      "function": "load_run",
+      "from": "crates/harness-adapters/src/sqlite/store.rs",
+      "to": "crates/harness-adapters/src/sqlite/store.rs",
+      "byte_identical_signature_and_body_excluding_visibility": true
+    },
+    {
+      "function": "load_contract",
+      "from": "crates/harness-adapters/src/sqlite/store.rs",
+      "to": "crates/harness-adapters/src/sqlite/store.rs",
+      "byte_identical_signature_and_body_excluding_visibility": true
+    },
+    {
+      "function": "load_attempt_lease",
+      "from": "crates/harness-adapters/src/sqlite/store.rs",
+      "to": "crates/harness-adapters/src/sqlite/store.rs",
+      "byte_identical_signature_and_body_excluding_visibility": true
+    },
+    {
+      "function": "inspect_dispatch",
+      "from": "crates/harness-adapters/src/sqlite/store.rs",
+      "to": "crates/harness-adapters/src/sqlite/store.rs",
+      "byte_identical_signature_and_body_excluding_visibility": true
+    },
+    {
+      "function": "load_verification_lease",
+      "from": "crates/harness-adapters/src/sqlite/store.rs",
+      "to": "crates/harness-adapters/src/sqlite/store.rs",
+      "byte_identical_signature_and_body_excluding_visibility": true
+    },
+    {
+      "function": "inspect_verification_dispatch",
+      "from": "crates/harness-adapters/src/sqlite/store.rs",
+      "to": "crates/harness-adapters/src/sqlite/store.rs",
+      "byte_identical_signature_and_body_excluding_visibility": true
+    },
+    {
+      "function": "create_run",
+      "from": "crates/harness-adapters/src/sqlite/store.rs",
+      "to": "crates/harness-adapters/src/sqlite/store.rs",
+      "byte_identical_signature_and_body_excluding_visibility": true
+    },
+    {
+      "function": "begin_attempt",
+      "from": "crates/harness-adapters/src/sqlite/store.rs",
+      "to": "crates/harness-adapters/src/sqlite/store.rs",
+      "byte_identical_signature_and_body_excluding_visibility": true
+    },
+    {
+      "function": "claim_dispatch",
+      "from": "crates/harness-adapters/src/sqlite/store.rs",
+      "to": "crates/harness-adapters/src/sqlite/store.rs",
+      "byte_identical_signature_and_body_excluding_visibility": true
+    },
+    {
+      "function": "freeze_candidate",
+      "from": "crates/harness-adapters/src/sqlite/store.rs",
+      "to": "crates/harness-adapters/src/sqlite/store.rs",
+      "byte_identical_signature_and_body_excluding_visibility": true
+    },
+    {
+      "function": "record_failure",
+      "from": "crates/harness-adapters/src/sqlite/store.rs",
+      "to": "crates/harness-adapters/src/sqlite/store.rs",
+      "byte_identical_signature_and_body_excluding_visibility": true
+    },
+    {
+      "function": "begin_verification",
+      "from": "crates/harness-adapters/src/sqlite/store.rs",
+      "to": "crates/harness-adapters/src/sqlite/store.rs",
+      "byte_identical_signature_and_body_excluding_visibility": true
+    },
+    {
+      "function": "claim_verification_dispatch",
+      "from": "crates/harness-adapters/src/sqlite/store.rs",
+      "to": "crates/harness-adapters/src/sqlite/store.rs",
+      "byte_identical_signature_and_body_excluding_visibility": true
+    },
+    {
+      "function": "abandon_unclaimed_verification",
+      "from": "crates/harness-adapters/src/sqlite/store.rs",
+      "to": "crates/harness-adapters/src/sqlite/store.rs",
+      "byte_identical_signature_and_body_excluding_visibility": true
+    },
+    {
+      "function": "interrupt_verification",
+      "from": "crates/harness-adapters/src/sqlite/store.rs",
+      "to": "crates/harness-adapters/src/sqlite/store.rs",
+      "byte_identical_signature_and_body_excluding_visibility": true
+    },
+    {
+      "function": "commit_verification",
+      "from": "crates/harness-adapters/src/sqlite/store.rs",
+      "to": "crates/harness-adapters/src/sqlite/store.rs",
+      "byte_identical_signature_and_body_excluding_visibility": true
+    },
+    {
+      "function": "acknowledge_retry",
+      "from": "crates/harness-adapters/src/sqlite/store.rs",
+      "to": "crates/harness-adapters/src/sqlite/store.rs",
+      "byte_identical_signature_and_body_excluding_visibility": true
+    },
+    {
+      "function": "abandon_unclaimed_builder",
+      "from": "crates/harness-adapters/src/sqlite/maintenance.rs",
+      "to": "crates/harness-adapters/src/sqlite/maintenance.rs",
+      "byte_identical_signature_and_body_excluding_visibility": true
+    },
+    {
+      "function": "settle_synthetic_terminal_usage",
+      "from": "crates/harness-adapters/src/sqlite/maintenance.rs",
+      "to": "crates/harness-adapters/src/sqlite/maintenance.rs",
+      "byte_identical_signature_and_body_excluding_visibility": true
+    }
+  ],
+  "count": 42,
+  "scope": "Exact source comparison; not proof of compilation or behavior."
+}

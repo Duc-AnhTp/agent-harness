@@ -1,0 +1,12 @@
+# Declarative target SPECIFICATION. No custom workflow interpreter exists yet.
+version = 1
+name = "sdlc-v1"
+steps = ["intake", "plan", "freeze_contract", "build", "freeze_candidate", "verify", "integrate", "release", "observe"]
+bounded_repair_edge = "verify -> build"
+bounded_replan_edge = "plan -> intake"
+terminal_quality_state = "accepted"
+terminal_delivery_state = "release_verified"
+policy_checks_before = ["build", "verify", "integrate", "release"]
+persist_intent_before_io = true
+unknown_outcome_transition = "reconcile_required"
+

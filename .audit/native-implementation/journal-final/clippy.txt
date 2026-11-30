@@ -1,0 +1,2 @@
+    Checking harness-adapters v0.2.1 (/workspace/scratch/8f58e417c482/native/rust-agent-harness/crates/harness-adapters)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.79s

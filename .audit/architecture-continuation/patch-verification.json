@@ -1,0 +1,23 @@
+{
+  "git_apply_check": "passed",
+  "git_apply": "passed",
+  "applied_files_byte_equal": 15,
+  "patch_sha256": "9bb6b990db6b68c8074d1005ea7f950a2543c60214c4acc8ac7b032dafead852",
+  "files": [
+    ".audit/REFACTOR_LOOP_STATE.md",
+    "IMPLEMENTATION_STATUS.md",
+    "README.md",
+    "apps/harness-cli/src/native.rs",
+    "apps/harness-cli/src/native_controller.rs",
+    "crates/harness-adapters/src/native_fixture.rs",
+    "docs/ADR.md",
+    "docs/ARCHITECTURE.md",
+    "docs/ARCHITECTURE_CONTINUATION_REPORT.md",
+    "docs/ARCHITECTURE_RUBRIC.md",
+    "scripts/benchmark_compare_cli.py",
+    "scripts/check_native_capability.py",
+    "scripts/ci.py",
+    "scripts/test_benchmark_cli.py",
+    "scripts/test_ci_evidence.py"
+  ]
+}

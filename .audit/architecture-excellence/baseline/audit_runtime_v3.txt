@@ -1,0 +1,21 @@
+test_abrupt_exit_after_commit_retains_claim_and_budget_across_reopen (__main__.ProcessFaultTests.test_abrupt_exit_after_commit_retains_claim_and_budget_across_reopen) ... ok
+test_repeated_abrupt_exit_before_commit_has_no_partial_intent (__main__.ProcessFaultTests.test_repeated_abrupt_exit_before_commit_has_no_partial_intent) ... ok
+test_two_concurrent_claimers_exactly_one_commit (__main__.ProcessFaultTests.test_two_concurrent_claimers_exactly_one_commit) ... ok
+test_checker_error_rejected (__main__.RejectionTests.test_checker_error_rejected) ... ok
+test_complete_verified_mismatch_allows_repair (__main__.RejectionTests.test_complete_verified_mismatch_allows_repair) ... ok
+test_duplicate_coverage_target_rejected (__main__.RejectionTests.test_duplicate_coverage_target_rejected) ... ok
+test_duplicate_json_key_rejected (__main__.RejectionTests.test_duplicate_json_key_rejected) ... ok
+test_empty_rejection_rejected (__main__.RejectionTests.test_empty_rejection_rejected) ... ok
+test_forward_migration_preserves_historical_rejection_without_claiming_validity (__main__.RejectionTests.test_forward_migration_preserves_historical_rejection_without_claiming_validity) ... ok
+test_incomplete_coverage_rejected (__main__.RejectionTests.test_incomplete_coverage_rejected) ... ok
+test_malformed_observation_rejected (__main__.RejectionTests.test_malformed_observation_rejected) ... ok
+test_missing_other_criterion_rejected (__main__.RejectionTests.test_missing_other_criterion_rejected) ... ok
+test_out_of_range_exit_code_rejected (__main__.RejectionTests.test_out_of_range_exit_code_rejected) ... ok
+test_passing_observation_labeled_failed_rejected (__main__.RejectionTests.test_passing_observation_labeled_failed_rejected) ... ok
+test_skipped_checker_rejected (__main__.RejectionTests.test_skipped_checker_rejected) ... ok
+test_unknown_json_field_rejected (__main__.RejectionTests.test_unknown_json_field_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 2.684s
+
+OK

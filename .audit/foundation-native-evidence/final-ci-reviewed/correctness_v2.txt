@@ -1,0 +1,29 @@
+test_attempt_limit (__main__.CorrectnessTests.test_attempt_limit) ... ok
+test_candidate_cannot_freeze_before_dispatch_claim (__main__.CorrectnessTests.test_candidate_cannot_freeze_before_dispatch_claim) ... ok
+test_delivery_forward_only_and_approval_required (__main__.CorrectnessTests.test_delivery_forward_only_and_approval_required) ... ok
+test_dispatch_requires_reservation_and_current_policy (__main__.CorrectnessTests.test_dispatch_requires_reservation_and_current_policy) ... ok
+test_epoch_and_stale_lease (__main__.CorrectnessTests.test_epoch_and_stale_lease) ... ok
+test_forward_migration_preserves_historical_epoch_and_budget (__main__.CorrectnessTests.test_forward_migration_preserves_historical_epoch_and_budget) ... ok
+test_forward_migration_quiescent_preserves_data (__main__.CorrectnessTests.test_forward_migration_quiescent_preserves_data) ... ok
+test_forward_migration_refuses_unresolved_legacy_atomically (__main__.CorrectnessTests.test_forward_migration_refuses_unresolved_legacy_atomically) ... ok
+test_historical_budget_update_rejected (__main__.CorrectnessTests.test_historical_budget_update_rejected) ... ok
+test_no_dispatch_without_reservation (__main__.CorrectnessTests.test_no_dispatch_without_reservation) ... ok
+test_policy_revocation_during_verification_blocks_final_decision (__main__.CorrectnessTests.test_policy_revocation_during_verification_blocks_final_decision) ... ok
+test_policy_rotation_blocks_old_dispatch_and_reauthorizes_new_attempt (__main__.CorrectnessTests.test_policy_rotation_blocks_old_dispatch_and_reauthorizes_new_attempt) ... ok
+test_resource_epoch_never_reset_by_delete_replace (__main__.CorrectnessTests.test_resource_epoch_never_reset_by_delete_replace) ... ok
+test_retry_acknowledgement_required (__main__.CorrectnessTests.test_retry_acknowledgement_required) ... ok
+test_run_cannot_change_without_finishing_owner (__main__.CorrectnessTests.test_run_cannot_change_without_finishing_owner) ... ok
+test_single_writer_across_steps (__main__.CorrectnessTests.test_single_writer_across_steps) ... ok
+test_stale_observation_and_cross_verification_rejected (__main__.CorrectnessTests.test_stale_observation_and_cross_verification_rejected) ... ok
+test_usage_events_and_baseline_survive_reopen (__main__.CorrectnessTests.test_usage_events_and_baseline_survive_reopen) ... ok
+test_verification_cannot_accept_missing_evidence (__main__.CorrectnessTests.test_verification_cannot_accept_missing_evidence) ... ok
+test_verification_cannot_request_repair_without_decision (__main__.CorrectnessTests.test_verification_cannot_request_repair_without_decision) ... ok
+test_verification_retry_limit (__main__.CorrectnessTests.test_verification_retry_limit) ... ok
+test_verification_retry_separate_budget_and_history (__main__.CorrectnessTests.test_verification_retry_separate_budget_and_history) ... ok
+test_verification_unknown_prevents_new_attempt (__main__.CorrectnessTests.test_verification_unknown_prevents_new_attempt) ... ok
+test_verifier_identity_not_builder (__main__.CorrectnessTests.test_verifier_identity_not_builder) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 2.628s
+
+OK

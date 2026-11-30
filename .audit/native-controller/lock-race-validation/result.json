@@ -1,0 +1,18 @@
+{
+  "source": "crates/harness-adapters/src/native_control/linux.rs",
+  "source_before": "7c1a46bcf6ef4239d6007d486059578b31b9cc8a5b963976e1ee793b0239022b",
+  "source_after": "7c1a46bcf6ef4239d6007d486059578b31b9cc8a5b963976e1ee793b0239022b",
+  "source_unchanged": true,
+  "command": [
+    "cargo",
+    "test",
+    "-p",
+    "harness-adapters",
+    "--lib",
+    "--locked",
+    "--offline"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 4.650420701000257,
+  "scope": "adapter library tests after bounded transient flock inheritance assertion fix"
+}

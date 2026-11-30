@@ -1,0 +1,23 @@
+{
+  "schema_version": 2,
+  "id": "example-contract",
+  "version": 1,
+  "requirements": [
+    {
+      "criterion_id": "unit",
+      "description": "All configured unit tests pass",
+      "checker": {
+        "verifier_id": "cargo-unit",
+        "version": "1",
+        "digest": "6b67686dc6a6060e2b6381dc1825c10a90d49d85f0609cad37e6cee5bbe851b1"
+      },
+      "expected": {
+        "kind": "exit_code",
+        "value": 0
+      },
+      "coverage": [
+        "unit:workspace"
+      ]
+    }
+  ]
+}

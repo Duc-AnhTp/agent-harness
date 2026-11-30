@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "tests_run": 19,
+  "passed": 17,
+  "failed": 0,
+  "errors": 2,
+  "exit_code": 1,
+  "retained_original_fixture_directories": true,
+  "errors_detail": [
+    {
+      "test": "test_checker_artifact_corruption_rejected",
+      "error": "sqlite3.IntegrityError: CHECK constraint failed: length(content)=byte_count",
+      "phase": "deliberate corruption setup before oracle invocation"
+    },
+    {
+      "test": "test_process_receipt_preimage_corruption_rejected",
+      "error": "sqlite3.IntegrityError: CHECK constraint failed: length(content)=byte_count",
+      "phase": "deliberate corruption setup before oracle invocation"
+    }
+  ],
+  "all_four_native_scenarios_independently_verified": true,
+  "followup": "Change corrupt artifact byte_count to match corrupted bytes, then require independent hash check failure in a new revision-2 test run."
+}

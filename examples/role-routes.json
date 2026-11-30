@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "project_id": "example-platform",
+  "planner": {
+    "engine": "claude",
+    "model": null,
+    "reasoning_effort": null,
+    "auth_profile": "planning-profile"
+  },
+  "builder": {
+    "engine": "codex",
+    "model": null,
+    "reasoning_effort": null,
+    "auth_profile": "coding-profile"
+  },
+  "evaluator": {
+    "engine": "claude",
+    "model": null,
+    "reasoning_effort": null,
+    "auth_profile": "review-profile"
+  }
+}

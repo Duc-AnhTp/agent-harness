@@ -1,0 +1,3444 @@
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/apps/harness-cli/src/main.rs:1:
+ use clap::{Parser, Subcommand, ValueEnum};
+ use harness_adapters::catalog::ENGINE_CATALOG;
++use harness_adapters::engine_protocol::WatchCancellation;
+ use harness_adapters::records::parse_contract;
+ use harness_adapters::sqlite::SqliteStore;
+ use harness_adapters::synthetic::{self, Scenario};
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/apps/harness-cli/src/main.rs:6:
+ use harness_application::authorization::{
+     AuthenticatedPrincipal, ExecutionBoundary, PolicyRepository,
+ };
+-use harness_application::persistence::{PersistedRunState, RunView, StateStore, StoreError};
+-use harness_domain::{EngineId, InvocationId, PrincipalId, RunId, VerificationId};
+ use harness_application::execution::{EngineSelection, ExecutionRequest, SessionScope};
++use harness_application::persistence::{PersistedRunState, RunView, StateStore, StoreError};
+ use harness_application::run_executor::{RunCommand, RunExecutor};
+-use harness_adapters::engine_protocol::WatchCancellation;
+-use std::sync::Arc;
+-use std::time::{Instant, Duration};
++use harness_domain::{EngineId, InvocationId, PrincipalId, RunId, VerificationId};
+ use harness_protocol::{DemoResult, SCHEMA_VERSION};
+ use std::path::PathBuf;
+ use std::process::ExitCode;
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/apps/harness-cli/src/main.rs:19:
++use std::sync::Arc;
++use std::time::{Duration, Instant};
+ use std::time::{SystemTime, UNIX_EPOCH};
+ 
+ #[derive(Parser)]
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/apps/harness-cli/src/main.rs:130:
+         Err(e) => return Err(e.into()),
+     }
+     let contract = synthetic::contract()?;
+-    let principal = AuthenticatedPrincipal::local_owner(PrincipalId::new(if scenario == Scenario::Denied { "untrusted-client" } else { "local-owner" })?);
++    let principal =
++        AuthenticatedPrincipal::local_owner(PrincipalId::new(if scenario == Scenario::Denied {
++            "untrusted-client"
++        } else {
++            "local-owner"
++        })?);
+     let policy = store.current_policy(scope.project_id()).await?;
+     let engine = EngineId::new("synthetic")?;
+     let command = RunCommand {
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/apps/harness-cli/src/main.rs:137:
+         registration: synthetic::registration(&scope, contract),
+         request: ExecutionRequest {
+             scope: scope.clone(),
+-            selection: EngineSelection { engine_id: engine.clone(), model: None, reasoning_effort: None, auth_profile: "synthetic".into() },
+-            session_scope: SessionScope { engine_id: engine, engine_version: "synthetic-v2".into(), auth_profile: "synthetic".into(), project_id: scope.project_id().clone(), workspace_id: format!("{}:fixture", scope.run_id()), role: harness_domain::policy::Role::Builder, policy_digest: policy.digest },
++            selection: EngineSelection {
++                engine_id: engine.clone(),
++                model: None,
++                reasoning_effort: None,
++                auth_profile: "synthetic".into(),
++            },
++            session_scope: SessionScope {
++                engine_id: engine,
++                engine_version: "synthetic-v2".into(),
++                auth_profile: "synthetic".into(),
++                project_id: scope.project_id().clone(),
++                workspace_id: format!("{}:fixture", scope.run_id()),
++                role: harness_domain::policy::Role::Builder,
++                policy_digest: policy.digest,
++            },
+             resume: None,
+             prompt: "synthetic demonstration only".into(),
+             deadline: Instant::now() + Duration::from_secs(60),
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/apps/harness-cli/src/main.rs:147:
+         boundary: ExecutionBoundary::Synthetic,
+         builder_tokens: 500,
+         verification_tokens: 20,
+-        verification_id: VerificationId::new(format!("{}:qa",scope.attempt_id()))?,
+-        verifier_execution_id: InvocationId::new(format!("{}:qa-execution",scope.attempt_id()))?,
++        verification_id: VerificationId::new(format!("{}:qa", scope.attempt_id()))?,
++        verifier_execution_id: InvocationId::new(format!("{}:qa-execution", scope.attempt_id()))?,
+         verifier_profile: "synthetic".into(),
+     };
+     let stages = synthetic::SyntheticStages(scenario);
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/apps/harness-cli/src/main.rs:155:
+-    let result = RunExecutor::new(&store,&store).run_once(&principal,command,&stages,&stages).await?;
+-    let code = match result.view.state { PersistedRunState::Accepted => 0, PersistedRunState::NeedsRepair => 2, _ => 3 };
+-    print_view(result.view,&database,result.detail)?;
++    let result = RunExecutor::new(&store, &store)
++        .run_once(&principal, command, &stages, &stages)
++        .await?;
++    let code = match result.view.state {
++        PersistedRunState::Accepted => 0,
++        PersistedRunState::NeedsRepair => 2,
++        _ => 3,
++    };
++    print_view(result.view, &database, result.detail)?;
+     Ok(code)
+ }
+ 
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/apps/harness-cli/tests/cli.rs:106:
+     let dir = tempfile::tempdir().unwrap();
+     let output = harness(&["demo", "--scenario", "denied"], dir.path());
+     assert_eq!(output.status.code(), Some(3));
+-    assert!(output.stdout.is_empty(), "a denied request must not return a RunView");
++    assert!(
++        output.stdout.is_empty(),
++        "a denied request must not return a RunView"
++    );
+     let error: serde_json::Value = serde_json::from_slice(&output.stderr).unwrap();
+-    assert!(error["error"].as_str().unwrap().contains("AuthorizationDenied"));
++    assert!(error["error"]
++        .as_str()
++        .unwrap()
++        .contains("AuthorizationDenied"));
+     assert!(error.get("run_id").is_none());
+ }
+ 
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/engine_protocol/accounting.rs:79:
+ 
+     /// Validate the whole record before mutation. A rejected record cannot move
+     /// one counter or consume its deduplication identity and poison a retry.
+-    pub fn apply(&mut self, scope: &AccountingScope, sample: &UsageSample) -> Result<UsageDelta, Failure> {
++    pub fn apply(
++        &mut self,
++        scope: &AccountingScope,
++        sample: &UsageSample,
++    ) -> Result<UsageDelta, Failure> {
+         if sample.event_key.is_empty() || sample.event_key.len() > 512 {
+             return Err(protocol_failure("invalid accounting event identifier"));
+         }
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/engine_protocol/accounting.rs:86:
+-        let event_key = (scope.clone(), sample.session_id.clone(), sample.epoch, sample.event_key.clone());
++        let event_key = (
++            scope.clone(),
++            sample.session_id.clone(),
++            sample.epoch,
++            sample.event_key.clone(),
++        );
+         if let Some(previous) = self.seen.get(&event_key) {
+             if previous != sample {
+                 return Err(protocol_failure(
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/engine_protocol/accounting.rs:136:
+     }
+ }
+ 
+-pub(crate) fn cumulative_delta(previous: Option<u64>, current: Option<u64>) -> Result<Option<u64>, Failure> {
++pub(crate) fn cumulative_delta(
++    previous: Option<u64>,
++    current: Option<u64>,
++) -> Result<Option<u64>, Failure> {
+     match (previous, current) {
+         (_, None) => Ok(None),
+         (None, Some(_)) => Err(protocol_failure("cumulative usage baseline is unknown")),
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/engine_protocol/agy.rs:17:
+                 .ok_or_else(|| protocol_failure("step_update payload is missing"))?;
+             decoder.require_session(Some(required_str(step, "conversation_id")?))?;
+             // Step usage and terminal usage overlap. Account only result totals.
+-            if decoder.terminal.is_some() { return Err(protocol_failure("activity after terminal result")); }
++            if decoder.terminal.is_some() {
++                return Err(protocol_failure("activity after terminal result"));
++            }
+             if let Some(text) = step.get("text_delta").and_then(Value::as_str) {
+                 Ok(vec![ExecutionEvent::TextDelta(text.into())])
+             } else {
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/engine_protocol/agy.rs:29:
+                 .get("result")
+                 .ok_or_else(|| protocol_failure("result payload is missing"))?;
+             decoder.require_session(Some(required_str(result, "conversation_id")?))?;
+-            if decoder.terminal.is_some() { return Err(protocol_failure("duplicate terminal result")); }
++            if decoder.terminal.is_some() {
++                return Err(protocol_failure("duplicate terminal result"));
++            }
+             decoder.terminal = Some(match required_str(result, "status")? {
+                 "SUCCESS" => CompletionStatus::Completed,
+                 "ERROR" | "INVALID" => CompletionStatus::Failed,
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/engine_protocol/agy.rs:42:
+                 vec![decoder.usage(result.get("usage"), UsageMode::SessionCumulative)?];
+             if let Some(error) = result.get("error").filter(|e| !e.is_null()) {
+                 let classified = decoder.classify_error(Some(error));
+-                if decoder.terminal == Some(CompletionStatus::Completed) && !decoder.denied && !decoder.quota_limited {
++                if decoder.terminal == Some(CompletionStatus::Completed)
++                    && !decoder.denied
++                    && !decoder.quota_limited
++                {
+                     return Err(protocol_failure("SUCCESS includes an unclassified error"));
+                 }
+                 events.push(classified);
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/engine_protocol/claude.rs:15:
+     }
+     let session_id = match value.get("session_id") {
+         None => None,
+-        Some(id) => Some(id.as_str().ok_or_else(|| protocol_failure("session_id must be a string"))?),
++        Some(id) => Some(
++            id.as_str()
++                .ok_or_else(|| protocol_failure("session_id must be a string"))?,
++        ),
+     };
+     decoder.require_session(session_id)?;
+     match kind {
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/engine_protocol/claude.rs:42:
+                 .get("is_error")
+                 .and_then(Value::as_bool)
+                 .ok_or_else(|| protocol_failure("result error flag is missing"))?;
+-            if decoder.terminal.is_some() { return Err(protocol_failure("duplicate terminal result")); }
+-            if subtype == "success" && is_error { return Err(protocol_failure("contradictory Claude terminal result")); }
++            if decoder.terminal.is_some() {
++                return Err(protocol_failure("duplicate terminal result"));
++            }
++            if subtype == "success" && is_error {
++                return Err(protocol_failure("contradictory Claude terminal result"));
++            }
+             decoder.terminal = Some(if subtype == "success" && !is_error {
+                 CompletionStatus::Completed
+             } else {
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/engine_protocol/claude.rs:91:
+             Ok(events)
+         }
+         "stream_event" => {
+-            if decoder.terminal.is_some() { return Err(protocol_failure("activity after terminal result")); }
++            if decoder.terminal.is_some() {
++                return Err(protocol_failure("activity after terminal result"));
++            }
+             if let Some(text) = value.pointer("/event/delta/text").and_then(Value::as_str) {
+                 Ok(vec![ExecutionEvent::TextDelta(text.into())])
+             } else {
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/engine_protocol/claude.rs:99:
+             }
+         }
+         "assistant" | "user" => {
+-            if decoder.terminal.is_some() { return Err(protocol_failure("activity after terminal result")); }
++            if decoder.terminal.is_some() {
++                return Err(protocol_failure("activity after terminal result"));
++            }
+             Ok(vec![diagnostic("message")])
+         }
+         _ => Ok(vec![diagnostic("vendor_event")]),
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/engine_protocol/codex.rs:22:
+     }
+     let thread = match value.get("thread_id") {
+         None => None,
+-        Some(id) => Some(id.as_str().ok_or_else(|| protocol_failure("thread_id must be a string"))?),
++        Some(id) => Some(
++            id.as_str()
++                .ok_or_else(|| protocol_failure("thread_id must be a string"))?,
++        ),
+     };
+     decoder.require_session(thread)?;
+     match kind {
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/engine_protocol/codex.rs:45:
+             ])
+         }
+         "turn.failed" => {
+-            if decoder.terminal.is_some() { return Err(protocol_failure("duplicate or contradictory terminal result")); }
++            if decoder.terminal.is_some() {
++                return Err(protocol_failure(
++                    "duplicate or contradictory terminal result",
++                ));
++            }
+             decoder.turn_open = false;
+             decoder.terminal = Some(CompletionStatus::Failed);
+             Ok(vec![decoder.classify_error(value.get("error"))])
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/engine_protocol/fixture.rs:105:
+ }
+ 
+ impl EngineRunner for FixtureEngine {
+-    fn start(&self, permit: harness_application::execution::DispatchPermit) -> BoxFuture<'_, Result<Box<dyn ExecutionSession>, Failure>> {
++    fn start(
++        &self,
++        permit: harness_application::execution::DispatchPermit,
++    ) -> BoxFuture<'_, Result<Box<dyn ExecutionSession>, Failure>> {
+         Box::pin(async move {
+-            if permit.boundary() != harness_application::authorization::ExecutionBoundary::Synthetic {
+-                return Err(Failure::new(FailureCause::Policy, EffectCertainty::NoEffect, "fixture engine requires synthetic boundary"));
++            if permit.boundary() != harness_application::authorization::ExecutionBoundary::Synthetic
++            {
++                return Err(Failure::new(
++                    FailureCause::Policy,
++                    EffectCertainty::NoEffect,
++                    "fixture engine requires synthetic boundary",
++                ));
+             }
+             self.start_fixture(permit.into_request()).await
+         })
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/engine_protocol/mod.rs:9:
+ mod codex;
+ mod fixture;
+ 
+-pub use accounting::{AccountingScope, UsageDelta, UsageLedger};
+ pub(crate) use accounting::cumulative_delta;
++pub use accounting::{AccountingScope, UsageDelta, UsageLedger};
+ pub use fixture::{FixtureEngine, FixtureFrame, FixtureScript, WatchCancellation};
+ 
+ use harness_application::execution::{
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/accounting.rs:5:
+ use harness_application::execution::{UsageMode, UsageSample};
+ 
+ fn mode_name(mode: UsageMode) -> &'static str {
+-    match mode { UsageMode::TurnDelta => "delta", UsageMode::SessionCumulative => "cumulative" }
++    match mode {
++        UsageMode::TurnDelta => "delta",
++        UsageMode::SessionCumulative => "cumulative",
++    }
+ }
+ fn validate_label(value: &str, max: usize) -> Result<(), StoreError> {
+-    if value.is_empty() || value.trim() != value || value.len() > max || value.chars().any(char::is_control) {
++    if value.is_empty()
++        || value.trim() != value
++        || value.len() > max
++        || value.chars().any(char::is_control)
++    {
+         return Err(invalid("invalid accounting identity"));
+     }
+     Ok(())
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/accounting.rs:15:
+ }
+-fn check_scope(connection: &Connection, lease: &AttemptLease, scope: &AccountingScope) -> Result<(), StoreError> {
++fn check_scope(
++    connection: &Connection,
++    lease: &AttemptLease,
++    scope: &AccountingScope,
++) -> Result<(), StoreError> {
+     assert_lease(connection, lease, PersistedRunState::Running)?;
+-    if lease.scope().project_id() != &scope.project_id { return Err(StoreError::Conflict); }
++    if lease.scope().project_id() != &scope.project_id {
++        return Err(StoreError::Conflict);
++    }
+     validate_label(&scope.auth_profile, 255)?;
+     let count: i64 = connection.query_row("SELECT count(*) FROM dispatch_claims WHERE attempt_id=?1 AND engine_id=?2 AND auth_profile=?3",params![lease.scope().attempt_id().as_str(),scope.engine_id.as_str(),scope.auth_profile],|r|r.get(0)).map_err(db)?;
+-    if count != 1 { return Err(StoreError::Conflict); }
++    if count != 1 {
++        return Err(StoreError::Conflict);
++    }
+     Ok(())
+ }
+ impl SqliteStore {
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/accounting.rs:25:
+     /// Fresh counters may start at zero only for a confirmed new session. A
+     /// resume must reuse an existing baseline, not create one implicitly.
+-    pub async fn bind_usage_session(&self, lease: &AttemptLease, scope: AccountingScope, session_id: String, epoch: u64, mode: UsageMode, fresh: bool) -> Result<(), StoreError> {
++    pub async fn bind_usage_session(
++        &self,
++        lease: &AttemptLease,
++        scope: AccountingScope,
++        session_id: String,
++        epoch: u64,
++        mode: UsageMode,
++        fresh: bool,
++    ) -> Result<(), StoreError> {
+         let lease = lease.clone();
+         self.perform(move |connection| {
+             validate_label(&session_id, 255)?;
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/accounting.rs:49:
+ 
+     /// Store a native sample once, compute its delta, update the held budget.
+     /// The session owner, raw payload, baseline and event identity survive restart.
+-    pub async fn record_usage(&self, lease: &AttemptLease, scope: AccountingScope, sample: UsageSample) -> Result<UsageDelta, StoreError> {
++    pub async fn record_usage(
++        &self,
++        lease: &AttemptLease,
++        scope: AccountingScope,
++        sample: UsageSample,
++    ) -> Result<UsageDelta, StoreError> {
+         let lease = lease.clone();
+         self.perform(move |connection| {
+             validate_label(&sample.session_id,255)?;
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/accounting.rs:86:
+     observed: Option<u64>,
+     uncertain: bool,
+ ) -> Result<(), StoreError> {
+-    let totals: Option<(i64,i64)> = connection.query_row("SELECT known_tokens,incomplete_events FROM attempt_usage_totals WHERE attempt_id=?1",[lease.scope().attempt_id().as_str()],|r|Ok((r.get(0)?,r.get(1)?))).optional().map_err(db)?;
+-    let boundary: String = connection.query_row("SELECT boundary FROM attempt_authorizations WHERE attempt_id=?1",[lease.scope().attempt_id().as_str()],|r|r.get(0)).map_err(db)?;
++    let totals: Option<(i64, i64)> = connection
++        .query_row(
++            "SELECT known_tokens,incomplete_events FROM attempt_usage_totals WHERE attempt_id=?1",
++            [lease.scope().attempt_id().as_str()],
++            |r| Ok((r.get(0)?, r.get(1)?)),
++        )
++        .optional()
++        .map_err(db)?;
++    let boundary: String = connection
++        .query_row(
++            "SELECT boundary FROM attempt_authorizations WHERE attempt_id=?1",
++            [lease.scope().attempt_id().as_str()],
++            |r| r.get(0),
++        )
++        .map_err(db)?;
+     let (observed, complete) = match totals {
+-        Some((known,incomplete)) => {
++        Some((known, incomplete)) => {
+             let known = natural(known)?;
+-            if observed.is_some_and(|value| value != known) { return Err(invalid("usage settlement does not match durable ledger")); }
++            if observed.is_some_and(|value| value != known) {
++                return Err(invalid("usage settlement does not match durable ledger"));
++            }
+             (Some(known), observed.is_some() && incomplete == 0)
+         }
+         None if boundary == "synthetic" => (observed, observed.is_some()),
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/accounting.rs:98:
+         None => (None, false),
+     };
+-    let state = if uncertain || !complete { "unknown" } else { "settled" };
+-    require_one(connection
+-        .execute(
+-            super::queries::SETTLE_BUDGET,
+-            params![
+-                observed.map(number).transpose()?,
+-                state,
+-                lease.scope().attempt_id().as_str(),
+-                lease.scope().run_id().as_str()
+-            ],
+-        )
+-        .map_err(db)?)
++    let state = if uncertain || !complete {
++        "unknown"
++    } else {
++        "settled"
++    };
++    require_one(
++        connection
++            .execute(
++                super::queries::SETTLE_BUDGET,
++                params![
++                    observed.map(number).transpose()?,
++                    state,
++                    lease.scope().attempt_id().as_str(),
++                    lease.scope().run_id().as_str()
++                ],
++            )
++            .map_err(db)?,
++    )
+ }
+ 
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/dispatch.rs:113:
+             Ok(AttemptLease::from_store(scope.clone(), expected_revision + 1, new_fence))
+         })
+     }
+-    pub(super) fn load_attempt_lease_tx(&self, scope: &ExecutionScope) -> BoxFuture<'_, Result<AttemptLease, StoreError>> {
++    pub(super) fn load_attempt_lease_tx(
++        &self,
++        scope: &ExecutionScope,
++    ) -> BoxFuture<'_, Result<AttemptLease, StoreError>> {
+         let scope = scope.clone();
+         self.perform(move |connection| {
+             let tx = connection.transaction().map_err(db)?;
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/dispatch.rs:124:
+             Ok(lease)
+         })
+     }
+-    pub(super) fn inspect_dispatch_tx(&self, lease: &AttemptLease) -> BoxFuture<'_, Result<DispatchStatus, StoreError>> {
++    pub(super) fn inspect_dispatch_tx(
++        &self,
++        lease: &AttemptLease,
++    ) -> BoxFuture<'_, Result<DispatchStatus, StoreError>> {
+         let lease = lease.clone();
+         self.perform(move |connection| {
+             let tx = connection.transaction().map_err(db)?;
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/dispatch.rs:131:
+             assert_lease(&tx, &lease, PersistedRunState::Running)?;
+-            let claimed: bool = tx.query_row(
+-                "SELECT EXISTS(SELECT 1 FROM dispatch_claims WHERE attempt_id=?1)",
+-                [lease.scope().attempt_id().as_str()], |row| row.get(0),
+-            ).map_err(db)?;
++            let claimed: bool = tx
++                .query_row(
++                    "SELECT EXISTS(SELECT 1 FROM dispatch_claims WHERE attempt_id=?1)",
++                    [lease.scope().attempt_id().as_str()],
++                    |row| row.get(0),
++                )
++                .map_err(db)?;
+             tx.commit().map_err(db)?;
+-            Ok(if claimed { DispatchStatus::Claimed } else { DispatchStatus::Reserved })
++            Ok(if claimed {
++                DispatchStatus::Claimed
++            } else {
++                DispatchStatus::Reserved
++            })
+         })
+     }
+-    pub(super) fn claim_dispatch_tx(&self, lease: &AttemptLease, binding: &SessionScope) -> BoxFuture<'_, Result<ExecutionBoundary, StoreError>> {
++    pub(super) fn claim_dispatch_tx(
++        &self,
++        lease: &AttemptLease,
++        binding: &SessionScope,
++    ) -> BoxFuture<'_, Result<ExecutionBoundary, StoreError>> {
+         let lease = lease.clone();
+         let binding = binding.clone();
+         self.perform(move |connection| {
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/dispatch.rs:189:
+                 .transaction_with_behavior(TransactionBehavior::Immediate)
+                 .map_err(db)?;
+             let view = assert_lease(&tx, &lease, PersistedRunState::Running)?;
+-            let boundary: String = tx.query_row("SELECT boundary FROM attempt_authorizations WHERE attempt_id=?1",[lease.scope().attempt_id().as_str()],|r|r.get(0)).map_err(db)?;
++            let boundary: String = tx
++                .query_row(
++                    "SELECT boundary FROM attempt_authorizations WHERE attempt_id=?1",
++                    [lease.scope().attempt_id().as_str()],
++                    |r| r.get(0),
++                )
++                .map_err(db)?;
+             // Live snapshot/termination attestation is not implemented yet.
+-            if boundary != "synthetic" { return Err(invalid("native candidate freezing is not enabled")); }
+-            let claimed: bool = tx.query_row(
+-                "SELECT EXISTS(SELECT 1 FROM dispatch_claims WHERE attempt_id=?1)",
+-                [lease.scope().attempt_id().as_str()], |row| row.get(0),
+-            ).map_err(db)?;
+-            if !claimed { return Err(StoreError::Conflict); }
++            if boundary != "synthetic" {
++                return Err(invalid("native candidate freezing is not enabled"));
++            }
++            let claimed: bool = tx
++                .query_row(
++                    "SELECT EXISTS(SELECT 1 FROM dispatch_claims WHERE attempt_id=?1)",
++                    [lease.scope().attempt_id().as_str()],
++                    |row| row.get(0),
++                )
++                .map_err(db)?;
++            if !claimed {
++                return Err(StoreError::Conflict);
++            }
+             if candidate.contract_digest() != &view.contract_digest {
+                 return Err(invalid("candidate contract mismatch"));
+             }
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/dispatch.rs:217:
+             if changed != 1 {
+                 return Err(StoreError::Conflict);
+             }
+-            require_one(tx.execute(
+-                sql::INSERT_CANDIDATE,
+-                params![
+-                    candidate.id().as_str(),
+-                    lease.scope().run_id().as_str(),
+-                    lease.scope().step_id().as_str(),
+-                    lease.scope().attempt_id().as_str(),
+-                    candidate.contract_digest().as_str(),
+-                    candidate.manifest_digest().as_str(),
+-                    manifest_text
+-                ],
+-            )
+-            .map_err(db)?)?;
++            require_one(
++                tx.execute(
++                    sql::INSERT_CANDIDATE,
++                    params![
++                        candidate.id().as_str(),
++                        lease.scope().run_id().as_str(),
++                        lease.scope().step_id().as_str(),
++                        lease.scope().attempt_id().as_str(),
++                        candidate.contract_digest().as_str(),
++                        candidate.manifest_digest().as_str(),
++                        manifest_text
++                    ],
++                )
++                .map_err(db)?,
++            )?;
+             settle_budget(&tx, &lease, observed_builder_tokens, false)?;
+-            require_one(tx.execute(
+-                sql::AWAIT_VERIFICATION,
+-                params![
+-                    candidate.id().as_str(),
+-                    lease.scope().run_id().as_str(),
+-                    number(lease.revision())?,
+-                    number(lease.fence())?
+-                ],
+-            )
+-            .map_err(db)?)?;
+-            require_one(tx.execute(
+-                sql::COMPLETE_STEP,
+-                params![
+-                    lease.scope().step_id().as_str(),
+-                    lease.scope().run_id().as_str()
+-                ],
+-            )
+-            .map_err(db)?)?;
++            require_one(
++                tx.execute(
++                    sql::AWAIT_VERIFICATION,
++                    params![
++                        candidate.id().as_str(),
++                        lease.scope().run_id().as_str(),
++                        number(lease.revision())?,
++                        number(lease.fence())?
++                    ],
++                )
++                .map_err(db)?,
++            )?;
++            require_one(
++                tx.execute(
++                    sql::COMPLETE_STEP,
++                    params![
++                        lease.scope().step_id().as_str(),
++                        lease.scope().run_id().as_str()
++                    ],
++                )
++                .map_err(db)?,
++            )?;
+             append_event(
+                 &tx,
+                 lease.scope().run_id(),
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/maintenance.rs:1:
+ //! Explicit maintenance at a trusted local-owner boundary; no engine I/O.
+ use super::queries as sql;
+ use super::*;
+-use harness_application::maintenance::{MaintenanceStore, SyntheticUsageAttestation, SyntheticUsageTarget};
++use harness_application::maintenance::{
++    MaintenanceStore, SyntheticUsageAttestation, SyntheticUsageTarget,
++};
+ use serde_json::json;
+ 
+ fn validate_reason(reason: &str) -> Result<(), StoreError> {
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/maintenance.rs:60:
+         let run = run.clone();
+         self.perform(move |connection| {
+             validate_reason(&attestation.reason)?;
+-            let tx = connection.transaction_with_behavior(TransactionBehavior::Immediate).map_err(db)?;
++            let tx = connection
++                .transaction_with_behavior(TransactionBehavior::Immediate)
++                .map_err(db)?;
+             let view = run_view(&tx, &run)?;
+             let policy = current_policy(&tx, view.scope.project_id())?;
+             if policy.owner != *principal.id() {
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/maintenance.rs:67:
+-                return Err(StoreError::AuthorizationDenied("maintenance requires current project owner"));
++                return Err(StoreError::AuthorizationDenied(
++                    "maintenance requires current project owner",
++                ));
+             }
+             if view.revision != expected_revision {
+                 return Err(StoreError::Conflict);
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/maintenance.rs:73:
+                 SyntheticUsageTarget::Builder(id) => (Some(id.as_str()), None),
+                 SyntheticUsageTarget::Verification(id) => (None, Some(id.as_str())),
+             };
+-            require_one(tx.execute(sql::RECORD_SYNTHETIC_SETTLEMENT, params![
+-                run.as_str(), attempt_id, verification_id, number(view.revision)?, number(view.fence)?,
+-                principal.id().as_str(), policy.digest.as_str(), number(attestation.final_tokens)?, attestation.reason
+-            ]).map_err(db)?)?;
+-            require_one(tx.execute(sql::BUMP_RUN_REVISION, params![run.as_str(), number(view.revision)?, number(view.fence)?]).map_err(db)?)?;
+-            append_event(&tx, &run, "synthetic_usage_attested", json!({
+-                "attempt_id": attempt_id, "verification_id": verification_id,
+-                "final_tokens": attestation.final_tokens, "reason": attestation.reason,
+-                "principal": principal.id().as_str(), "policy_digest": policy.digest.as_str(),
+-                "source": "synthetic_owner_attestation"
+-            }))?;
++            require_one(
++                tx.execute(
++                    sql::RECORD_SYNTHETIC_SETTLEMENT,
++                    params![
++                        run.as_str(),
++                        attempt_id,
++                        verification_id,
++                        number(view.revision)?,
++                        number(view.fence)?,
++                        principal.id().as_str(),
++                        policy.digest.as_str(),
++                        number(attestation.final_tokens)?,
++                        attestation.reason
++                    ],
++                )
++                .map_err(db)?,
++            )?;
++            require_one(
++                tx.execute(
++                    sql::BUMP_RUN_REVISION,
++                    params![run.as_str(), number(view.revision)?, number(view.fence)?],
++                )
++                .map_err(db)?,
++            )?;
++            append_event(
++                &tx,
++                &run,
++                "synthetic_usage_attested",
++                json!({
++                    "attempt_id": attempt_id, "verification_id": verification_id,
++                    "final_tokens": attestation.final_tokens, "reason": attestation.reason,
++                    "principal": principal.id().as_str(), "policy_digest": policy.digest.as_str(),
++                    "source": "synthetic_owner_attestation"
++                }),
++            )?;
+             let result = run_view(&tx, &run)?;
+             tx.commit().map_err(db)?;
+             Ok(result)
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/mod.rs:14:
+ use std::time::Duration;
+ 
+ mod accounting;
++mod dispatch;
+ mod maintenance;
+ mod queries;
+-mod dispatch;
+ mod recovery;
+ mod registration;
+ mod store;
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/mod.rs:43:
+         }
+         let mut connection = connect(&path)?;
+         // Lock before reading version so two startup processes cannot race a migration.
+-        let tx = connection.transaction_with_behavior(TransactionBehavior::Immediate).map_err(db)?;
+-        let version: i64 = tx.pragma_query_value(None, "user_version", |r| r.get(0)).map_err(db)?;
++        let tx = connection
++            .transaction_with_behavior(TransactionBehavior::Immediate)
++            .map_err(db)?;
++        let version: i64 = tx
++            .pragma_query_value(None, "user_version", |r| r.get(0))
++            .map_err(db)?;
+         if version < 0 || version as usize > MIGRATIONS.len() {
+             return Err(invalid("unsupported schema version"));
+         }
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/mod.rs:54:
+                 return Err(invalid("unversioned database: explicit migration required"));
+             }
+         } else {
+-            let count: i64 = tx.query_row("SELECT count(*) FROM schema_migrations", [], |r| r.get(0)).map_err(db)?;
+-            if count != version { return Err(invalid("migration history is incomplete")); }
++            let count: i64 = tx
++                .query_row("SELECT count(*) FROM schema_migrations", [], |r| r.get(0))
++                .map_err(db)?;
++            if count != version {
++                return Err(invalid("migration history is incomplete"));
++            }
+         }
+         for (index, schema) in MIGRATIONS.iter().enumerate() {
+             let migration_version = index as i64 + 1;
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/mod.rs:62:
+             let digest = digest_bytes(schema.as_bytes())?;
+             if migration_version <= version {
+-                let stored: String = tx.query_row("SELECT digest FROM schema_migrations WHERE version=?1", [migration_version], |r| r.get(0)).map_err(db)?;
+-                if stored != digest.as_str() { return Err(invalid("historical migration digest differs")); }
++                let stored: String = tx
++                    .query_row(
++                        "SELECT digest FROM schema_migrations WHERE version=?1",
++                        [migration_version],
++                        |r| r.get(0),
++                    )
++                    .map_err(db)?;
++                if stored != digest.as_str() {
++                    return Err(invalid("historical migration digest differs"));
++                }
+             } else {
+                 tx.execute_batch(schema).map_err(db)?;
+-                tx.execute("INSERT INTO schema_migrations(version,digest) VALUES(?1,?2)", params![migration_version, digest.as_str()]).map_err(db)?;
+-                tx.pragma_update(None, "user_version", migration_version).map_err(db)?;
++                tx.execute(
++                    "INSERT INTO schema_migrations(version,digest) VALUES(?1,?2)",
++                    params![migration_version, digest.as_str()],
++                )
++                .map_err(db)?;
++                tx.pragma_update(None, "user_version", migration_version)
++                    .map_err(db)?;
+             }
+         }
+-        let violations: i64 = tx.query_row("SELECT count(*) FROM pragma_foreign_key_check", [], |r| r.get(0)).map_err(db)?;
+-        if violations != 0 { return Err(invalid("migration foreign key check failed")); }
++        let violations: i64 = tx
++            .query_row("SELECT count(*) FROM pragma_foreign_key_check", [], |r| {
++                r.get(0)
++            })
++            .map_err(db)?;
++        if violations != 0 {
++            return Err(invalid("migration foreign key check failed"));
++        }
+         tx.commit().map_err(db)?;
+         let mode: String = connection
+             .pragma_query_value(None, "journal_mode", |r| r.get(0))
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/mod.rs:91:
+             // Dropping the awaiting future cannot cancel an already-started DB
+             // transaction. Callers must reload the run after a lost response.
+             tokio::task::spawn_blocking(move || {
+-                let mut connection = connection.lock().map_err(|_| StoreError::Unavailable("database worker lock poisoned".into()))?;
++                let mut connection = connection
++                    .lock()
++                    .map_err(|_| StoreError::Unavailable("database worker lock poisoned".into()))?;
+                 operation(&mut connection)
+             })
+             .await
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/mod.rs:192:
+     kind: &str,
+     payload: serde_json::Value,
+ ) -> Result<(), StoreError> {
+-    require_one(connection
+-        .execute(
+-            "INSERT INTO events(run_id,run_sequence,event_type,payload_json) SELECT \
++    require_one(
++        connection
++            .execute(
++                "INSERT INTO events(run_id,run_sequence,event_type,payload_json) SELECT \
+                 ?1,COALESCE(MAX(run_sequence),0)+1,?2,?3 FROM events WHERE run_id=?1",
+-            params![run.as_str(), kind, payload.to_string()],
+-        )
+-        .map_err(db)?)
++                params![run.as_str(), kind, payload.to_string()],
++            )
++            .map_err(db)?,
++    )
+ }
+ fn run_view(connection: &Connection, id: &RunId) -> Result<RunView, StoreError> {
+     let raw=connection.query_row("SELECT \
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/mod.rs:214:
+         "cancelled" => PersistedRunState::Cancelled,
+         _ => return Err(invalid("unknown stored run state")),
+     };
+-    let charged:i64=connection.query_row("SELECT COALESCE((SELECT charged FROM run_charged_tokens WHERE run_id=?1),0)",[id.as_str()],|r|r.get(0)).map_err(db)?;
++    let charged: i64 = connection
++        .query_row(
++            "SELECT COALESCE((SELECT charged FROM run_charged_tokens WHERE run_id=?1),0)",
++            [id.as_str()],
++            |r| r.get(0),
++        )
++        .map_err(db)?;
+     let events: i64 = connection
+         .query_row(
+             "SELECT count(*) FROM events WHERE run_id=?1",
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/mod.rs:264:
+     {
+         return Err(StoreError::Conflict);
+     }
+-    let matches: i64 = connection.query_row(queries::ASSERT_ACTIVE_ATTEMPT,
+-        params![lease.scope().attempt_id().as_str(), lease.scope().run_id().as_str(), lease.scope().step_id().as_str(), number(lease.fence())?], |r| r.get(0)).map_err(db)?;
++    let matches: i64 = connection
++        .query_row(
++            queries::ASSERT_ACTIVE_ATTEMPT,
++            params![
++                lease.scope().attempt_id().as_str(),
++                lease.scope().run_id().as_str(),
++                lease.scope().step_id().as_str(),
++                number(lease.fence())?
++            ],
++            |r| r.get(0),
++        )
++        .map_err(db)?;
+     if matches != 1 {
+         return Err(StoreError::Conflict);
+     }
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/mod.rs:273:
+ }
+ 
+ fn require_one(changed: usize) -> Result<(), StoreError> {
+-    if changed == 1 { Ok(()) } else { Err(StoreError::Conflict) }
++    if changed == 1 {
++        Ok(())
++    } else {
++        Err(StoreError::Conflict)
++    }
+ }
+ 
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/recovery.rs:5:
+ use serde_json::json;
+ 
+ impl SqliteStore {
+-    pub(super) fn acknowledge_retry_tx(&self, principal: &AuthenticatedPrincipal, run: &RunId, expected_revision: u64, reason: String) -> BoxFuture<'_, Result<RunView, StoreError>> {
++    pub(super) fn acknowledge_retry_tx(
++        &self,
++        principal: &AuthenticatedPrincipal,
++        run: &RunId,
++        expected_revision: u64,
++        reason: String,
++    ) -> BoxFuture<'_, Result<RunView, StoreError>> {
+         let principal = principal.clone();
+         let run = run.clone();
+         self.perform(move |connection| {
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/registration.rs:25:
+                 .map_err(db)?;
+             let policy = current_policy(&tx, registration.scope.project_id())?;
+             if policy.owner != principal {
+-                return Err(StoreError::AuthorizationDenied("intake principal is not the project owner"));
++                return Err(StoreError::AuthorizationDenied(
++                    "intake principal is not the project owner",
++                ));
+             }
+             let contract = &registration.contract;
+             let scope = &registration.scope;
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/registration.rs:132:
+             Ok(result)
+         })
+     }
+-    pub(super) fn load_contract_tx(&self, run: &RunId) -> BoxFuture<'_, Result<AcceptanceContract, StoreError>> {
++    pub(super) fn load_contract_tx(
++        &self,
++        run: &RunId,
++    ) -> BoxFuture<'_, Result<AcceptanceContract, StoreError>> {
+         let run = run.clone();
+         self.perform(move |c| {
+             let row: Option<(String, String)> = c
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/store.rs:23:
+     ) -> BoxFuture<'_, Result<AttemptLease, StoreError>> {
+         self.begin_attempt_tx(grant, expected_revision, expected_fence)
+     }
+-    fn load_attempt_lease(&self, scope: &ExecutionScope) -> BoxFuture<'_, Result<AttemptLease, StoreError>> {
++    fn load_attempt_lease(
++        &self,
++        scope: &ExecutionScope,
++    ) -> BoxFuture<'_, Result<AttemptLease, StoreError>> {
+         self.load_attempt_lease_tx(scope)
+     }
+-    fn inspect_dispatch(&self, lease: &AttemptLease) -> BoxFuture<'_, Result<DispatchStatus, StoreError>> {
++    fn inspect_dispatch(
++        &self,
++        lease: &AttemptLease,
++    ) -> BoxFuture<'_, Result<DispatchStatus, StoreError>> {
+         self.inspect_dispatch_tx(lease)
+     }
+-    fn claim_dispatch(&self, lease: &AttemptLease, binding: &SessionScope) -> BoxFuture<'_, Result<ExecutionBoundary, StoreError>> {
++    fn claim_dispatch(
++        &self,
++        lease: &AttemptLease,
++        binding: &SessionScope,
++    ) -> BoxFuture<'_, Result<ExecutionBoundary, StoreError>> {
+         self.claim_dispatch_tx(lease, binding)
+     }
+     fn freeze_candidate(
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/store.rs:41:
+     ) -> BoxFuture<'_, Result<RunView, StoreError>> {
+         self.freeze_candidate_tx(lease, candidate, manifest, observed_builder_tokens)
+     }
+-    fn load_verification_lease(&self, run: &RunId, id: &VerificationId) -> BoxFuture<'_, Result<VerificationLease, StoreError>> {
++    fn load_verification_lease(
++        &self,
++        run: &RunId,
++        id: &VerificationId,
++    ) -> BoxFuture<'_, Result<VerificationLease, StoreError>> {
+         self.load_verification_lease_tx(run, id)
+     }
+-    fn acknowledge_retry(&self, principal: &AuthenticatedPrincipal, run: &RunId, expected_revision: u64, reason: String) -> BoxFuture<'_, Result<RunView, StoreError>> {
++    fn acknowledge_retry(
++        &self,
++        principal: &AuthenticatedPrincipal,
++        run: &RunId,
++        expected_revision: u64,
++        reason: String,
++    ) -> BoxFuture<'_, Result<RunView, StoreError>> {
+         self.acknowledge_retry_tx(principal, run, expected_revision, reason)
+     }
+-    fn begin_verification(&self, principal: &AuthenticatedPrincipal, run: &RunId, expected_revision: u64, request: VerificationRequest, start: VerificationStart<'_>) -> BoxFuture<'_, Result<VerificationLease, StoreError>> {
++    fn begin_verification(
++        &self,
++        principal: &AuthenticatedPrincipal,
++        run: &RunId,
++        expected_revision: u64,
++        request: VerificationRequest,
++        start: VerificationStart<'_>,
++    ) -> BoxFuture<'_, Result<VerificationLease, StoreError>> {
+         self.begin_verification_tx(principal, run, expected_revision, request, start)
+     }
+-    fn claim_verification_dispatch(&self, principal: &AuthenticatedPrincipal, lease: &VerificationLease, candidate: &Candidate, contract: &AcceptanceContract) -> BoxFuture<'_, Result<(), StoreError>> {
++    fn claim_verification_dispatch(
++        &self,
++        principal: &AuthenticatedPrincipal,
++        lease: &VerificationLease,
++        candidate: &Candidate,
++        contract: &AcceptanceContract,
++    ) -> BoxFuture<'_, Result<(), StoreError>> {
+         self.claim_verification_dispatch_tx(principal, lease, candidate, contract)
+     }
+-    fn inspect_verification_dispatch(&self, lease: &VerificationLease) -> BoxFuture<'_, Result<DispatchStatus, StoreError>> {
++    fn inspect_verification_dispatch(
++        &self,
++        lease: &VerificationLease,
++    ) -> BoxFuture<'_, Result<DispatchStatus, StoreError>> {
+         self.inspect_verification_dispatch_tx(lease)
+     }
+-    fn abandon_unclaimed_verification(&self, principal: &AuthenticatedPrincipal, lease: VerificationLease, reason: String) -> BoxFuture<'_, Result<RunView, StoreError>> {
++    fn abandon_unclaimed_verification(
++        &self,
++        principal: &AuthenticatedPrincipal,
++        lease: VerificationLease,
++        reason: String,
++    ) -> BoxFuture<'_, Result<RunView, StoreError>> {
+         self.abandon_unclaimed_verification_tx(principal, lease, reason)
+     }
+-    fn interrupt_verification(&self, lease: VerificationLease, failure: Failure, observed_tokens: Option<u64>) -> BoxFuture<'_, Result<RunView, StoreError>> {
++    fn interrupt_verification(
++        &self,
++        lease: VerificationLease,
++        failure: Failure,
++        observed_tokens: Option<u64>,
++    ) -> BoxFuture<'_, Result<RunView, StoreError>> {
+         self.interrupt_verification_tx(lease, failure, observed_tokens)
+     }
+     fn commit_verification(
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/verification.rs:1:
+ //! Verification reservation and evidence/decision transactions.
+-use super::recovery::cause_name;
+ use super::queries as sql;
++use super::recovery::cause_name;
+ use super::*;
+ use serde_json::json;
+ 
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/verification.rs:7:
+ impl SqliteStore {
+-    pub(super) fn load_verification_lease_tx(&self, run: &RunId, id: &VerificationId) -> BoxFuture<'_, Result<VerificationLease, StoreError>> {
++    pub(super) fn load_verification_lease_tx(
++        &self,
++        run: &RunId,
++        id: &VerificationId,
++    ) -> BoxFuture<'_, Result<VerificationLease, StoreError>> {
+         let run = run.clone();
+         let id = id.clone();
+         self.perform(move |connection| {
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/verification.rs:18:
+             Ok(lease)
+         })
+     }
+-    pub(super) fn begin_verification_tx(&self, principal: &AuthenticatedPrincipal, run: &RunId, expected_revision: u64, request: VerificationRequest, start: VerificationStart<'_>) -> BoxFuture<'_, Result<VerificationLease, StoreError>> {
++    pub(super) fn begin_verification_tx(
++        &self,
++        principal: &AuthenticatedPrincipal,
++        run: &RunId,
++        expected_revision: u64,
++        request: VerificationRequest,
++        start: VerificationStart<'_>,
++    ) -> BoxFuture<'_, Result<VerificationLease, StoreError>> {
+         let principal = principal.clone();
+         let run = run.clone();
+         let claim_inputs = match start {
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/verification.rs:25:
+             VerificationStart::ReserveOnly => None,
+-            VerificationStart::Claim { candidate, contract } => Some(((*candidate).clone(), (*contract).clone())),
++            VerificationStart::Claim {
++                candidate,
++                contract,
++            } => Some(((*candidate).clone(), (*contract).clone())),
+         };
+         self.perform(move |connection| {
+             let tx = connection.transaction_with_behavior(TransactionBehavior::Immediate).map_err(db)?;
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/verification.rs:56:
+             Ok(lease)
+         })
+     }
+-    pub(super) fn claim_verification_dispatch_tx(&self, principal: &AuthenticatedPrincipal, lease: &VerificationLease, candidate: &Candidate, contract: &AcceptanceContract) -> BoxFuture<'_, Result<(), StoreError>> {
++    pub(super) fn claim_verification_dispatch_tx(
++        &self,
++        principal: &AuthenticatedPrincipal,
++        lease: &VerificationLease,
++        candidate: &Candidate,
++        contract: &AcceptanceContract,
++    ) -> BoxFuture<'_, Result<(), StoreError>> {
+         let principal = principal.clone();
+         let lease = lease.clone();
+         let candidate = candidate.clone();
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/verification.rs:63:
+         let contract = contract.clone();
+         self.perform(move |connection| {
+-            let tx = connection.transaction_with_behavior(TransactionBehavior::Immediate).map_err(db)?;
++            let tx = connection
++                .transaction_with_behavior(TransactionBehavior::Immediate)
++                .map_err(db)?;
+             claim_verification(&tx, &principal, &lease, &candidate, &contract)?;
+-            append_event(&tx, lease.run_id(), "verification_dispatch_claimed", json!({"verification_id":lease.id().as_str(),"fence":lease.fence()}))?;
++            append_event(
++                &tx,
++                lease.run_id(),
++                "verification_dispatch_claimed",
++                json!({"verification_id":lease.id().as_str(),"fence":lease.fence()}),
++            )?;
+             tx.commit().map_err(db)?;
+             Ok(())
+         })
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/verification.rs:71:
+     }
+-    pub(super) fn inspect_verification_dispatch_tx(&self, lease: &VerificationLease) -> BoxFuture<'_, Result<DispatchStatus, StoreError>> {
++    pub(super) fn inspect_verification_dispatch_tx(
++        &self,
++        lease: &VerificationLease,
++    ) -> BoxFuture<'_, Result<DispatchStatus, StoreError>> {
+         let lease = lease.clone();
+         self.perform(move |connection| {
+             let tx = connection.transaction().map_err(db)?;
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/verification.rs:79:
+             Ok(if claimed { DispatchStatus::Claimed } else { DispatchStatus::Reserved })
+         })
+     }
+-    pub(super) fn abandon_unclaimed_verification_tx(&self, principal: &AuthenticatedPrincipal, lease: VerificationLease, reason: String) -> BoxFuture<'_, Result<RunView, StoreError>> {
++    pub(super) fn abandon_unclaimed_verification_tx(
++        &self,
++        principal: &AuthenticatedPrincipal,
++        lease: VerificationLease,
++        reason: String,
++    ) -> BoxFuture<'_, Result<RunView, StoreError>> {
+         let principal = principal.clone();
+         self.perform(move |connection| {
+-            if reason.trim().is_empty() || reason.len() > 2048 { return Err(invalid("abandonment requires a bounded reason")); }
+-            let tx = connection.transaction_with_behavior(TransactionBehavior::Immediate).map_err(db)?;
++            if reason.trim().is_empty() || reason.len() > 2048 {
++                return Err(invalid("abandonment requires a bounded reason"));
++            }
++            let tx = connection
++                .transaction_with_behavior(TransactionBehavior::Immediate)
++                .map_err(db)?;
+             let view = assert_verification(&tx, &lease)?;
+             let policy = current_policy(&tx, view.scope.project_id())?;
+-            if policy.owner != *principal.id() { return Err(StoreError::AuthorizationChanged); }
++            if policy.owner != *principal.id() {
++                return Err(StoreError::AuthorizationChanged);
++            }
+             // The trigger enforces no prior claim in this same transaction. A
+             // claim racing with this command must lose or make abandonment fail.
+-            require_one(tx.execute(sql::ABANDON_VERIFICATION, params![lease.id().as_str(), number(lease.revision())?, number(lease.fence())?, principal.id().as_str(), policy.digest.as_str(), reason]).map_err(db)?)?;
+-            finish_verification(&tx, &lease, "inconclusive", "blocked", Some(0), false, json!({"reason":"abandoned before claim"}))?;
++            require_one(
++                tx.execute(
++                    sql::ABANDON_VERIFICATION,
++                    params![
++                        lease.id().as_str(),
++                        number(lease.revision())?,
++                        number(lease.fence())?,
++                        principal.id().as_str(),
++                        policy.digest.as_str(),
++                        reason
++                    ],
++                )
++                .map_err(db)?,
++            )?;
++            finish_verification(
++                &tx,
++                &lease,
++                "inconclusive",
++                "blocked",
++                Some(0),
++                false,
++                json!({"reason":"abandoned before claim"}),
++            )?;
+             let result = run_view(&tx, lease.run_id())?;
+             tx.commit().map_err(db)?;
+             Ok(result)
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/verification.rs:97:
+         })
+     }
+-    pub(super) fn interrupt_verification_tx(&self, lease: VerificationLease, failure: Failure, observed_tokens: Option<u64>) -> BoxFuture<'_, Result<RunView, StoreError>> {
++    pub(super) fn interrupt_verification_tx(
++        &self,
++        lease: VerificationLease,
++        failure: Failure,
++        observed_tokens: Option<u64>,
++    ) -> BoxFuture<'_, Result<RunView, StoreError>> {
+         self.perform(move |connection| {
+             let tx = connection.transaction_with_behavior(TransactionBehavior::Immediate).map_err(db)?;
+             assert_verification(&tx, &lease)?;
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/verification.rs:120:
+ 
+ // Called inside the same write transaction for immediate dispatch, or in a
+ // separate transaction for queued work. No external I/O is allowed here.
+-fn claim_verification(connection: &Connection, principal: &AuthenticatedPrincipal, lease: &VerificationLease, candidate: &Candidate, contract: &AcceptanceContract) -> Result<(), StoreError> {
++fn claim_verification(
++    connection: &Connection,
++    principal: &AuthenticatedPrincipal,
++    lease: &VerificationLease,
++    candidate: &Candidate,
++    contract: &AcceptanceContract,
++) -> Result<(), StoreError> {
+     let canonical = contract_bytes(contract)?;
+-    if digest_bytes(&canonical)? != *contract.digest() { return Err(invalid("untrusted contract digest")); }
++    if digest_bytes(&canonical)? != *contract.digest() {
++        return Err(invalid("untrusted contract digest"));
++    }
+     let view = assert_candidate_binding(connection, lease, candidate, contract, &canonical)?;
+     let policy = current_policy(connection, view.scope.project_id())?;
+     if policy.owner != *principal.id() || policy.require_sandbox {
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/verification.rs:129:
+         return Err(StoreError::AuthorizationChanged);
+     }
+-    let (reserved_policy, profile): (String, String) = connection.query_row(
+-        "SELECT policy_digest,verifier_profile FROM verification_runs WHERE verification_id=?1",
+-        [lease.id().as_str()], |row| Ok((row.get(0)?, row.get(1)?)),
+-    ).map_err(db)?;
++    let (reserved_policy, profile): (String, String) = connection
++        .query_row(
++            "SELECT policy_digest,verifier_profile FROM verification_runs WHERE verification_id=?1",
++            [lease.id().as_str()],
++            |row| Ok((row.get(0)?, row.get(1)?)),
++        )
++        .map_err(db)?;
+     if reserved_policy != policy.digest.as_str() || profile != "synthetic" {
+         return Err(StoreError::AuthorizationChanged);
+     }
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/verification.rs:138:
+-    require_one(connection.execute(sql::CLAIM_VERIFICATION, params![lease.id().as_str(), number(lease.revision())?, number(lease.fence())?, principal.id().as_str(), policy.digest.as_str()]).map_err(db)?)?;
++    require_one(
++        connection
++            .execute(
++                sql::CLAIM_VERIFICATION,
++                params![
++                    lease.id().as_str(),
++                    number(lease.revision())?,
++                    number(lease.fence())?,
++                    principal.id().as_str(),
++                    policy.digest.as_str()
++                ],
++            )
++            .map_err(db)?,
++    )?;
+     Ok(())
+ }
+ 
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/verification.rs:145:
+     commit: VerificationCommit,
+     observed_tokens: Option<u64>,
+ ) -> Result<RunView, StoreError> {
+-    if commit.provenance() != lease.provenance() || commit.candidate().id() != lease.candidate_id() || commit.candidate().scope().run_id() != lease.run_id() {
++    if commit.provenance() != lease.provenance()
++        || commit.candidate().id() != lease.candidate_id()
++        || commit.candidate().scope().run_id() != lease.run_id()
++    {
+         return Err(invalid("verification scope mismatch"));
+     }
+     let canonical = contract_bytes(commit.contract())?;
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/verification.rs:162:
+     let tx = connection
+         .transaction_with_behavior(TransactionBehavior::Immediate)
+         .map_err(db)?;
+-    let view = assert_candidate_binding(&tx, &lease, commit.candidate(), commit.contract(), &canonical)?;
++    let view = assert_candidate_binding(
++        &tx,
++        &lease,
++        commit.candidate(),
++        commit.contract(),
++        &canonical,
++    )?;
+     assert_verification_claim(&tx, &lease)?;
+     let current = current_policy(&tx, view.scope.project_id())?;
+-    let verification_policy: String = tx.query_row(
+-        "SELECT policy_digest FROM verification_runs WHERE verification_id=?1",
+-        [lease.id().as_str()], |row| row.get(0),
+-    ).map_err(db)?;
++    let verification_policy: String = tx
++        .query_row(
++            "SELECT policy_digest FROM verification_runs WHERE verification_id=?1",
++            [lease.id().as_str()],
++            |row| row.get(0),
++        )
++        .map_err(db)?;
+     if current.digest.as_str() != verification_policy {
+         // A completed checker under a revoked policy is not a new final decision.
+         // Retain the reservation and attempt history; reauthorize the next QA.
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/verification.rs:175:
+-        finish_verification(&tx, &lease, "inconclusive", "blocked", observed_tokens, false,
+-            json!({"reason":"verification policy changed", "historical_policy": verification_policy, "current_policy": current.digest.as_str()}))?;
++        finish_verification(
++            &tx,
++            &lease,
++            "inconclusive",
++            "blocked",
++            observed_tokens,
++            false,
++            json!({"reason":"verification policy changed", "historical_policy": verification_policy, "current_policy": current.digest.as_str()}),
++        )?;
+         let result = run_view(&tx, lease.run_id())?;
+         tx.commit().map_err(db)?;
+         return Ok(result);
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/verification.rs:184:
+     for collected in commit.collected() {
+         let e = collected.evidence();
+         let invocation = collected.invocation();
+-        if invocation.verification() != Some(lease.provenance()) { return Err(invalid("stale or unbound verifier invocation")); }
++        if invocation.verification() != Some(lease.provenance()) {
++            return Err(invalid("stale or unbound verifier invocation"));
++        }
+         let receipt = ArtifactReceipt::new(
+             digest_bytes(collected.bytes())?,
+             collected.bytes().len() as u64,
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/verification.rs:235:
+         require_one(tx.execute("INSERT INTO verification_observations(verification_id,evidence_id,invocation_id,criterion_id,artifact_digest,observation_json,coverage_json,checker_digest) VALUES(?1,?2,?3,?4,?5,?6,?7,?8)",params![lease.id().as_str(),e.id().as_str(),invocation.id().as_str(),e.criterion_id().as_str(),e.artifact_digest().as_str(),observed_json(e.observed())?,coverage_json(e.coverage())?,e.checker().digest().as_str()]).map_err(db)?)?;
+         // Inconclusive attempts retain their own immutable observations but
+         // do not occupy the one final acceptance-decision slot for candidate.
+-        if !accepted && !repair { continue; }
+-        require_one(tx.execute(
+-            sql::INSERT_INVOCATION,
+-            params![
+-                invocation.id().as_str(),
+-                e.candidate_id().as_str(),
+-                e.scope().run_id().as_str(),
+-                e.scope().step_id().as_str(),
+-                e.scope().attempt_id().as_str(),
+-                e.contract_digest().as_str(),
+-                e.criterion_id().as_str(),
+-                e.checker().verifier_id().as_str(),
+-                e.checker().version(),
+-                e.checker().digest().as_str(),
+-                observed_json(e.observed())?,
+-                coverage_json(e.coverage())?,
+-                e.artifact_digest().as_str(),
+-                lease.id().as_str()
+-            ],
+-        )
+-        .map_err(db)?)?;
++        if !accepted && !repair {
++            continue;
++        }
++        require_one(
++            tx.execute(
++                sql::INSERT_INVOCATION,
++                params![
++                    invocation.id().as_str(),
++                    e.candidate_id().as_str(),
++                    e.scope().run_id().as_str(),
++                    e.scope().step_id().as_str(),
++                    e.scope().attempt_id().as_str(),
++                    e.contract_digest().as_str(),
++                    e.criterion_id().as_str(),
++                    e.checker().verifier_id().as_str(),
++                    e.checker().version(),
++                    e.checker().digest().as_str(),
++                    observed_json(e.observed())?,
++                    coverage_json(e.coverage())?,
++                    e.artifact_digest().as_str(),
++                    lease.id().as_str()
++                ],
++            )
++            .map_err(db)?,
++        )?;
+         let requirement = commit
+             .contract()
+             .requirement(e.criterion_id())
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/verification.rs:262:
+             .ok_or_else(|| invalid("unknown criterion"))?;
+         let passed = requirement.expected().matches(e.observed())
+             && e.coverage().contains_all(requirement.coverage());
+-        require_one(tx.execute(
+-            sql::INSERT_EVIDENCE,
+-            params![
+-                e.id().as_str(),
+-                e.invocation_id().as_str(),
+-                e.candidate_id().as_str(),
+-                e.contract_digest().as_str(),
+-                e.criterion_id().as_str(),
+-                e.artifact_digest().as_str(),
+-                if passed { "passed" } else { "failed" }
+-            ],
+-        )
+-        .map_err(db)?)?;
++        require_one(
++            tx.execute(
++                sql::INSERT_EVIDENCE,
++                params![
++                    e.id().as_str(),
++                    e.invocation_id().as_str(),
++                    e.candidate_id().as_str(),
++                    e.contract_digest().as_str(),
++                    e.criterion_id().as_str(),
++                    e.artifact_digest().as_str(),
++                    if passed { "passed" } else { "failed" }
++                ],
++            )
++            .map_err(db)?,
++        )?;
+     }
+-    let failures: Vec<String> = decision.gate().failures().iter().map(|f| format!("{f:?}")).collect();
++    let failures: Vec<String> = decision
++        .gate()
++        .failures()
++        .iter()
++        .map(|f| format!("{f:?}"))
++        .collect();
+     let report = json!({"candidate_id":lease.candidate_id().as_str(),"verification_id":lease.id().as_str(),"failures":failures});
+     if accepted || repair {
+-        require_one(tx.execute(sql::INSERT_DECISION, params![
+-            decision.id().as_str(), lease.run_id().as_str(), commit.candidate().id().as_str(),
+-            commit.contract().digest().as_str(), if accepted { "accepted" } else { "rejected" },
+-            serde_json::to_string(&decision.evidence_ids().iter().map(|id|id.as_str()).collect::<Vec<_>>()).map_err(invalid)?,
+-            serde_json::to_string(&failures).map_err(invalid)?, lease.id().as_str()
+-        ]).map_err(db)?)?;
++        require_one(
++            tx.execute(
++                sql::INSERT_DECISION,
++                params![
++                    decision.id().as_str(),
++                    lease.run_id().as_str(),
++                    commit.candidate().id().as_str(),
++                    commit.contract().digest().as_str(),
++                    if accepted { "accepted" } else { "rejected" },
++                    serde_json::to_string(
++                        &decision
++                            .evidence_ids()
++                            .iter()
++                            .map(|id| id.as_str())
++                            .collect::<Vec<_>>()
++                    )
++                    .map_err(invalid)?,
++                    serde_json::to_string(&failures).map_err(invalid)?,
++                    lease.id().as_str()
++                ],
++            )
++            .map_err(db)?,
++        )?;
+     }
+-    finish_verification(&tx, &lease, if accepted { "accepted" } else if repair { "rejected" } else { "inconclusive" },
+-        if accepted { "accepted" } else if repair { "needs_repair" } else { "blocked" }, observed_tokens, false, report)?;
++    finish_verification(
++        &tx,
++        &lease,
++        if accepted {
++            "accepted"
++        } else if repair {
++            "rejected"
++        } else {
++            "inconclusive"
++        },
++        if accepted {
++            "accepted"
++        } else if repair {
++            "needs_repair"
++        } else {
++            "blocked"
++        },
++        observed_tokens,
++        false,
++        report,
++    )?;
+     if repair {
+-        require_one(tx.execute(sql::TRANSITION_SCOPED_STEP, params!["retryable",commit.candidate().scope().step_id().as_str(),lease.run_id().as_str()]).map_err(db)?)?;
++        require_one(
++            tx.execute(
++                sql::TRANSITION_SCOPED_STEP,
++                params![
++                    "retryable",
++                    commit.candidate().scope().step_id().as_str(),
++                    lease.run_id().as_str()
++                ],
++            )
++            .map_err(db)?,
++        )?;
+     }
+     let result = run_view(&tx, lease.run_id())?;
+     tx.commit().map_err(db)?;
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/verification.rs:296:
+     Ok(result)
+ }
+ 
+-fn assert_verification(connection: &Connection, lease: &VerificationLease) -> Result<RunView, StoreError> {
++fn assert_verification(
++    connection: &Connection,
++    lease: &VerificationLease,
++) -> Result<RunView, StoreError> {
+     let view = run_view(connection, lease.run_id())?;
+-    if view.revision != lease.revision() || view.fence != lease.fence() || view.state != PersistedRunState::AwaitingVerification || view.current_candidate.as_ref() != Some(lease.candidate_id()) {
++    if view.revision != lease.revision()
++        || view.fence != lease.fence()
++        || view.state != PersistedRunState::AwaitingVerification
++        || view.current_candidate.as_ref() != Some(lease.candidate_id())
++    {
+         return Err(StoreError::Conflict);
+     }
+     let count: i64 = connection.query_row("SELECT count(*) FROM verification_runs WHERE verification_id=?1 AND run_id=?2 AND candidate_id=?3 AND verifier_execution_id=?4 AND state='running'",params![lease.id().as_str(),lease.run_id().as_str(),lease.candidate_id().as_str(),lease.provenance().verifier_execution_id.as_str()],|r|r.get(0)).map_err(db)?;
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/verification.rs:305:
+-    if count != 1 { return Err(StoreError::Conflict); }
++    if count != 1 {
++        return Err(StoreError::Conflict);
++    }
+     Ok(view)
+ }
+ 
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/verification.rs:309:
+ // Check persisted inputs before issuing a permit as well as before acceptance.
+-fn assert_candidate_binding(connection: &Connection, lease: &VerificationLease, candidate: &Candidate, contract: &AcceptanceContract, canonical: &[u8]) -> Result<RunView, StoreError> {
++fn assert_candidate_binding(
++    connection: &Connection,
++    lease: &VerificationLease,
++    candidate: &Candidate,
++    contract: &AcceptanceContract,
++    canonical: &[u8],
++) -> Result<RunView, StoreError> {
+     let view = assert_verification(connection, lease)?;
+     if candidate.id() != lease.candidate_id()
+         || view.current_candidate.as_ref() != Some(candidate.id())
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/verification.rs:316:
+     {
+         return Err(StoreError::Conflict);
+     }
+-    let (stored_contract, stored_manifest, stored_run, stored_step, stored_attempt): (String, String, String, String, String) = connection
++    let (stored_contract, stored_manifest, stored_run, stored_step, stored_attempt): (
++        String,
++        String,
++        String,
++        String,
++        String,
++    ) = connection
+         .query_row(
+             sql::SELECT_CANDIDATE_BINDING,
+             [candidate.id().as_str()],
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/verification.rs:335:
+     Ok(view)
+ }
+ 
+-fn assert_verification_claim(connection: &Connection, lease: &VerificationLease) -> Result<(), StoreError> {
+-    let claimed: bool = connection.query_row(sql::ASSERT_VERIFICATION_CLAIM, [lease.id().as_str()], |row| row.get(0)).map_err(db)?;
+-    if !claimed { return Err(StoreError::Conflict); }
++fn assert_verification_claim(
++    connection: &Connection,
++    lease: &VerificationLease,
++) -> Result<(), StoreError> {
++    let claimed: bool = connection
++        .query_row(
++            sql::ASSERT_VERIFICATION_CLAIM,
++            [lease.id().as_str()],
++            |row| row.get(0),
++        )
++        .map_err(db)?;
++    if !claimed {
++        return Err(StoreError::Conflict);
++    }
+     Ok(())
+ }
+ 
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/sqlite/verification.rs:344:
+-fn finish_verification(connection: &Connection, lease: &VerificationLease, state: &str, run_state: &str, observed: Option<u64>, unknown: bool, report: serde_json::Value) -> Result<(), StoreError> {
++fn finish_verification(
++    connection: &Connection,
++    lease: &VerificationLease,
++    state: &str,
++    run_state: &str,
++    observed: Option<u64>,
++    unknown: bool,
++    report: serde_json::Value,
++) -> Result<(), StoreError> {
+     require_one(connection.execute("UPDATE verification_runs SET state=?1,observed_tokens=?2,budget_state=?3,report_json=?4 WHERE verification_id=?5 AND state='running'",params![state,observed.map(number).transpose()?,if unknown || observed.is_none(){"unknown"}else{"settled"},report.to_string(),lease.id().as_str()]).map_err(db)?)?;
+-    require_one(connection.execute(sql::TRANSITION_RUN,params![run_state,lease.run_id().as_str(),number(lease.revision())?,number(lease.fence())?]).map_err(db)?)?;
+-    append_event(connection,lease.run_id(),if matches!(state,"accepted"|"rejected"){"acceptance_decided"}else{"verification_incomplete"},json!({"verification_id":lease.id().as_str(),"candidate_id":lease.candidate_id().as_str(),"state":state}))
++    require_one(
++        connection
++            .execute(
++                sql::TRANSITION_RUN,
++                params![
++                    run_state,
++                    lease.run_id().as_str(),
++                    number(lease.revision())?,
++                    number(lease.fence())?
++                ],
++            )
++            .map_err(db)?,
++    )?;
++    append_event(
++        connection,
++        lease.run_id(),
++        if matches!(state, "accepted" | "rejected") {
++            "acceptance_decided"
++        } else {
++            "verification_incomplete"
++        },
++        json!({"verification_id":lease.id().as_str(),"candidate_id":lease.candidate_id().as_str(),"state":state}),
++    )
+ }
+ 
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/synthetic.rs:90:
+                 result.clone(),
+                 requirement.coverage().clone(),
+                 digest.clone(),
+-            ).with_verification(provenance.clone());
++            )
++            .with_verification(provenance.clone());
+             let raw = RawEvidence {
+                 id: EvidenceId::new(format!(
+                     "{}:{}:evidence",
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/synthetic.rs:141:
+ /// boundary. No OS process, agent, checker or real credentials are accessed.
+ pub struct SyntheticStages(pub Scenario);
+ impl harness_application::run_executor::ImplementationStage for SyntheticStages {
+-    fn build(&self, permit: harness_application::execution::DispatchPermit, contract: AcceptanceContract) -> harness_application::execution::BoxFuture<'_, Result<harness_application::run_executor::BuiltCandidate, Failure>> {
++    fn build(
++        &self,
++        permit: harness_application::execution::DispatchPermit,
++        contract: AcceptanceContract,
++    ) -> harness_application::execution::BoxFuture<
++        '_,
++        Result<harness_application::run_executor::BuiltCandidate, Failure>,
++    > {
+         Box::pin(async move {
+-            if permit.boundary() != harness_application::authorization::ExecutionBoundary::Synthetic {
+-                return Err(Failure::new(FailureCause::Policy, EffectCertainty::NoEffect, "synthetic stage requires synthetic boundary"));
++            if permit.boundary() != harness_application::authorization::ExecutionBoundary::Synthetic
++            {
++                return Err(Failure::new(
++                    FailureCause::Policy,
++                    EffectCertainty::NoEffect,
++                    "synthetic stage requires synthetic boundary",
++                ));
+             }
+             let request = permit.into_request();
+             request.validate()?;
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/synthetic.rs:151:
+             if self.0 == Scenario::Unknown {
+-                return Err(Failure::new(FailureCause::Infrastructure, EffectCertainty::Unknown, "injected lost execution response"));
++                return Err(Failure::new(
++                    FailureCause::Infrastructure,
++                    EffectCertainty::Unknown,
++                    "injected lost execution response",
++                ));
+             }
+-            let (candidate, manifest) = candidate(&request.scope, &contract).map_err(|e| Failure::new(FailureCause::Infrastructure, EffectCertainty::NoEffect, e.to_string()))?;
+-            Ok(harness_application::run_executor::BuiltCandidate { candidate, manifest, observed_tokens: Some(100) })
++            let (candidate, manifest) = candidate(&request.scope, &contract).map_err(|e| {
++                Failure::new(
++                    FailureCause::Infrastructure,
++                    EffectCertainty::NoEffect,
++                    e.to_string(),
++                )
++            })?;
++            Ok(harness_application::run_executor::BuiltCandidate {
++                candidate,
++                manifest,
++                observed_tokens: Some(100),
++            })
+         })
+     }
+ }
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/src/synthetic.rs:159:
+ impl harness_application::run_executor::VerificationStage for SyntheticStages {
+-    fn collect(&self, permit: harness_application::run_executor::VerificationPermit) -> harness_application::execution::BoxFuture<'_, Result<(VerificationCommit, Option<u64>), Failure>> {
++    fn collect(
++        &self,
++        permit: harness_application::run_executor::VerificationPermit,
++    ) -> harness_application::execution::BoxFuture<
++        '_,
++        Result<(VerificationCommit, Option<u64>), Failure>,
++    > {
+         Box::pin(async move {
+             let (provenance, candidate, contract) = permit.into_inputs();
+-            let commit = verification(&candidate, &contract, &provenance, self.0).map_err(|e| Failure::new(FailureCause::Protocol, EffectCertainty::Confirmed, e.to_string()))?;
++            let commit = verification(&candidate, &contract, &provenance, self.0).map_err(|e| {
++                Failure::new(
++                    FailureCause::Protocol,
++                    EffectCertainty::Confirmed,
++                    e.to_string(),
++                )
++            })?;
+             Ok((commit, Some(20)))
+         })
+     }
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/crash_recovery.rs:26:
+         .await
+         .expect("install fixture policy");
+     store
+-        .create_run(&owner(), synthetic::registration(
+-            &scope("crash-attempt"),
+-            synthetic::contract().expect("fixture contract"),
+-        ))
++        .create_run(
++            &owner(),
++            synthetic::registration(
++                &scope("crash-attempt"),
++                synthetic::contract().expect("fixture contract"),
++            ),
++        )
+         .await
+         .expect("register fixture run");
+ }
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/engine_conformance.rs:1:
+ use harness_adapters::engine_protocol::{
+-    AccountingScope, DecoderLimits, EngineKind, FixtureEngine, FixtureFrame, FixtureScript, StreamDecoder,
+-    UsageLedger, WatchCancellation,
++    AccountingScope, DecoderLimits, EngineKind, FixtureEngine, FixtureFrame, FixtureScript,
++    StreamDecoder, UsageLedger, WatchCancellation,
+ };
+ use harness_application::execution::{
+     CancellationSignal, Capability, CapabilitySnapshot, CapabilitySource, CompletionStatus,
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/engine_conformance.rs:7:
+-    EngineSelection, ExecutionEvent, ExecutionRequest, NativeSession, SessionScope,
+-    Support, Termination, UsageMode, UsageSample,
++    EngineSelection, ExecutionEvent, ExecutionRequest, NativeSession, SessionScope, Support,
++    Termination, UsageMode, UsageSample,
+ };
+ use harness_domain::policy::Role;
+ use harness_domain::{
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/engine_conformance.rs:293:
+ }
+ 
+ fn accounting_scope() -> AccountingScope {
+-    AccountingScope { engine_id: EngineId::new("fixture-engine").unwrap(), auth_profile: "fixture-profile".into(), project_id: ProjectId::new("fixture-project").unwrap() }
++    AccountingScope {
++        engine_id: EngineId::new("fixture-engine").unwrap(),
++        auth_profile: "fixture-profile".into(),
++        project_id: ProjectId::new("fixture-project").unwrap(),
++    }
+ }
+ 
+ #[test]
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/engine_conformance.rs:300:
+ fn cumulative_usage_is_differenced_and_replays_are_idempotent() {
+     let mut ledger = UsageLedger::default();
+     ledger
+-        .register_fresh(&accounting_scope(), "session", 0, UsageMode::SessionCumulative)
++        .register_fresh(
++            &accounting_scope(),
++            "session",
++            0,
++            UsageMode::SessionCumulative,
++        )
+         .unwrap();
+     assert_eq!(
+         ledger
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/engine_conformance.rs:315:
+         (delta.input_tokens, delta.output_tokens),
+         (Some(26), Some(3))
+     );
+-    assert!(ledger.apply(&accounting_scope(), &second).unwrap().duplicate);
++    assert!(
++        ledger
++            .apply(&accounting_scope(), &second)
++            .unwrap()
++            .duplicate
++    );
+     assert!(ledger
+         .apply(&accounting_scope(), &sample("second", Some(140), Some(10)))
+         .is_err());
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/engine_conformance.rs:325:
+ fn rejected_usage_records_do_not_advance_counters_or_consume_identity() {
+     let mut ledger = UsageLedger::default();
+     ledger
+-        .restore_baseline(&accounting_scope(), 
++        .restore_baseline(
++            &accounting_scope(),
+             "session",
+             0,
+             UsageMode::SessionCumulative,
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/engine_conformance.rs:333:
+             Some(10),
+         )
+         .unwrap();
+-    assert!(ledger.apply(&accounting_scope(), &sample("next", Some(120), Some(9))).is_err());
+-    let delta = ledger.apply(&accounting_scope(), &sample("next", Some(120), Some(15))).unwrap();
++    assert!(ledger
++        .apply(&accounting_scope(), &sample("next", Some(120), Some(9)))
++        .is_err());
++    let delta = ledger
++        .apply(&accounting_scope(), &sample("next", Some(120), Some(15)))
++        .unwrap();
+     assert_eq!(
+         (delta.input_tokens, delta.output_tokens),
+         (Some(20), Some(5))
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/engine_conformance.rs:345:
+ fn restored_and_unknown_baselines_do_not_reset_session_budget() {
+     let mut restored = UsageLedger::default();
+     restored
+-        .restore_baseline(&accounting_scope(), 
++        .restore_baseline(
++            &accounting_scope(),
+             "session",
+             0,
+             UsageMode::SessionCumulative,
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/engine_conformance.rs:355:
+         .unwrap();
+     assert_eq!(
+         restored
+-            .apply(&accounting_scope(), &sample("restored", Some(125), Some(15)))
++            .apply(
++                &accounting_scope(),
++                &sample("restored", Some(125), Some(15))
++            )
+             .unwrap()
+             .input_tokens,
+         Some(25)
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/engine_conformance.rs:362:
+     );
+     let mut unknown = UsageLedger::default();
+     unknown
+-        .restore_baseline(&accounting_scope(), "session", 0, UsageMode::SessionCumulative, None, None)
++        .restore_baseline(
++            &accounting_scope(),
++            "session",
++            0,
++            UsageMode::SessionCumulative,
++            None,
++            None,
++        )
+         .unwrap();
+     assert!(unknown
+         .apply(&accounting_scope(), &sample("unknown", Some(125), Some(15)))
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/engine_conformance.rs:375:
+         None
+     );
+     assert!(UsageLedger::default()
+-        .apply(&accounting_scope(), &sample("unregistered", Some(1), Some(1)))
++        .apply(
++            &accounting_scope(),
++            &sample("unregistered", Some(1), Some(1))
++        )
+         .is_err());
+ }
+ 
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/engine_conformance.rs:388:
+     let mut item = sample("turn", Some(12), Some(3));
+     assert!(ledger.apply(&accounting_scope(), &item).is_err());
+     item.mode = UsageMode::TurnDelta;
+-    assert_eq!(ledger.apply(&accounting_scope(), &item).unwrap().input_tokens, Some(12));
++    assert_eq!(
++        ledger
++            .apply(&accounting_scope(), &item)
++            .unwrap()
++            .input_tokens,
++        Some(12)
++    );
+     assert!(ledger.apply(&accounting_scope(), &item).unwrap().duplicate);
+ }
+ 
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/engine_conformance.rs:524:
+     let engine = FixtureEngine::new(kind, FixtureScript::stdout(&fixture(kind, "success")));
+     let request = request(kind, Instant::now() + Duration::from_secs(1));
+     let signal = Arc::clone(&request.cancellation);
+-    engine.start_fixture(request).await.unwrap().finish().await.unwrap();
++    engine
++        .start_fixture(request)
++        .await
++        .unwrap()
++        .finish()
++        .await
++        .unwrap();
+     assert!(!signal.is_cancelled());
+ }
+ 
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/engine_conformance.rs:576:
+ #[test]
+ fn malformed_claude_identity_cannot_be_treated_as_absent() {
+     let mut decoder = StreamDecoder::new(EngineKind::Claude, "qa", 0);
+-    decoder.stdout_line(r#"{"type":"system","subtype":"init","session_id":"session"}"#).unwrap();
+-    assert!(decoder.stdout_line(r#"{"type":"result","subtype":"success","is_error":false,"session_id":42}"#).is_err());
+-    assert_eq!(decoder.finish(Some(0),Termination::Confirmed).status,CompletionStatus::ProtocolError);
++    decoder
++        .stdout_line(r#"{"type":"system","subtype":"init","session_id":"session"}"#)
++        .unwrap();
++    assert!(decoder
++        .stdout_line(r#"{"type":"result","subtype":"success","is_error":false,"session_id":42}"#)
++        .is_err());
++    assert_eq!(
++        decoder.finish(Some(0), Termination::Confirmed).status,
++        CompletionStatus::ProtocolError
++    );
+ }
+ #[test]
+ fn agy_success_with_unknown_error_is_not_completed() {
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/engine_conformance.rs:585:
+-    let mut decoder = StreamDecoder::new(EngineKind::Agy,"qa",0);
+-    decoder.stdout_line(r#"{"event":"init","conversation_id":"s"}"#).unwrap();
++    let mut decoder = StreamDecoder::new(EngineKind::Agy, "qa", 0);
++    decoder
++        .stdout_line(r#"{"event":"init","conversation_id":"s"}"#)
++        .unwrap();
+     assert!(decoder.stdout_line(r#"{"event":"result","result":{"conversation_id":"s","status":"SUCCESS","error":{"code":"unrecognized"}}}"#).is_err());
+-    assert_eq!(decoder.finish(Some(0),Termination::Confirmed).status,CompletionStatus::ProtocolError);
++    assert_eq!(
++        decoder.finish(Some(0), Termination::Confirmed).status,
++        CompletionStatus::ProtocolError
++    );
+ }
+ #[test]
+ fn conflicting_terminal_records_and_stderr_prose_are_not_completion() {
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/engine_conformance.rs:592:
+     for kind in ENGINES {
+-        let (mut decoder,_) = feed(kind,&fixture(kind,"success"));
+-        let terminal = fixture(kind,"success").lines().find(|line|line.contains("turn.completed") || line.contains("\"result\"") && !line.contains("task_notification")).unwrap().to_owned();
++        let (mut decoder, _) = feed(kind, &fixture(kind, "success"));
++        let terminal = fixture(kind, "success")
++            .lines()
++            .find(|line| {
++                line.contains("turn.completed")
++                    || line.contains("\"result\"") && !line.contains("task_notification")
++            })
++            .unwrap()
++            .to_owned();
+         assert!(decoder.stdout_line(&terminal).is_err());
+-        assert_ne!(decoder.finish(Some(0),Termination::Confirmed).status,CompletionStatus::Completed);
+-        let (mut decoder,_) = feed(kind,&fixture(kind,"success"));
+-        decoder.stderr_line("example documentation: permission denied is a possible error").unwrap();
+-        assert_eq!(decoder.finish(Some(0),Termination::Confirmed).status,CompletionStatus::ProtocolError);
++        assert_ne!(
++            decoder.finish(Some(0), Termination::Confirmed).status,
++            CompletionStatus::Completed
++        );
++        let (mut decoder, _) = feed(kind, &fixture(kind, "success"));
++        decoder
++            .stderr_line("example documentation: permission denied is a possible error")
++            .unwrap();
++        assert_eq!(
++            decoder.finish(Some(0), Termination::Confirmed).status,
++            CompletionStatus::ProtocolError
++        );
+     }
+ }
+ 
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/engine_conformance.rs:603:
+ #[test]
+ fn accounting_scope_separates_identical_native_sessions_and_event_ids() {
+-    let mut ledger=UsageLedger::default();
+-    let first=accounting_scope();
+-    let mut second=first.clone();
+-    second.auth_profile="different-profile".into();
+-    ledger.register_fresh(&first,"session",0,UsageMode::SessionCumulative).unwrap();
+-    ledger.register_fresh(&second,"session",0,UsageMode::SessionCumulative).unwrap();
+-    let first_delta=ledger.apply(&first,&sample("event",Some(20),Some(2))).unwrap();
+-    let second_delta=ledger.apply(&second,&sample("event",Some(40),Some(4))).unwrap();
+-    assert_eq!(first_delta.input_tokens,Some(20));
+-    assert_eq!(second_delta.input_tokens,Some(40));
+-    assert!(ledger.apply(&first,&sample("event",Some(20),Some(2))).unwrap().duplicate);
++    let mut ledger = UsageLedger::default();
++    let first = accounting_scope();
++    let mut second = first.clone();
++    second.auth_profile = "different-profile".into();
++    ledger
++        .register_fresh(&first, "session", 0, UsageMode::SessionCumulative)
++        .unwrap();
++    ledger
++        .register_fresh(&second, "session", 0, UsageMode::SessionCumulative)
++        .unwrap();
++    let first_delta = ledger
++        .apply(&first, &sample("event", Some(20), Some(2)))
++        .unwrap();
++    let second_delta = ledger
++        .apply(&second, &sample("event", Some(40), Some(4)))
++        .unwrap();
++    assert_eq!(first_delta.input_tokens, Some(20));
++    assert_eq!(second_delta.input_tokens, Some(40));
++    assert!(
++        ledger
++            .apply(&first, &sample("event", Some(20), Some(2)))
++            .unwrap()
++            .duplicate
++    );
+ }
+ 
+ #[test]
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/engine_conformance.rs:625:
+     ] {
+         decoder.stdout_line(line).unwrap();
+     }
+-    assert!(decoder.stdout_line(r#"{"type":"turn.completed","usage":{"input_tokens":10,"output_tokens":2}}"#).is_err());
++    assert!(decoder
++        .stdout_line(r#"{"type":"turn.completed","usage":{"input_tokens":10,"output_tokens":2}}"#)
++        .is_err());
+     let outcome = decoder.finish(Some(0), Termination::Confirmed);
+     assert_eq!(outcome.status, CompletionStatus::ProtocolError);
+     assert!(outcome.failure.is_some());
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/persistence.rs:2:
+ use harness_adapters::sqlite::SqliteStore;
+ use harness_adapters::synthetic::{self, Scenario};
+ use harness_application::authorization::{AuthenticatedPrincipal, Authorizer, ExecutionBoundary};
+-use harness_application::persistence::{AttemptLease, DispatchStatus, PersistedRunState, StateStore, StoreError, VerificationLease, VerificationRequest, VerificationStart};
++use harness_application::persistence::{
++    AttemptLease, DispatchStatus, PersistedRunState, StateStore, StoreError, VerificationLease,
++    VerificationRequest, VerificationStart,
++};
+ use harness_application::verification::{CollectedEvidence, VerificationCommit};
+ use harness_domain::*;
+ use rusqlite::Connection;
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/persistence.rs:22:
+         let scope = synthetic::scope("run-1", "attempt-1").unwrap();
+         let contract = synthetic::contract().unwrap();
+         store
+-            .create_run(&AuthenticatedPrincipal::local_owner(PrincipalId::new("local-owner").unwrap()), synthetic::registration(&scope, contract.clone()))
++            .create_run(
++                &AuthenticatedPrincipal::local_owner(PrincipalId::new("local-owner").unwrap()),
++                synthetic::registration(&scope, contract.clone()),
++            )
+             .await
+             .unwrap();
+         Self {
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/persistence.rs:64:
+     async fn claim(&self, lease: &AttemptLease) {
+         use harness_application::authorization::PolicyRepository;
+         use harness_application::execution::SessionScope;
+-        let policy = self.store.current_policy(lease.scope().project_id()).await.unwrap();
++        let policy = self
++            .store
++            .current_policy(lease.scope().project_id())
++            .await
++            .unwrap();
+         let binding = SessionScope {
+-            engine_id: EngineId::new("synthetic").unwrap(), engine_version: "fixture".into(),
+-            auth_profile: "fixture".into(), project_id: lease.scope().project_id().clone(),
+-            workspace_id: "fixture".into(), role: harness_domain::policy::Role::Builder,
++            engine_id: EngineId::new("synthetic").unwrap(),
++            engine_version: "fixture".into(),
++            auth_profile: "fixture".into(),
++            project_id: lease.scope().project_id().clone(),
++            workspace_id: "fixture".into(),
++            role: harness_domain::policy::Role::Builder,
+             policy_digest: policy.digest,
+         };
+         self.store.claim_dispatch(lease, &binding).await.unwrap();
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/persistence.rs:77:
+         let lease = self.begin().await;
+         self.claim(&lease).await;
+         let (candidate, manifest) = synthetic::candidate(&self.scope, &self.contract).unwrap();
+-        let view = self.store.freeze_candidate(lease, candidate.clone(), manifest, Some(100)).await.unwrap();
++        let view = self
++            .store
++            .freeze_candidate(lease, candidate.clone(), manifest, Some(100))
++            .await
++            .unwrap();
+         let qa = self.qa(&candidate, view.revision, "first").await;
+         (qa, candidate)
+     }
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/persistence.rs:84:
+-    async fn reserve_qa(&self, candidate: &Candidate, revision: u64, suffix: &str) -> VerificationLease {
++    async fn reserve_qa(
++        &self,
++        candidate: &Candidate,
++        revision: u64,
++        suffix: &str,
++    ) -> VerificationLease {
+         let id = format!("{}:qa:{suffix}", candidate.id());
+-        self.store.begin_verification(
+-            &AuthenticatedPrincipal::local_owner(PrincipalId::new("local-owner").unwrap()),
+-            candidate.scope().run_id(), revision,
+-            VerificationRequest {
+-                id: VerificationId::new(&id).unwrap(),
+-                candidate_id: candidate.id().clone(),
+-                verifier_execution_id: InvocationId::new(format!("{id}:execution")).unwrap(),
+-                verifier_profile: "synthetic".into(), reserved_tokens: 20,
+-            },
+-            VerificationStart::ReserveOnly,
+-        ).await.unwrap()
++        self.store
++            .begin_verification(
++                &AuthenticatedPrincipal::local_owner(PrincipalId::new("local-owner").unwrap()),
++                candidate.scope().run_id(),
++                revision,
++                VerificationRequest {
++                    id: VerificationId::new(&id).unwrap(),
++                    candidate_id: candidate.id().clone(),
++                    verifier_execution_id: InvocationId::new(format!("{id}:execution")).unwrap(),
++                    verifier_profile: "synthetic".into(),
++                    reserved_tokens: 20,
++                },
++                VerificationStart::ReserveOnly,
++            )
++            .await
++            .unwrap()
+     }
+     async fn qa(&self, candidate: &Candidate, revision: u64, suffix: &str) -> VerificationLease {
+         let lease = self.reserve_qa(candidate, revision, suffix).await;
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/persistence.rs:100:
+-        self.store.claim_verification_dispatch(&AuthenticatedPrincipal::local_owner(PrincipalId::new("local-owner").unwrap()), &lease, candidate, &self.contract).await.unwrap();
++        self.store
++            .claim_verification_dispatch(
++                &AuthenticatedPrincipal::local_owner(PrincipalId::new("local-owner").unwrap()),
++                &lease,
++                candidate,
++                &self.contract,
++            )
++            .await
++            .unwrap();
+         lease
+     }
+     fn count(&self, table: &str) -> i64 {
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/persistence.rs:112:
+ async fn acceptance_evidence_events_and_budget_survive_reopen() {
+     let f = Fixture::new().await;
+     let (lease, candidate) = f.freeze().await;
+-    let commit = synthetic::verification(&candidate, &f.contract, lease.provenance(), Scenario::Pass).unwrap();
++    let commit =
++        synthetic::verification(&candidate, &f.contract, lease.provenance(), Scenario::Pass)
++            .unwrap();
+     f.store
+         .commit_verification(lease, commit, Some(20))
+         .await
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/persistence.rs:158:
+     let f = Fixture::new().await;
+     let (lease, candidate) = f.freeze().await;
+     f.connection().execute_batch("CREATE TRIGGER inject_final_failure BEFORE INSERT ON events WHEN NEW.event_type='acceptance_decided' BEGIN SELECT RAISE(ABORT,'injected'); END;").unwrap();
+-    let commit = synthetic::verification(&candidate, &f.contract, lease.provenance(), Scenario::Pass).unwrap();
++    let commit =
++        synthetic::verification(&candidate, &f.contract, lease.provenance(), Scenario::Pass)
++            .unwrap();
+     assert!(f
+         .store
+         .commit_verification(lease, commit, Some(20))
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/persistence.rs:312:
+         ObservedResult::ExitCode(0),
+         r.coverage().clone(),
+         fake_digest.clone(),
+-    ).with_verification(lease.provenance().clone());
++    )
++    .with_verification(lease.provenance().clone());
+     let raw = RawEvidence {
+         id: EvidenceId::new("evidence").unwrap(),
+         scope: f.scope.clone(),
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/persistence.rs:360:
+         .store
+         .commit_verification(
+             lease.clone(),
+-            synthetic::verification(&candidate, &f.contract, lease.provenance(), Scenario::Fail).unwrap(),
++            synthetic::verification(&candidate, &f.contract, lease.provenance(), Scenario::Fail)
++                .unwrap(),
+             Some(700),
+         )
+         .await
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/persistence.rs:389:
+         .store
+         .commit_verification(
+             lease.clone(),
+-            synthetic::verification(&candidate, &f.contract, lease.provenance(), Scenario::Fail).unwrap(),
++            synthetic::verification(&candidate, &f.contract, lease.provenance(), Scenario::Fail)
++                .unwrap(),
+             Some(20),
+         )
+         .await
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/persistence.rs:402:
+         .unwrap();
+     f.claim(&lease).await;
+     let (candidate, manifest) = synthetic::candidate(&scope, &f.contract).unwrap();
+-    let frozen = f.store.freeze_candidate(lease, candidate.clone(), manifest, Some(80)).await.unwrap();
++    let frozen = f
++        .store
++        .freeze_candidate(lease, candidate.clone(), manifest, Some(80))
++        .await
++        .unwrap();
+     let lease = f.qa(&candidate, frozen.revision, "first").await;
+     let view = f
+         .store
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/persistence.rs:409:
+         .commit_verification(
+             lease.clone(),
+-            synthetic::verification(&candidate, &f.contract, lease.provenance(), Scenario::Pass).unwrap(),
++            synthetic::verification(&candidate, &f.contract, lease.provenance(), Scenario::Pass)
++                .unwrap(),
+             Some(20),
+         )
+         .await
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/persistence.rs:442:
+     let mut registration = synthetic::registration(&scope, f.contract.clone());
+     registration.title = "changed definition".into();
+     assert_eq!(
+-        f.store.create_run(&AuthenticatedPrincipal::local_owner(PrincipalId::new("local-owner").unwrap()), registration).await.unwrap_err(),
++        f.store
++            .create_run(
++                &AuthenticatedPrincipal::local_owner(PrincipalId::new("local-owner").unwrap()),
++                registration
++            )
++            .await
++            .unwrap_err(),
+         StoreError::Conflict
+     );
+     assert_eq!(f.count("runs"), 1);
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/persistence.rs:456:
+         .store
+         .commit_verification(
+             lease.clone(),
+-            synthetic::verification(&candidate, &f.contract, lease.provenance(), Scenario::Missing).unwrap(),
++            synthetic::verification(
++                &candidate,
++                &f.contract,
++                lease.provenance(),
++                Scenario::Missing,
++            )
++            .unwrap(),
+             None,
+         )
+         .await
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/persistence.rs:465:
+     assert_eq!(view.charged_tokens, 120);
+     assert_eq!(view.decision_count, 0);
+     let next = f.qa(&candidate, view.revision, "retry").await;
+-    let commit = synthetic::verification(&candidate, &f.contract, next.provenance(), Scenario::Pass).unwrap();
+-    let accepted = f.store.commit_verification(next, commit, Some(20)).await.unwrap();
++    let commit =
++        synthetic::verification(&candidate, &f.contract, next.provenance(), Scenario::Pass)
++            .unwrap();
++    let accepted = f
++        .store
++        .commit_verification(next, commit, Some(20))
++        .await
++        .unwrap();
+     assert_eq!(accepted.state, PersistedRunState::Accepted);
+     assert_eq!(accepted.decision_count, 1);
+     assert_eq!(accepted.charged_tokens, 140);
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/persistence.rs:477:
+ async fn stale_owner_cannot_mutate_current_attempt_even_with_current_revision_and_fence() {
+     let f = Fixture::new().await;
+     let first = f.begin().await;
+-    let failed = f.store.record_failure(first.clone(), Failure::new(FailureCause::Product, EffectCertainty::Confirmed, "fixture defect"), Some(1)).await.unwrap();
++    let failed = f
++        .store
++        .record_failure(
++            first.clone(),
++            Failure::new(
++                FailureCause::Product,
++                EffectCertainty::Confirmed,
++                "fixture defect",
++            ),
++            Some(1),
++        )
++        .await
++        .unwrap();
+     let next_scope = synthetic::scope("run-1", "attempt-2").unwrap();
+-    let next = f.store.begin_attempt(f.grant(next_scope.clone()).await, failed.revision, failed.fence).await.unwrap();
+-    assert_eq!(next.fence(), first.fence()+1);
++    let next = f
++        .store
++        .begin_attempt(
++            f.grant(next_scope.clone()).await,
++            failed.revision,
++            failed.fence,
++        )
++        .await
++        .unwrap();
++    assert_eq!(next.fence(), first.fence() + 1);
+     let reopened = f.reopen();
+     assert!(reopened.load_attempt_lease(&f.scope).await.is_err());
+     let restored = reopened.load_attempt_lease(&next_scope).await.unwrap();
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/persistence.rs:487:
+     assert_eq!(restored.fence(), next.fence());
+     let forged = AttemptLease::from_store(f.scope.clone(), restored.revision(), restored.fence());
+-    assert!(reopened.record_failure(forged, Failure::new(FailureCause::Product, EffectCertainty::Confirmed, "stale result"), Some(0)).await.is_err());
++    assert!(reopened
++        .record_failure(
++            forged,
++            Failure::new(
++                FailureCause::Product,
++                EffectCertainty::Confirmed,
++                "stale result"
++            ),
++            Some(0)
++        )
++        .await
++        .is_err());
+     let view = reopened.load_run(f.scope.run_id()).await.unwrap();
+     assert_eq!(view.state, PersistedRunState::Running);
+     assert_eq!(view.charged_tokens, 501);
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/persistence.rs:502:
+     let lease = f.begin().await;
+     let policy = f.store.current_policy(f.scope.project_id()).await.unwrap();
+     let engine = EngineId::new("synthetic").unwrap();
+-    let binding = SessionScope { engine_id: engine.clone(), engine_version: "fixture".into(), auth_profile: "account".into(), project_id: f.scope.project_id().clone(), workspace_id: "fixture".into(), role: Role::Builder, policy_digest: policy.digest };
+-    assert_eq!(f.store.inspect_dispatch(&lease).await.unwrap(), DispatchStatus::Reserved);
++    let binding = SessionScope {
++        engine_id: engine.clone(),
++        engine_version: "fixture".into(),
++        auth_profile: "account".into(),
++        project_id: f.scope.project_id().clone(),
++        workspace_id: "fixture".into(),
++        role: Role::Builder,
++        policy_digest: policy.digest,
++    };
++    assert_eq!(
++        f.store.inspect_dispatch(&lease).await.unwrap(),
++        DispatchStatus::Reserved
++    );
+     f.store.claim_dispatch(&lease, &binding).await.unwrap();
+-    let scope = AccountingScope { engine_id: engine, auth_profile: "account".into(), project_id: f.scope.project_id().clone() };
+-    f.store.bind_usage_session(&lease, scope.clone(), "session".into(), 0, UsageMode::SessionCumulative, true).await.unwrap();
+-    let sample = UsageSample { event_key: "one".into(), session_id: "session".into(), epoch: 0, mode: UsageMode::SessionCumulative, input_tokens: Some(10), output_tokens: Some(2) };
+-    assert_eq!(f.store.record_usage(&lease, scope.clone(), sample.clone()).await.unwrap().input_tokens, Some(10));
++    let scope = AccountingScope {
++        engine_id: engine,
++        auth_profile: "account".into(),
++        project_id: f.scope.project_id().clone(),
++    };
++    f.store
++        .bind_usage_session(
++            &lease,
++            scope.clone(),
++            "session".into(),
++            0,
++            UsageMode::SessionCumulative,
++            true,
++        )
++        .await
++        .unwrap();
++    let sample = UsageSample {
++        event_key: "one".into(),
++        session_id: "session".into(),
++        epoch: 0,
++        mode: UsageMode::SessionCumulative,
++        input_tokens: Some(10),
++        output_tokens: Some(2),
++    };
++    assert_eq!(
++        f.store
++            .record_usage(&lease, scope.clone(), sample.clone())
++            .await
++            .unwrap()
++            .input_tokens,
++        Some(10)
++    );
+     let reopened = f.reopen();
+     let lease = reopened.load_attempt_lease(&f.scope).await.unwrap();
+-    assert_eq!(reopened.inspect_dispatch(&lease).await.unwrap(), DispatchStatus::Claimed);
++    assert_eq!(
++        reopened.inspect_dispatch(&lease).await.unwrap(),
++        DispatchStatus::Claimed
++    );
+     assert!(reopened.claim_dispatch(&lease, &binding).await.is_err());
+-    reopened.bind_usage_session(&lease, scope.clone(), "session".into(), 0, UsageMode::SessionCumulative, false).await.unwrap();
+-    assert!(reopened.record_usage(&lease, scope.clone(), sample.clone()).await.unwrap().duplicate);
+-    let next = UsageSample { event_key: "two".into(), input_tokens: Some(12), output_tokens: Some(3), ..sample };
++    reopened
++        .bind_usage_session(
++            &lease,
++            scope.clone(),
++            "session".into(),
++            0,
++            UsageMode::SessionCumulative,
++            false,
++        )
++        .await
++        .unwrap();
++    assert!(
++        reopened
++            .record_usage(&lease, scope.clone(), sample.clone())
++            .await
++            .unwrap()
++            .duplicate
++    );
++    let next = UsageSample {
++        event_key: "two".into(),
++        input_tokens: Some(12),
++        output_tokens: Some(3),
++        ..sample
++    };
+     let delta = reopened.record_usage(&lease, scope, next).await.unwrap();
+-    assert_eq!((delta.input_tokens, delta.output_tokens), (Some(2), Some(1)));
++    assert_eq!(
++        (delta.input_tokens, delta.output_tokens),
++        (Some(2), Some(1))
++    );
+     let (candidate, manifest) = synthetic::candidate(&f.scope, &f.contract).unwrap();
+-    let view = reopened.freeze_candidate(lease, candidate, manifest, Some(15)).await.unwrap();
++    let view = reopened
++        .freeze_candidate(lease, candidate, manifest, Some(15))
++        .await
++        .unwrap();
+     assert_eq!(view.charged_tokens, 15);
+ }
+ 
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/persistence.rs:527:
+ async fn verification_lease_reload_does_not_authorize_replaying_previous_qa() {
+     let f = Fixture::new().await;
+     let (first, candidate) = f.freeze().await;
+-    let stale = synthetic::verification(&candidate, &f.contract, first.provenance(), Scenario::Pass).unwrap();
++    let stale =
++        synthetic::verification(&candidate, &f.contract, first.provenance(), Scenario::Pass)
++            .unwrap();
+     let first_id = first.id().clone();
+-    let incomplete = f.store.interrupt_verification(first, Failure::new(FailureCause::Infrastructure, EffectCertainty::NoEffect, "checker unavailable"), Some(0)).await.unwrap();
++    let incomplete = f
++        .store
++        .interrupt_verification(
++            first,
++            Failure::new(
++                FailureCause::Infrastructure,
++                EffectCertainty::NoEffect,
++                "checker unavailable",
++            ),
++            Some(0),
++        )
++        .await
++        .unwrap();
+     let next = f.qa(&candidate, incomplete.revision, "second").await;
+     let reopened = f.reopen();
+-    assert!(reopened.load_verification_lease(f.scope.run_id(), &first_id).await.is_err());
+-    let restored = reopened.load_verification_lease(f.scope.run_id(), next.id()).await.unwrap();
+-    assert!(reopened.commit_verification(restored.clone(), stale, Some(1)).await.is_err());
+-    let valid = synthetic::verification(&candidate, &f.contract, restored.provenance(), Scenario::Pass).unwrap();
+-    assert_eq!(reopened.commit_verification(restored, valid, Some(2)).await.unwrap().state, PersistedRunState::Accepted);
++    assert!(reopened
++        .load_verification_lease(f.scope.run_id(), &first_id)
++        .await
++        .is_err());
++    let restored = reopened
++        .load_verification_lease(f.scope.run_id(), next.id())
++        .await
++        .unwrap();
++    assert!(reopened
++        .commit_verification(restored.clone(), stale, Some(1))
++        .await
++        .is_err());
++    let valid = synthetic::verification(
++        &candidate,
++        &f.contract,
++        restored.provenance(),
++        Scenario::Pass,
++    )
++    .unwrap();
++    assert_eq!(
++        reopened
++            .commit_verification(restored, valid, Some(2))
++            .await
++            .unwrap()
++            .state,
++        PersistedRunState::Accepted
++    );
+ }
+ 
+ #[tokio::test]
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/persistence.rs:545:
+     let builder = f.begin().await;
+     f.claim(&builder).await;
+     let (candidate, manifest) = synthetic::candidate(&f.scope, &f.contract).unwrap();
+-    let frozen = f.store.freeze_candidate(builder, candidate.clone(), manifest, Some(100)).await.unwrap();
++    let frozen = f
++        .store
++        .freeze_candidate(builder, candidate.clone(), manifest, Some(100))
++        .await
++        .unwrap();
+     let lease = f.reserve_qa(&candidate, frozen.revision, "unclaimed").await;
+     let owner = AuthenticatedPrincipal::local_owner(PrincipalId::new("local-owner").unwrap());
+     let outsider = AuthenticatedPrincipal::local_owner(PrincipalId::new("outsider").unwrap());
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/persistence.rs:552:
+-    assert_eq!(f.store.inspect_verification_dispatch(&lease).await.unwrap(), DispatchStatus::Reserved);
+-    let commit = synthetic::verification(&candidate, &f.contract, lease.provenance(), Scenario::Pass).unwrap();
+-    assert!(f.store.commit_verification(lease.clone(), commit, Some(20)).await.is_err());
++    assert_eq!(
++        f.store.inspect_verification_dispatch(&lease).await.unwrap(),
++        DispatchStatus::Reserved
++    );
++    let commit =
++        synthetic::verification(&candidate, &f.contract, lease.provenance(), Scenario::Pass)
++            .unwrap();
++    assert!(f
++        .store
++        .commit_verification(lease.clone(), commit, Some(20))
++        .await
++        .is_err());
+     assert_eq!(f.count("acceptance_decisions"), 0);
+-    assert!(f.store.claim_verification_dispatch(&outsider, &lease, &candidate, &f.contract).await.is_err());
++    assert!(f
++        .store
++        .claim_verification_dispatch(&outsider, &lease, &candidate, &f.contract)
++        .await
++        .is_err());
+     assert_eq!(f.count("verification_dispatch_claims"), 0);
+-    let wrong_manifest = Candidate::new(candidate.id().clone(), candidate.scope().clone(), digest_bytes(b"different candidate").unwrap(), candidate.contract_id().clone(), candidate.contract_version(), candidate.contract_digest().clone()).unwrap();
+-    assert!(f.store.claim_verification_dispatch(&owner, &lease, &wrong_manifest, &f.contract).await.is_err());
++    let wrong_manifest = Candidate::new(
++        candidate.id().clone(),
++        candidate.scope().clone(),
++        digest_bytes(b"different candidate").unwrap(),
++        candidate.contract_id().clone(),
++        candidate.contract_version(),
++        candidate.contract_digest().clone(),
++    )
++    .unwrap();
++    assert!(f
++        .store
++        .claim_verification_dispatch(&owner, &lease, &wrong_manifest, &f.contract)
++        .await
++        .is_err());
+     assert_eq!(f.count("verification_dispatch_claims"), 0);
+-    f.store.claim_verification_dispatch(&owner, &lease, &candidate, &f.contract).await.unwrap();
++    f.store
++        .claim_verification_dispatch(&owner, &lease, &candidate, &f.contract)
++        .await
++        .unwrap();
+     let reopened = f.reopen();
+-    let restored = reopened.load_verification_lease(f.scope.run_id(), lease.id()).await.unwrap();
+-    assert_eq!(reopened.inspect_verification_dispatch(&restored).await.unwrap(), DispatchStatus::Claimed);
+-    assert!(reopened.claim_verification_dispatch(&owner, &restored, &candidate, &f.contract).await.is_err());
+-    assert!(reopened.abandon_unclaimed_verification(&owner, restored.clone(), "no dispatch".into()).await.is_err());
+-    let commit = synthetic::verification(&candidate, &f.contract, restored.provenance(), Scenario::Pass).unwrap();
+-    assert_eq!(reopened.commit_verification(restored, commit, Some(20)).await.unwrap().state, PersistedRunState::Accepted);
++    let restored = reopened
++        .load_verification_lease(f.scope.run_id(), lease.id())
++        .await
++        .unwrap();
++    assert_eq!(
++        reopened
++            .inspect_verification_dispatch(&restored)
++            .await
++            .unwrap(),
++        DispatchStatus::Claimed
++    );
++    assert!(reopened
++        .claim_verification_dispatch(&owner, &restored, &candidate, &f.contract)
++        .await
++        .is_err());
++    assert!(reopened
++        .abandon_unclaimed_verification(&owner, restored.clone(), "no dispatch".into())
++        .await
++        .is_err());
++    let commit = synthetic::verification(
++        &candidate,
++        &f.contract,
++        restored.provenance(),
++        Scenario::Pass,
++    )
++    .unwrap();
++    assert_eq!(
++        reopened
++            .commit_verification(restored, commit, Some(20))
++            .await
++            .unwrap()
++            .state,
++        PersistedRunState::Accepted
++    );
+ }
+ 
+ #[tokio::test]
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/persistence.rs:574:
+     let builder = f.begin().await;
+     f.claim(&builder).await;
+     let (candidate, manifest) = synthetic::candidate(&f.scope, &f.contract).unwrap();
+-    let frozen = f.store.freeze_candidate(builder, candidate.clone(), manifest, Some(100)).await.unwrap();
++    let frozen = f
++        .store
++        .freeze_candidate(builder, candidate.clone(), manifest, Some(100))
++        .await
++        .unwrap();
+     let lease = f.reserve_qa(&candidate, frozen.revision, "unclaimed").await;
+     let owner = AuthenticatedPrincipal::local_owner(PrincipalId::new("local-owner").unwrap());
+     let outsider = AuthenticatedPrincipal::local_owner(PrincipalId::new("outsider").unwrap());
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/persistence.rs:581:
+-    assert!(f.store.abandon_unclaimed_verification(&outsider, lease.clone(), "no effect".into()).await.is_err());
+-    let blocked = f.store.abandon_unclaimed_verification(&owner, lease.clone(), "cancelled before dispatch".into()).await.unwrap();
++    assert!(f
++        .store
++        .abandon_unclaimed_verification(&outsider, lease.clone(), "no effect".into())
++        .await
++        .is_err());
++    let blocked = f
++        .store
++        .abandon_unclaimed_verification(&owner, lease.clone(), "cancelled before dispatch".into())
++        .await
++        .unwrap();
+     assert_eq!(blocked.state, PersistedRunState::Blocked);
+     assert_eq!(blocked.charged_tokens, 100);
+-    assert!(f.store.claim_verification_dispatch(&owner, &lease, &candidate, &f.contract).await.is_err());
+-    let retry = f.qa(&candidate, blocked.revision, "retry-after-abandon").await;
+-    let commit = synthetic::verification(&candidate, &f.contract, retry.provenance(), Scenario::Pass).unwrap();
+-    let accepted = f.store.commit_verification(retry, commit, Some(20)).await.unwrap();
++    assert!(f
++        .store
++        .claim_verification_dispatch(&owner, &lease, &candidate, &f.contract)
++        .await
++        .is_err());
++    let retry = f
++        .qa(&candidate, blocked.revision, "retry-after-abandon")
++        .await;
++    let commit =
++        synthetic::verification(&candidate, &f.contract, retry.provenance(), Scenario::Pass)
++            .unwrap();
++    let accepted = f
++        .store
++        .commit_verification(retry, commit, Some(20))
++        .await
++        .unwrap();
+     assert_eq!(accepted.state, PersistedRunState::Accepted);
+     assert_eq!(accepted.charged_tokens, 120);
+     assert_eq!(f.count("attempts"), 1);
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/persistence.rs:598:
+     let builder = f.begin().await;
+     f.claim(&builder).await;
+     let (candidate, manifest) = synthetic::candidate(&f.scope, &f.contract).unwrap();
+-    let frozen = f.store.freeze_candidate(builder, candidate.clone(), manifest, Some(100)).await.unwrap();
++    let frozen = f
++        .store
++        .freeze_candidate(builder, candidate.clone(), manifest, Some(100))
++        .await
++        .unwrap();
+     let owner = AuthenticatedPrincipal::local_owner(PrincipalId::new("local-owner").unwrap());
+-    let request = VerificationRequest { id: VerificationId::new("immediate-qa").unwrap(), candidate_id: candidate.id().clone(), verifier_execution_id: InvocationId::new("immediate-qa:exec").unwrap(), verifier_profile: "synthetic".into(), reserved_tokens: 20 };
++    let request = VerificationRequest {
++        id: VerificationId::new("immediate-qa").unwrap(),
++        candidate_id: candidate.id().clone(),
++        verifier_execution_id: InvocationId::new("immediate-qa:exec").unwrap(),
++        verifier_profile: "synthetic".into(),
++        reserved_tokens: 20,
++    };
+     f.connection().execute_batch("CREATE TRIGGER inject_qa_claim_failure BEFORE INSERT ON events WHEN NEW.event_type='verification_reserved_and_claimed' BEGIN SELECT RAISE(ABORT,'injected'); END;").unwrap();
+-    assert!(f.store.begin_verification(&owner, f.scope.run_id(), frozen.revision, request.clone(), VerificationStart::Claim { candidate: &candidate, contract: &f.contract }).await.is_err());
+-    assert_eq!(f.count("verification_runs"),0);
+-    assert_eq!(f.count("verification_dispatch_claims"),0);
++    assert!(f
++        .store
++        .begin_verification(
++            &owner,
++            f.scope.run_id(),
++            frozen.revision,
++            request.clone(),
++            VerificationStart::Claim {
++                candidate: &candidate,
++                contract: &f.contract
++            }
++        )
++        .await
++        .is_err());
++    assert_eq!(f.count("verification_runs"), 0);
++    assert_eq!(f.count("verification_dispatch_claims"), 0);
+     let restored = f.store.load_run(f.scope.run_id()).await.unwrap();
+-    assert_eq!((restored.revision,restored.event_count,restored.charged_tokens),(frozen.revision,frozen.event_count,frozen.charged_tokens));
+-    f.connection().execute_batch("DROP TRIGGER inject_qa_claim_failure").unwrap();
+-    let qa = f.store.begin_verification(&owner, f.scope.run_id(), frozen.revision, request, VerificationStart::Claim { candidate: &candidate, contract: &f.contract }).await.unwrap();
+-    assert_eq!(f.reopen().inspect_verification_dispatch(&qa).await.unwrap(),DispatchStatus::Claimed);
++    assert_eq!(
++        (
++            restored.revision,
++            restored.event_count,
++            restored.charged_tokens
++        ),
++        (frozen.revision, frozen.event_count, frozen.charged_tokens)
++    );
++    f.connection()
++        .execute_batch("DROP TRIGGER inject_qa_claim_failure")
++        .unwrap();
++    let qa = f
++        .store
++        .begin_verification(
++            &owner,
++            f.scope.run_id(),
++            frozen.revision,
++            request,
++            VerificationStart::Claim {
++                candidate: &candidate,
++                contract: &f.contract,
++            },
++        )
++        .await
++        .unwrap();
++    assert_eq!(
++        f.reopen().inspect_verification_dispatch(&qa).await.unwrap(),
++        DispatchStatus::Claimed
++    );
+ }
+ 
+ #[tokio::test]
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/persistence.rs:621:
+     let lease = reopened.load_attempt_lease(&f.scope).await.unwrap();
+     let owner = AuthenticatedPrincipal::local_owner(PrincipalId::new("local-owner").unwrap());
+     let outsider = AuthenticatedPrincipal::local_owner(PrincipalId::new("outsider").unwrap());
+-    assert_eq!(reopened.inspect_dispatch(&lease).await.unwrap(), DispatchStatus::Reserved);
+-    assert!(matches!(reopened.abandon_unclaimed_builder(&outsider, lease.clone(), "not authorized".into()).await, Err(StoreError::AuthorizationDenied(_))));
+-    let blocked = reopened.abandon_unclaimed_builder(&owner, lease, "lost reservation response; no claim".into()).await.unwrap();
++    assert_eq!(
++        reopened.inspect_dispatch(&lease).await.unwrap(),
++        DispatchStatus::Reserved
++    );
++    assert!(matches!(
++        reopened
++            .abandon_unclaimed_builder(&outsider, lease.clone(), "not authorized".into())
++            .await,
++        Err(StoreError::AuthorizationDenied(_))
++    ));
++    let blocked = reopened
++        .abandon_unclaimed_builder(&owner, lease, "lost reservation response; no claim".into())
++        .await
++        .unwrap();
+     assert_eq!(blocked.state, PersistedRunState::Blocked);
+     assert_eq!(blocked.charged_tokens, 0);
+     assert_eq!(blocked.fence, old.fence());
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/persistence.rs:630:
+     assert_eq!(f.count("builder_abandonments"), 1);
+     assert!(reopened.inspect_dispatch(&old).await.is_err());
+-    let ready = reopened.acknowledge_retry(&owner, f.scope.run_id(), blocked.revision, "reservation recovered".into()).await.unwrap();
++    let ready = reopened
++        .acknowledge_retry(
++            &owner,
++            f.scope.run_id(),
++            blocked.revision,
++            "reservation recovered".into(),
++        )
++        .await
++        .unwrap();
+     let successor = synthetic::scope("run-1", "attempt-2").unwrap();
+-    let next = reopened.begin_attempt(f.grant(successor).await, ready.revision, ready.fence).await.unwrap();
+-    assert_eq!(next.fence(), old.fence()+1);
++    let next = reopened
++        .begin_attempt(f.grant(successor).await, ready.revision, ready.fence)
++        .await
++        .unwrap();
++    assert_eq!(next.fence(), old.fence() + 1);
+     assert_eq!(f.count("attempts"), 2);
+ }
+ 
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/persistence.rs:643:
+     let lease = f.begin().await;
+     f.claim(&lease).await;
+     let owner = AuthenticatedPrincipal::local_owner(PrincipalId::new("local-owner").unwrap());
+-    assert!(f.reopen().abandon_unclaimed_builder(&owner, lease, "cannot prove process stopped".into()).await.is_err());
++    assert!(f
++        .reopen()
++        .abandon_unclaimed_builder(&owner, lease, "cannot prove process stopped".into())
++        .await
++        .is_err());
+     let restored = f.store.load_run(f.scope.run_id()).await.unwrap();
+     assert_eq!(restored.state, PersistedRunState::Running);
+     assert_eq!(restored.charged_tokens, 500);
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/persistence.rs:652:
+ 
+ #[tokio::test]
+ async fn terminal_synthetic_qa_usage_attestation_keeps_acceptance_history() {
+-    use harness_application::maintenance::{MaintenanceStore, SyntheticUsageAttestation, SyntheticUsageTarget};
++    use harness_application::maintenance::{
++        MaintenanceStore, SyntheticUsageAttestation, SyntheticUsageTarget,
++    };
+     let f = Fixture::new().await;
+     let (lease, candidate) = f.freeze().await;
+     let id = lease.id().clone();
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/persistence.rs:659:
+-    let commit = synthetic::verification(&candidate, &f.contract, lease.provenance(), Scenario::Pass).unwrap();
+-    let accepted = f.store.commit_verification(lease, commit, None).await.unwrap();
++    let commit =
++        synthetic::verification(&candidate, &f.contract, lease.provenance(), Scenario::Pass)
++            .unwrap();
++    let accepted = f
++        .store
++        .commit_verification(lease, commit, None)
++        .await
++        .unwrap();
+     assert_eq!(accepted.state, PersistedRunState::Accepted);
+     assert_eq!(accepted.charged_tokens, 120);
+     let owner = AuthenticatedPrincipal::local_owner(PrincipalId::new("local-owner").unwrap());
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/persistence.rs:664:
+     let outsider = AuthenticatedPrincipal::local_owner(PrincipalId::new("outsider").unwrap());
+-    let receipt = SyntheticUsageAttestation { target: SyntheticUsageTarget::Verification(id), final_tokens: 4, reason: "fixture counter recovered".into() };
++    let receipt = SyntheticUsageAttestation {
++        target: SyntheticUsageTarget::Verification(id),
++        final_tokens: 4,
++        reason: "fixture counter recovered".into(),
++    };
+     let reopened = f.reopen();
+-    assert!(reopened.settle_synthetic_terminal_usage(&outsider, f.scope.run_id(), accepted.revision, receipt.clone()).await.is_err());
+-    let settled = reopened.settle_synthetic_terminal_usage(&owner, f.scope.run_id(), accepted.revision, receipt.clone()).await.unwrap();
++    assert!(reopened
++        .settle_synthetic_terminal_usage(
++            &outsider,
++            f.scope.run_id(),
++            accepted.revision,
++            receipt.clone()
++        )
++        .await
++        .is_err());
++    let settled = reopened
++        .settle_synthetic_terminal_usage(
++            &owner,
++            f.scope.run_id(),
++            accepted.revision,
++            receipt.clone(),
++        )
++        .await
++        .unwrap();
+     assert_eq!(settled.state, PersistedRunState::Accepted);
+     assert_eq!(settled.charged_tokens, 104);
+     assert_eq!(settled.decision_count, accepted.decision_count);
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/persistence.rs:672:
+     assert_eq!(settled.evidence_count, accepted.evidence_count);
+-    assert_eq!(settled.revision, accepted.revision+1);
+-    assert!(reopened.settle_synthetic_terminal_usage(&owner, f.scope.run_id(), settled.revision, receipt).await.is_err());
+-    assert_eq!(f.reopen().load_run(f.scope.run_id()).await.unwrap().charged_tokens, 104);
++    assert_eq!(settled.revision, accepted.revision + 1);
++    assert!(reopened
++        .settle_synthetic_terminal_usage(&owner, f.scope.run_id(), settled.revision, receipt)
++        .await
++        .is_err());
++    assert_eq!(
++        f.reopen()
++            .load_run(f.scope.run_id())
++            .await
++            .unwrap()
++            .charged_tokens,
++        104
++    );
+     assert_eq!(f.count("synthetic_usage_settlements"), 1);
+ }
+ 
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/review_regressions.rs:1:
+ use harness_adapters::sqlite::SqliteStore;
+ use harness_adapters::synthetic;
+ use harness_application::authorization::{AuthenticatedPrincipal, Authorizer, ExecutionBoundary};
+-use harness_application::persistence::{PersistedRunState, StateStore, VerificationRequest, VerificationStart};
+-use harness_domain::{EffectCertainty, EngineId, Failure, FailureCause, PrincipalId, VerificationId, InvocationId};
++use harness_application::persistence::{
++    PersistedRunState, StateStore, VerificationRequest, VerificationStart,
++};
++use harness_domain::{
++    EffectCertainty, EngineId, Failure, FailureCause, InvocationId, PrincipalId, VerificationId,
++};
+ 
+ #[tokio::test]
+ async fn verification_port_product_failure_is_journaled_without_blind_repair() {
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/review_regressions.rs:13:
+     let scope = synthetic::scope("review-run", "review-attempt").unwrap();
+     let contract = synthetic::contract().unwrap();
+     let view = store
+-        .create_run(&AuthenticatedPrincipal::local_owner(PrincipalId::new("local-owner").unwrap()), synthetic::registration(&scope, contract.clone()))
++        .create_run(
++            &AuthenticatedPrincipal::local_owner(PrincipalId::new("local-owner").unwrap()),
++            synthetic::registration(&scope, contract.clone()),
++        )
+         .await
+         .unwrap();
+     let grant = Authorizer::new(&store)
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/review_regressions.rs:33:
+     use harness_application::authorization::PolicyRepository;
+     use harness_application::execution::SessionScope;
+     let policy = store.current_policy(scope.project_id()).await.unwrap();
+-    store.claim_dispatch(&lease, &SessionScope { engine_id: EngineId::new("synthetic").unwrap(), engine_version: "fixture".into(), auth_profile: "fixture".into(), project_id: scope.project_id().clone(), workspace_id: "fixture".into(), role: harness_domain::policy::Role::Builder, policy_digest: policy.digest }).await.unwrap();
++    store
++        .claim_dispatch(
++            &lease,
++            &SessionScope {
++                engine_id: EngineId::new("synthetic").unwrap(),
++                engine_version: "fixture".into(),
++                auth_profile: "fixture".into(),
++                project_id: scope.project_id().clone(),
++                workspace_id: "fixture".into(),
++                role: harness_domain::policy::Role::Builder,
++                policy_digest: policy.digest,
++            },
++        )
++        .await
++        .unwrap();
+     let (candidate, manifest) = synthetic::candidate(&scope, &contract).unwrap();
+     let frozen = store
+         .freeze_candidate(lease, candidate.clone(), manifest, Some(100))
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/review_regressions.rs:40:
+         .await
+         .unwrap();
+ 
+-    let lease = store.begin_verification(
+-        &AuthenticatedPrincipal::local_owner(PrincipalId::new("local-owner").unwrap()), scope.run_id(), frozen.revision,
+-        VerificationRequest { id: VerificationId::new("qa-1").unwrap(), candidate_id: candidate.id().clone(), verifier_execution_id: InvocationId::new("qa-execution").unwrap(), verifier_profile: "synthetic".into(), reserved_tokens: 20 },
+-        VerificationStart::ReserveOnly,
+-    ).await.unwrap();
+-    store.claim_verification_dispatch(&AuthenticatedPrincipal::local_owner(PrincipalId::new("local-owner").unwrap()), &lease, &candidate, &contract).await.unwrap();
++    let lease = store
++        .begin_verification(
++            &AuthenticatedPrincipal::local_owner(PrincipalId::new("local-owner").unwrap()),
++            scope.run_id(),
++            frozen.revision,
++            VerificationRequest {
++                id: VerificationId::new("qa-1").unwrap(),
++                candidate_id: candidate.id().clone(),
++                verifier_execution_id: InvocationId::new("qa-execution").unwrap(),
++                verifier_profile: "synthetic".into(),
++                reserved_tokens: 20,
++            },
++            VerificationStart::ReserveOnly,
++        )
++        .await
++        .unwrap();
+     store
++        .claim_verification_dispatch(
++            &AuthenticatedPrincipal::local_owner(PrincipalId::new("local-owner").unwrap()),
++            &lease,
++            &candidate,
++            &contract,
++        )
++        .await
++        .unwrap();
++    store
+         .interrupt_verification(
+             lease,
+             Failure::new(
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/review_regressions.rs:111:
+     store.install_policy(synthetic::policy()).await.unwrap();
+     let scope = synthetic::scope("denied-run", "denied-attempt").unwrap();
+     let principal = AuthenticatedPrincipal::local_owner(PrincipalId::new("untrusted").unwrap());
+-    let result = store.create_run(&principal, synthetic::registration(&scope, synthetic::contract().unwrap())).await;
++    let result = store
++        .create_run(
++            &principal,
++            synthetic::registration(&scope, synthetic::contract().unwrap()),
++        )
++        .await;
+     assert!(matches!(result, Err(StoreError::AuthorizationDenied(_))));
+     let connection = rusqlite::Connection::open(path).unwrap();
+-    for table in ["contracts", "requirements", "tasks", "runs", "events", "attempts", "budget_reservations"] {
+-        let rows: i64 = connection.query_row(&format!("SELECT count(*) FROM {table}"), [], |row| row.get(0)).unwrap();
++    for table in [
++        "contracts",
++        "requirements",
++        "tasks",
++        "runs",
++        "events",
++        "attempts",
++        "budget_reservations",
++    ] {
++        let rows: i64 = connection
++            .query_row(&format!("SELECT count(*) FROM {table}"), [], |row| {
++                row.get(0)
++            })
++            .unwrap();
+         assert_eq!(rows, 0, "denied intake changed {table}");
+     }
+ }
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/review_regressions.rs:142:
+         registration: synthetic::registration(&scope, synthetic::contract().unwrap()),
+         request: ExecutionRequest {
+             scope: scope.clone(),
+-            selection: EngineSelection { engine_id: engine.clone(), model: None, reasoning_effort: None, auth_profile: "fixture".into() },
+-            session_scope: SessionScope { engine_id: engine, engine_version: "fixture".into(), auth_profile: "fixture".into(), project_id: scope.project_id().clone(), workspace_id: "fixture".into(), role: harness_domain::policy::Role::Builder, policy_digest: policy.digest },
++            selection: EngineSelection {
++                engine_id: engine.clone(),
++                model: None,
++                reasoning_effort: None,
++                auth_profile: "fixture".into(),
++            },
++            session_scope: SessionScope {
++                engine_id: engine,
++                engine_version: "fixture".into(),
++                auth_profile: "fixture".into(),
++                project_id: scope.project_id().clone(),
++                workspace_id: "fixture".into(),
++                role: harness_domain::policy::Role::Builder,
++                policy_digest: policy.digest,
++            },
+             resume: None,
+             prompt: "synthetic fixture".into(),
+             deadline: Instant::now() + Duration::from_secs(60),
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters/tests/review_regressions.rs:158:
+     };
+     let principal = AuthenticatedPrincipal::local_owner(PrincipalId::new("untrusted").unwrap());
+     let stages = synthetic::SyntheticStages(Scenario::Pass);
+-    let result = RunExecutor::new(&store,&store).run_once(&principal,command,&stages,&stages).await;
++    let result = RunExecutor::new(&store, &store)
++        .run_once(&principal, command, &stages, &stages)
++        .await;
+     assert!(matches!(result, Err(StoreError::AuthorizationDenied(_))));
+     let connection = rusqlite::Connection::open(path).unwrap();
+-    for table in ["contracts", "requirements", "tasks", "runs", "events", "attempts", "dispatch_claims", "budget_reservations"] {
+-        let rows: i64 = connection.query_row(&format!("SELECT count(*) FROM {table}"), [], |row| row.get(0)).unwrap();
++    for table in [
++        "contracts",
++        "requirements",
++        "tasks",
++        "runs",
++        "events",
++        "attempts",
++        "dispatch_claims",
++        "budget_reservations",
++    ] {
++        let rows: i64 = connection
++            .query_row(&format!("SELECT count(*) FROM {table}"), [], |row| {
++                row.get(0)
++            })
++            .unwrap();
+         assert_eq!(rows, 0, "denied executor changed {table}");
+     }
+ }
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-application/src/execution.rs:242:
+     boundary: ExecutionBoundary,
+ }
+ impl DispatchPermit {
+-    pub async fn claim(store: &dyn StateStore, lease: &AttemptLease, request: ExecutionRequest) -> Result<Self, StoreError> {
+-        request.validate().map_err(|e| StoreError::Invalid(e.to_string()))?;
+-        if &request.scope != lease.scope() { return Err(StoreError::Conflict); }
++    pub async fn claim(
++        store: &dyn StateStore,
++        lease: &AttemptLease,
++        request: ExecutionRequest,
++    ) -> Result<Self, StoreError> {
++        request
++            .validate()
++            .map_err(|e| StoreError::Invalid(e.to_string()))?;
++        if &request.scope != lease.scope() {
++            return Err(StoreError::Conflict);
++        }
+         let boundary = store.claim_dispatch(lease, &request.session_scope).await?;
+         Ok(Self { request, boundary })
+     }
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-application/src/execution.rs:251:
+-    pub fn boundary(&self) -> ExecutionBoundary { self.boundary }
++    pub fn boundary(&self) -> ExecutionBoundary {
++        self.boundary
++    }
+     /// Only an execution adapter consumes the permit. It must check deadline,
+     /// cancellation and the effective isolation immediately before dispatch.
+-    pub fn into_request(self) -> ExecutionRequest { self.request }
++    pub fn into_request(self) -> ExecutionRequest {
++        self.request
++    }
+ }
+ 
+ pub trait EngineRunner: Send + Sync {
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-application/src/persistence.rs:40:
+     /// Trusted storage adapter constructor. The DB revalidates every use; this
+     /// is not a credential and does not authorize dispatch after a lost ACK.
+     pub fn from_store(scope: ExecutionScope, revision: u64, fence: u64) -> Self {
+-        Self { scope, revision, fence }
++        Self {
++            scope,
++            revision,
++            fence,
++        }
+     }
+-    pub fn scope(&self) -> &ExecutionScope { &self.scope }
+-    pub fn revision(&self) -> u64 { self.revision }
+-    pub fn fence(&self) -> u64 { self.fence }
++    pub fn scope(&self) -> &ExecutionScope {
++        &self.scope
++    }
++    pub fn revision(&self) -> u64 {
++        self.revision
++    }
++    pub fn fence(&self) -> u64 {
++        self.fence
++    }
+ }
+ /// A durable claim is not proof that a process actually started or stopped.
+ #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-application/src/persistence.rs:65:
+ /// a permit is issued; queued reservations require a separate claim later.
+ pub enum VerificationStart<'a> {
+     ReserveOnly,
+-    Claim { candidate: &'a Candidate, contract: &'a AcceptanceContract },
++    Claim {
++        candidate: &'a Candidate,
++        contract: &'a AcceptanceContract,
++    },
+ }
+ #[derive(Clone, Debug)]
+ pub struct VerificationLease {
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-application/src/persistence.rs:76:
+     fence: u64,
+ }
+ impl VerificationLease {
+-    pub fn from_store(provenance: harness_domain::VerificationProvenance, run: RunId, candidate: CandidateId, revision: u64, fence: u64) -> Self { Self { provenance, run, candidate, revision, fence } }
+-    pub fn id(&self) -> &harness_domain::VerificationId { &self.provenance.verification_id }
+-    pub fn provenance(&self) -> &harness_domain::VerificationProvenance { &self.provenance }
+-    pub fn run_id(&self) -> &RunId { &self.run }
+-    pub fn candidate_id(&self) -> &CandidateId { &self.candidate }
+-    pub fn revision(&self) -> u64 { self.revision }
+-    pub fn fence(&self) -> u64 { self.fence }
++    pub fn from_store(
++        provenance: harness_domain::VerificationProvenance,
++        run: RunId,
++        candidate: CandidateId,
++        revision: u64,
++        fence: u64,
++    ) -> Self {
++        Self {
++            provenance,
++            run,
++            candidate,
++            revision,
++            fence,
++        }
++    }
++    pub fn id(&self) -> &harness_domain::VerificationId {
++        &self.provenance.verification_id
++    }
++    pub fn provenance(&self) -> &harness_domain::VerificationProvenance {
++        &self.provenance
++    }
++    pub fn run_id(&self) -> &RunId {
++        &self.run
++    }
++    pub fn candidate_id(&self) -> &CandidateId {
++        &self.candidate
++    }
++    pub fn revision(&self) -> u64 {
++        self.revision
++    }
++    pub fn fence(&self) -> u64 {
++        self.fence
++    }
+ }
+ #[derive(Clone, Debug, Eq, PartialEq)]
+ pub enum PersistedRunState {
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-application/src/persistence.rs:132:
+     ) -> BoxFuture<'_, Result<AttemptLease, StoreError>>;
+     /// Reacquire the current lease only for reconciliation. Never respawn on
+     /// reload: dispatch is independently claimed exactly once in the journal.
+-    fn load_attempt_lease(&self, scope: &ExecutionScope) -> BoxFuture<'_, Result<AttemptLease, StoreError>>;
+-    fn inspect_dispatch(&self, lease: &AttemptLease) -> BoxFuture<'_, Result<DispatchStatus, StoreError>>;
+-    fn claim_dispatch(&self, lease: &AttemptLease, binding: &SessionScope) -> BoxFuture<'_, Result<ExecutionBoundary, StoreError>>;
++    fn load_attempt_lease(
++        &self,
++        scope: &ExecutionScope,
++    ) -> BoxFuture<'_, Result<AttemptLease, StoreError>>;
++    fn inspect_dispatch(
++        &self,
++        lease: &AttemptLease,
++    ) -> BoxFuture<'_, Result<DispatchStatus, StoreError>>;
++    fn claim_dispatch(
++        &self,
++        lease: &AttemptLease,
++        binding: &SessionScope,
++    ) -> BoxFuture<'_, Result<ExecutionBoundary, StoreError>>;
+     fn freeze_candidate(
+         &self,
+         lease: AttemptLease,
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-application/src/persistence.rs:142:
+         manifest: Vec<u8>,
+         observed_builder_tokens: Option<u64>,
+     ) -> BoxFuture<'_, Result<RunView, StoreError>>;
+-    fn load_verification_lease(&self, run: &RunId, id: &harness_domain::VerificationId) -> BoxFuture<'_, Result<VerificationLease, StoreError>>;
+-    fn acknowledge_retry(&self, principal: &AuthenticatedPrincipal, run: &RunId, expected_revision: u64, reason: String) -> BoxFuture<'_, Result<RunView, StoreError>>;
+-    fn begin_verification(&self, principal: &AuthenticatedPrincipal, run: &RunId, expected_revision: u64, request: VerificationRequest, start: VerificationStart<'_>) -> BoxFuture<'_, Result<VerificationLease, StoreError>>;
++    fn load_verification_lease(
++        &self,
++        run: &RunId,
++        id: &harness_domain::VerificationId,
++    ) -> BoxFuture<'_, Result<VerificationLease, StoreError>>;
++    fn acknowledge_retry(
++        &self,
++        principal: &AuthenticatedPrincipal,
++        run: &RunId,
++        expected_revision: u64,
++        reason: String,
++    ) -> BoxFuture<'_, Result<RunView, StoreError>>;
++    fn begin_verification(
++        &self,
++        principal: &AuthenticatedPrincipal,
++        run: &RunId,
++        expected_revision: u64,
++        request: VerificationRequest,
++        start: VerificationStart<'_>,
++    ) -> BoxFuture<'_, Result<VerificationLease, StoreError>>;
+     /// Atomically claim a reserved QA execution exactly once. Reload is not dispatch.
+-    fn claim_verification_dispatch(&self, principal: &AuthenticatedPrincipal, lease: &VerificationLease, candidate: &Candidate, contract: &AcceptanceContract) -> BoxFuture<'_, Result<(), StoreError>>;
+-    fn inspect_verification_dispatch(&self, lease: &VerificationLease) -> BoxFuture<'_, Result<DispatchStatus, StoreError>>;
++    fn claim_verification_dispatch(
++        &self,
++        principal: &AuthenticatedPrincipal,
++        lease: &VerificationLease,
++        candidate: &Candidate,
++        contract: &AcceptanceContract,
++    ) -> BoxFuture<'_, Result<(), StoreError>>;
++    fn inspect_verification_dispatch(
++        &self,
++        lease: &VerificationLease,
++    ) -> BoxFuture<'_, Result<DispatchStatus, StoreError>>;
+     /// Safe only before any claim; never used to resolve a claimed/unknown execution.
+-    fn abandon_unclaimed_verification(&self, principal: &AuthenticatedPrincipal, lease: VerificationLease, reason: String) -> BoxFuture<'_, Result<RunView, StoreError>>;
+-    fn interrupt_verification(&self, lease: VerificationLease, failure: Failure, observed_tokens: Option<u64>) -> BoxFuture<'_, Result<RunView, StoreError>>;
++    fn abandon_unclaimed_verification(
++        &self,
++        principal: &AuthenticatedPrincipal,
++        lease: VerificationLease,
++        reason: String,
++    ) -> BoxFuture<'_, Result<RunView, StoreError>>;
++    fn interrupt_verification(
++        &self,
++        lease: VerificationLease,
++        failure: Failure,
++        observed_tokens: Option<u64>,
++    ) -> BoxFuture<'_, Result<RunView, StoreError>>;
+     fn commit_verification(
+         &self,
+         lease: VerificationLease,
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-application/src/run_executor.rs:1:
+ //! Single application orchestration entry point for the sequential S1.1 slice.
+ //! UI/transport code supplies commands and trusted providers, not transitions.
+-use crate::authorization::{AuthenticatedPrincipal, AuthorizationError, Authorizer, ExecutionBoundary, PolicyRepository};
++use crate::authorization::{
++    AuthenticatedPrincipal, AuthorizationError, Authorizer, ExecutionBoundary, PolicyRepository,
++};
+ use crate::execution::{BoxFuture, DispatchPermit, ExecutionRequest};
+-use crate::persistence::{RunRegistration, RunView, StateStore, StoreError, VerificationLease, VerificationRequest, VerificationStart};
++use crate::persistence::{
++    RunRegistration, RunView, StateStore, StoreError, VerificationLease, VerificationRequest,
++    VerificationStart,
++};
+ use crate::verification::VerificationCommit;
+ use harness_domain::{AcceptanceContract, Candidate, Failure, InvocationId, VerificationId};
+ 
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-application/src/run_executor.rs:12:
+     pub observed_tokens: Option<u64>,
+ }
+ pub trait ImplementationStage: Send + Sync {
+-    fn build(&self, permit: DispatchPermit, contract: AcceptanceContract) -> BoxFuture<'_, Result<BuiltCandidate, Failure>>;
++    fn build(
++        &self,
++        permit: DispatchPermit,
++        contract: AcceptanceContract,
++    ) -> BoxFuture<'_, Result<BuiltCandidate, Failure>>;
+ }
+ /// Move-only authority for a single verification dispatch, minted after commit.
+ /// Only synthetic verification is enabled at this stage. A reloadable lease
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-application/src/run_executor.rs:23:
+     contract: AcceptanceContract,
+ }
+ impl VerificationPermit {
+-    pub async fn claim(store: &dyn StateStore, principal: &AuthenticatedPrincipal, lease: &VerificationLease, candidate: Candidate, contract: AcceptanceContract) -> Result<Self, StoreError> {
+-        store.claim_verification_dispatch(principal, lease, &candidate, &contract).await?;
+-        Ok(Self { lease: lease.clone(), candidate, contract })
++    pub async fn claim(
++        store: &dyn StateStore,
++        principal: &AuthenticatedPrincipal,
++        lease: &VerificationLease,
++        candidate: Candidate,
++        contract: AcceptanceContract,
++    ) -> Result<Self, StoreError> {
++        store
++            .claim_verification_dispatch(principal, lease, &candidate, &contract)
++            .await?;
++        Ok(Self {
++            lease: lease.clone(),
++            candidate,
++            contract,
++        })
+     }
+     /// Reserve and claim in one durable transaction for immediate execution.
+     /// Both records are committed before returning; losing the response still
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-application/src/run_executor.rs:32:
+     /// requires reconciliation and never permits a blind second dispatch.
+-    pub async fn reserve_and_claim(store: &dyn StateStore, principal: &AuthenticatedPrincipal, run: &harness_domain::RunId, revision: u64, request: VerificationRequest, candidate: Candidate, contract: AcceptanceContract) -> Result<(VerificationLease, Self), StoreError> {
+-        let lease = store.begin_verification(principal, run, revision, request, VerificationStart::Claim { candidate: &candidate, contract: &contract }).await?;
+-        Ok((lease.clone(), Self { lease, candidate, contract }))
++    pub async fn reserve_and_claim(
++        store: &dyn StateStore,
++        principal: &AuthenticatedPrincipal,
++        run: &harness_domain::RunId,
++        revision: u64,
++        request: VerificationRequest,
++        candidate: Candidate,
++        contract: AcceptanceContract,
++    ) -> Result<(VerificationLease, Self), StoreError> {
++        let lease = store
++            .begin_verification(
++                principal,
++                run,
++                revision,
++                request,
++                VerificationStart::Claim {
++                    candidate: &candidate,
++                    contract: &contract,
++                },
++            )
++            .await?;
++        Ok((
++            lease.clone(),
++            Self {
++                lease,
++                candidate,
++                contract,
++            },
++        ))
+     }
+-    pub fn into_inputs(self) -> (harness_domain::VerificationProvenance, Candidate, AcceptanceContract) {
+-        (self.lease.provenance().clone(), self.candidate, self.contract)
++    pub fn into_inputs(
++        self,
++    ) -> (
++        harness_domain::VerificationProvenance,
++        Candidate,
++        AcceptanceContract,
++    ) {
++        (
++            self.lease.provenance().clone(),
++            self.candidate,
++            self.contract,
++        )
+     }
+ }
+ pub trait VerificationStage: Send + Sync {
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-application/src/run_executor.rs:42:
+-    fn collect(&self, permit: VerificationPermit) -> BoxFuture<'_, Result<(VerificationCommit, Option<u64>), Failure>>;
++    fn collect(
++        &self,
++        permit: VerificationPermit,
++    ) -> BoxFuture<'_, Result<(VerificationCommit, Option<u64>), Failure>>;
+ }
+ pub struct RunCommand {
+     pub registration: RunRegistration,
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-application/src/run_executor.rs:60:
+     policies: &'a dyn PolicyRepository,
+ }
+ impl<'a> RunExecutor<'a> {
+-    pub fn new(store: &'a dyn StateStore, policies: &'a dyn PolicyRepository) -> Self { Self { store, policies } }
++    pub fn new(store: &'a dyn StateStore, policies: &'a dyn PolicyRepository) -> Self {
++        Self { store, policies }
++    }
+ 
+     /// One sequential implementation + verification. It does not auto-retry,
+     /// infer completion, or implement a live process supervisor.
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-application/src/run_executor.rs:67:
+-    pub async fn run_once(&self, principal: &AuthenticatedPrincipal, command: RunCommand, builder: &dyn ImplementationStage, verifier: &dyn VerificationStage) -> Result<RunResult, StoreError> {
+-        if command.registration.scope != *command.request.scope.run_scope() { return Err(StoreError::Conflict); }
+-        command.request.validate().map_err(|e| StoreError::Invalid(e.to_string()))?;
++    pub async fn run_once(
++        &self,
++        principal: &AuthenticatedPrincipal,
++        command: RunCommand,
++        builder: &dyn ImplementationStage,
++        verifier: &dyn VerificationStage,
++    ) -> Result<RunResult, StoreError> {
++        if command.registration.scope != *command.request.scope.run_scope() {
++            return Err(StoreError::Conflict);
++        }
++        command
++            .request
++            .validate()
++            .map_err(|e| StoreError::Invalid(e.to_string()))?;
+         let contract = command.registration.contract.clone();
+         let scope = command.request.scope.clone();
+         // Reject an unauthorized execution request before registering any business
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-application/src/run_executor.rs:84:
+                 AuthorizationError::Store(error) => error,
+                 AuthorizationError::Denied(reason) => StoreError::AuthorizationDenied(reason),
+             })?;
+-        let view = self.store.create_run(principal, command.registration).await?;
+-        let lease = self.store.begin_attempt(grant, view.revision, view.fence).await?;
++        let view = self
++            .store
++            .create_run(principal, command.registration)
++            .await?;
++        let lease = self
++            .store
++            .begin_attempt(grant, view.revision, view.fence)
++            .await?;
+         // A failed claim may have lost its acknowledgement. Do not start a
+         // second invocation; the caller must load durable state and reconcile.
+         let permit = DispatchPermit::claim(self.store, &lease, command.request).await?;
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-application/src/run_executor.rs:94:
+             Err(error) => {
+                 let detail = error.to_string();
+                 let view = self.store.record_failure(lease, error, None).await?;
+-                return Ok(RunResult { view, detail: Some(detail) });
++                return Ok(RunResult {
++                    view,
++                    detail: Some(detail),
++                });
+             }
+         };
+         let candidate = built.candidate;
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-application/src/run_executor.rs:101:
+-        let view = self.store.freeze_candidate(lease, candidate.clone(), built.manifest, built.observed_tokens).await?;
++        let view = self
++            .store
++            .freeze_candidate(
++                lease,
++                candidate.clone(),
++                built.manifest,
++                built.observed_tokens,
++            )
++            .await?;
+         let request = VerificationRequest {
+             id: command.verification_id,
+             candidate_id: candidate.id().clone(),
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-application/src/run_executor.rs:107:
+             reserved_tokens: command.verification_tokens,
+         };
+         let (verification, permit) = VerificationPermit::reserve_and_claim(
+-            self.store, principal, view.scope.run_id(), view.revision, request, candidate, contract,
+-        ).await?;
++            self.store,
++            principal,
++            view.scope.run_id(),
++            view.revision,
++            request,
++            candidate,
++            contract,
++        )
++        .await?;
+         let (commit, observed) = match verifier.collect(permit).await {
+             Ok(result) => result,
+             Err(error) => {
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-application/src/run_executor.rs:115:
+                 let detail = error.to_string();
+-                let view = self.store.interrupt_verification(verification, error, None).await?;
+-                return Ok(RunResult { view, detail: Some(detail) });
++                let view = self
++                    .store
++                    .interrupt_verification(verification, error, None)
++                    .await?;
++                return Ok(RunResult {
++                    view,
++                    detail: Some(detail),
++                });
+             }
+         };
+-        let failures = commit.decision().gate().failures().iter().map(|f| format!("{f:?}")).collect::<Vec<_>>().join(", ");
+-        let view = self.store.commit_verification(verification, commit, observed).await?;
+-        Ok(RunResult { view, detail: (!failures.is_empty()).then_some(failures) })
++        let failures = commit
++            .decision()
++            .gate()
++            .failures()
++            .iter()
++            .map(|f| format!("{f:?}"))
++            .collect::<Vec<_>>()
++            .join(", ");
++        let view = self
++            .store
++            .commit_verification(verification, commit, observed)
++            .await?;
++        Ok(RunResult {
++            view,
++            detail: (!failures.is_empty()).then_some(failures),
++        })
+     }
+ }
+ 
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-application/src/verification.rs:68:
+             decision,
+         }
+     }
+-    pub fn provenance(&self) -> &VerificationProvenance { &self.provenance }
++    pub fn provenance(&self) -> &VerificationProvenance {
++        &self.provenance
++    }
+     pub fn contract(&self) -> &AcceptanceContract {
+         &self.contract
+     }
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-domain/src/evidence.rs:69:
+         self.verification = Some(provenance);
+         self
+     }
+-    pub fn verification(&self) -> Option<&VerificationProvenance> { self.verification.as_ref() }
++    pub fn verification(&self) -> Option<&VerificationProvenance> {
++        self.verification.as_ref()
++    }
+     pub fn id(&self) -> &InvocationId {
+         &self.id
+     }
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-domain/src/lib.rs:19:
+     ExpectedResult, GateFailure, GateReport, ObservedResult, Requirement,
+ };
+ pub use evidence::{
+-    ArtifactReceipt, EvidenceError, RawEvidence, TrustedInvocation, VerificationProvenance, VerifiedEvidence,
++    ArtifactReceipt, EvidenceError, RawEvidence, TrustedInvocation, VerificationProvenance,
++    VerifiedEvidence,
+ };
+ pub use failure::{EffectCertainty, Failure, FailureCause, RecoveryAction};
+ pub use identifiers::{
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-domain/src/task.rs:183:
+     /// is restarted and no final acceptance decision is replaced. The durable
+     /// executor must separately enforce verification ownership and retry limits.
+     pub fn retry_verification(&mut self) -> Result<(), DomainError> {
+-        if self.status != RunStatus::Blocked || self.candidate.is_none() || self.decision_id.is_some() {
++        if self.status != RunStatus::Blocked
++            || self.candidate.is_none()
++            || self.decision_id.is_some()
++        {
+             return Err(transition("run", "retry verification"));
+         }
+         self.failure = None;
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-domain/tests/invariants.rs:669:
+     assert_eq!(attempt.status(), AttemptStatus::Succeeded);
+     assert_ne!(next.id(), attempt.id());
+     let relabelled = Candidate::new(
+-        CandidateId::new("renamed-old-candidate").unwrap(), attempt.scope().clone(),
+-        digest('e'), run.contract().id().clone(), run.contract().version(), run.contract().digest().clone(),
+-    ).unwrap();
++        CandidateId::new("renamed-old-candidate").unwrap(),
++        attempt.scope().clone(),
++        digest('e'),
++        run.contract().id().clone(),
++        run.contract().version(),
++        run.contract().digest().clone(),
++    )
++    .unwrap();
+     assert!(run.await_verification(relabelled, &attempt).is_err());
+     next.start().unwrap();
+     next.succeed().unwrap();
+Diff in /workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-domain/tests/invariants.rs:678:
+     step.finish_attempt(&next).unwrap();
+     let repaired = Candidate::new(
+-        CandidateId::new("repaired-candidate").unwrap(), next.scope().clone(),
+-        digest('e'), run.contract().id().clone(), run.contract().version(), run.contract().digest().clone(),
+-    ).unwrap();
++        CandidateId::new("repaired-candidate").unwrap(),
++        next.scope().clone(),
++        digest('e'),
++        run.contract().id().clone(),
++        run.contract().version(),
++        run.contract().digest().clone(),
++    )
++    .unwrap();
+     run.await_verification(repaired.clone(), &next).unwrap();
+     assert_eq!(run.candidate(), Some(&repaired));
+ }

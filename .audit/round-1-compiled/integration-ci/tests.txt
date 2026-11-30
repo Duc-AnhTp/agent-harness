@@ -1,0 +1,210 @@
+   Compiling harness-adapters v0.2.1 (/workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters)
+   Compiling harness-application v0.2.1 (/workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-application)
+   Compiling harness-cli v0.2.1 (/workspace/scratch/8f58e417c482/source/rust-agent-harness/apps/harness-cli)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.14s
+     Running unittests src/lib.rs (/workspace/scratch/8f58e417c482/build/current/debug/build/harness-adapters/e805960d2676a181/out/harness_adapters-e805960d2676a181)
+
+running 4 tests
+test sqlite::admission_tests::invalid_capacity_is_rejected_before_database_creation ... ok
+test sqlite::admission_tests::dropping_caller_keeps_admission_until_its_transaction_finishes ... ok
+test sqlite::admission_tests::failed_operation_releases_capacity_for_the_next_caller ... ok
+test sqlite::admission_tests::executing_and_queued_operations_share_capacity_across_clones ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+     Running tests/accounting_port.rs (/workspace/scratch/8f58e417c482/build/current/debug/build/harness-adapters/0d5a735c5ab148fb/out/accounting_port-0d5a735c5ab148fb)
+
+running 1 test
+test accounting_port_rolls_back_whole_sample_and_replays_after_reopen ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests/crash_recovery.rs (/workspace/scratch/8f58e417c482/build/current/debug/build/harness-adapters/6ea2da3fb1c853aa/out/crash_recovery-6ea2da3fb1c853aa)
+
+running 3 tests
+test crash_subprocess_helper ... ignored, subprocess helper; exercised by the two crash recovery parent tests
+test abrupt_exit_before_commit_rolls_back_state_event_and_reservation ... ok
+test abrupt_exit_after_dispatch_commit_retains_intent_and_held_budget ... ok
+
+test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+     Running tests/engine_conformance.rs (/workspace/scratch/8f58e417c482/build/current/debug/build/harness-adapters/345bab5dbadf26d1/out/engine_conformance-345bab5dbadf26d1)
+
+running 28 tests
+test accounting_scope_separates_identical_native_sessions_and_event_ids ... ok
+test a_cancellation_before_subscription_is_not_lost ... ok
+test agy_success_with_unknown_error_is_not_completed ... ok
+test agy_unknown_stderr_fails_closed_until_a_live_grammar_is_probed ... ok
+test all_engines_reject_denials_even_with_zero_exit ... ok
+test all_engines_preserve_quota_failure_and_uncertain_effects ... ok
+test codex_error_cannot_be_overwritten_by_success ... ok
+test all_engines_decode_completion_and_usage_without_quality_authority ... ok
+test cumulative_usage_is_differenced_and_replays_are_idempotent ... ok
+test claude_main_loop_usage_is_not_falsely_reported_as_total_usage ... ok
+test bounded_stream_finish_drains_instead_of_deadlocking ... ok
+test conflicting_terminal_records_and_stderr_prose_are_not_completion ... ok
+test cancellation_is_confirmed_before_the_terminal_outcome ... ok
+test decoder_enforces_line_total_and_record_limits ... ok
+test delta_accounting_requires_stable_identity_and_cannot_mix_modes ... ok
+test finishing_successfully_does_not_cancel_the_callers_signal ... ok
+test documentation_or_fixture_support_cannot_enable_live_execution ... ok
+test late_activity_and_malformed_security_fields_cannot_hide_behind_prior_success ... ok
+test malformed_claude_identity_cannot_be_treated_as_absent ... ok
+test malformed_and_truncated_output_never_becomes_completion ... ok
+test rejected_usage_records_do_not_advance_counters_or_consume_identity ... ok
+test restored_and_unknown_baselines_do_not_reset_session_budget ... ok
+test process_and_protocol_completion_are_both_required ... ok
+test resume_rejects_every_changed_authority_or_workspace_boundary ... ok
+test preflight_stop_requests_never_start_a_producer ... ok
+test terminal_event_is_emitted_once_and_finish_remains_available ... ok
+test dropping_a_pending_next_event_future_does_not_lose_the_session ... ok
+test deadlines_interrupt_a_stalled_producer ... ok
+
+test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+     Running tests/persistence.rs (/workspace/scratch/8f58e417c482/build/current/debug/build/harness-adapters/090ff178fddb38e7/out/persistence-090ff178fddb38e7)
+
+running 22 tests
+test durable_dispatch_claim_and_scoped_usage_survive_restart ... ok
+test candidate_contract_identity_and_bytes_are_checked_before_mutation ... ok
+test forged_receipt_is_rehashed_before_acceptance ... ok
+test claimed_builder_cannot_use_preclaim_recovery ... ok
+test concurrent_attempt_claims_have_one_owner_and_one_reservation ... ok
+test acceptance_evidence_events_and_budget_survive_reopen ... ok
+test budget_overrun_blocks_next_attempt_and_does_not_reset_on_reopen ... ok
+test safe_auth_failure_blocks_instead_of_triggering_product_repair ... ok
+test final_transaction_failure_rolls_back_evidence_decision_budget_and_event ... ok
+test incomplete_verification_blocks_without_blind_product_repair ... ok
+test policy_change_between_authorize_and_dispatch_invalidates_grant ... ok
+test stale_owner_cannot_mutate_current_attempt_even_with_current_revision_and_fence ... ok
+test immediate_verification_reservation_and_claim_are_atomic ... ok
+test task_revision_cannot_be_replaced_by_reusing_identity ... ok
+test repair_adds_history_instead_of_overwriting_accepted_or_failed_decisions ... ok
+test intent_transaction_failure_prevents_reservation_or_running_state ... ok
+test unclaimed_verification_can_be_abandoned_and_retried_without_repair ... ok
+test verification_lease_reload_does_not_authorize_replaying_previous_qa ... ok
+test unclaimed_builder_can_be_abandoned_after_lost_ack_without_reusing_epoch ... ok
+test unknown_outcome_retains_budget_and_rejects_fresh_attempt_after_restart ... ok
+test terminal_synthetic_qa_usage_attestation_keeps_acceptance_history ... ok
+test verification_claim_is_authorized_durable_and_one_time ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.13s
+
+     Running tests/review_regressions.rs (/workspace/scratch/8f58e417c482/build/current/debug/build/harness-adapters/6ef452d1abb10325/out/review_regressions-6ef452d1abb10325)
+
+running 3 tests
+test run_executor_denial_precedes_registration_and_dispatch ... ok
+test denied_registration_leaves_no_business_state ... ok
+test verification_port_product_failure_is_journaled_without_blind_repair ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running unittests src/lib.rs (/workspace/scratch/8f58e417c482/build/current/debug/build/harness-application/ad6ce32d66fdbc42/out/harness_application-ad6ce32d66fdbc42)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/authorization.rs (/workspace/scratch/8f58e417c482/build/current/debug/build/harness-application/aaa0880e4c3ac94e/out/authorization-aaa0880e4c3ac94e)
+
+running 7 tests
+test an_authenticated_identity_cannot_act_as_another_project_owner ... ok
+test a_misrouted_policy_record_does_not_authorize_a_different_project ... ok
+test policy_absence_or_storage_failure_does_not_fall_back_to_permissive_defaults ... ok
+test grant_is_bound_to_repository_policy_identity_and_exact_execution_scope ... ok
+test requested_engine_must_be_in_authoritative_allowlist ... ok
+test required_sandbox_cannot_be_satisfied_by_native_or_synthetic_execution ... ok
+test zero_or_oversized_reservation_is_rejected_before_dispatch ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (/workspace/scratch/8f58e417c482/build/current/debug/build/harness-cli/b0f7fcc8e96c9db0/out/harness-b0f7fcc8e96c9db0)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cli.rs (/workspace/scratch/8f58e417c482/build/current/debug/build/harness-cli/f25789227384f5b7/out/cli-f25789227384f5b7)
+
+running 5 tests
+test client_command_cannot_inject_policy_principal_or_acceptance ... ok
+test catalog_never_enables_unprobed_runtime_engines ... ok
+test denied_demo_has_no_success_or_registered_run_response ... ok
+test synthetic_acceptance_and_budget_survive_a_second_cli_process ... ok
+test failed_missing_stale_and_unknown_are_distinct_non_successes ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+     Running unittests src/lib.rs (/workspace/scratch/8f58e417c482/build/current/debug/build/harness-domain/c80715efb26bb068/out/harness_domain-c80715efb26bb068)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/invariants.rs (/workspace/scratch/8f58e417c482/build/current/debug/build/harness-domain/cf5b070cac9d8306/out/invariants-cf5b070cac9d8306)
+
+running 30 tests
+test cancellation_request_is_not_a_success_or_termination_acknowledgement ... ok
+test cause_and_effect_certainty_drive_conservative_recovery ... ok
+test active_owner_rejects_other_step_and_attempt_results_without_mutation ... ok
+test checker_version_and_contract_version_cannot_drift ... ok
+test claimed_pass_cannot_override_trusted_checker_failure ... ok
+test artifact_digest_is_checked_against_actual_ingestion_receipt ... ok
+test coverage_is_evaluated_separately_from_exit_zero ... ok
+test contract_rejects_vacuous_coverage_and_duplicate_criteria ... ok
+test failed_attempt_identity_cannot_be_reused_by_reconstructing_a_step ... ok
+test frozen_candidate_must_match_completed_attempt_scope ... ok
+test completed_step_repair_requires_its_applied_product_rejection ... ok
+test generic_product_failure_during_verification_cannot_bypass_acceptance_decision ... ok
+test identity_and_digest_encoding_are_strict ... ok
+test running_attempt_cannot_retroactively_acquire_workflow_ownership ... ok
+test missing_and_duplicate_evidence_fail_gate ... ok
+test incomplete_verification_blocks_the_run_instead_of_repairing_code ... ok
+test mismatched_run_attempt_and_candidate_claims_are_rejected_before_gate ... ok
+test only_product_gate_failures_propose_a_repair ... ok
+test stale_epoch_cannot_bind_or_consume_a_prepared_attempt ... ok
+test step_retry_has_new_attempt_identity_and_cannot_reset_a_running_attempt ... ok
+test stale_owner_cannot_fail_or_freeze_the_valid_successor ... ok
+test stopping_process_does_not_resolve_unknown_external_effects ... ok
+test task_definition_and_workflow_lifecycles_are_independent ... ok
+test task_versions_and_scope_must_be_nonzero ... ok
+test unknown_outcome_cannot_be_repaired_or_retried_as_product_failure ... ok
+test successful_evidence_and_decision_bind_to_exact_candidate ... ok
+test uncontracted_criterion_and_fabricated_coverage_are_rejected ... ok
+test workflow_does_not_admit_another_runs_execution ... ok
+test workflow_requires_registration_before_completion_or_failure ... ok
+test valid_provenance_does_not_make_skipped_failed_or_error_results_pass ... ok
+
+test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/workspace/scratch/8f58e417c482/build/current/debug/build/harness-protocol/993bf16ab2da4d00/out/harness_protocol-993bf16ab2da4d00)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests harness_adapters
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests harness_application
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests harness_domain
+
+running 1 test
+test crates/harness-domain/src/evidence.rs - evidence::VerifiedEvidence (line 139) - compile fail ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+   Doc-tests harness_protocol
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

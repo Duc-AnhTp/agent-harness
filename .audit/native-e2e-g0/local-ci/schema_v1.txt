@@ -1,0 +1,30 @@
+test_acceptance_transaction_rolls_back_all_rows (__main__.FoundationSchemaTests.test_acceptance_transaction_rolls_back_all_rows) ... ok
+test_accepted_history_is_immutable_and_cannot_reopen (__main__.FoundationSchemaTests.test_accepted_history_is_immutable_and_cannot_reopen) ... ok
+test_attempt_requires_current_fence_and_one_active_writer (__main__.FoundationSchemaTests.test_attempt_requires_current_fence_and_one_active_writer) ... ok
+test_budget_survives_reopen_and_blocks_overcommit_atomically (__main__.FoundationSchemaTests.test_budget_survives_reopen_and_blocks_overcommit_atomically) ... ok
+test_candidate_from_another_run_cannot_be_attached (__main__.FoundationSchemaTests.test_candidate_from_another_run_cannot_be_attached) ... ok
+test_candidate_requires_completed_owned_attempt (__main__.FoundationSchemaTests.test_candidate_requires_completed_owned_attempt) ... ok
+test_contract_freeze_allows_identical_idempotent_registration (__main__.FoundationSchemaTests.test_contract_freeze_allows_identical_idempotent_registration) ... ok
+test_decision_binds_exact_evidence_set_and_no_failures (__main__.FoundationSchemaTests.test_decision_binds_exact_evidence_set_and_no_failures) ... ok
+test_explicit_repair_uses_new_attempt_and_preserves_decision (__main__.FoundationSchemaTests.test_explicit_repair_uses_new_attempt_and_preserves_decision) ... ok
+test_initial_run_cannot_skip_lifecycle_or_use_archived_task (__main__.FoundationSchemaTests.test_initial_run_cannot_skip_lifecycle_or_use_archived_task) ... ok
+test_missing_evidence_blocks_run_and_completed_step_cannot_restart (__main__.FoundationSchemaTests.test_missing_evidence_blocks_run_and_completed_step_cannot_restart) ... ok
+test_operation_intent_and_consumed_approval_remain_bound (__main__.FoundationSchemaTests.test_operation_intent_and_consumed_approval_remain_bound) ... ok
+test_passing_evidence_checks_expected_result (__main__.FoundationSchemaTests.test_passing_evidence_checks_expected_result) ... ok
+test_passing_evidence_checks_required_coverage (__main__.FoundationSchemaTests.test_passing_evidence_checks_required_coverage) ... ok
+test_regression_acceptance_needs_passing_decision (__main__.FoundationSchemaTests.test_regression_acceptance_needs_passing_decision) ... ok
+test_regression_approval_binds_payload_and_policy (__main__.FoundationSchemaTests.test_regression_approval_binds_payload_and_policy) ... ok
+test_regression_cross_run_budget_is_rejected (__main__.FoundationSchemaTests.test_regression_cross_run_budget_is_rejected) ... ok
+test_regression_event_payload_must_be_json_and_sequence_contiguous (__main__.FoundationSchemaTests.test_regression_event_payload_must_be_json_and_sequence_contiguous) ... ok
+test_regression_fence_cannot_regress_even_above_zero (__main__.FoundationSchemaTests.test_regression_fence_cannot_regress_even_above_zero) ... ok
+test_regression_unknown_criterion_and_empty_checker_or_artifact (__main__.FoundationSchemaTests.test_regression_unknown_criterion_and_empty_checker_or_artifact) ... ok
+test_replace_cannot_rewrite_immutable_artifact_after_reopen (__main__.FoundationSchemaTests.test_replace_cannot_rewrite_immutable_artifact_after_reopen) ... ok
+test_state_intent_budget_and_event_rollback_together (__main__.FoundationSchemaTests.test_state_intent_budget_and_event_rollback_together) ... ok
+test_trusted_policy_head_cannot_be_downgraded_or_reset (__main__.FoundationSchemaTests.test_trusted_policy_head_cannot_be_downgraded_or_reset) ... ok
+test_unknown_cost_and_observed_usage_cannot_be_reset (__main__.FoundationSchemaTests.test_unknown_cost_and_observed_usage_cannot_be_reset) ... ok
+test_unknown_outcome_cannot_be_blindly_retried (__main__.FoundationSchemaTests.test_unknown_outcome_cannot_be_blindly_retried) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 2.042s
+
+OK

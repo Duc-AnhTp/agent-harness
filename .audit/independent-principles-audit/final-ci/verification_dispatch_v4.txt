@@ -1,0 +1,28 @@
+test_abandonment_must_settle_zero_no_effect (__main__.VerificationDispatchTests.test_abandonment_must_settle_zero_no_effect) ... ok
+test_abrupt_exit_after_claim_commit_retains_single_claim (__main__.VerificationDispatchTests.test_abrupt_exit_after_claim_commit_retains_single_claim) ... ok
+test_abrupt_exit_before_claim_commit_rolls_back (__main__.VerificationDispatchTests.test_abrupt_exit_before_claim_commit_rolls_back) ... ok
+test_abrupt_exit_during_abandonment_does_not_release_budget (__main__.VerificationDispatchTests.test_abrupt_exit_during_abandonment_does_not_release_budget) ... ok
+test_claim_allows_real_sql_accepted_path (__main__.VerificationDispatchTests.test_claim_allows_real_sql_accepted_path) ... ok
+test_claim_allows_verified_rejection (__main__.VerificationDispatchTests.test_claim_allows_verified_rejection) ... ok
+test_claim_and_abandon_race_only_one_commit (__main__.VerificationDispatchTests.test_claim_and_abandon_race_only_one_commit) ... ok
+test_claim_cannot_be_deleted_replaced_or_updated (__main__.VerificationDispatchTests.test_claim_cannot_be_deleted_replaced_or_updated) ... ok
+test_claim_event_failure_rolls_back_claim (__main__.VerificationDispatchTests.test_claim_event_failure_rolls_back_claim) ... ok
+test_claim_prevents_revision_drift (__main__.VerificationDispatchTests.test_claim_prevents_revision_drift) ... ok
+test_claim_survives_reopen_and_cannot_replay (__main__.VerificationDispatchTests.test_claim_survives_reopen_and_cannot_replay) ... ok
+test_concurrent_claimers_only_one_commit (__main__.VerificationDispatchTests.test_concurrent_claimers_only_one_commit) ... ok
+test_immediate_claim_failure_rolls_back_reservation_and_revision (__main__.VerificationDispatchTests.test_immediate_claim_failure_rolls_back_reservation_and_revision) ... ok
+test_immediate_reservation_and_claim_commit_together (__main__.VerificationDispatchTests.test_immediate_reservation_and_claim_commit_together) ... ok
+test_migration_preserves_terminal_qa_without_false_provenance (__main__.VerificationDispatchTests.test_migration_preserves_terminal_qa_without_false_provenance) ... ok
+test_migration_rejects_active_legacy_qa_without_inventing_claims (__main__.VerificationDispatchTests.test_migration_rejects_active_legacy_qa_without_inventing_claims) ... ok
+test_policy_rotation_after_claim_blocks_decision_not_inconclusive_record (__main__.VerificationDispatchTests.test_policy_rotation_after_claim_blocks_decision_not_inconclusive_record) ... ok
+test_policy_rotation_prevents_claim_and_current_owner_can_abandon (__main__.VerificationDispatchTests.test_policy_rotation_prevents_claim_and_current_owner_can_abandon) ... ok
+test_session_transfer_requires_explicit_authority (__main__.VerificationDispatchTests.test_session_transfer_requires_explicit_authority) ... ok
+test_stale_revision_and_epoch_cannot_claim (__main__.VerificationDispatchTests.test_stale_revision_and_epoch_cannot_claim) ... ok
+test_unclaimed_cannot_finish_even_without_decision (__main__.VerificationDispatchTests.test_unclaimed_cannot_finish_even_without_decision) ... ok
+test_unclaimed_cannot_publish_observation (__main__.VerificationDispatchTests.test_unclaimed_cannot_publish_observation) ... ok
+test_wrong_principal_cannot_claim (__main__.VerificationDispatchTests.test_wrong_principal_cannot_claim) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 2.588s
+
+OK

@@ -1,0 +1,31 @@
+{
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "recorded_at": "2026-11-29T17:31:17.238877+00:00",
+  "tools": {
+    "rustc": null,
+    "cargo": null,
+    "rustup": null,
+    "bwrap": null,
+    "codex": null,
+    "git": "/usr/bin/git",
+    "python3": "/opt/pyvenv/bin/python3"
+  },
+  "dns": {
+    "static.rust-lang.org": {
+      "resolved": false,
+      "error": "[Errno -3] Temporary failure in name resolution"
+    },
+    "crates.io": {
+      "resolved": false,
+      "error": "[Errno -3] Temporary failure in name resolution"
+    },
+    "github.com": {
+      "resolved": false,
+      "error": "[Errno -3] Temporary failure in name resolution"
+    }
+  },
+  "pinned_channel": "1.100.0",
+  "distribution_manifest_attempt": "Direct manifest inaccessible in web/download and DNS unavailable",
+  "remote_ci": "not run; no repository publication or remote mutation authorized",
+  "probe_setup_note": "First exploratory 250 ms startup budget timed out before leader wait completed; not counted. Retried with 750 ms and finite descendant, OS experiment only."
+}

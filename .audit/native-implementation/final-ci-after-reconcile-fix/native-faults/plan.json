@@ -1,0 +1,473 @@
+{
+  "schema_version": 1,
+  "scope": "bounded controlled Linux native fixture crash sample",
+  "binary": "/workspace/scratch/8f58e417c482/build/native/debug/harness",
+  "source_root": "/workspace/scratch/8f58e417c482/native/rust-agent-harness",
+  "repetitions": 2,
+  "timeout_seconds": 30,
+  "cases": [
+    {
+      "id": "scenario-pass",
+      "scenario": "pass",
+      "fault": null,
+      "expected": "accepted",
+      "expected_exit": 0
+    },
+    {
+      "id": "scenario-fail",
+      "scenario": "fail",
+      "fault": null,
+      "expected": "rejected",
+      "expected_exit": 2
+    },
+    {
+      "id": "scenario-missing",
+      "scenario": "missing",
+      "fault": null,
+      "expected": "rejected",
+      "expected_exit": 2
+    },
+    {
+      "id": "scenario-malformed-checker",
+      "scenario": "malformed-checker",
+      "fault": null,
+      "expected": "incomplete",
+      "expected_exit": 2
+    },
+    {
+      "id": "crash-after-intent-1",
+      "scenario": "pass",
+      "fault": "after-intent",
+      "expected": "incomplete",
+      "expected_exit": 97,
+      "checkpoint_projection": {
+        "run_state": "running",
+        "counts": {
+          "attempts": 1,
+          "candidates": 0,
+          "verification_runs": 0,
+          "native_operations": 1,
+          "acceptance_decisions": 0,
+          "invocations": 0,
+          "evidence": 0,
+          "builder_claims": 0,
+          "checker_claims": 0
+        },
+        "builder_state": "prepared",
+        "builder_observations": 0,
+        "builder_identity_present": false,
+        "builder_usage_complete": 0,
+        "builder_teardown_confirmed": 0,
+        "builder_effect_present": false
+      }
+    },
+    {
+      "id": "crash-after-intent-2",
+      "scenario": "pass",
+      "fault": "after-intent",
+      "expected": "incomplete",
+      "expected_exit": 97,
+      "checkpoint_projection": {
+        "run_state": "running",
+        "counts": {
+          "attempts": 1,
+          "candidates": 0,
+          "verification_runs": 0,
+          "native_operations": 1,
+          "acceptance_decisions": 0,
+          "invocations": 0,
+          "evidence": 0,
+          "builder_claims": 0,
+          "checker_claims": 0
+        },
+        "builder_state": "prepared",
+        "builder_observations": 0,
+        "builder_identity_present": false,
+        "builder_usage_complete": 0,
+        "builder_teardown_confirmed": 0,
+        "builder_effect_present": false
+      }
+    },
+    {
+      "id": "crash-after-claim-1",
+      "scenario": "pass",
+      "fault": "after-claim",
+      "expected": "incomplete",
+      "expected_exit": 97,
+      "checkpoint_projection": {
+        "run_state": "running",
+        "counts": {
+          "attempts": 1,
+          "candidates": 0,
+          "verification_runs": 0,
+          "native_operations": 1,
+          "acceptance_decisions": 0,
+          "invocations": 0,
+          "evidence": 0,
+          "builder_claims": 1,
+          "checker_claims": 0
+        },
+        "builder_state": "claimed",
+        "builder_observations": 0,
+        "builder_identity_present": false,
+        "builder_usage_complete": 0,
+        "builder_teardown_confirmed": 0,
+        "builder_effect_present": false
+      }
+    },
+    {
+      "id": "crash-after-claim-2",
+      "scenario": "pass",
+      "fault": "after-claim",
+      "expected": "incomplete",
+      "expected_exit": 97,
+      "checkpoint_projection": {
+        "run_state": "running",
+        "counts": {
+          "attempts": 1,
+          "candidates": 0,
+          "verification_runs": 0,
+          "native_operations": 1,
+          "acceptance_decisions": 0,
+          "invocations": 0,
+          "evidence": 0,
+          "builder_claims": 1,
+          "checker_claims": 0
+        },
+        "builder_state": "claimed",
+        "builder_observations": 0,
+        "builder_identity_present": false,
+        "builder_usage_complete": 0,
+        "builder_teardown_confirmed": 0,
+        "builder_effect_present": false
+      }
+    },
+    {
+      "id": "crash-after-spawn-1",
+      "scenario": "pass",
+      "fault": "after-spawn",
+      "expected": "incomplete",
+      "expected_exit": 97,
+      "checkpoint_projection": {
+        "run_state": "running",
+        "counts": {
+          "attempts": 1,
+          "candidates": 0,
+          "verification_runs": 0,
+          "native_operations": 1,
+          "acceptance_decisions": 0,
+          "invocations": 0,
+          "evidence": 0,
+          "builder_claims": 1,
+          "checker_claims": 0
+        },
+        "builder_state": "claimed",
+        "builder_observations": 0,
+        "builder_identity_present": false,
+        "builder_usage_complete": 0,
+        "builder_teardown_confirmed": 0,
+        "builder_effect_present": false
+      }
+    },
+    {
+      "id": "crash-after-spawn-2",
+      "scenario": "pass",
+      "fault": "after-spawn",
+      "expected": "incomplete",
+      "expected_exit": 97,
+      "checkpoint_projection": {
+        "run_state": "running",
+        "counts": {
+          "attempts": 1,
+          "candidates": 0,
+          "verification_runs": 0,
+          "native_operations": 1,
+          "acceptance_decisions": 0,
+          "invocations": 0,
+          "evidence": 0,
+          "builder_claims": 1,
+          "checker_claims": 0
+        },
+        "builder_state": "claimed",
+        "builder_observations": 0,
+        "builder_identity_present": false,
+        "builder_usage_complete": 0,
+        "builder_teardown_confirmed": 0,
+        "builder_effect_present": false
+      }
+    },
+    {
+      "id": "crash-after-exit-1",
+      "scenario": "pass",
+      "fault": "after-exit",
+      "expected": "incomplete",
+      "expected_exit": 97,
+      "checkpoint_projection": {
+        "run_state": "running",
+        "counts": {
+          "attempts": 1,
+          "candidates": 0,
+          "verification_runs": 0,
+          "native_operations": 1,
+          "acceptance_decisions": 0,
+          "invocations": 0,
+          "evidence": 0,
+          "builder_claims": 1,
+          "checker_claims": 0
+        },
+        "builder_state": "exited",
+        "builder_observations": 2,
+        "builder_identity_present": true,
+        "builder_usage_complete": 0,
+        "builder_teardown_confirmed": 1,
+        "builder_effect_present": false
+      }
+    },
+    {
+      "id": "crash-after-exit-2",
+      "scenario": "pass",
+      "fault": "after-exit",
+      "expected": "incomplete",
+      "expected_exit": 97,
+      "checkpoint_projection": {
+        "run_state": "running",
+        "counts": {
+          "attempts": 1,
+          "candidates": 0,
+          "verification_runs": 0,
+          "native_operations": 1,
+          "acceptance_decisions": 0,
+          "invocations": 0,
+          "evidence": 0,
+          "builder_claims": 1,
+          "checker_claims": 0
+        },
+        "builder_state": "exited",
+        "builder_observations": 2,
+        "builder_identity_present": true,
+        "builder_usage_complete": 0,
+        "builder_teardown_confirmed": 1,
+        "builder_effect_present": false
+      }
+    },
+    {
+      "id": "crash-after-effect-1",
+      "scenario": "pass",
+      "fault": "after-effect",
+      "expected": "incomplete",
+      "expected_exit": 97,
+      "checkpoint_projection": {
+        "run_state": "running",
+        "counts": {
+          "attempts": 1,
+          "candidates": 0,
+          "verification_runs": 0,
+          "native_operations": 1,
+          "acceptance_decisions": 0,
+          "invocations": 0,
+          "evidence": 0,
+          "builder_claims": 1,
+          "checker_claims": 0
+        },
+        "builder_state": "effect_confirmed",
+        "builder_observations": 3,
+        "builder_identity_present": true,
+        "builder_usage_complete": 0,
+        "builder_teardown_confirmed": 1,
+        "builder_effect_present": true
+      }
+    },
+    {
+      "id": "crash-after-effect-2",
+      "scenario": "pass",
+      "fault": "after-effect",
+      "expected": "incomplete",
+      "expected_exit": 97,
+      "checkpoint_projection": {
+        "run_state": "running",
+        "counts": {
+          "attempts": 1,
+          "candidates": 0,
+          "verification_runs": 0,
+          "native_operations": 1,
+          "acceptance_decisions": 0,
+          "invocations": 0,
+          "evidence": 0,
+          "builder_claims": 1,
+          "checker_claims": 0
+        },
+        "builder_state": "effect_confirmed",
+        "builder_observations": 3,
+        "builder_identity_present": true,
+        "builder_usage_complete": 0,
+        "builder_teardown_confirmed": 1,
+        "builder_effect_present": true
+      }
+    },
+    {
+      "id": "crash-after-usage-1",
+      "scenario": "pass",
+      "fault": "after-usage",
+      "expected": "incomplete",
+      "expected_exit": 97,
+      "checkpoint_projection": {
+        "run_state": "running",
+        "counts": {
+          "attempts": 1,
+          "candidates": 0,
+          "verification_runs": 0,
+          "native_operations": 1,
+          "acceptance_decisions": 0,
+          "invocations": 0,
+          "evidence": 0,
+          "builder_claims": 1,
+          "checker_claims": 0
+        },
+        "builder_state": "terminal",
+        "builder_observations": 4,
+        "builder_identity_present": true,
+        "builder_usage_complete": 1,
+        "builder_teardown_confirmed": 1,
+        "builder_effect_present": true
+      }
+    },
+    {
+      "id": "crash-after-usage-2",
+      "scenario": "pass",
+      "fault": "after-usage",
+      "expected": "incomplete",
+      "expected_exit": 97,
+      "checkpoint_projection": {
+        "run_state": "running",
+        "counts": {
+          "attempts": 1,
+          "candidates": 0,
+          "verification_runs": 0,
+          "native_operations": 1,
+          "acceptance_decisions": 0,
+          "invocations": 0,
+          "evidence": 0,
+          "builder_claims": 1,
+          "checker_claims": 0
+        },
+        "builder_state": "terminal",
+        "builder_observations": 4,
+        "builder_identity_present": true,
+        "builder_usage_complete": 1,
+        "builder_teardown_confirmed": 1,
+        "builder_effect_present": true
+      }
+    },
+    {
+      "id": "crash-after-freeze-1",
+      "scenario": "pass",
+      "fault": "after-freeze",
+      "expected": "incomplete",
+      "expected_exit": 97,
+      "checkpoint_projection": {
+        "run_state": "awaiting_verification",
+        "counts": {
+          "attempts": 1,
+          "candidates": 1,
+          "verification_runs": 0,
+          "native_operations": 1,
+          "acceptance_decisions": 0,
+          "invocations": 0,
+          "evidence": 0,
+          "builder_claims": 1,
+          "checker_claims": 0
+        },
+        "builder_state": "terminal",
+        "builder_observations": 4,
+        "builder_identity_present": true,
+        "builder_usage_complete": 1,
+        "builder_teardown_confirmed": 1,
+        "builder_effect_present": true
+      }
+    },
+    {
+      "id": "crash-after-freeze-2",
+      "scenario": "pass",
+      "fault": "after-freeze",
+      "expected": "incomplete",
+      "expected_exit": 97,
+      "checkpoint_projection": {
+        "run_state": "awaiting_verification",
+        "counts": {
+          "attempts": 1,
+          "candidates": 1,
+          "verification_runs": 0,
+          "native_operations": 1,
+          "acceptance_decisions": 0,
+          "invocations": 0,
+          "evidence": 0,
+          "builder_claims": 1,
+          "checker_claims": 0
+        },
+        "builder_state": "terminal",
+        "builder_observations": 4,
+        "builder_identity_present": true,
+        "builder_usage_complete": 1,
+        "builder_teardown_confirmed": 1,
+        "builder_effect_present": true
+      }
+    },
+    {
+      "id": "crash-after-decision-1",
+      "scenario": "pass",
+      "fault": "after-decision",
+      "expected": "accepted",
+      "expected_exit": 97,
+      "checkpoint_projection": {
+        "run_state": "accepted",
+        "counts": {
+          "attempts": 1,
+          "candidates": 1,
+          "verification_runs": 1,
+          "native_operations": 2,
+          "acceptance_decisions": 1,
+          "invocations": 1,
+          "evidence": 1,
+          "builder_claims": 1,
+          "checker_claims": 1
+        },
+        "builder_state": "terminal",
+        "builder_observations": 4,
+        "builder_identity_present": true,
+        "builder_usage_complete": 1,
+        "builder_teardown_confirmed": 1,
+        "builder_effect_present": true
+      }
+    },
+    {
+      "id": "crash-after-decision-2",
+      "scenario": "pass",
+      "fault": "after-decision",
+      "expected": "accepted",
+      "expected_exit": 97,
+      "checkpoint_projection": {
+        "run_state": "accepted",
+        "counts": {
+          "attempts": 1,
+          "candidates": 1,
+          "verification_runs": 1,
+          "native_operations": 2,
+          "acceptance_decisions": 1,
+          "invocations": 1,
+          "evidence": 1,
+          "builder_claims": 1,
+          "checker_claims": 1
+        },
+        "builder_state": "terminal",
+        "builder_observations": 4,
+        "builder_identity_present": true,
+        "builder_usage_complete": 1,
+        "builder_teardown_confirmed": 1,
+        "builder_effect_present": true
+      }
+    }
+  ],
+  "retry_failed_trials": false,
+  "discard_failed_trials": false,
+  "recorded_at": "2026-11-27T22:07:35.931261+00:00"
+}

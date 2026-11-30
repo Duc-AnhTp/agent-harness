@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "verified": false,
+  "run_id": "oracle-pass",
+  "expected": "accepted",
+  "error": "fixture policy owner or budget recipe differs from independent local controller identity",
+  "error_type": "VerificationError",
+  "scope": "independent read-only oracle for controlled Linux native file fixture"
+}

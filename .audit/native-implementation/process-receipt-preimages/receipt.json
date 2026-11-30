@@ -1,0 +1,82 @@
+{
+  "scope": "Durable redacted native process receipt preimages; rollback, hash/binding/allowlist negatives; inventory-only terminal guard; actual native fixture E2E; recovery; backup/migration. Controlled-fixture proof only, no live provider or restricted sandbox readiness claim.",
+  "source_before": {
+    "crates/harness-application/src/native_journal.rs": "5574889c3db9c5000e360da4ef0180e79bb57195429abdeb15d6de61b736c584",
+    "crates/harness-adapters/src/sqlite/native/observations.rs": "a80ed13a3b988c57fb04907d34dae22e3aacd61ea3511073186969f4e3b4459c",
+    "crates/harness-adapters/tests/native_journal.rs": "065796b7887b9cdb84660a66655abe4222101b1bfc2953342b043a1edb3b5804",
+    "crates/harness-adapters/tests/native_e2e.rs": "be7b3feeb289967cecc4b14c497a4fa7e7e767e78885256c9b06140e9544ec2f",
+    "migrations/0007_native_journal.sql": "face47d260706b62ccbe6094653cfbc6b1a9c35774eb4f73e734a1b44fe2d329",
+    "crates/harness-application/src/native_run.rs": "eff88fb3386234df4b30927c7f863fd1507f9d6fd8a5016996ab00367dbb2e09",
+    "crates/harness-adapters/src/native_fixture.rs": "a969cce3a199841cea4d96fb12fcef9263a0a3fd2f2e9bd5f76aff6dc4da6e1f",
+    "crates/harness-adapters/src/checker.rs": "6be0b650efd3ffe9e1770728ca380c64db4b1a85a2024fb9f2e1fc1114400024",
+    "crates/harness-application/src/native_recovery.rs": "3e6eb28acc1ce1f4ad3911bada3bf45760ef8924ba6cefd7b5732c965e63388f"
+  },
+  "gates": [
+    {
+      "name": "adapter-tests",
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "harness-adapters",
+        "--lib",
+        "--test",
+        "native_journal",
+        "--test",
+        "native_e2e",
+        "--test",
+        "native_backup",
+        "--test",
+        "accounting_invariants",
+        "--locked"
+      ],
+      "exit_code": 101,
+      "elapsed_seconds": 3.288,
+      "log": ".audit/native-implementation/process-receipt-preimages/adapter-tests.log"
+    },
+    {
+      "name": "recovery-parser",
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "harness-application",
+        "native_recovery",
+        "--locked"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.313,
+      "log": ".audit/native-implementation/process-receipt-preimages/recovery-parser.log"
+    },
+    {
+      "name": "adapters-clippy",
+      "command": [
+        "cargo",
+        "clippy",
+        "-p",
+        "harness-adapters",
+        "--all-targets",
+        "--locked",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.106,
+      "log": ".audit/native-implementation/process-receipt-preimages/adapters-clippy.log"
+    }
+  ],
+  "source_after": {
+    "crates/harness-application/src/native_journal.rs": "5574889c3db9c5000e360da4ef0180e79bb57195429abdeb15d6de61b736c584",
+    "crates/harness-adapters/src/sqlite/native/observations.rs": "a80ed13a3b988c57fb04907d34dae22e3aacd61ea3511073186969f4e3b4459c",
+    "crates/harness-adapters/tests/native_journal.rs": "065796b7887b9cdb84660a66655abe4222101b1bfc2953342b043a1edb3b5804",
+    "crates/harness-adapters/tests/native_e2e.rs": "be7b3feeb289967cecc4b14c497a4fa7e7e767e78885256c9b06140e9544ec2f",
+    "migrations/0007_native_journal.sql": "face47d260706b62ccbe6094653cfbc6b1a9c35774eb4f73e734a1b44fe2d329",
+    "crates/harness-application/src/native_run.rs": "eff88fb3386234df4b30927c7f863fd1507f9d6fd8a5016996ab00367dbb2e09",
+    "crates/harness-adapters/src/native_fixture.rs": "a969cce3a199841cea4d96fb12fcef9263a0a3fd2f2e9bd5f76aff6dc4da6e1f",
+    "crates/harness-adapters/src/checker.rs": "6be0b650efd3ffe9e1770728ca380c64db4b1a85a2024fb9f2e1fc1114400024",
+    "crates/harness-application/src/native_recovery.rs": "3e6eb28acc1ce1f4ad3911bada3bf45760ef8924ba6cefd7b5732c965e63388f"
+  },
+  "source_unchanged": true,
+  "all_requested_passed": false
+}

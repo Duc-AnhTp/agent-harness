@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "verified": true,
+  "expected": "incomplete",
+  "actual": "incomplete",
+  "run_id": "scenario-malformed-checker",
+  "run_state": "awaiting_verification",
+  "database": "/workspace/scratch/8f58e417c482/native/rust-agent-harness/.audit/native-implementation/final-ci-after-reconcile-fix/native-faults/scenario-malformed-checker/fixture/state.sqlite3",
+  "schema_versions": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "schema_user_version": 7,
+  "migration_source_verified": true,
+  "contract_sha256": "bbe746a95f5adbc023551c8ff811ab09d650fff05e1014ce4e70a9352888fc3a",
+  "policy_sha256": "045653b465301d92b9a08e1a55249f65da4c5f79db358be1bc2cf90c50f90666",
+  "snapshot": {
+    "manifest_sha256": "84463968c676c9dbe5c8a271969560e671bcdf22c42a2e4b0e528cb0b66b558e",
+    "files": 2,
+    "entries": 2,
+    "bytes": 4,
+    "actual_value_sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+    "oracle_observed": true,
+    "base": {
+      "commit": "825c21473e15cf43a9fbb6042c76b65ce54b12c9",
+      "tree": "3a7c3775daf1ded01bb4f14a3e4e5e969c281265"
+    }
+  },
+  "decision": null,
+  "accounting": {
+    "charged_tokens": 10,
+    "token_limit": 1000,
+    "over_limit": false,
+    "owners": [
+      {
+        "owner": "scenario-malformed-checker:attempt-1",
+        "role": "builder",
+        "state": "settled",
+        "reserved_tokens": 100,
+        "observed_tokens": 0,
+        "charged_tokens": 0,
+        "usage_complete": true
+      },
+      {
+        "owner": "scenario-malformed-checker:verification-1",
+        "role": "verification",
+        "state": "held",
+        "reserved_tokens": 10,
+        "observed_tokens": null,
+        "charged_tokens": 10,
+        "usage_complete": false
+      }
+    ],
+    "currency_cost": "not_reported; fixture and checker are explicitly unmetered"
+  },
+  "operations": [
+    {
+      "operation_id": "scenario-malformed-checker:attempt-1:native-builder",
+      "role": "builder",
+      "state": "terminal",
+      "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:1882:start:515265:group:1882",
+      "request_digest": "c93e68b21751bc75dcee9632b05ccb2e1657281cda48f31ec089aaaab2cc0241",
+      "effect_digest": "84463968c676c9dbe5c8a271969560e671bcdf22c42a2e4b0e528cb0b66b558e",
+      "usage_complete": 1,
+      "observed_tokens": 0,
+      "teardown_confirmed": 1,
+      "quarantined": 0
+    },
+    {
+      "operation_id": "scenario-malformed-checker:verification-1:native-checker",
+      "role": "verification",
+      "state": "exited",
+      "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:1887:start:515301:group:1887",
+      "request_digest": "b5b7e43904ef4799d3c2cb1e66664596747a090ec391e502cf62ecfa47b3eed1",
+      "effect_digest": null,
+      "usage_complete": 0,
+      "observed_tokens": null,
+      "teardown_confirmed": 1,
+      "quarantined": 0
+    }
+  ],
+  "counts": {
+    "attempts": 1,
+    "verifications": 1,
+    "native_operations": 2,
+    "decisions": 0,
+    "events": 16
+  },
+  "scope": "independent read-only oracle for controlled Linux native file fixture",
+  "limitations": [
+    "No live provider, authenticated network transport, sandbox containment, remote CI, or three-OS claim.",
+    "Process receipt preimages are checked; executable/argv/request preimages are not retained and only request digest bindings are checked.",
+    "Hashes bind the supplied records and bytes; they do not authenticate against an administrator replacing all inputs.",
+    "Incomplete means no valid terminal acceptance; it does not prove an unrecorded process is absent."
+  ],
+  "recorded_at": "2026-11-27T22:07:40.158444+00:00"
+}

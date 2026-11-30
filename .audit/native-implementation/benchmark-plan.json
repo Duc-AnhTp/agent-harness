@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "declared_at": "2026-11-28T05:07:42.203168+07:00",
+  "source_sha256": "fe7e4609de9e800c87bcbd8cbfca7a2a1c5d729f46abc01785dfd9d8d14c3b7c",
+  "synthetic_comparison": {
+    "script": "scripts/benchmark_compare_cli.py",
+    "baseline_binary": "/workspace/scratch/8f58e417c482/build/current/release/harness",
+    "baseline_root": "/workspace/scratch/8f58e417c482/source/rust-agent-harness",
+    "candidate_binary": "/workspace/scratch/8f58e417c482/build/native/release/harness",
+    "candidate_root": "/workspace/scratch/8f58e417c482/native/rust-agent-harness",
+    "workers": [
+      1,
+      4
+    ],
+    "operations_per_trial": 200,
+    "trials_per_binary_per_worker": 6,
+    "order": "paired interleaved AB/BA",
+    "threshold_percent": 3.0,
+    "native_comparator": false
+  },
+  "native_observation": {
+    "script": "scripts/benchmark_native.py",
+    "workers": [
+      1,
+      4
+    ],
+    "trials_per_worker": 4,
+    "operations_per_trial": 8,
+    "warmup_trials_per_worker": 1,
+    "comparator": null,
+    "native_non_regression_gate": "unavailable_no_native_baseline"
+  },
+  "failed_trials_retained": true,
+  "optional_extension": false,
+  "benchmark_runs_sequential": true,
+  "rule": "No passing average or synthetic result may certify native/live performance or allocator gates."
+}

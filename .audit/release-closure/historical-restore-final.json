@@ -1,0 +1,4764 @@
+{
+  "scope": "historical v7 SQLite component backup/restore and atomic migration, not Rust integration or process recovery",
+  "sqlite_version": "3.46.1",
+  "source_sha256": "3d79abb8cfddc90b101aa9939fff4981621136ebe5182c6f91a70597c81a69cc",
+  "cases": [
+    {
+      "case": "scenario-pass",
+      "expected": "accepted",
+      "original_database_and_sidecar_sha256": {
+        "state.sqlite3-shm": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+        "state.sqlite3-wal": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "state.sqlite3": "4df8b263a4e651b8a71b771eda99bd4b7191a22e90222dd38e564bde10ed52cf"
+      },
+      "backup_sha256": "686cb54a97aeeb6600ca0c7c3fc4ca165cb92a94f26099e3bb598ed6f626ee2e",
+      "restored_v8_sha256": "16c996b7f8b4d692122cbcc5f0cabbfe30c07e16e05620795752a893197dce00",
+      "business_table_digests": {
+        "acceptance_decisions": {
+          "rows": 1,
+          "sha256": "94e7211694f914653f33f49f33d604ba7ba6de969685e0c015ba3299ca68fa0a"
+        },
+        "approvals": {
+          "rows": 0,
+          "sha256": "e7c93a3a1e846a14f4ae44b2ce64f393575b4b2b7bd03f134a1dd1f432ebf1a7"
+        },
+        "artifacts": {
+          "rows": 3,
+          "sha256": "dd8bea624b8cd24ca4087ea8b4a1d06182a9ddb5d70b300599b3829cc2118d44"
+        },
+        "attempt_authorizations": {
+          "rows": 1,
+          "sha256": "744203ea8ce8703cf08f7a6da9a7580e3973f9345c29711fa9f9b01beeafb3f9"
+        },
+        "attempts": {
+          "rows": 1,
+          "sha256": "6fd2c5e7edebb3dd9261ec3553981e284a2c2ced13197046773cd96eedf06051"
+        },
+        "budget_reservations": {
+          "rows": 1,
+          "sha256": "c4da5200502c86763ed42959bcbdae7ba26c12d42acb48c03e2777d889728cde"
+        },
+        "builder_abandonments": {
+          "rows": 0,
+          "sha256": "50635d3078508a1d50d8ff9eb34f03b74c609d799057349cd502ad6a43887585"
+        },
+        "candidates": {
+          "rows": 1,
+          "sha256": "3f16ee59c1c8c5b9acaa47bc0dd420b976951af537c8d84433ca7f5ba299f003"
+        },
+        "contracts": {
+          "rows": 1,
+          "sha256": "e0bcad9ab5fd4aeeb68b6a2ca1a0666932cb2ba20913569b2c59861937a98f42"
+        },
+        "dispatch_claims": {
+          "rows": 1,
+          "sha256": "ebd010e223e613303a4534f69d5b6766ddcb9651097fbebf2094cd15260ff348"
+        },
+        "events": {
+          "rows": 17,
+          "sha256": "b217299ea36139bb1f49296a8f1d4de83ac22d0980d11ef5d884c5e624f3cd3d"
+        },
+        "evidence": {
+          "rows": 1,
+          "sha256": "cc98ca188778afeeaa152016067f8f08bc7b0088bf5295e14c4ed7f9a9d08576"
+        },
+        "invocations": {
+          "rows": 1,
+          "sha256": "4603319da6b2d1ad46b5386ce17fb3ea27831696c26d51793f85ac8abe12d459"
+        },
+        "native_continuations": {
+          "rows": 0,
+          "sha256": "9d33a486fb00c7867684c0c67b9b971617a7ab62eaac412d4b43d56296019276"
+        },
+        "native_observations": {
+          "rows": 8,
+          "sha256": "5ff27092d199db6dd2364a0550e4e9b83b1fe68911f02ffd1d06ecd8e4566ef6"
+        },
+        "native_operations": {
+          "rows": 2,
+          "sha256": "5f613a276194ab2bdabe85f3ab9b0ba81503db3720357e20b58976d51ea6c80a"
+        },
+        "operations": {
+          "rows": 0,
+          "sha256": "22469d9e39752d2bae6899e3533e18d97880fa3b924e0f6763441779f24815d7"
+        },
+        "outbox": {
+          "rows": 0,
+          "sha256": "35e1464ac83829702360108a00d5dbf42099f381573e24e1a1dc22c4b6e43aaf"
+        },
+        "policies": {
+          "rows": 1,
+          "sha256": "d914b19a91b84c869b1c6aca01191cb8a8ba919895286bef2672285083a6563d"
+        },
+        "project_policy_heads": {
+          "rows": 1,
+          "sha256": "775e4240e07a7e7924b7a1f887d6a27d29e52f65a74a7334db8b7e31e6abca6a"
+        },
+        "projects": {
+          "rows": 1,
+          "sha256": "0e247b0d7a8f7862a57f2b0bfbc9d3c58ff277fa4d2111d31d39daad64e4ac5d"
+        },
+        "recovery_directives": {
+          "rows": 0,
+          "sha256": "166881e86a4cad612f636c3e9d19f30af082b3b3fc8c97607fcde1eaa2b16f0a"
+        },
+        "requirements": {
+          "rows": 1,
+          "sha256": "31ca30e9da741b2ad289f245786832b8f2ccf12f64daaa5e8ff008ae4ee44936"
+        },
+        "resource_leases": {
+          "rows": 0,
+          "sha256": "d1cfa7b2ea7ed2baa772309d375f44c330608cb9d00d86b442713583d5c779e4"
+        },
+        "runs": {
+          "rows": 1,
+          "sha256": "f88eac8270ac10d9c605e1fd7c2808149ca7d9469d6165d94b6c2948fc979ef3"
+        },
+        "step_executions": {
+          "rows": 1,
+          "sha256": "cd7048c6575cf3b59e6142398ddd1dd3901550dbfba50665af39bc4fb1fe7ea5"
+        },
+        "synthetic_usage_settlements": {
+          "rows": 0,
+          "sha256": "436407edba18093185efd47dcdd0322efcd284d9a670924239554cf7d7a3f405"
+        },
+        "tasks": {
+          "rows": 1,
+          "sha256": "f157890f956ca13f0672d2891924f5b2cc9140a6170e03ab8bdc52da47f76802"
+        },
+        "usage_events": {
+          "rows": 1,
+          "sha256": "8a8f26ab226d683309ceca4b16808f12260591cf901e3a7d57154ee7e7a9909f"
+        },
+        "usage_sessions": {
+          "rows": 1,
+          "sha256": "3f34d2e0517855779cdd6006ad27546c11c197b6a043369dcdc8fca931624a47"
+        },
+        "verification_abandonments": {
+          "rows": 0,
+          "sha256": "8de3fe142a4779937efb832e3c3abcc2ffcae9890b8f7a3fc88ec4ae52ae9bb6"
+        },
+        "verification_dispatch_claims": {
+          "rows": 1,
+          "sha256": "38b6dcf2cdfdd8684084cafe46b86df3eb034c8afd76ac22b2c33445ab58ac29"
+        },
+        "verification_observations": {
+          "rows": 1,
+          "sha256": "8e33b3722aea4f62598328516b98d15b4814a9cca013025caedd87e0872eb0b1"
+        },
+        "verification_runs": {
+          "rows": 1,
+          "sha256": "54447fa5238cc99a3017e124ffdd6105e9efea180c42014c3a6dd88d4a7b7918"
+        }
+      },
+      "migration_history_preserved": true,
+      "source_and_backup_unchanged": true,
+      "integrity_and_foreign_keys": "passed",
+      "oracle": {
+        "schema_version": 1,
+        "verified": true,
+        "expected": "accepted",
+        "actual": "accepted",
+        "run_id": "scenario-pass",
+        "run_state": "accepted",
+        "database": "/tmp/historical-restore-_rdks_wq/scenario-pass/restored.sqlite3",
+        "schema_versions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "schema_user_version": 8,
+        "migration_source_verified": true,
+        "contract_sha256": "bbe746a95f5adbc023551c8ff811ab09d650fff05e1014ce4e70a9352888fc3a",
+        "policy_sha256": "045653b465301d92b9a08e1a55249f65da4c5f79db358be1bc2cf90c50f90666",
+        "snapshot": {
+          "manifest_sha256": "6dc602a8d2114a232df8652af153223cf323af135c275b3db02213189eb46318",
+          "files": 2,
+          "entries": 2,
+          "bytes": 4,
+          "actual_value_sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+          "oracle_observed": true,
+          "base": {
+            "commit": "f499b16820c2651a110662cc436253595e381d6d",
+            "tree": "3a7c3775daf1ded01bb4f14a3e4e5e969c281265"
+          }
+        },
+        "decision": {
+          "outcome": "accepted",
+          "verification_id": "scenario-pass:verification-1",
+          "decision_id": "scenario-pass:verification-1:decision",
+          "artifact_sha256": "4ce9434eee1d26bb7fbf7c972d63e7970b122e243a596c2b245f3920ad501229",
+          "checker_receipt_sha256": "8c33366d5ab192819dcb15f3788c0a9a08b8dc3805ee21fe1b29a5ebff3284e3",
+          "native_verification_effect_sha256": "3d2154bb8f375510e0126e1ace6cc1754cd117eb7ab034413df70835582fb85a",
+          "exact_coverage": [
+            "value.txt"
+          ],
+          "checker_sha256": "4f61d6d2d12c1e0eb8e20ddcbb88dbb4d05530da8c0c8fbcd5ae143bc0841a70"
+        },
+        "accounting": {
+          "charged_tokens": 0,
+          "token_limit": 1000,
+          "over_limit": false,
+          "owners": [
+            {
+              "owner": "scenario-pass:attempt-1",
+              "role": "builder",
+              "state": "settled",
+              "reserved_tokens": 100,
+              "observed_tokens": 0,
+              "charged_tokens": 0,
+              "usage_complete": true
+            },
+            {
+              "owner": "scenario-pass:verification-1",
+              "role": "verification",
+              "state": "settled",
+              "reserved_tokens": 10,
+              "observed_tokens": 0,
+              "charged_tokens": 0,
+              "usage_complete": true
+            }
+          ],
+          "currency_cost": "not_reported; fixture and checker are explicitly unmetered"
+        },
+        "operations": [
+          {
+            "operation_id": "scenario-pass:attempt-1:native-builder",
+            "role": "builder",
+            "state": "terminal",
+            "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:1862:start:552762:group:1862",
+            "request_digest": "1ab77e3cc769f2001471633c3e13e465a2a1d99205ffe850b78f4060a59c4e77",
+            "effect_digest": "6dc602a8d2114a232df8652af153223cf323af135c275b3db02213189eb46318",
+            "usage_complete": 1,
+            "observed_tokens": 0,
+            "teardown_confirmed": 1,
+            "quarantined": 0
+          },
+          {
+            "operation_id": "scenario-pass:verification-1:native-checker",
+            "role": "verification",
+            "state": "terminal",
+            "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:1867:start:552800:group:1867",
+            "request_digest": "7791503e2920b7a3d403208b66172eec622d67b93248403b25f7c60e03b1f278",
+            "effect_digest": "3d2154bb8f375510e0126e1ace6cc1754cd117eb7ab034413df70835582fb85a",
+            "usage_complete": 1,
+            "observed_tokens": 0,
+            "teardown_confirmed": 1,
+            "quarantined": 0
+          }
+        ],
+        "counts": {
+          "attempts": 1,
+          "verifications": 1,
+          "native_operations": 2,
+          "decisions": 1,
+          "events": 17
+        },
+        "scope": "independent read-only oracle for controlled Linux native file fixture",
+        "limitations": [
+          "No live provider, authenticated network transport, sandbox containment, remote CI, or three-OS claim.",
+          "Process receipt preimages are checked; executable/argv/request preimages are not retained and only request digest bindings are checked.",
+          "Hashes bind the supplied records and bytes; they do not authenticate against an administrator replacing all inputs.",
+          "Filesystem metadata is rechecked after hashing; verification still requires a frozen candidate, not a concurrently mutable or adversarial filesystem.",
+          "Incomplete means no valid terminal acceptance; it does not prove an unrecorded process is absent."
+        ],
+        "recorded_at": "2026-11-28T15:44:29.577495+00:00"
+      }
+    },
+    {
+      "case": "scenario-fail",
+      "expected": "rejected",
+      "original_database_and_sidecar_sha256": {
+        "state.sqlite3-shm": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+        "state.sqlite3-wal": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "state.sqlite3": "10fd557df9dce943e558fd72774251511fff15be1f1ab5a662945aff25f94957"
+      },
+      "backup_sha256": "9e48b412e72731661c70a03153f11447206128c97eff9359294f39bc7517a95f",
+      "restored_v8_sha256": "b856edb1974eb921333ad914e79b68f8d83844827ab07a0808ddccdf61e71c90",
+      "business_table_digests": {
+        "acceptance_decisions": {
+          "rows": 1,
+          "sha256": "3cf106dfcbc77f581f34e142abe392ae5713eb9fb9aee8acedf641b350b134fa"
+        },
+        "approvals": {
+          "rows": 0,
+          "sha256": "e7c93a3a1e846a14f4ae44b2ce64f393575b4b2b7bd03f134a1dd1f432ebf1a7"
+        },
+        "artifacts": {
+          "rows": 3,
+          "sha256": "75ae31fc691bcf181be2b4e2acb947b6ca3dfee3da2568f9ecd378c8985e2b2c"
+        },
+        "attempt_authorizations": {
+          "rows": 1,
+          "sha256": "442a496255df429088b2560fd909af4c86f22eb53115d95b20d66aae62e97d21"
+        },
+        "attempts": {
+          "rows": 1,
+          "sha256": "155ca9ca9ff2dcafe134c52a3cd3c6a5a846844feb21fec21ee2c608471cdc43"
+        },
+        "budget_reservations": {
+          "rows": 1,
+          "sha256": "0ecc937c145c95bc063e07481809c0bbc1454acbe5d87ce188330ce2f72e6d52"
+        },
+        "builder_abandonments": {
+          "rows": 0,
+          "sha256": "50635d3078508a1d50d8ff9eb34f03b74c609d799057349cd502ad6a43887585"
+        },
+        "candidates": {
+          "rows": 1,
+          "sha256": "ac853b749507b74c9f9b71bc4b6fd03936166bfc54f9413c55c70e0f2d643738"
+        },
+        "contracts": {
+          "rows": 1,
+          "sha256": "e0bcad9ab5fd4aeeb68b6a2ca1a0666932cb2ba20913569b2c59861937a98f42"
+        },
+        "dispatch_claims": {
+          "rows": 1,
+          "sha256": "e68fe2af148abec8b873a400b463ad99f1e7840cfed104bafd65a07b38d9ed7b"
+        },
+        "events": {
+          "rows": 17,
+          "sha256": "0ca5840e70c73d9199d125d980986be47b0a33a74661ca0cc7fd81a0deca2c47"
+        },
+        "evidence": {
+          "rows": 1,
+          "sha256": "b2af92232bd42534115bfb3f89dee2f228a5cb7ca2c85441a044f44882fcba44"
+        },
+        "invocations": {
+          "rows": 1,
+          "sha256": "e6387500a74f22aae455c18fe9d721b6d9963619692a1157511d873afddcc584"
+        },
+        "native_continuations": {
+          "rows": 0,
+          "sha256": "9d33a486fb00c7867684c0c67b9b971617a7ab62eaac412d4b43d56296019276"
+        },
+        "native_observations": {
+          "rows": 8,
+          "sha256": "3bde4697c1407921f3426924c1ce68762991d0f1c94adfc01f5b9d3754017cf0"
+        },
+        "native_operations": {
+          "rows": 2,
+          "sha256": "7dc82d75813b0bdd33a2df5740d302aa71c58cbaf5bd760fbfcc7874ff004ec9"
+        },
+        "operations": {
+          "rows": 0,
+          "sha256": "22469d9e39752d2bae6899e3533e18d97880fa3b924e0f6763441779f24815d7"
+        },
+        "outbox": {
+          "rows": 0,
+          "sha256": "35e1464ac83829702360108a00d5dbf42099f381573e24e1a1dc22c4b6e43aaf"
+        },
+        "policies": {
+          "rows": 1,
+          "sha256": "d914b19a91b84c869b1c6aca01191cb8a8ba919895286bef2672285083a6563d"
+        },
+        "project_policy_heads": {
+          "rows": 1,
+          "sha256": "775e4240e07a7e7924b7a1f887d6a27d29e52f65a74a7334db8b7e31e6abca6a"
+        },
+        "projects": {
+          "rows": 1,
+          "sha256": "0e247b0d7a8f7862a57f2b0bfbc9d3c58ff277fa4d2111d31d39daad64e4ac5d"
+        },
+        "recovery_directives": {
+          "rows": 0,
+          "sha256": "166881e86a4cad612f636c3e9d19f30af082b3b3fc8c97607fcde1eaa2b16f0a"
+        },
+        "requirements": {
+          "rows": 1,
+          "sha256": "31ca30e9da741b2ad289f245786832b8f2ccf12f64daaa5e8ff008ae4ee44936"
+        },
+        "resource_leases": {
+          "rows": 0,
+          "sha256": "d1cfa7b2ea7ed2baa772309d375f44c330608cb9d00d86b442713583d5c779e4"
+        },
+        "runs": {
+          "rows": 1,
+          "sha256": "312ea7b81b764514a7e8269b804c2ed07e4534e408a7727c7d1dc5430c3fa8b9"
+        },
+        "step_executions": {
+          "rows": 1,
+          "sha256": "59e5d19f488fc92abcaf7f75f19165700af67424ec8e0f1bf97819b22124a0a1"
+        },
+        "synthetic_usage_settlements": {
+          "rows": 0,
+          "sha256": "436407edba18093185efd47dcdd0322efcd284d9a670924239554cf7d7a3f405"
+        },
+        "tasks": {
+          "rows": 1,
+          "sha256": "f157890f956ca13f0672d2891924f5b2cc9140a6170e03ab8bdc52da47f76802"
+        },
+        "usage_events": {
+          "rows": 1,
+          "sha256": "06fe711c295c4212c313803ccc4d98b10b5f043693797d679ecd101bda5f78eb"
+        },
+        "usage_sessions": {
+          "rows": 1,
+          "sha256": "c6c5845215d03ffa5a016b4095a09c499982ecc02f1f277ca272acca8fb7161b"
+        },
+        "verification_abandonments": {
+          "rows": 0,
+          "sha256": "8de3fe142a4779937efb832e3c3abcc2ffcae9890b8f7a3fc88ec4ae52ae9bb6"
+        },
+        "verification_dispatch_claims": {
+          "rows": 1,
+          "sha256": "9cf2855d0af471eccff17053cf655d22816cd292103f51ee29dc64a0c2f309b3"
+        },
+        "verification_observations": {
+          "rows": 1,
+          "sha256": "5a9824b210aaa9468e40e05d03d74915eb34ac723d07b559bf00524a853afcdd"
+        },
+        "verification_runs": {
+          "rows": 1,
+          "sha256": "4b763e64c3550e2f9d63485153a8c8c0f5e2f7d4321f90b36eb8f9747c49c179"
+        }
+      },
+      "migration_history_preserved": true,
+      "source_and_backup_unchanged": true,
+      "integrity_and_foreign_keys": "passed",
+      "oracle": {
+        "schema_version": 1,
+        "verified": true,
+        "expected": "rejected",
+        "actual": "rejected",
+        "run_id": "scenario-fail",
+        "run_state": "needs_repair",
+        "database": "/tmp/historical-restore-_rdks_wq/scenario-fail/restored.sqlite3",
+        "schema_versions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "schema_user_version": 8,
+        "migration_source_verified": true,
+        "contract_sha256": "bbe746a95f5adbc023551c8ff811ab09d650fff05e1014ce4e70a9352888fc3a",
+        "policy_sha256": "045653b465301d92b9a08e1a55249f65da4c5f79db358be1bc2cf90c50f90666",
+        "snapshot": {
+          "manifest_sha256": "7d81e2f7e4182b456bba004f23747bff4e2365358c8c2a2a05b4cd0738dfbddb",
+          "files": 2,
+          "entries": 2,
+          "bytes": 4,
+          "actual_value_sha256": "040316eca5e77dbb2212c1efe8b81cb23bc67ce0ac8cb5c9d902d98bd45ddfa1",
+          "oracle_observed": false,
+          "base": {
+            "commit": "4bb869353063e32c9d786d9c1486952a2167009a",
+            "tree": "3a7c3775daf1ded01bb4f14a3e4e5e969c281265"
+          }
+        },
+        "decision": {
+          "outcome": "rejected",
+          "verification_id": "scenario-fail:verification-1",
+          "decision_id": "scenario-fail:verification-1:decision",
+          "artifact_sha256": "8a600ce64d5dce2f84902e38f0cef340d0c7685b43f47896e66bb4c3a48e300b",
+          "checker_receipt_sha256": "203bd559ead8b493ec14d9cfc87bc1896d26d95656e42af993704888daacc367",
+          "native_verification_effect_sha256": "476a5f7ac2a8662ce95b9eb0833ed2b83cd67e6952c91e971630b9dd7a29db3b",
+          "exact_coverage": [
+            "value.txt"
+          ],
+          "checker_sha256": "4f61d6d2d12c1e0eb8e20ddcbb88dbb4d05530da8c0c8fbcd5ae143bc0841a70"
+        },
+        "accounting": {
+          "charged_tokens": 0,
+          "token_limit": 1000,
+          "over_limit": false,
+          "owners": [
+            {
+              "owner": "scenario-fail:attempt-1",
+              "role": "builder",
+              "state": "settled",
+              "reserved_tokens": 100,
+              "observed_tokens": 0,
+              "charged_tokens": 0,
+              "usage_complete": true
+            },
+            {
+              "owner": "scenario-fail:verification-1",
+              "role": "verification",
+              "state": "settled",
+              "reserved_tokens": 10,
+              "observed_tokens": 0,
+              "charged_tokens": 0,
+              "usage_complete": true
+            }
+          ],
+          "currency_cost": "not_reported; fixture and checker are explicitly unmetered"
+        },
+        "operations": [
+          {
+            "operation_id": "scenario-fail:attempt-1:native-builder",
+            "role": "builder",
+            "state": "terminal",
+            "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:1900:start:552866:group:1900",
+            "request_digest": "1e5f24bda80c95b1df611969b1869b8fa3ee456b306a85fb976e092369b7d783",
+            "effect_digest": "7d81e2f7e4182b456bba004f23747bff4e2365358c8c2a2a05b4cd0738dfbddb",
+            "usage_complete": 1,
+            "observed_tokens": 0,
+            "teardown_confirmed": 1,
+            "quarantined": 0
+          },
+          {
+            "operation_id": "scenario-fail:verification-1:native-checker",
+            "role": "verification",
+            "state": "terminal",
+            "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:1906:start:552903:group:1906",
+            "request_digest": "4559db5b1740180d538b113896f68046b32168328f60ac99a9cb9ce1d4186dd4",
+            "effect_digest": "476a5f7ac2a8662ce95b9eb0833ed2b83cd67e6952c91e971630b9dd7a29db3b",
+            "usage_complete": 1,
+            "observed_tokens": 0,
+            "teardown_confirmed": 1,
+            "quarantined": 0
+          }
+        ],
+        "counts": {
+          "attempts": 1,
+          "verifications": 1,
+          "native_operations": 2,
+          "decisions": 1,
+          "events": 17
+        },
+        "scope": "independent read-only oracle for controlled Linux native file fixture",
+        "limitations": [
+          "No live provider, authenticated network transport, sandbox containment, remote CI, or three-OS claim.",
+          "Process receipt preimages are checked; executable/argv/request preimages are not retained and only request digest bindings are checked.",
+          "Hashes bind the supplied records and bytes; they do not authenticate against an administrator replacing all inputs.",
+          "Filesystem metadata is rechecked after hashing; verification still requires a frozen candidate, not a concurrently mutable or adversarial filesystem.",
+          "Incomplete means no valid terminal acceptance; it does not prove an unrecorded process is absent."
+        ],
+        "recorded_at": "2026-11-28T15:44:29.629801+00:00"
+      }
+    },
+    {
+      "case": "scenario-missing",
+      "expected": "rejected",
+      "original_database_and_sidecar_sha256": {
+        "state.sqlite3-shm": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+        "state.sqlite3-wal": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "state.sqlite3": "f9ee8a2319afddb40632be7e33b9bae02db826edb4d82e9e83c16feb7582d5f4"
+      },
+      "backup_sha256": "878eca70bedf03d89aa1b06034d432f05b2d007c34e9e7e6b1d32ce01b80334e",
+      "restored_v8_sha256": "abf5d4590bd8aef3afa577a4879d65ae0afc99b749c8410d6869938b0beed211",
+      "business_table_digests": {
+        "acceptance_decisions": {
+          "rows": 1,
+          "sha256": "55242aa8fc5141217e6a460f3fd777b91ecdc77fdf4141d8f54d5a4c87a357c8"
+        },
+        "approvals": {
+          "rows": 0,
+          "sha256": "e7c93a3a1e846a14f4ae44b2ce64f393575b4b2b7bd03f134a1dd1f432ebf1a7"
+        },
+        "artifacts": {
+          "rows": 3,
+          "sha256": "9d1965a451fd2bd545235f9bb80ff50c2b916c860e3b02c02a97055a1ae70ef0"
+        },
+        "attempt_authorizations": {
+          "rows": 1,
+          "sha256": "ca98ff3eaf6746315924f3bb87ced8c2469b92ddfa2bd34ecdda58f42d5f56f3"
+        },
+        "attempts": {
+          "rows": 1,
+          "sha256": "037dea3102ef48281af7b5841f8c6d71b2e09d6818e759f817509691e470118f"
+        },
+        "budget_reservations": {
+          "rows": 1,
+          "sha256": "e342bf7c370a1898db2e8a5deab791d83a4ea2b66b693cd1eb505a629e6bb588"
+        },
+        "builder_abandonments": {
+          "rows": 0,
+          "sha256": "50635d3078508a1d50d8ff9eb34f03b74c609d799057349cd502ad6a43887585"
+        },
+        "candidates": {
+          "rows": 1,
+          "sha256": "d57f74255f27dd9a86c480d65f35a0d6ad22089ea91ace0e49f39e677a684332"
+        },
+        "contracts": {
+          "rows": 1,
+          "sha256": "e0bcad9ab5fd4aeeb68b6a2ca1a0666932cb2ba20913569b2c59861937a98f42"
+        },
+        "dispatch_claims": {
+          "rows": 1,
+          "sha256": "1daedc39594ba28ffd32c84e831899b539a118eaf01259173d09adb0784e4d41"
+        },
+        "events": {
+          "rows": 17,
+          "sha256": "b26ef3f75cbaa1970d11359897f0bfef004b8f2989d41fb0a785bc2b2614c222"
+        },
+        "evidence": {
+          "rows": 1,
+          "sha256": "96c993fb3315d6e33e97cf83a2dbff69727921483b97984cf107516f760f4218"
+        },
+        "invocations": {
+          "rows": 1,
+          "sha256": "cee4f7fc5b3196a74e4704bfdd0b8521cea089f73b65e16b829896ce909921c5"
+        },
+        "native_continuations": {
+          "rows": 0,
+          "sha256": "9d33a486fb00c7867684c0c67b9b971617a7ab62eaac412d4b43d56296019276"
+        },
+        "native_observations": {
+          "rows": 8,
+          "sha256": "2c6375ba5795a8ad150a568c699f51c5eef84bfd966d2dd4e76a6fc1c3d2ef99"
+        },
+        "native_operations": {
+          "rows": 2,
+          "sha256": "a9e22b7b9a71cbd9d50619b6ff69e6332878a4838a591be14745d941457bd911"
+        },
+        "operations": {
+          "rows": 0,
+          "sha256": "22469d9e39752d2bae6899e3533e18d97880fa3b924e0f6763441779f24815d7"
+        },
+        "outbox": {
+          "rows": 0,
+          "sha256": "35e1464ac83829702360108a00d5dbf42099f381573e24e1a1dc22c4b6e43aaf"
+        },
+        "policies": {
+          "rows": 1,
+          "sha256": "d914b19a91b84c869b1c6aca01191cb8a8ba919895286bef2672285083a6563d"
+        },
+        "project_policy_heads": {
+          "rows": 1,
+          "sha256": "775e4240e07a7e7924b7a1f887d6a27d29e52f65a74a7334db8b7e31e6abca6a"
+        },
+        "projects": {
+          "rows": 1,
+          "sha256": "0e247b0d7a8f7862a57f2b0bfbc9d3c58ff277fa4d2111d31d39daad64e4ac5d"
+        },
+        "recovery_directives": {
+          "rows": 0,
+          "sha256": "166881e86a4cad612f636c3e9d19f30af082b3b3fc8c97607fcde1eaa2b16f0a"
+        },
+        "requirements": {
+          "rows": 1,
+          "sha256": "31ca30e9da741b2ad289f245786832b8f2ccf12f64daaa5e8ff008ae4ee44936"
+        },
+        "resource_leases": {
+          "rows": 0,
+          "sha256": "d1cfa7b2ea7ed2baa772309d375f44c330608cb9d00d86b442713583d5c779e4"
+        },
+        "runs": {
+          "rows": 1,
+          "sha256": "b094e5438e4f66d81a2fa069829d8427fc85c98adc4a075a790155b733311326"
+        },
+        "step_executions": {
+          "rows": 1,
+          "sha256": "cf54f3d69d9ee7c8a5c5ccc174deb8b9b482e2942c1884e7364a5b077c730579"
+        },
+        "synthetic_usage_settlements": {
+          "rows": 0,
+          "sha256": "436407edba18093185efd47dcdd0322efcd284d9a670924239554cf7d7a3f405"
+        },
+        "tasks": {
+          "rows": 1,
+          "sha256": "f157890f956ca13f0672d2891924f5b2cc9140a6170e03ab8bdc52da47f76802"
+        },
+        "usage_events": {
+          "rows": 1,
+          "sha256": "458771f83968eb9075cd1f03f90c334fb6553e13ad5905622bb2ed18ec6d925d"
+        },
+        "usage_sessions": {
+          "rows": 1,
+          "sha256": "5e3e4622ca617706dda9d2c4f2e9108837c348e5e8a95301512a42cdf655a80a"
+        },
+        "verification_abandonments": {
+          "rows": 0,
+          "sha256": "8de3fe142a4779937efb832e3c3abcc2ffcae9890b8f7a3fc88ec4ae52ae9bb6"
+        },
+        "verification_dispatch_claims": {
+          "rows": 1,
+          "sha256": "d761df7782f7f563e7bc6bd70177b945c766482317a01b15f4c6c69dfc720b3c"
+        },
+        "verification_observations": {
+          "rows": 1,
+          "sha256": "36eb57e81f75c779c956d79ce73449c8a0e3bf12859a94c8798924be659ac4e1"
+        },
+        "verification_runs": {
+          "rows": 1,
+          "sha256": "71816a9ed3702cd23e23111b666f663567df9eba29548f2efd18ab04cdd7fb8a"
+        }
+      },
+      "migration_history_preserved": true,
+      "source_and_backup_unchanged": true,
+      "integrity_and_foreign_keys": "passed",
+      "oracle": {
+        "schema_version": 1,
+        "verified": true,
+        "expected": "rejected",
+        "actual": "rejected",
+        "run_id": "scenario-missing",
+        "run_state": "needs_repair",
+        "database": "/tmp/historical-restore-_rdks_wq/scenario-missing/restored.sqlite3",
+        "schema_versions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "schema_user_version": 8,
+        "migration_source_verified": true,
+        "contract_sha256": "bbe746a95f5adbc023551c8ff811ab09d650fff05e1014ce4e70a9352888fc3a",
+        "policy_sha256": "045653b465301d92b9a08e1a55249f65da4c5f79db358be1bc2cf90c50f90666",
+        "snapshot": {
+          "manifest_sha256": "aca2649070f1db78846ebf832d0c7a6b4327d05267b4814cde05987d777a07f2",
+          "files": 1,
+          "entries": 1,
+          "bytes": 1,
+          "actual_value_sha256": null,
+          "oracle_observed": false,
+          "base": {
+            "commit": "e5a96b65ffe1d8d379f134059b02968522fa9c2a",
+            "tree": "3a7c3775daf1ded01bb4f14a3e4e5e969c281265"
+          }
+        },
+        "decision": {
+          "outcome": "rejected",
+          "verification_id": "scenario-missing:verification-1",
+          "decision_id": "scenario-missing:verification-1:decision",
+          "artifact_sha256": "b3d77c6064967d8e87e000d8e24937e552fb901ef1f996de34e95f6f912034ff",
+          "checker_receipt_sha256": "ef717500113a60ed3fbc9822977f948be0b7a39eb7a6c1ee7252fd360d7ab7e8",
+          "native_verification_effect_sha256": "61cf409e28266f2e14ee89413ca617d0bf139b710c1d84db5c330bdf75babe46",
+          "exact_coverage": [
+            "value.txt"
+          ],
+          "checker_sha256": "4f61d6d2d12c1e0eb8e20ddcbb88dbb4d05530da8c0c8fbcd5ae143bc0841a70"
+        },
+        "accounting": {
+          "charged_tokens": 0,
+          "token_limit": 1000,
+          "over_limit": false,
+          "owners": [
+            {
+              "owner": "scenario-missing:attempt-1",
+              "role": "builder",
+              "state": "settled",
+              "reserved_tokens": 100,
+              "observed_tokens": 0,
+              "charged_tokens": 0,
+              "usage_complete": true
+            },
+            {
+              "owner": "scenario-missing:verification-1",
+              "role": "verification",
+              "state": "settled",
+              "reserved_tokens": 10,
+              "observed_tokens": 0,
+              "charged_tokens": 0,
+              "usage_complete": true
+            }
+          ],
+          "currency_cost": "not_reported; fixture and checker are explicitly unmetered"
+        },
+        "operations": [
+          {
+            "operation_id": "scenario-missing:attempt-1:native-builder",
+            "role": "builder",
+            "state": "terminal",
+            "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:1940:start:552974:group:1940",
+            "request_digest": "15fdb5f1b35bd2357a068750abe9993c1749eab1d0f813305d4fa9518c48deae",
+            "effect_digest": "aca2649070f1db78846ebf832d0c7a6b4327d05267b4814cde05987d777a07f2",
+            "usage_complete": 1,
+            "observed_tokens": 0,
+            "teardown_confirmed": 1,
+            "quarantined": 0
+          },
+          {
+            "operation_id": "scenario-missing:verification-1:native-checker",
+            "role": "verification",
+            "state": "terminal",
+            "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:1945:start:553013:group:1945",
+            "request_digest": "7ccb2efede1650e1f8d03fa744418b062cba0c6942bd48c7de1cecd3bc394134",
+            "effect_digest": "61cf409e28266f2e14ee89413ca617d0bf139b710c1d84db5c330bdf75babe46",
+            "usage_complete": 1,
+            "observed_tokens": 0,
+            "teardown_confirmed": 1,
+            "quarantined": 0
+          }
+        ],
+        "counts": {
+          "attempts": 1,
+          "verifications": 1,
+          "native_operations": 2,
+          "decisions": 1,
+          "events": 17
+        },
+        "scope": "independent read-only oracle for controlled Linux native file fixture",
+        "limitations": [
+          "No live provider, authenticated network transport, sandbox containment, remote CI, or three-OS claim.",
+          "Process receipt preimages are checked; executable/argv/request preimages are not retained and only request digest bindings are checked.",
+          "Hashes bind the supplied records and bytes; they do not authenticate against an administrator replacing all inputs.",
+          "Filesystem metadata is rechecked after hashing; verification still requires a frozen candidate, not a concurrently mutable or adversarial filesystem.",
+          "Incomplete means no valid terminal acceptance; it does not prove an unrecorded process is absent."
+        ],
+        "recorded_at": "2026-11-28T15:44:29.680314+00:00"
+      }
+    },
+    {
+      "case": "scenario-malformed-checker",
+      "expected": "incomplete",
+      "original_database_and_sidecar_sha256": {
+        "state.sqlite3-shm": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+        "state.sqlite3-wal": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "state.sqlite3": "1ad9a18fe1718d3c41ff6c5e4bc6f2e0f5d2e58c9a55fbb6c46d14d6b898330c"
+      },
+      "backup_sha256": "adc427e8823bbff7d4108625126841f08c74a79776c26ec94caec93b4553e144",
+      "restored_v8_sha256": "e7879c26839fc85ea022c551611b90fb1018e2c670d8fd9bd510b52dae1ca4a2",
+      "business_table_digests": {
+        "acceptance_decisions": {
+          "rows": 0,
+          "sha256": "c12d56d56ff70931ccf4923c41737ba1ca03e29cd158899efb7a0d9c6dfa6f39"
+        },
+        "approvals": {
+          "rows": 0,
+          "sha256": "e7c93a3a1e846a14f4ae44b2ce64f393575b4b2b7bd03f134a1dd1f432ebf1a7"
+        },
+        "artifacts": {
+          "rows": 2,
+          "sha256": "f2a3d8d54606abc47806a529708dcec20eaf72c1bae497f526050b9a297e9bfd"
+        },
+        "attempt_authorizations": {
+          "rows": 1,
+          "sha256": "2d3bb022fa114042d8edf5df554e8276c96473ee403a258ae9840994c89cd49e"
+        },
+        "attempts": {
+          "rows": 1,
+          "sha256": "1fad4225f3cbd0b380167ba4666fc50820d71b4c82286b925dc49d9ed958f88b"
+        },
+        "budget_reservations": {
+          "rows": 1,
+          "sha256": "e1dc85f9b89479c4f53d6cbe9d20f4f345eaa31b44c293cdfa420e3efbb30063"
+        },
+        "builder_abandonments": {
+          "rows": 0,
+          "sha256": "50635d3078508a1d50d8ff9eb34f03b74c609d799057349cd502ad6a43887585"
+        },
+        "candidates": {
+          "rows": 1,
+          "sha256": "e8cc6a5143e8fef71f3e87b77de91a1d59acd6ec2a23b479aa18fffac3a8fded"
+        },
+        "contracts": {
+          "rows": 1,
+          "sha256": "e0bcad9ab5fd4aeeb68b6a2ca1a0666932cb2ba20913569b2c59861937a98f42"
+        },
+        "dispatch_claims": {
+          "rows": 1,
+          "sha256": "4780365ff3f690bc38fb60e0a12f3bdbebf0ccb18739a78ea468c22a7d99a3d2"
+        },
+        "events": {
+          "rows": 16,
+          "sha256": "71a43dbc830ae037bc89837b63ebe4874ce337831ebda4635b0493437a7a4a98"
+        },
+        "evidence": {
+          "rows": 0,
+          "sha256": "052d1e803e471c304123020c892851c17a77c6a050046e75822eb644db3984bb"
+        },
+        "invocations": {
+          "rows": 0,
+          "sha256": "53cbd11724f9e91dcba1b0dc36577715caec556653f0609bbefc3f9a5743fa0b"
+        },
+        "native_continuations": {
+          "rows": 0,
+          "sha256": "9d33a486fb00c7867684c0c67b9b971617a7ab62eaac412d4b43d56296019276"
+        },
+        "native_observations": {
+          "rows": 8,
+          "sha256": "c40fb8a51594bfc0eb1430a7319e42a1f9d7abae3a3c34c19d9ab3f33a6d29a3"
+        },
+        "native_operations": {
+          "rows": 2,
+          "sha256": "a15f350a8232eaf00906cfcda93c15848bb727464217d8140c325c728a8f95b8"
+        },
+        "operations": {
+          "rows": 0,
+          "sha256": "22469d9e39752d2bae6899e3533e18d97880fa3b924e0f6763441779f24815d7"
+        },
+        "outbox": {
+          "rows": 0,
+          "sha256": "35e1464ac83829702360108a00d5dbf42099f381573e24e1a1dc22c4b6e43aaf"
+        },
+        "policies": {
+          "rows": 1,
+          "sha256": "d914b19a91b84c869b1c6aca01191cb8a8ba919895286bef2672285083a6563d"
+        },
+        "project_policy_heads": {
+          "rows": 1,
+          "sha256": "775e4240e07a7e7924b7a1f887d6a27d29e52f65a74a7334db8b7e31e6abca6a"
+        },
+        "projects": {
+          "rows": 1,
+          "sha256": "0e247b0d7a8f7862a57f2b0bfbc9d3c58ff277fa4d2111d31d39daad64e4ac5d"
+        },
+        "recovery_directives": {
+          "rows": 0,
+          "sha256": "166881e86a4cad612f636c3e9d19f30af082b3b3fc8c97607fcde1eaa2b16f0a"
+        },
+        "requirements": {
+          "rows": 1,
+          "sha256": "31ca30e9da741b2ad289f245786832b8f2ccf12f64daaa5e8ff008ae4ee44936"
+        },
+        "resource_leases": {
+          "rows": 0,
+          "sha256": "d1cfa7b2ea7ed2baa772309d375f44c330608cb9d00d86b442713583d5c779e4"
+        },
+        "runs": {
+          "rows": 1,
+          "sha256": "daa3e59479022ecfba3fa80cc1401ca0ecf982232a630890276179bfa63955e4"
+        },
+        "step_executions": {
+          "rows": 1,
+          "sha256": "68e5350b0736ffd10140f2f47b71f95662bee2fce15fdb4d4b4afe02ed8bd16d"
+        },
+        "synthetic_usage_settlements": {
+          "rows": 0,
+          "sha256": "436407edba18093185efd47dcdd0322efcd284d9a670924239554cf7d7a3f405"
+        },
+        "tasks": {
+          "rows": 1,
+          "sha256": "f157890f956ca13f0672d2891924f5b2cc9140a6170e03ab8bdc52da47f76802"
+        },
+        "usage_events": {
+          "rows": 1,
+          "sha256": "624da8ea119c4ff806fdcc779afcd92e54cf18f29ae88fa3f0ba41e4b3863e36"
+        },
+        "usage_sessions": {
+          "rows": 1,
+          "sha256": "ff42570fa36841bd1d848504792b06145fcd306f66a6bdba0826d5b0365289ef"
+        },
+        "verification_abandonments": {
+          "rows": 0,
+          "sha256": "8de3fe142a4779937efb832e3c3abcc2ffcae9890b8f7a3fc88ec4ae52ae9bb6"
+        },
+        "verification_dispatch_claims": {
+          "rows": 1,
+          "sha256": "725d5b0540daba9cdfcb804f66923c60b9e549765d74effdbdc7e25c508d167a"
+        },
+        "verification_observations": {
+          "rows": 0,
+          "sha256": "7dfe2057416a5016e3e36d19db7061d3e1fde9c1e3dfeb5c01542405554dce3d"
+        },
+        "verification_runs": {
+          "rows": 1,
+          "sha256": "209d5b09edbc4faaf0dd9538f6b3dfa0206f750dbb7516e4f8e070b999cadd5b"
+        }
+      },
+      "migration_history_preserved": true,
+      "source_and_backup_unchanged": true,
+      "integrity_and_foreign_keys": "passed",
+      "oracle": {
+        "schema_version": 1,
+        "verified": true,
+        "expected": "incomplete",
+        "actual": "incomplete",
+        "run_id": "scenario-malformed-checker",
+        "run_state": "awaiting_verification",
+        "database": "/tmp/historical-restore-_rdks_wq/scenario-malformed-checker/restored.sqlite3",
+        "schema_versions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "schema_user_version": 8,
+        "migration_source_verified": true,
+        "contract_sha256": "bbe746a95f5adbc023551c8ff811ab09d650fff05e1014ce4e70a9352888fc3a",
+        "policy_sha256": "045653b465301d92b9a08e1a55249f65da4c5f79db358be1bc2cf90c50f90666",
+        "snapshot": {
+          "manifest_sha256": "8d0adc5816bc22e5c11e9a7442d6808d0e31c1d10174c6eb4b46e14c7694f201",
+          "files": 2,
+          "entries": 2,
+          "bytes": 4,
+          "actual_value_sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+          "oracle_observed": true,
+          "base": {
+            "commit": "b7e8ab600455bc09b5317d49a77cacca42cff437",
+            "tree": "3a7c3775daf1ded01bb4f14a3e4e5e969c281265"
+          }
+        },
+        "decision": null,
+        "accounting": {
+          "charged_tokens": 10,
+          "token_limit": 1000,
+          "over_limit": false,
+          "owners": [
+            {
+              "owner": "scenario-malformed-checker:attempt-1",
+              "role": "builder",
+              "state": "settled",
+              "reserved_tokens": 100,
+              "observed_tokens": 0,
+              "charged_tokens": 0,
+              "usage_complete": true
+            },
+            {
+              "owner": "scenario-malformed-checker:verification-1",
+              "role": "verification",
+              "state": "held",
+              "reserved_tokens": 10,
+              "observed_tokens": null,
+              "charged_tokens": 10,
+              "usage_complete": false
+            }
+          ],
+          "currency_cost": "not_reported; fixture and checker are explicitly unmetered"
+        },
+        "operations": [
+          {
+            "operation_id": "scenario-malformed-checker:attempt-1:native-builder",
+            "role": "builder",
+            "state": "terminal",
+            "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:1979:start:553081:group:1979",
+            "request_digest": "213cea7a4f1a563a5dbb00e1215de871b72fa8ca50a8b054b161b338beb2ca55",
+            "effect_digest": "8d0adc5816bc22e5c11e9a7442d6808d0e31c1d10174c6eb4b46e14c7694f201",
+            "usage_complete": 1,
+            "observed_tokens": 0,
+            "teardown_confirmed": 1,
+            "quarantined": 0
+          },
+          {
+            "operation_id": "scenario-malformed-checker:verification-1:native-checker",
+            "role": "verification",
+            "state": "exited",
+            "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:1984:start:553120:group:1984",
+            "request_digest": "26f12b02e12cb1e9a60378bea78c2b2f827fac35eee3e132a6db06c40c67801b",
+            "effect_digest": null,
+            "usage_complete": 0,
+            "observed_tokens": null,
+            "teardown_confirmed": 1,
+            "quarantined": 0
+          }
+        ],
+        "counts": {
+          "attempts": 1,
+          "verifications": 1,
+          "native_operations": 2,
+          "decisions": 0,
+          "events": 16
+        },
+        "scope": "independent read-only oracle for controlled Linux native file fixture",
+        "limitations": [
+          "No live provider, authenticated network transport, sandbox containment, remote CI, or three-OS claim.",
+          "Process receipt preimages are checked; executable/argv/request preimages are not retained and only request digest bindings are checked.",
+          "Hashes bind the supplied records and bytes; they do not authenticate against an administrator replacing all inputs.",
+          "Filesystem metadata is rechecked after hashing; verification still requires a frozen candidate, not a concurrently mutable or adversarial filesystem.",
+          "Incomplete means no valid terminal acceptance; it does not prove an unrecorded process is absent."
+        ],
+        "recorded_at": "2026-11-28T15:44:29.721092+00:00"
+      }
+    },
+    {
+      "case": "crash-after-intent-1",
+      "expected": "incomplete",
+      "original_database_and_sidecar_sha256": {
+        "state.sqlite3-shm": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+        "state.sqlite3-wal": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "state.sqlite3": "9f84da61012f274257f90ef2d330db1974b6bb92168a40c95dc4592a341d433d"
+      },
+      "backup_sha256": "1c46ed1117f3c41d3d39bd835382bc833dde2da36cc7fbaf9e6e8ecdffbcb637",
+      "restored_v8_sha256": "6b05a66fb13b33d3200f1564d2b1900b734654e87909ffa99c56063389d6794d",
+      "business_table_digests": {
+        "acceptance_decisions": {
+          "rows": 0,
+          "sha256": "c12d56d56ff70931ccf4923c41737ba1ca03e29cd158899efb7a0d9c6dfa6f39"
+        },
+        "approvals": {
+          "rows": 0,
+          "sha256": "e7c93a3a1e846a14f4ae44b2ce64f393575b4b2b7bd03f134a1dd1f432ebf1a7"
+        },
+        "artifacts": {
+          "rows": 0,
+          "sha256": "fcd0d3bbd0cd426ae57e75a94edfc5c5c1b7fcbe4805f3a2d54191842b5150ff"
+        },
+        "attempt_authorizations": {
+          "rows": 1,
+          "sha256": "5826888012f666e6e71d0d9d43c312efd1fa47e0610c4a702905fc7c9c14736e"
+        },
+        "attempts": {
+          "rows": 1,
+          "sha256": "f5a5ef380461a62e6a8780c1ffe7f2d96d8b333bb1188d9aab71f8a7dadfacb4"
+        },
+        "budget_reservations": {
+          "rows": 1,
+          "sha256": "c3c06968004d8f9a795e5737a44537c6391cc7c94430b8e413a0f8b6b19ae0da"
+        },
+        "builder_abandonments": {
+          "rows": 0,
+          "sha256": "50635d3078508a1d50d8ff9eb34f03b74c609d799057349cd502ad6a43887585"
+        },
+        "candidates": {
+          "rows": 0,
+          "sha256": "e3677492948c22cd505960f65ec38d7f2b3e43d1ced227910eaa7e2b48788929"
+        },
+        "contracts": {
+          "rows": 1,
+          "sha256": "e0bcad9ab5fd4aeeb68b6a2ca1a0666932cb2ba20913569b2c59861937a98f42"
+        },
+        "dispatch_claims": {
+          "rows": 0,
+          "sha256": "64e1ad0a52d6b4e079da4fd83277a0c962b65ee1bb51a748d52171a9a95774e7"
+        },
+        "events": {
+          "rows": 3,
+          "sha256": "80caceb3e5300e3e6fca0b81703762aad2a2c31c3aec12b51f6b4616a5a3dce0"
+        },
+        "evidence": {
+          "rows": 0,
+          "sha256": "052d1e803e471c304123020c892851c17a77c6a050046e75822eb644db3984bb"
+        },
+        "invocations": {
+          "rows": 0,
+          "sha256": "53cbd11724f9e91dcba1b0dc36577715caec556653f0609bbefc3f9a5743fa0b"
+        },
+        "native_continuations": {
+          "rows": 0,
+          "sha256": "9d33a486fb00c7867684c0c67b9b971617a7ab62eaac412d4b43d56296019276"
+        },
+        "native_observations": {
+          "rows": 0,
+          "sha256": "a4004977378de36a8c15453ea23df2c359db6d12a682a6226ea4c35da526617a"
+        },
+        "native_operations": {
+          "rows": 1,
+          "sha256": "215736592202f90392a81df22588ef91a9ce98e5fc50b5d5ee223538cea1eb50"
+        },
+        "operations": {
+          "rows": 0,
+          "sha256": "22469d9e39752d2bae6899e3533e18d97880fa3b924e0f6763441779f24815d7"
+        },
+        "outbox": {
+          "rows": 0,
+          "sha256": "35e1464ac83829702360108a00d5dbf42099f381573e24e1a1dc22c4b6e43aaf"
+        },
+        "policies": {
+          "rows": 1,
+          "sha256": "d914b19a91b84c869b1c6aca01191cb8a8ba919895286bef2672285083a6563d"
+        },
+        "project_policy_heads": {
+          "rows": 1,
+          "sha256": "775e4240e07a7e7924b7a1f887d6a27d29e52f65a74a7334db8b7e31e6abca6a"
+        },
+        "projects": {
+          "rows": 1,
+          "sha256": "0e247b0d7a8f7862a57f2b0bfbc9d3c58ff277fa4d2111d31d39daad64e4ac5d"
+        },
+        "recovery_directives": {
+          "rows": 0,
+          "sha256": "166881e86a4cad612f636c3e9d19f30af082b3b3fc8c97607fcde1eaa2b16f0a"
+        },
+        "requirements": {
+          "rows": 1,
+          "sha256": "31ca30e9da741b2ad289f245786832b8f2ccf12f64daaa5e8ff008ae4ee44936"
+        },
+        "resource_leases": {
+          "rows": 0,
+          "sha256": "d1cfa7b2ea7ed2baa772309d375f44c330608cb9d00d86b442713583d5c779e4"
+        },
+        "runs": {
+          "rows": 1,
+          "sha256": "ebd1658a9f289fe739b6ad27edf4e8b63adc6690f21221e7b2b035b3e39f41c5"
+        },
+        "step_executions": {
+          "rows": 1,
+          "sha256": "840c27c5c75b21ac2e168170450bea5b470c049fa876be73266acb917917f742"
+        },
+        "synthetic_usage_settlements": {
+          "rows": 0,
+          "sha256": "436407edba18093185efd47dcdd0322efcd284d9a670924239554cf7d7a3f405"
+        },
+        "tasks": {
+          "rows": 1,
+          "sha256": "f157890f956ca13f0672d2891924f5b2cc9140a6170e03ab8bdc52da47f76802"
+        },
+        "usage_events": {
+          "rows": 0,
+          "sha256": "119566c0348c14e065a5c79e183164777b46c434051233a737c7f2ab9d728113"
+        },
+        "usage_sessions": {
+          "rows": 0,
+          "sha256": "960ce3a0de10bb469a8b6ab97eb8234b8f282e4ca77edcd61735a2664541eb7a"
+        },
+        "verification_abandonments": {
+          "rows": 0,
+          "sha256": "8de3fe142a4779937efb832e3c3abcc2ffcae9890b8f7a3fc88ec4ae52ae9bb6"
+        },
+        "verification_dispatch_claims": {
+          "rows": 0,
+          "sha256": "d3f4216e0d8635780c7b7226637a1a5dd2e7bfa4159197259f1a9ea6e9dceb14"
+        },
+        "verification_observations": {
+          "rows": 0,
+          "sha256": "7dfe2057416a5016e3e36d19db7061d3e1fde9c1e3dfeb5c01542405554dce3d"
+        },
+        "verification_runs": {
+          "rows": 0,
+          "sha256": "541fb549ed86e18cdd0b36cb37d62b19163dda7f46be599e5ba2690de918addd"
+        }
+      },
+      "migration_history_preserved": true,
+      "source_and_backup_unchanged": true,
+      "integrity_and_foreign_keys": "passed",
+      "oracle": {
+        "schema_version": 1,
+        "verified": true,
+        "expected": "incomplete",
+        "actual": "incomplete",
+        "run_id": "crash-after-intent-1",
+        "run_state": "running",
+        "database": "/tmp/historical-restore-_rdks_wq/crash-after-intent-1/restored.sqlite3",
+        "schema_versions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "schema_user_version": 8,
+        "migration_source_verified": true,
+        "contract_sha256": "bbe746a95f5adbc023551c8ff811ab09d650fff05e1014ce4e70a9352888fc3a",
+        "policy_sha256": "045653b465301d92b9a08e1a55249f65da4c5f79db358be1bc2cf90c50f90666",
+        "snapshot": null,
+        "decision": null,
+        "accounting": {
+          "charged_tokens": 100,
+          "token_limit": 1000,
+          "over_limit": false,
+          "owners": [
+            {
+              "owner": "crash-after-intent-1:attempt-1",
+              "role": "builder",
+              "state": "held",
+              "reserved_tokens": 100,
+              "observed_tokens": null,
+              "charged_tokens": 100,
+              "usage_complete": false
+            }
+          ],
+          "currency_cost": "not_reported; fixture and checker are explicitly unmetered"
+        },
+        "operations": [
+          {
+            "operation_id": "crash-after-intent-1:attempt-1:native-builder",
+            "role": "builder",
+            "state": "prepared",
+            "process_identity": null,
+            "request_digest": "40279d0cb25f4f396beae11e29400ca06e219ab1f90f606474c78971cd54577c",
+            "effect_digest": null,
+            "usage_complete": 0,
+            "observed_tokens": null,
+            "teardown_confirmed": 0,
+            "quarantined": 0
+          }
+        ],
+        "counts": {
+          "attempts": 1,
+          "verifications": 0,
+          "native_operations": 1,
+          "decisions": 0,
+          "events": 3
+        },
+        "scope": "independent read-only oracle for controlled Linux native file fixture",
+        "limitations": [
+          "No live provider, authenticated network transport, sandbox containment, remote CI, or three-OS claim.",
+          "Process receipt preimages are checked; executable/argv/request preimages are not retained and only request digest bindings are checked.",
+          "Hashes bind the supplied records and bytes; they do not authenticate against an administrator replacing all inputs.",
+          "Filesystem metadata is rechecked after hashing; verification still requires a frozen candidate, not a concurrently mutable or adversarial filesystem.",
+          "Incomplete means no valid terminal acceptance; it does not prove an unrecorded process is absent."
+        ],
+        "recorded_at": "2026-11-28T15:44:29.760900+00:00"
+      }
+    },
+    {
+      "case": "crash-after-intent-2",
+      "expected": "incomplete",
+      "original_database_and_sidecar_sha256": {
+        "state.sqlite3-shm": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+        "state.sqlite3-wal": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "state.sqlite3": "36445f38acd73dc97905b708fc2f7ae2110a15ddffc2cc32798037cc78de9275"
+      },
+      "backup_sha256": "8d27131ab5e6bf55598c43ee5d1c1b64785ad64874793b79608236a3998a3b6d",
+      "restored_v8_sha256": "f846a7cc8352f9c5a09da3503435c331df1a259e4505b5e429403396426b7422",
+      "business_table_digests": {
+        "acceptance_decisions": {
+          "rows": 0,
+          "sha256": "c12d56d56ff70931ccf4923c41737ba1ca03e29cd158899efb7a0d9c6dfa6f39"
+        },
+        "approvals": {
+          "rows": 0,
+          "sha256": "e7c93a3a1e846a14f4ae44b2ce64f393575b4b2b7bd03f134a1dd1f432ebf1a7"
+        },
+        "artifacts": {
+          "rows": 0,
+          "sha256": "fcd0d3bbd0cd426ae57e75a94edfc5c5c1b7fcbe4805f3a2d54191842b5150ff"
+        },
+        "attempt_authorizations": {
+          "rows": 1,
+          "sha256": "efcaf70be5893071c9321fe53c450fee2ea87fd011563dc9363473dcb9ee6d22"
+        },
+        "attempts": {
+          "rows": 1,
+          "sha256": "8e1a74add75de1d9b13d9af3b2284ca1e4756c700f9e06424d9520cef4fa2152"
+        },
+        "budget_reservations": {
+          "rows": 1,
+          "sha256": "69c5a720a0c88affc6071a388ae6d4effcd4cb92d8b0695c52fac60d22a20b76"
+        },
+        "builder_abandonments": {
+          "rows": 0,
+          "sha256": "50635d3078508a1d50d8ff9eb34f03b74c609d799057349cd502ad6a43887585"
+        },
+        "candidates": {
+          "rows": 0,
+          "sha256": "e3677492948c22cd505960f65ec38d7f2b3e43d1ced227910eaa7e2b48788929"
+        },
+        "contracts": {
+          "rows": 1,
+          "sha256": "e0bcad9ab5fd4aeeb68b6a2ca1a0666932cb2ba20913569b2c59861937a98f42"
+        },
+        "dispatch_claims": {
+          "rows": 0,
+          "sha256": "64e1ad0a52d6b4e079da4fd83277a0c962b65ee1bb51a748d52171a9a95774e7"
+        },
+        "events": {
+          "rows": 3,
+          "sha256": "536e16b9901cd4f311802fafd727df7d4739df1ca48753de9949a42b9da3f6c1"
+        },
+        "evidence": {
+          "rows": 0,
+          "sha256": "052d1e803e471c304123020c892851c17a77c6a050046e75822eb644db3984bb"
+        },
+        "invocations": {
+          "rows": 0,
+          "sha256": "53cbd11724f9e91dcba1b0dc36577715caec556653f0609bbefc3f9a5743fa0b"
+        },
+        "native_continuations": {
+          "rows": 0,
+          "sha256": "9d33a486fb00c7867684c0c67b9b971617a7ab62eaac412d4b43d56296019276"
+        },
+        "native_observations": {
+          "rows": 0,
+          "sha256": "a4004977378de36a8c15453ea23df2c359db6d12a682a6226ea4c35da526617a"
+        },
+        "native_operations": {
+          "rows": 1,
+          "sha256": "a0fe3c15adfa9bac9ae1e4d49692b75f86e940e5017dc2f07a4fe08fa04d6f14"
+        },
+        "operations": {
+          "rows": 0,
+          "sha256": "22469d9e39752d2bae6899e3533e18d97880fa3b924e0f6763441779f24815d7"
+        },
+        "outbox": {
+          "rows": 0,
+          "sha256": "35e1464ac83829702360108a00d5dbf42099f381573e24e1a1dc22c4b6e43aaf"
+        },
+        "policies": {
+          "rows": 1,
+          "sha256": "d914b19a91b84c869b1c6aca01191cb8a8ba919895286bef2672285083a6563d"
+        },
+        "project_policy_heads": {
+          "rows": 1,
+          "sha256": "775e4240e07a7e7924b7a1f887d6a27d29e52f65a74a7334db8b7e31e6abca6a"
+        },
+        "projects": {
+          "rows": 1,
+          "sha256": "0e247b0d7a8f7862a57f2b0bfbc9d3c58ff277fa4d2111d31d39daad64e4ac5d"
+        },
+        "recovery_directives": {
+          "rows": 0,
+          "sha256": "166881e86a4cad612f636c3e9d19f30af082b3b3fc8c97607fcde1eaa2b16f0a"
+        },
+        "requirements": {
+          "rows": 1,
+          "sha256": "31ca30e9da741b2ad289f245786832b8f2ccf12f64daaa5e8ff008ae4ee44936"
+        },
+        "resource_leases": {
+          "rows": 0,
+          "sha256": "d1cfa7b2ea7ed2baa772309d375f44c330608cb9d00d86b442713583d5c779e4"
+        },
+        "runs": {
+          "rows": 1,
+          "sha256": "2070d8acf3dae7f97976c5209ecc217633edb9c51293fb63fee991d7fec6b4f1"
+        },
+        "step_executions": {
+          "rows": 1,
+          "sha256": "159f5115572e6bb0a2c75224a957ff605fcc08d221d9b53b8a18adafea36bf49"
+        },
+        "synthetic_usage_settlements": {
+          "rows": 0,
+          "sha256": "436407edba18093185efd47dcdd0322efcd284d9a670924239554cf7d7a3f405"
+        },
+        "tasks": {
+          "rows": 1,
+          "sha256": "f157890f956ca13f0672d2891924f5b2cc9140a6170e03ab8bdc52da47f76802"
+        },
+        "usage_events": {
+          "rows": 0,
+          "sha256": "119566c0348c14e065a5c79e183164777b46c434051233a737c7f2ab9d728113"
+        },
+        "usage_sessions": {
+          "rows": 0,
+          "sha256": "960ce3a0de10bb469a8b6ab97eb8234b8f282e4ca77edcd61735a2664541eb7a"
+        },
+        "verification_abandonments": {
+          "rows": 0,
+          "sha256": "8de3fe142a4779937efb832e3c3abcc2ffcae9890b8f7a3fc88ec4ae52ae9bb6"
+        },
+        "verification_dispatch_claims": {
+          "rows": 0,
+          "sha256": "d3f4216e0d8635780c7b7226637a1a5dd2e7bfa4159197259f1a9ea6e9dceb14"
+        },
+        "verification_observations": {
+          "rows": 0,
+          "sha256": "7dfe2057416a5016e3e36d19db7061d3e1fde9c1e3dfeb5c01542405554dce3d"
+        },
+        "verification_runs": {
+          "rows": 0,
+          "sha256": "541fb549ed86e18cdd0b36cb37d62b19163dda7f46be599e5ba2690de918addd"
+        }
+      },
+      "migration_history_preserved": true,
+      "source_and_backup_unchanged": true,
+      "integrity_and_foreign_keys": "passed",
+      "oracle": {
+        "schema_version": 1,
+        "verified": true,
+        "expected": "incomplete",
+        "actual": "incomplete",
+        "run_id": "crash-after-intent-2",
+        "run_state": "running",
+        "database": "/tmp/historical-restore-_rdks_wq/crash-after-intent-2/restored.sqlite3",
+        "schema_versions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "schema_user_version": 8,
+        "migration_source_verified": true,
+        "contract_sha256": "bbe746a95f5adbc023551c8ff811ab09d650fff05e1014ce4e70a9352888fc3a",
+        "policy_sha256": "045653b465301d92b9a08e1a55249f65da4c5f79db358be1bc2cf90c50f90666",
+        "snapshot": null,
+        "decision": null,
+        "accounting": {
+          "charged_tokens": 100,
+          "token_limit": 1000,
+          "over_limit": false,
+          "owners": [
+            {
+              "owner": "crash-after-intent-2:attempt-1",
+              "role": "builder",
+              "state": "held",
+              "reserved_tokens": 100,
+              "observed_tokens": null,
+              "charged_tokens": 100,
+              "usage_complete": false
+            }
+          ],
+          "currency_cost": "not_reported; fixture and checker are explicitly unmetered"
+        },
+        "operations": [
+          {
+            "operation_id": "crash-after-intent-2:attempt-1:native-builder",
+            "role": "builder",
+            "state": "prepared",
+            "process_identity": null,
+            "request_digest": "9424a36c93157d551ab113dee0cbf198279ad64e9b49f9b71820ce3acdb2ab4a",
+            "effect_digest": null,
+            "usage_complete": 0,
+            "observed_tokens": null,
+            "teardown_confirmed": 0,
+            "quarantined": 0
+          }
+        ],
+        "counts": {
+          "attempts": 1,
+          "verifications": 0,
+          "native_operations": 1,
+          "decisions": 0,
+          "events": 3
+        },
+        "scope": "independent read-only oracle for controlled Linux native file fixture",
+        "limitations": [
+          "No live provider, authenticated network transport, sandbox containment, remote CI, or three-OS claim.",
+          "Process receipt preimages are checked; executable/argv/request preimages are not retained and only request digest bindings are checked.",
+          "Hashes bind the supplied records and bytes; they do not authenticate against an administrator replacing all inputs.",
+          "Filesystem metadata is rechecked after hashing; verification still requires a frozen candidate, not a concurrently mutable or adversarial filesystem.",
+          "Incomplete means no valid terminal acceptance; it does not prove an unrecorded process is absent."
+        ],
+        "recorded_at": "2026-11-28T15:44:29.799562+00:00"
+      }
+    },
+    {
+      "case": "crash-after-claim-1",
+      "expected": "incomplete",
+      "original_database_and_sidecar_sha256": {
+        "state.sqlite3-shm": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+        "state.sqlite3-wal": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "state.sqlite3": "e3158462941cf2d281a8a46bb36433d249fed5395e9d45ee9c2d5ebbdc075554"
+      },
+      "backup_sha256": "8825f3bb002e454e98799691a0f5c2dbaf8e115e1636a89bf572ce069d5ff134",
+      "restored_v8_sha256": "cf2055e2293465f4ae867206fa7a9092aa11bd7c77cdc251afe970ce4a5c93bb",
+      "business_table_digests": {
+        "acceptance_decisions": {
+          "rows": 0,
+          "sha256": "c12d56d56ff70931ccf4923c41737ba1ca03e29cd158899efb7a0d9c6dfa6f39"
+        },
+        "approvals": {
+          "rows": 0,
+          "sha256": "e7c93a3a1e846a14f4ae44b2ce64f393575b4b2b7bd03f134a1dd1f432ebf1a7"
+        },
+        "artifacts": {
+          "rows": 0,
+          "sha256": "fcd0d3bbd0cd426ae57e75a94edfc5c5c1b7fcbe4805f3a2d54191842b5150ff"
+        },
+        "attempt_authorizations": {
+          "rows": 1,
+          "sha256": "4022fa96b0e2cffafd8bc09c666303d951463661099ee6a06c720aeb297380ef"
+        },
+        "attempts": {
+          "rows": 1,
+          "sha256": "f6358f9bb22bc37dd30cb5493076a5a9f415ace65a89bb39a15584c6d94bf650"
+        },
+        "budget_reservations": {
+          "rows": 1,
+          "sha256": "38e89a4e635ab8bb2fae9efb03f4517d92c60e9ad4bb02b8c275f8bd2b344c8f"
+        },
+        "builder_abandonments": {
+          "rows": 0,
+          "sha256": "50635d3078508a1d50d8ff9eb34f03b74c609d799057349cd502ad6a43887585"
+        },
+        "candidates": {
+          "rows": 0,
+          "sha256": "e3677492948c22cd505960f65ec38d7f2b3e43d1ced227910eaa7e2b48788929"
+        },
+        "contracts": {
+          "rows": 1,
+          "sha256": "e0bcad9ab5fd4aeeb68b6a2ca1a0666932cb2ba20913569b2c59861937a98f42"
+        },
+        "dispatch_claims": {
+          "rows": 1,
+          "sha256": "ff6f89ee94f3c57d80054b708c6a0f0b556163b813f57490a1a5984409970991"
+        },
+        "events": {
+          "rows": 5,
+          "sha256": "d090bbe4f8301f2d3ba1831c899b3bd644b89c4480021c2a68a7906dd0655868"
+        },
+        "evidence": {
+          "rows": 0,
+          "sha256": "052d1e803e471c304123020c892851c17a77c6a050046e75822eb644db3984bb"
+        },
+        "invocations": {
+          "rows": 0,
+          "sha256": "53cbd11724f9e91dcba1b0dc36577715caec556653f0609bbefc3f9a5743fa0b"
+        },
+        "native_continuations": {
+          "rows": 0,
+          "sha256": "9d33a486fb00c7867684c0c67b9b971617a7ab62eaac412d4b43d56296019276"
+        },
+        "native_observations": {
+          "rows": 1,
+          "sha256": "964b28466fd357a00ee68f17d9eef21ed5c1322d3bb7de518f1cc7fa8ed7fc43"
+        },
+        "native_operations": {
+          "rows": 1,
+          "sha256": "3623d1bff8f2d83d35bc95838902f4b29a61882c544c85dd501a19a322bbc8da"
+        },
+        "operations": {
+          "rows": 0,
+          "sha256": "22469d9e39752d2bae6899e3533e18d97880fa3b924e0f6763441779f24815d7"
+        },
+        "outbox": {
+          "rows": 0,
+          "sha256": "35e1464ac83829702360108a00d5dbf42099f381573e24e1a1dc22c4b6e43aaf"
+        },
+        "policies": {
+          "rows": 1,
+          "sha256": "d914b19a91b84c869b1c6aca01191cb8a8ba919895286bef2672285083a6563d"
+        },
+        "project_policy_heads": {
+          "rows": 1,
+          "sha256": "775e4240e07a7e7924b7a1f887d6a27d29e52f65a74a7334db8b7e31e6abca6a"
+        },
+        "projects": {
+          "rows": 1,
+          "sha256": "0e247b0d7a8f7862a57f2b0bfbc9d3c58ff277fa4d2111d31d39daad64e4ac5d"
+        },
+        "recovery_directives": {
+          "rows": 0,
+          "sha256": "166881e86a4cad612f636c3e9d19f30af082b3b3fc8c97607fcde1eaa2b16f0a"
+        },
+        "requirements": {
+          "rows": 1,
+          "sha256": "31ca30e9da741b2ad289f245786832b8f2ccf12f64daaa5e8ff008ae4ee44936"
+        },
+        "resource_leases": {
+          "rows": 0,
+          "sha256": "d1cfa7b2ea7ed2baa772309d375f44c330608cb9d00d86b442713583d5c779e4"
+        },
+        "runs": {
+          "rows": 1,
+          "sha256": "5c79c27f294e53f80b7cf340108a7b1e5d8c61f570d8fb8b2109616a47352026"
+        },
+        "step_executions": {
+          "rows": 1,
+          "sha256": "3a7656181f8c7c9c0d74514aa34522f6308bf211170f6807a8acdd787f9a31a3"
+        },
+        "synthetic_usage_settlements": {
+          "rows": 0,
+          "sha256": "436407edba18093185efd47dcdd0322efcd284d9a670924239554cf7d7a3f405"
+        },
+        "tasks": {
+          "rows": 1,
+          "sha256": "f157890f956ca13f0672d2891924f5b2cc9140a6170e03ab8bdc52da47f76802"
+        },
+        "usage_events": {
+          "rows": 0,
+          "sha256": "119566c0348c14e065a5c79e183164777b46c434051233a737c7f2ab9d728113"
+        },
+        "usage_sessions": {
+          "rows": 0,
+          "sha256": "960ce3a0de10bb469a8b6ab97eb8234b8f282e4ca77edcd61735a2664541eb7a"
+        },
+        "verification_abandonments": {
+          "rows": 0,
+          "sha256": "8de3fe142a4779937efb832e3c3abcc2ffcae9890b8f7a3fc88ec4ae52ae9bb6"
+        },
+        "verification_dispatch_claims": {
+          "rows": 0,
+          "sha256": "d3f4216e0d8635780c7b7226637a1a5dd2e7bfa4159197259f1a9ea6e9dceb14"
+        },
+        "verification_observations": {
+          "rows": 0,
+          "sha256": "7dfe2057416a5016e3e36d19db7061d3e1fde9c1e3dfeb5c01542405554dce3d"
+        },
+        "verification_runs": {
+          "rows": 0,
+          "sha256": "541fb549ed86e18cdd0b36cb37d62b19163dda7f46be599e5ba2690de918addd"
+        }
+      },
+      "migration_history_preserved": true,
+      "source_and_backup_unchanged": true,
+      "integrity_and_foreign_keys": "passed",
+      "oracle": {
+        "schema_version": 1,
+        "verified": true,
+        "expected": "incomplete",
+        "actual": "incomplete",
+        "run_id": "crash-after-claim-1",
+        "run_state": "running",
+        "database": "/tmp/historical-restore-_rdks_wq/crash-after-claim-1/restored.sqlite3",
+        "schema_versions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "schema_user_version": 8,
+        "migration_source_verified": true,
+        "contract_sha256": "bbe746a95f5adbc023551c8ff811ab09d650fff05e1014ce4e70a9352888fc3a",
+        "policy_sha256": "045653b465301d92b9a08e1a55249f65da4c5f79db358be1bc2cf90c50f90666",
+        "snapshot": null,
+        "decision": null,
+        "accounting": {
+          "charged_tokens": 100,
+          "token_limit": 1000,
+          "over_limit": false,
+          "owners": [
+            {
+              "owner": "crash-after-claim-1:attempt-1",
+              "role": "builder",
+              "state": "held",
+              "reserved_tokens": 100,
+              "observed_tokens": null,
+              "charged_tokens": 100,
+              "usage_complete": false
+            }
+          ],
+          "currency_cost": "not_reported; fixture and checker are explicitly unmetered"
+        },
+        "operations": [
+          {
+            "operation_id": "crash-after-claim-1:attempt-1:native-builder",
+            "role": "builder",
+            "state": "unknown",
+            "process_identity": null,
+            "request_digest": "a509343661385612962b581cc831eeef7adceb1af7f783246de2a94e12e056da",
+            "effect_digest": null,
+            "usage_complete": 0,
+            "observed_tokens": null,
+            "teardown_confirmed": 0,
+            "quarantined": 1
+          }
+        ],
+        "counts": {
+          "attempts": 1,
+          "verifications": 0,
+          "native_operations": 1,
+          "decisions": 0,
+          "events": 5
+        },
+        "scope": "independent read-only oracle for controlled Linux native file fixture",
+        "limitations": [
+          "No live provider, authenticated network transport, sandbox containment, remote CI, or three-OS claim.",
+          "Process receipt preimages are checked; executable/argv/request preimages are not retained and only request digest bindings are checked.",
+          "Hashes bind the supplied records and bytes; they do not authenticate against an administrator replacing all inputs.",
+          "Filesystem metadata is rechecked after hashing; verification still requires a frozen candidate, not a concurrently mutable or adversarial filesystem.",
+          "Incomplete means no valid terminal acceptance; it does not prove an unrecorded process is absent."
+        ],
+        "recorded_at": "2026-11-28T15:44:29.840191+00:00"
+      }
+    },
+    {
+      "case": "crash-after-claim-2",
+      "expected": "incomplete",
+      "original_database_and_sidecar_sha256": {
+        "state.sqlite3-shm": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+        "state.sqlite3-wal": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "state.sqlite3": "a2fcb9acc293af4c6aaaf365f6fe73bc7d0c3452597ef275d8bd5f93527d3b59"
+      },
+      "backup_sha256": "c27d33f8991c07308c15d01aacdcedb9164f4f18143e5564de885a4f8fe02f01",
+      "restored_v8_sha256": "46a5bb27ded4065549818225ab2eb35bf7dfc45ebbe5cb03c7ba5551aa121d18",
+      "business_table_digests": {
+        "acceptance_decisions": {
+          "rows": 0,
+          "sha256": "c12d56d56ff70931ccf4923c41737ba1ca03e29cd158899efb7a0d9c6dfa6f39"
+        },
+        "approvals": {
+          "rows": 0,
+          "sha256": "e7c93a3a1e846a14f4ae44b2ce64f393575b4b2b7bd03f134a1dd1f432ebf1a7"
+        },
+        "artifacts": {
+          "rows": 0,
+          "sha256": "fcd0d3bbd0cd426ae57e75a94edfc5c5c1b7fcbe4805f3a2d54191842b5150ff"
+        },
+        "attempt_authorizations": {
+          "rows": 1,
+          "sha256": "f9708f7540ee37451cef1209ecf900610aa79c1625947ff885c111df8c39f7c4"
+        },
+        "attempts": {
+          "rows": 1,
+          "sha256": "b642f3d750a606615e3d66644f62d8c0943880842c7dacb84ad5e4adb3624ad2"
+        },
+        "budget_reservations": {
+          "rows": 1,
+          "sha256": "63ff06117b256484fbeb40644debf9db055f387b994d9c2c1c664c6cf633eff7"
+        },
+        "builder_abandonments": {
+          "rows": 0,
+          "sha256": "50635d3078508a1d50d8ff9eb34f03b74c609d799057349cd502ad6a43887585"
+        },
+        "candidates": {
+          "rows": 0,
+          "sha256": "e3677492948c22cd505960f65ec38d7f2b3e43d1ced227910eaa7e2b48788929"
+        },
+        "contracts": {
+          "rows": 1,
+          "sha256": "e0bcad9ab5fd4aeeb68b6a2ca1a0666932cb2ba20913569b2c59861937a98f42"
+        },
+        "dispatch_claims": {
+          "rows": 1,
+          "sha256": "2c9a7006787a2214096f42f396ff0f04f9455202d8a5db3fd905554a005e5280"
+        },
+        "events": {
+          "rows": 5,
+          "sha256": "48155e06fc38258013db2196ded16ea0e88517713075967d77a9e349cbe3177b"
+        },
+        "evidence": {
+          "rows": 0,
+          "sha256": "052d1e803e471c304123020c892851c17a77c6a050046e75822eb644db3984bb"
+        },
+        "invocations": {
+          "rows": 0,
+          "sha256": "53cbd11724f9e91dcba1b0dc36577715caec556653f0609bbefc3f9a5743fa0b"
+        },
+        "native_continuations": {
+          "rows": 0,
+          "sha256": "9d33a486fb00c7867684c0c67b9b971617a7ab62eaac412d4b43d56296019276"
+        },
+        "native_observations": {
+          "rows": 1,
+          "sha256": "888f6198dead110ccc4e32c4d8fb8c13af8920b95f69427fda4f14a2499a57d9"
+        },
+        "native_operations": {
+          "rows": 1,
+          "sha256": "94961f7dcb3468fa1d552e6a1b026e0ab8ea8e0c99306dde4cc961ab972dd5c9"
+        },
+        "operations": {
+          "rows": 0,
+          "sha256": "22469d9e39752d2bae6899e3533e18d97880fa3b924e0f6763441779f24815d7"
+        },
+        "outbox": {
+          "rows": 0,
+          "sha256": "35e1464ac83829702360108a00d5dbf42099f381573e24e1a1dc22c4b6e43aaf"
+        },
+        "policies": {
+          "rows": 1,
+          "sha256": "d914b19a91b84c869b1c6aca01191cb8a8ba919895286bef2672285083a6563d"
+        },
+        "project_policy_heads": {
+          "rows": 1,
+          "sha256": "775e4240e07a7e7924b7a1f887d6a27d29e52f65a74a7334db8b7e31e6abca6a"
+        },
+        "projects": {
+          "rows": 1,
+          "sha256": "0e247b0d7a8f7862a57f2b0bfbc9d3c58ff277fa4d2111d31d39daad64e4ac5d"
+        },
+        "recovery_directives": {
+          "rows": 0,
+          "sha256": "166881e86a4cad612f636c3e9d19f30af082b3b3fc8c97607fcde1eaa2b16f0a"
+        },
+        "requirements": {
+          "rows": 1,
+          "sha256": "31ca30e9da741b2ad289f245786832b8f2ccf12f64daaa5e8ff008ae4ee44936"
+        },
+        "resource_leases": {
+          "rows": 0,
+          "sha256": "d1cfa7b2ea7ed2baa772309d375f44c330608cb9d00d86b442713583d5c779e4"
+        },
+        "runs": {
+          "rows": 1,
+          "sha256": "668f92a9fb0bc5d02be7ced3808bd9ccee873bf6b7dfd8320535fe62b91ecdf2"
+        },
+        "step_executions": {
+          "rows": 1,
+          "sha256": "89621917a9ccdc22e20913296f765681ef4e3e4506b95255bceda27a72743d38"
+        },
+        "synthetic_usage_settlements": {
+          "rows": 0,
+          "sha256": "436407edba18093185efd47dcdd0322efcd284d9a670924239554cf7d7a3f405"
+        },
+        "tasks": {
+          "rows": 1,
+          "sha256": "f157890f956ca13f0672d2891924f5b2cc9140a6170e03ab8bdc52da47f76802"
+        },
+        "usage_events": {
+          "rows": 0,
+          "sha256": "119566c0348c14e065a5c79e183164777b46c434051233a737c7f2ab9d728113"
+        },
+        "usage_sessions": {
+          "rows": 0,
+          "sha256": "960ce3a0de10bb469a8b6ab97eb8234b8f282e4ca77edcd61735a2664541eb7a"
+        },
+        "verification_abandonments": {
+          "rows": 0,
+          "sha256": "8de3fe142a4779937efb832e3c3abcc2ffcae9890b8f7a3fc88ec4ae52ae9bb6"
+        },
+        "verification_dispatch_claims": {
+          "rows": 0,
+          "sha256": "d3f4216e0d8635780c7b7226637a1a5dd2e7bfa4159197259f1a9ea6e9dceb14"
+        },
+        "verification_observations": {
+          "rows": 0,
+          "sha256": "7dfe2057416a5016e3e36d19db7061d3e1fde9c1e3dfeb5c01542405554dce3d"
+        },
+        "verification_runs": {
+          "rows": 0,
+          "sha256": "541fb549ed86e18cdd0b36cb37d62b19163dda7f46be599e5ba2690de918addd"
+        }
+      },
+      "migration_history_preserved": true,
+      "source_and_backup_unchanged": true,
+      "integrity_and_foreign_keys": "passed",
+      "oracle": {
+        "schema_version": 1,
+        "verified": true,
+        "expected": "incomplete",
+        "actual": "incomplete",
+        "run_id": "crash-after-claim-2",
+        "run_state": "running",
+        "database": "/tmp/historical-restore-_rdks_wq/crash-after-claim-2/restored.sqlite3",
+        "schema_versions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "schema_user_version": 8,
+        "migration_source_verified": true,
+        "contract_sha256": "bbe746a95f5adbc023551c8ff811ab09d650fff05e1014ce4e70a9352888fc3a",
+        "policy_sha256": "045653b465301d92b9a08e1a55249f65da4c5f79db358be1bc2cf90c50f90666",
+        "snapshot": null,
+        "decision": null,
+        "accounting": {
+          "charged_tokens": 100,
+          "token_limit": 1000,
+          "over_limit": false,
+          "owners": [
+            {
+              "owner": "crash-after-claim-2:attempt-1",
+              "role": "builder",
+              "state": "held",
+              "reserved_tokens": 100,
+              "observed_tokens": null,
+              "charged_tokens": 100,
+              "usage_complete": false
+            }
+          ],
+          "currency_cost": "not_reported; fixture and checker are explicitly unmetered"
+        },
+        "operations": [
+          {
+            "operation_id": "crash-after-claim-2:attempt-1:native-builder",
+            "role": "builder",
+            "state": "unknown",
+            "process_identity": null,
+            "request_digest": "26d9ef78762d3a657fdad36431ec4f2ef9d53711e8db56ef06f58a773c377f14",
+            "effect_digest": null,
+            "usage_complete": 0,
+            "observed_tokens": null,
+            "teardown_confirmed": 0,
+            "quarantined": 1
+          }
+        ],
+        "counts": {
+          "attempts": 1,
+          "verifications": 0,
+          "native_operations": 1,
+          "decisions": 0,
+          "events": 5
+        },
+        "scope": "independent read-only oracle for controlled Linux native file fixture",
+        "limitations": [
+          "No live provider, authenticated network transport, sandbox containment, remote CI, or three-OS claim.",
+          "Process receipt preimages are checked; executable/argv/request preimages are not retained and only request digest bindings are checked.",
+          "Hashes bind the supplied records and bytes; they do not authenticate against an administrator replacing all inputs.",
+          "Filesystem metadata is rechecked after hashing; verification still requires a frozen candidate, not a concurrently mutable or adversarial filesystem.",
+          "Incomplete means no valid terminal acceptance; it does not prove an unrecorded process is absent."
+        ],
+        "recorded_at": "2026-11-28T15:44:29.878378+00:00"
+      }
+    },
+    {
+      "case": "crash-after-spawn-1",
+      "expected": "incomplete",
+      "original_database_and_sidecar_sha256": {
+        "state.sqlite3-shm": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+        "state.sqlite3-wal": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "state.sqlite3": "72cfe220961a0dd759cc9d4eb8b75aba80c31b49453518bcd272257fdaf6d713"
+      },
+      "backup_sha256": "dcfd2d8436e5a28aecce331679c2fb5d14eb2aabbc0e3662e8d79879e714b79a",
+      "restored_v8_sha256": "fdde6127a33e635ae453f5ba686b0873e07b85565ee404df868b0538e13741aa",
+      "business_table_digests": {
+        "acceptance_decisions": {
+          "rows": 0,
+          "sha256": "c12d56d56ff70931ccf4923c41737ba1ca03e29cd158899efb7a0d9c6dfa6f39"
+        },
+        "approvals": {
+          "rows": 0,
+          "sha256": "e7c93a3a1e846a14f4ae44b2ce64f393575b4b2b7bd03f134a1dd1f432ebf1a7"
+        },
+        "artifacts": {
+          "rows": 0,
+          "sha256": "fcd0d3bbd0cd426ae57e75a94edfc5c5c1b7fcbe4805f3a2d54191842b5150ff"
+        },
+        "attempt_authorizations": {
+          "rows": 1,
+          "sha256": "507e1de08b328373f45e948e8657b146a9bf4a8eb425f213a5f93e0f758b9ba9"
+        },
+        "attempts": {
+          "rows": 1,
+          "sha256": "34f06ff306cce6da5b51735bae8232c8052d09abef7bbf4779f6e8fc7f708bbd"
+        },
+        "budget_reservations": {
+          "rows": 1,
+          "sha256": "3d52b33a80e5cfbaf4b591fbdaafee6a2560a9de7ff6618f9d5e1748544a4e5d"
+        },
+        "builder_abandonments": {
+          "rows": 0,
+          "sha256": "50635d3078508a1d50d8ff9eb34f03b74c609d799057349cd502ad6a43887585"
+        },
+        "candidates": {
+          "rows": 0,
+          "sha256": "e3677492948c22cd505960f65ec38d7f2b3e43d1ced227910eaa7e2b48788929"
+        },
+        "contracts": {
+          "rows": 1,
+          "sha256": "e0bcad9ab5fd4aeeb68b6a2ca1a0666932cb2ba20913569b2c59861937a98f42"
+        },
+        "dispatch_claims": {
+          "rows": 1,
+          "sha256": "60b287cff277594394af73afa3272f055c89bf5cde5bbeb3051f87fe2b3abe16"
+        },
+        "events": {
+          "rows": 5,
+          "sha256": "16403bd64c439e3c49257b4ecda7c47e5ed4ea77cb1e9fca54f6cf49760f2006"
+        },
+        "evidence": {
+          "rows": 0,
+          "sha256": "052d1e803e471c304123020c892851c17a77c6a050046e75822eb644db3984bb"
+        },
+        "invocations": {
+          "rows": 0,
+          "sha256": "53cbd11724f9e91dcba1b0dc36577715caec556653f0609bbefc3f9a5743fa0b"
+        },
+        "native_continuations": {
+          "rows": 0,
+          "sha256": "9d33a486fb00c7867684c0c67b9b971617a7ab62eaac412d4b43d56296019276"
+        },
+        "native_observations": {
+          "rows": 1,
+          "sha256": "1436d6c5b3488ad951e9877c6598b2f04b229e1fe34cb5a785898e368d2599a5"
+        },
+        "native_operations": {
+          "rows": 1,
+          "sha256": "6cd83b14e7527cbbc66deffcbdac1aec31005f27e0beb1cd8572f8f617454ca9"
+        },
+        "operations": {
+          "rows": 0,
+          "sha256": "22469d9e39752d2bae6899e3533e18d97880fa3b924e0f6763441779f24815d7"
+        },
+        "outbox": {
+          "rows": 0,
+          "sha256": "35e1464ac83829702360108a00d5dbf42099f381573e24e1a1dc22c4b6e43aaf"
+        },
+        "policies": {
+          "rows": 1,
+          "sha256": "d914b19a91b84c869b1c6aca01191cb8a8ba919895286bef2672285083a6563d"
+        },
+        "project_policy_heads": {
+          "rows": 1,
+          "sha256": "775e4240e07a7e7924b7a1f887d6a27d29e52f65a74a7334db8b7e31e6abca6a"
+        },
+        "projects": {
+          "rows": 1,
+          "sha256": "0e247b0d7a8f7862a57f2b0bfbc9d3c58ff277fa4d2111d31d39daad64e4ac5d"
+        },
+        "recovery_directives": {
+          "rows": 0,
+          "sha256": "166881e86a4cad612f636c3e9d19f30af082b3b3fc8c97607fcde1eaa2b16f0a"
+        },
+        "requirements": {
+          "rows": 1,
+          "sha256": "31ca30e9da741b2ad289f245786832b8f2ccf12f64daaa5e8ff008ae4ee44936"
+        },
+        "resource_leases": {
+          "rows": 0,
+          "sha256": "d1cfa7b2ea7ed2baa772309d375f44c330608cb9d00d86b442713583d5c779e4"
+        },
+        "runs": {
+          "rows": 1,
+          "sha256": "ad6bd6943f3f3e1ddff79dce6df9e988d863e29f35e5015642868c717fe35c57"
+        },
+        "step_executions": {
+          "rows": 1,
+          "sha256": "f1b9f45bdb8ff04babd4a3984b7fa6db2fdc028310da2975ec7c4f63b9c72d6a"
+        },
+        "synthetic_usage_settlements": {
+          "rows": 0,
+          "sha256": "436407edba18093185efd47dcdd0322efcd284d9a670924239554cf7d7a3f405"
+        },
+        "tasks": {
+          "rows": 1,
+          "sha256": "f157890f956ca13f0672d2891924f5b2cc9140a6170e03ab8bdc52da47f76802"
+        },
+        "usage_events": {
+          "rows": 0,
+          "sha256": "119566c0348c14e065a5c79e183164777b46c434051233a737c7f2ab9d728113"
+        },
+        "usage_sessions": {
+          "rows": 0,
+          "sha256": "960ce3a0de10bb469a8b6ab97eb8234b8f282e4ca77edcd61735a2664541eb7a"
+        },
+        "verification_abandonments": {
+          "rows": 0,
+          "sha256": "8de3fe142a4779937efb832e3c3abcc2ffcae9890b8f7a3fc88ec4ae52ae9bb6"
+        },
+        "verification_dispatch_claims": {
+          "rows": 0,
+          "sha256": "d3f4216e0d8635780c7b7226637a1a5dd2e7bfa4159197259f1a9ea6e9dceb14"
+        },
+        "verification_observations": {
+          "rows": 0,
+          "sha256": "7dfe2057416a5016e3e36d19db7061d3e1fde9c1e3dfeb5c01542405554dce3d"
+        },
+        "verification_runs": {
+          "rows": 0,
+          "sha256": "541fb549ed86e18cdd0b36cb37d62b19163dda7f46be599e5ba2690de918addd"
+        }
+      },
+      "migration_history_preserved": true,
+      "source_and_backup_unchanged": true,
+      "integrity_and_foreign_keys": "passed",
+      "oracle": {
+        "schema_version": 1,
+        "verified": true,
+        "expected": "incomplete",
+        "actual": "incomplete",
+        "run_id": "crash-after-spawn-1",
+        "run_state": "running",
+        "database": "/tmp/historical-restore-_rdks_wq/crash-after-spawn-1/restored.sqlite3",
+        "schema_versions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "schema_user_version": 8,
+        "migration_source_verified": true,
+        "contract_sha256": "bbe746a95f5adbc023551c8ff811ab09d650fff05e1014ce4e70a9352888fc3a",
+        "policy_sha256": "045653b465301d92b9a08e1a55249f65da4c5f79db358be1bc2cf90c50f90666",
+        "snapshot": null,
+        "decision": null,
+        "accounting": {
+          "charged_tokens": 100,
+          "token_limit": 1000,
+          "over_limit": false,
+          "owners": [
+            {
+              "owner": "crash-after-spawn-1:attempt-1",
+              "role": "builder",
+              "state": "held",
+              "reserved_tokens": 100,
+              "observed_tokens": null,
+              "charged_tokens": 100,
+              "usage_complete": false
+            }
+          ],
+          "currency_cost": "not_reported; fixture and checker are explicitly unmetered"
+        },
+        "operations": [
+          {
+            "operation_id": "crash-after-spawn-1:attempt-1:native-builder",
+            "role": "builder",
+            "state": "unknown",
+            "process_identity": null,
+            "request_digest": "433a417fcbb066a8d7de74cd60d568acf41c613ee5c747d183f3796e1656a64c",
+            "effect_digest": null,
+            "usage_complete": 0,
+            "observed_tokens": null,
+            "teardown_confirmed": 0,
+            "quarantined": 1
+          }
+        ],
+        "counts": {
+          "attempts": 1,
+          "verifications": 0,
+          "native_operations": 1,
+          "decisions": 0,
+          "events": 5
+        },
+        "scope": "independent read-only oracle for controlled Linux native file fixture",
+        "limitations": [
+          "No live provider, authenticated network transport, sandbox containment, remote CI, or three-OS claim.",
+          "Process receipt preimages are checked; executable/argv/request preimages are not retained and only request digest bindings are checked.",
+          "Hashes bind the supplied records and bytes; they do not authenticate against an administrator replacing all inputs.",
+          "Filesystem metadata is rechecked after hashing; verification still requires a frozen candidate, not a concurrently mutable or adversarial filesystem.",
+          "Incomplete means no valid terminal acceptance; it does not prove an unrecorded process is absent."
+        ],
+        "recorded_at": "2026-11-28T15:44:29.915622+00:00"
+      }
+    },
+    {
+      "case": "crash-after-spawn-2",
+      "expected": "incomplete",
+      "original_database_and_sidecar_sha256": {
+        "state.sqlite3-shm": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+        "state.sqlite3-wal": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "state.sqlite3": "69e72df86f5b50c3c65c090186488b938e635eb48b11d67f837f4810511e1147"
+      },
+      "backup_sha256": "7e662981a1145df1d12ab80fb3a0ad8811b74d19448f41d7a71cf583b16d637e",
+      "restored_v8_sha256": "ee7a93aeb5e50366bdfa567920f997970fdc9eb34833be1dd9c71ca22184f1f0",
+      "business_table_digests": {
+        "acceptance_decisions": {
+          "rows": 0,
+          "sha256": "c12d56d56ff70931ccf4923c41737ba1ca03e29cd158899efb7a0d9c6dfa6f39"
+        },
+        "approvals": {
+          "rows": 0,
+          "sha256": "e7c93a3a1e846a14f4ae44b2ce64f393575b4b2b7bd03f134a1dd1f432ebf1a7"
+        },
+        "artifacts": {
+          "rows": 0,
+          "sha256": "fcd0d3bbd0cd426ae57e75a94edfc5c5c1b7fcbe4805f3a2d54191842b5150ff"
+        },
+        "attempt_authorizations": {
+          "rows": 1,
+          "sha256": "601edec651e9923bf70c5b657f25f1b9b560235f74995421417cf33704d8802f"
+        },
+        "attempts": {
+          "rows": 1,
+          "sha256": "4a78619807e437e474e04be9c02f712330a56399535aab0d68acd735e765aedd"
+        },
+        "budget_reservations": {
+          "rows": 1,
+          "sha256": "3338cc7656644ef925ccc2ce68a5becd30537ec5957d47b3e4f3778ee401a445"
+        },
+        "builder_abandonments": {
+          "rows": 0,
+          "sha256": "50635d3078508a1d50d8ff9eb34f03b74c609d799057349cd502ad6a43887585"
+        },
+        "candidates": {
+          "rows": 0,
+          "sha256": "e3677492948c22cd505960f65ec38d7f2b3e43d1ced227910eaa7e2b48788929"
+        },
+        "contracts": {
+          "rows": 1,
+          "sha256": "e0bcad9ab5fd4aeeb68b6a2ca1a0666932cb2ba20913569b2c59861937a98f42"
+        },
+        "dispatch_claims": {
+          "rows": 1,
+          "sha256": "59972176a257af10675bf3340dae99d1e0cbb9fbed85eb286ff7f253a67c7c4e"
+        },
+        "events": {
+          "rows": 5,
+          "sha256": "f3fdcb4d032a8831dd6afa6b842e346fab99f906d33edfde153f38138e089bd6"
+        },
+        "evidence": {
+          "rows": 0,
+          "sha256": "052d1e803e471c304123020c892851c17a77c6a050046e75822eb644db3984bb"
+        },
+        "invocations": {
+          "rows": 0,
+          "sha256": "53cbd11724f9e91dcba1b0dc36577715caec556653f0609bbefc3f9a5743fa0b"
+        },
+        "native_continuations": {
+          "rows": 0,
+          "sha256": "9d33a486fb00c7867684c0c67b9b971617a7ab62eaac412d4b43d56296019276"
+        },
+        "native_observations": {
+          "rows": 1,
+          "sha256": "0d8acca80a2065fbcad8435c7077288a35e5c7ed0a790d3cf4f461746c88e5d4"
+        },
+        "native_operations": {
+          "rows": 1,
+          "sha256": "871eb32f6f370bb950b6097156b83ac28632690e3595400b89960aa41307274f"
+        },
+        "operations": {
+          "rows": 0,
+          "sha256": "22469d9e39752d2bae6899e3533e18d97880fa3b924e0f6763441779f24815d7"
+        },
+        "outbox": {
+          "rows": 0,
+          "sha256": "35e1464ac83829702360108a00d5dbf42099f381573e24e1a1dc22c4b6e43aaf"
+        },
+        "policies": {
+          "rows": 1,
+          "sha256": "d914b19a91b84c869b1c6aca01191cb8a8ba919895286bef2672285083a6563d"
+        },
+        "project_policy_heads": {
+          "rows": 1,
+          "sha256": "775e4240e07a7e7924b7a1f887d6a27d29e52f65a74a7334db8b7e31e6abca6a"
+        },
+        "projects": {
+          "rows": 1,
+          "sha256": "0e247b0d7a8f7862a57f2b0bfbc9d3c58ff277fa4d2111d31d39daad64e4ac5d"
+        },
+        "recovery_directives": {
+          "rows": 0,
+          "sha256": "166881e86a4cad612f636c3e9d19f30af082b3b3fc8c97607fcde1eaa2b16f0a"
+        },
+        "requirements": {
+          "rows": 1,
+          "sha256": "31ca30e9da741b2ad289f245786832b8f2ccf12f64daaa5e8ff008ae4ee44936"
+        },
+        "resource_leases": {
+          "rows": 0,
+          "sha256": "d1cfa7b2ea7ed2baa772309d375f44c330608cb9d00d86b442713583d5c779e4"
+        },
+        "runs": {
+          "rows": 1,
+          "sha256": "628021129d19361c2653548d322a964615285d9ea645f8e28dd67b5e67b4a4a8"
+        },
+        "step_executions": {
+          "rows": 1,
+          "sha256": "29a057ea07dceec785d6e91ad0cbc799b435b7ca7216bc8128bcb8af720fd30c"
+        },
+        "synthetic_usage_settlements": {
+          "rows": 0,
+          "sha256": "436407edba18093185efd47dcdd0322efcd284d9a670924239554cf7d7a3f405"
+        },
+        "tasks": {
+          "rows": 1,
+          "sha256": "f157890f956ca13f0672d2891924f5b2cc9140a6170e03ab8bdc52da47f76802"
+        },
+        "usage_events": {
+          "rows": 0,
+          "sha256": "119566c0348c14e065a5c79e183164777b46c434051233a737c7f2ab9d728113"
+        },
+        "usage_sessions": {
+          "rows": 0,
+          "sha256": "960ce3a0de10bb469a8b6ab97eb8234b8f282e4ca77edcd61735a2664541eb7a"
+        },
+        "verification_abandonments": {
+          "rows": 0,
+          "sha256": "8de3fe142a4779937efb832e3c3abcc2ffcae9890b8f7a3fc88ec4ae52ae9bb6"
+        },
+        "verification_dispatch_claims": {
+          "rows": 0,
+          "sha256": "d3f4216e0d8635780c7b7226637a1a5dd2e7bfa4159197259f1a9ea6e9dceb14"
+        },
+        "verification_observations": {
+          "rows": 0,
+          "sha256": "7dfe2057416a5016e3e36d19db7061d3e1fde9c1e3dfeb5c01542405554dce3d"
+        },
+        "verification_runs": {
+          "rows": 0,
+          "sha256": "541fb549ed86e18cdd0b36cb37d62b19163dda7f46be599e5ba2690de918addd"
+        }
+      },
+      "migration_history_preserved": true,
+      "source_and_backup_unchanged": true,
+      "integrity_and_foreign_keys": "passed",
+      "oracle": {
+        "schema_version": 1,
+        "verified": true,
+        "expected": "incomplete",
+        "actual": "incomplete",
+        "run_id": "crash-after-spawn-2",
+        "run_state": "running",
+        "database": "/tmp/historical-restore-_rdks_wq/crash-after-spawn-2/restored.sqlite3",
+        "schema_versions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "schema_user_version": 8,
+        "migration_source_verified": true,
+        "contract_sha256": "bbe746a95f5adbc023551c8ff811ab09d650fff05e1014ce4e70a9352888fc3a",
+        "policy_sha256": "045653b465301d92b9a08e1a55249f65da4c5f79db358be1bc2cf90c50f90666",
+        "snapshot": null,
+        "decision": null,
+        "accounting": {
+          "charged_tokens": 100,
+          "token_limit": 1000,
+          "over_limit": false,
+          "owners": [
+            {
+              "owner": "crash-after-spawn-2:attempt-1",
+              "role": "builder",
+              "state": "held",
+              "reserved_tokens": 100,
+              "observed_tokens": null,
+              "charged_tokens": 100,
+              "usage_complete": false
+            }
+          ],
+          "currency_cost": "not_reported; fixture and checker are explicitly unmetered"
+        },
+        "operations": [
+          {
+            "operation_id": "crash-after-spawn-2:attempt-1:native-builder",
+            "role": "builder",
+            "state": "unknown",
+            "process_identity": null,
+            "request_digest": "04d452bacbdf8e7e930fbca4be7581c572bc0bd6db53f926b10186ecf900ea44",
+            "effect_digest": null,
+            "usage_complete": 0,
+            "observed_tokens": null,
+            "teardown_confirmed": 0,
+            "quarantined": 1
+          }
+        ],
+        "counts": {
+          "attempts": 1,
+          "verifications": 0,
+          "native_operations": 1,
+          "decisions": 0,
+          "events": 5
+        },
+        "scope": "independent read-only oracle for controlled Linux native file fixture",
+        "limitations": [
+          "No live provider, authenticated network transport, sandbox containment, remote CI, or three-OS claim.",
+          "Process receipt preimages are checked; executable/argv/request preimages are not retained and only request digest bindings are checked.",
+          "Hashes bind the supplied records and bytes; they do not authenticate against an administrator replacing all inputs.",
+          "Filesystem metadata is rechecked after hashing; verification still requires a frozen candidate, not a concurrently mutable or adversarial filesystem.",
+          "Incomplete means no valid terminal acceptance; it does not prove an unrecorded process is absent."
+        ],
+        "recorded_at": "2026-11-28T15:44:29.955395+00:00"
+      }
+    },
+    {
+      "case": "crash-after-exit-1",
+      "expected": "incomplete",
+      "original_database_and_sidecar_sha256": {
+        "state.sqlite3-shm": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+        "state.sqlite3-wal": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "state.sqlite3": "1cd50082b396cd4bbbd3c7aa4c6263268a7b004a75dfff98258c618d4705cdaf"
+      },
+      "backup_sha256": "f11d8915088ddf6e68409449a119015b6230a98db1e430685fe1d74316fd5b84",
+      "restored_v8_sha256": "5fcbb407b9a95e016af7486b90add4348b0d9bd53401e6eaa2098419a1f1b509",
+      "business_table_digests": {
+        "acceptance_decisions": {
+          "rows": 0,
+          "sha256": "c12d56d56ff70931ccf4923c41737ba1ca03e29cd158899efb7a0d9c6dfa6f39"
+        },
+        "approvals": {
+          "rows": 0,
+          "sha256": "e7c93a3a1e846a14f4ae44b2ce64f393575b4b2b7bd03f134a1dd1f432ebf1a7"
+        },
+        "artifacts": {
+          "rows": 1,
+          "sha256": "a4824cc9f8a742295b8f8eb23dc81b5621ab926c5e29eda76fcbe2ddc8c079be"
+        },
+        "attempt_authorizations": {
+          "rows": 1,
+          "sha256": "2344eb5f86b577e3a8c997afcee8b6a08e4be77999ff33c41f2efd1f9a22bfd1"
+        },
+        "attempts": {
+          "rows": 1,
+          "sha256": "a73ad5fa33c55c81a032b14c80a46368391f369ba4b1c5dd7825a39c36ad5ca1"
+        },
+        "budget_reservations": {
+          "rows": 1,
+          "sha256": "d990ead3914872d859d9d8dd194642917cae117c301788de9fcfa5f88072f8f7"
+        },
+        "builder_abandonments": {
+          "rows": 0,
+          "sha256": "50635d3078508a1d50d8ff9eb34f03b74c609d799057349cd502ad6a43887585"
+        },
+        "candidates": {
+          "rows": 0,
+          "sha256": "e3677492948c22cd505960f65ec38d7f2b3e43d1ced227910eaa7e2b48788929"
+        },
+        "contracts": {
+          "rows": 1,
+          "sha256": "e0bcad9ab5fd4aeeb68b6a2ca1a0666932cb2ba20913569b2c59861937a98f42"
+        },
+        "dispatch_claims": {
+          "rows": 1,
+          "sha256": "3d1a9a8000d248b5032cd99406ae778b4c43e27876cc89ee4014177de8ad54c1"
+        },
+        "events": {
+          "rows": 6,
+          "sha256": "16e7d04625dd236b269c784958028a331b86b8c5844970308e19548d1b409b8e"
+        },
+        "evidence": {
+          "rows": 0,
+          "sha256": "052d1e803e471c304123020c892851c17a77c6a050046e75822eb644db3984bb"
+        },
+        "invocations": {
+          "rows": 0,
+          "sha256": "53cbd11724f9e91dcba1b0dc36577715caec556653f0609bbefc3f9a5743fa0b"
+        },
+        "native_continuations": {
+          "rows": 0,
+          "sha256": "9d33a486fb00c7867684c0c67b9b971617a7ab62eaac412d4b43d56296019276"
+        },
+        "native_observations": {
+          "rows": 2,
+          "sha256": "47fedbc4be0e4d52228d7feda9809b06534e130d8be3c95ee1168331eb221b5a"
+        },
+        "native_operations": {
+          "rows": 1,
+          "sha256": "ec164b4188e138db1a8ceb5abb57402a6ac8ba8b03b1118f877614102467ebeb"
+        },
+        "operations": {
+          "rows": 0,
+          "sha256": "22469d9e39752d2bae6899e3533e18d97880fa3b924e0f6763441779f24815d7"
+        },
+        "outbox": {
+          "rows": 0,
+          "sha256": "35e1464ac83829702360108a00d5dbf42099f381573e24e1a1dc22c4b6e43aaf"
+        },
+        "policies": {
+          "rows": 1,
+          "sha256": "d914b19a91b84c869b1c6aca01191cb8a8ba919895286bef2672285083a6563d"
+        },
+        "project_policy_heads": {
+          "rows": 1,
+          "sha256": "775e4240e07a7e7924b7a1f887d6a27d29e52f65a74a7334db8b7e31e6abca6a"
+        },
+        "projects": {
+          "rows": 1,
+          "sha256": "0e247b0d7a8f7862a57f2b0bfbc9d3c58ff277fa4d2111d31d39daad64e4ac5d"
+        },
+        "recovery_directives": {
+          "rows": 0,
+          "sha256": "166881e86a4cad612f636c3e9d19f30af082b3b3fc8c97607fcde1eaa2b16f0a"
+        },
+        "requirements": {
+          "rows": 1,
+          "sha256": "31ca30e9da741b2ad289f245786832b8f2ccf12f64daaa5e8ff008ae4ee44936"
+        },
+        "resource_leases": {
+          "rows": 0,
+          "sha256": "d1cfa7b2ea7ed2baa772309d375f44c330608cb9d00d86b442713583d5c779e4"
+        },
+        "runs": {
+          "rows": 1,
+          "sha256": "e5faf51cfab478555becdceee28159ccaa574d19af8c55bfdf07a17593611d7d"
+        },
+        "step_executions": {
+          "rows": 1,
+          "sha256": "986034fdb9dd0ae275c2b6d838f0c9f4f98700e9ad658c3b2fe1e352071132f1"
+        },
+        "synthetic_usage_settlements": {
+          "rows": 0,
+          "sha256": "436407edba18093185efd47dcdd0322efcd284d9a670924239554cf7d7a3f405"
+        },
+        "tasks": {
+          "rows": 1,
+          "sha256": "f157890f956ca13f0672d2891924f5b2cc9140a6170e03ab8bdc52da47f76802"
+        },
+        "usage_events": {
+          "rows": 0,
+          "sha256": "119566c0348c14e065a5c79e183164777b46c434051233a737c7f2ab9d728113"
+        },
+        "usage_sessions": {
+          "rows": 0,
+          "sha256": "960ce3a0de10bb469a8b6ab97eb8234b8f282e4ca77edcd61735a2664541eb7a"
+        },
+        "verification_abandonments": {
+          "rows": 0,
+          "sha256": "8de3fe142a4779937efb832e3c3abcc2ffcae9890b8f7a3fc88ec4ae52ae9bb6"
+        },
+        "verification_dispatch_claims": {
+          "rows": 0,
+          "sha256": "d3f4216e0d8635780c7b7226637a1a5dd2e7bfa4159197259f1a9ea6e9dceb14"
+        },
+        "verification_observations": {
+          "rows": 0,
+          "sha256": "7dfe2057416a5016e3e36d19db7061d3e1fde9c1e3dfeb5c01542405554dce3d"
+        },
+        "verification_runs": {
+          "rows": 0,
+          "sha256": "541fb549ed86e18cdd0b36cb37d62b19163dda7f46be599e5ba2690de918addd"
+        }
+      },
+      "migration_history_preserved": true,
+      "source_and_backup_unchanged": true,
+      "integrity_and_foreign_keys": "passed",
+      "oracle": {
+        "schema_version": 1,
+        "verified": true,
+        "expected": "incomplete",
+        "actual": "incomplete",
+        "run_id": "crash-after-exit-1",
+        "run_state": "running",
+        "database": "/tmp/historical-restore-_rdks_wq/crash-after-exit-1/restored.sqlite3",
+        "schema_versions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "schema_user_version": 8,
+        "migration_source_verified": true,
+        "contract_sha256": "bbe746a95f5adbc023551c8ff811ab09d650fff05e1014ce4e70a9352888fc3a",
+        "policy_sha256": "045653b465301d92b9a08e1a55249f65da4c5f79db358be1bc2cf90c50f90666",
+        "snapshot": null,
+        "decision": null,
+        "accounting": {
+          "charged_tokens": 100,
+          "token_limit": 1000,
+          "over_limit": false,
+          "owners": [
+            {
+              "owner": "crash-after-exit-1:attempt-1",
+              "role": "builder",
+              "state": "held",
+              "reserved_tokens": 100,
+              "observed_tokens": null,
+              "charged_tokens": 100,
+              "usage_complete": false
+            }
+          ],
+          "currency_cost": "not_reported; fixture and checker are explicitly unmetered"
+        },
+        "operations": [
+          {
+            "operation_id": "crash-after-exit-1:attempt-1:native-builder",
+            "role": "builder",
+            "state": "exited",
+            "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:2201:start:553509:group:2201",
+            "request_digest": "8d33b51645fc3f68f1b0d9058eeb63841d5d7ad00335d6078cd7fbbcf8e3398e",
+            "effect_digest": null,
+            "usage_complete": 0,
+            "observed_tokens": null,
+            "teardown_confirmed": 1,
+            "quarantined": 0
+          }
+        ],
+        "counts": {
+          "attempts": 1,
+          "verifications": 0,
+          "native_operations": 1,
+          "decisions": 0,
+          "events": 6
+        },
+        "scope": "independent read-only oracle for controlled Linux native file fixture",
+        "limitations": [
+          "No live provider, authenticated network transport, sandbox containment, remote CI, or three-OS claim.",
+          "Process receipt preimages are checked; executable/argv/request preimages are not retained and only request digest bindings are checked.",
+          "Hashes bind the supplied records and bytes; they do not authenticate against an administrator replacing all inputs.",
+          "Filesystem metadata is rechecked after hashing; verification still requires a frozen candidate, not a concurrently mutable or adversarial filesystem.",
+          "Incomplete means no valid terminal acceptance; it does not prove an unrecorded process is absent."
+        ],
+        "recorded_at": "2026-11-28T15:44:29.994679+00:00"
+      }
+    },
+    {
+      "case": "crash-after-exit-2",
+      "expected": "incomplete",
+      "original_database_and_sidecar_sha256": {
+        "state.sqlite3-shm": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+        "state.sqlite3-wal": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "state.sqlite3": "d1f117f89c25187af4480275286d5797b238e78bf4b06135b1755b60954618f6"
+      },
+      "backup_sha256": "d6823f0b8dd2e5171faaea3576f75fa62e13fe8d9016b9b712393378949d21f6",
+      "restored_v8_sha256": "074d3eef064e05cfe81a68dbb5cb2beebd3374ed50718b9b8927badda1dec8a5",
+      "business_table_digests": {
+        "acceptance_decisions": {
+          "rows": 0,
+          "sha256": "c12d56d56ff70931ccf4923c41737ba1ca03e29cd158899efb7a0d9c6dfa6f39"
+        },
+        "approvals": {
+          "rows": 0,
+          "sha256": "e7c93a3a1e846a14f4ae44b2ce64f393575b4b2b7bd03f134a1dd1f432ebf1a7"
+        },
+        "artifacts": {
+          "rows": 1,
+          "sha256": "da91690686ab56ad66ce4bba4aec32bf850568815324d5d64801e2b6a4f5242d"
+        },
+        "attempt_authorizations": {
+          "rows": 1,
+          "sha256": "a4a2ed5f0a533fde5511199df5c081c4e9f95e59185e6481e01e5bb24495f382"
+        },
+        "attempts": {
+          "rows": 1,
+          "sha256": "ccf4ebad50a26ea6e133fdac4cc93e8134788744e5c26057d2735c5b94da0c27"
+        },
+        "budget_reservations": {
+          "rows": 1,
+          "sha256": "59d46eb6ae702d46ab66361334d7c0a161d1c65d45617d7d147642ec23470006"
+        },
+        "builder_abandonments": {
+          "rows": 0,
+          "sha256": "50635d3078508a1d50d8ff9eb34f03b74c609d799057349cd502ad6a43887585"
+        },
+        "candidates": {
+          "rows": 0,
+          "sha256": "e3677492948c22cd505960f65ec38d7f2b3e43d1ced227910eaa7e2b48788929"
+        },
+        "contracts": {
+          "rows": 1,
+          "sha256": "e0bcad9ab5fd4aeeb68b6a2ca1a0666932cb2ba20913569b2c59861937a98f42"
+        },
+        "dispatch_claims": {
+          "rows": 1,
+          "sha256": "2b558484a159ee21ad6877716352cd521e37ac0f13f76e9cf92ca2f6ccbebe6f"
+        },
+        "events": {
+          "rows": 6,
+          "sha256": "4b6f15ee4dac88d10a7cd2e8aef43fea0d9f7dc8fd842045af660071bd3b1d40"
+        },
+        "evidence": {
+          "rows": 0,
+          "sha256": "052d1e803e471c304123020c892851c17a77c6a050046e75822eb644db3984bb"
+        },
+        "invocations": {
+          "rows": 0,
+          "sha256": "53cbd11724f9e91dcba1b0dc36577715caec556653f0609bbefc3f9a5743fa0b"
+        },
+        "native_continuations": {
+          "rows": 0,
+          "sha256": "9d33a486fb00c7867684c0c67b9b971617a7ab62eaac412d4b43d56296019276"
+        },
+        "native_observations": {
+          "rows": 2,
+          "sha256": "a7c157be3111a064f11a7073e5f4b9529d632e8a3196a57b3d31b79416da46f4"
+        },
+        "native_operations": {
+          "rows": 1,
+          "sha256": "7f8f2221e36ea2dd3d827972f337c9ce7195e38659fbb6a24d755c7ac4d6bc65"
+        },
+        "operations": {
+          "rows": 0,
+          "sha256": "22469d9e39752d2bae6899e3533e18d97880fa3b924e0f6763441779f24815d7"
+        },
+        "outbox": {
+          "rows": 0,
+          "sha256": "35e1464ac83829702360108a00d5dbf42099f381573e24e1a1dc22c4b6e43aaf"
+        },
+        "policies": {
+          "rows": 1,
+          "sha256": "d914b19a91b84c869b1c6aca01191cb8a8ba919895286bef2672285083a6563d"
+        },
+        "project_policy_heads": {
+          "rows": 1,
+          "sha256": "775e4240e07a7e7924b7a1f887d6a27d29e52f65a74a7334db8b7e31e6abca6a"
+        },
+        "projects": {
+          "rows": 1,
+          "sha256": "0e247b0d7a8f7862a57f2b0bfbc9d3c58ff277fa4d2111d31d39daad64e4ac5d"
+        },
+        "recovery_directives": {
+          "rows": 0,
+          "sha256": "166881e86a4cad612f636c3e9d19f30af082b3b3fc8c97607fcde1eaa2b16f0a"
+        },
+        "requirements": {
+          "rows": 1,
+          "sha256": "31ca30e9da741b2ad289f245786832b8f2ccf12f64daaa5e8ff008ae4ee44936"
+        },
+        "resource_leases": {
+          "rows": 0,
+          "sha256": "d1cfa7b2ea7ed2baa772309d375f44c330608cb9d00d86b442713583d5c779e4"
+        },
+        "runs": {
+          "rows": 1,
+          "sha256": "508fc1e1e0fca16f1e1d1f6f5b98006096627d6614dc98b85c9e8471bc88a41c"
+        },
+        "step_executions": {
+          "rows": 1,
+          "sha256": "c7195e8e1e33a84b6fa112209a1ded18da358103e0aea6b78da70c28bf2eb3cc"
+        },
+        "synthetic_usage_settlements": {
+          "rows": 0,
+          "sha256": "436407edba18093185efd47dcdd0322efcd284d9a670924239554cf7d7a3f405"
+        },
+        "tasks": {
+          "rows": 1,
+          "sha256": "f157890f956ca13f0672d2891924f5b2cc9140a6170e03ab8bdc52da47f76802"
+        },
+        "usage_events": {
+          "rows": 0,
+          "sha256": "119566c0348c14e065a5c79e183164777b46c434051233a737c7f2ab9d728113"
+        },
+        "usage_sessions": {
+          "rows": 0,
+          "sha256": "960ce3a0de10bb469a8b6ab97eb8234b8f282e4ca77edcd61735a2664541eb7a"
+        },
+        "verification_abandonments": {
+          "rows": 0,
+          "sha256": "8de3fe142a4779937efb832e3c3abcc2ffcae9890b8f7a3fc88ec4ae52ae9bb6"
+        },
+        "verification_dispatch_claims": {
+          "rows": 0,
+          "sha256": "d3f4216e0d8635780c7b7226637a1a5dd2e7bfa4159197259f1a9ea6e9dceb14"
+        },
+        "verification_observations": {
+          "rows": 0,
+          "sha256": "7dfe2057416a5016e3e36d19db7061d3e1fde9c1e3dfeb5c01542405554dce3d"
+        },
+        "verification_runs": {
+          "rows": 0,
+          "sha256": "541fb549ed86e18cdd0b36cb37d62b19163dda7f46be599e5ba2690de918addd"
+        }
+      },
+      "migration_history_preserved": true,
+      "source_and_backup_unchanged": true,
+      "integrity_and_foreign_keys": "passed",
+      "oracle": {
+        "schema_version": 1,
+        "verified": true,
+        "expected": "incomplete",
+        "actual": "incomplete",
+        "run_id": "crash-after-exit-2",
+        "run_state": "running",
+        "database": "/tmp/historical-restore-_rdks_wq/crash-after-exit-2/restored.sqlite3",
+        "schema_versions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "schema_user_version": 8,
+        "migration_source_verified": true,
+        "contract_sha256": "bbe746a95f5adbc023551c8ff811ab09d650fff05e1014ce4e70a9352888fc3a",
+        "policy_sha256": "045653b465301d92b9a08e1a55249f65da4c5f79db358be1bc2cf90c50f90666",
+        "snapshot": null,
+        "decision": null,
+        "accounting": {
+          "charged_tokens": 100,
+          "token_limit": 1000,
+          "over_limit": false,
+          "owners": [
+            {
+              "owner": "crash-after-exit-2:attempt-1",
+              "role": "builder",
+              "state": "held",
+              "reserved_tokens": 100,
+              "observed_tokens": null,
+              "charged_tokens": 100,
+              "usage_complete": false
+            }
+          ],
+          "currency_cost": "not_reported; fixture and checker are explicitly unmetered"
+        },
+        "operations": [
+          {
+            "operation_id": "crash-after-exit-2:attempt-1:native-builder",
+            "role": "builder",
+            "state": "exited",
+            "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:2236:start:553575:group:2236",
+            "request_digest": "30b40d1806177a61eaae638dca61b8f8f1642043c9986fc5a4fd8641809a9568",
+            "effect_digest": null,
+            "usage_complete": 0,
+            "observed_tokens": null,
+            "teardown_confirmed": 1,
+            "quarantined": 0
+          }
+        ],
+        "counts": {
+          "attempts": 1,
+          "verifications": 0,
+          "native_operations": 1,
+          "decisions": 0,
+          "events": 6
+        },
+        "scope": "independent read-only oracle for controlled Linux native file fixture",
+        "limitations": [
+          "No live provider, authenticated network transport, sandbox containment, remote CI, or three-OS claim.",
+          "Process receipt preimages are checked; executable/argv/request preimages are not retained and only request digest bindings are checked.",
+          "Hashes bind the supplied records and bytes; they do not authenticate against an administrator replacing all inputs.",
+          "Filesystem metadata is rechecked after hashing; verification still requires a frozen candidate, not a concurrently mutable or adversarial filesystem.",
+          "Incomplete means no valid terminal acceptance; it does not prove an unrecorded process is absent."
+        ],
+        "recorded_at": "2026-11-28T15:44:30.035281+00:00"
+      }
+    },
+    {
+      "case": "crash-after-effect-1",
+      "expected": "incomplete",
+      "original_database_and_sidecar_sha256": {
+        "state.sqlite3-shm": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+        "state.sqlite3-wal": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "state.sqlite3": "e6c9240a8b2e8ff42bd7c9dc1ebeab393e9c7e237250e60f5e380c6afeab7120"
+      },
+      "backup_sha256": "7aee33b954ad6401f7b31566e0c39d8e65474b7475ecbe784e9f926615021637",
+      "restored_v8_sha256": "2d05b1dcf9001497746400129259e290f60fa40a800c7604e1bf43ef30dccd02",
+      "business_table_digests": {
+        "acceptance_decisions": {
+          "rows": 0,
+          "sha256": "c12d56d56ff70931ccf4923c41737ba1ca03e29cd158899efb7a0d9c6dfa6f39"
+        },
+        "approvals": {
+          "rows": 0,
+          "sha256": "e7c93a3a1e846a14f4ae44b2ce64f393575b4b2b7bd03f134a1dd1f432ebf1a7"
+        },
+        "artifacts": {
+          "rows": 1,
+          "sha256": "04d5167458dbcf18e57ba3f09e2f9d7ac79e966fe2c154d13be50e5e28c8b19f"
+        },
+        "attempt_authorizations": {
+          "rows": 1,
+          "sha256": "ba648bd76e357e566492806a407271d15403bb77c71e05c651472c60c395bb67"
+        },
+        "attempts": {
+          "rows": 1,
+          "sha256": "f51584fbf6a69c107c9a19a27e1fe08a51ad4e13e7f53b7108b045ef4931a5dc"
+        },
+        "budget_reservations": {
+          "rows": 1,
+          "sha256": "e2ceb664b18952281dc1ea25dd1b7ec74c397377c7a2e1bafdfd6c456a39bf2a"
+        },
+        "builder_abandonments": {
+          "rows": 0,
+          "sha256": "50635d3078508a1d50d8ff9eb34f03b74c609d799057349cd502ad6a43887585"
+        },
+        "candidates": {
+          "rows": 0,
+          "sha256": "e3677492948c22cd505960f65ec38d7f2b3e43d1ced227910eaa7e2b48788929"
+        },
+        "contracts": {
+          "rows": 1,
+          "sha256": "e0bcad9ab5fd4aeeb68b6a2ca1a0666932cb2ba20913569b2c59861937a98f42"
+        },
+        "dispatch_claims": {
+          "rows": 1,
+          "sha256": "8b30305a366270cd0e6101d8f3d341ea876e13800411fb77f061c7016326b370"
+        },
+        "events": {
+          "rows": 7,
+          "sha256": "f721a765ceef5c465e9f10486e0626124da5eb41f2e4f2e0586830a032db5322"
+        },
+        "evidence": {
+          "rows": 0,
+          "sha256": "052d1e803e471c304123020c892851c17a77c6a050046e75822eb644db3984bb"
+        },
+        "invocations": {
+          "rows": 0,
+          "sha256": "53cbd11724f9e91dcba1b0dc36577715caec556653f0609bbefc3f9a5743fa0b"
+        },
+        "native_continuations": {
+          "rows": 0,
+          "sha256": "9d33a486fb00c7867684c0c67b9b971617a7ab62eaac412d4b43d56296019276"
+        },
+        "native_observations": {
+          "rows": 3,
+          "sha256": "6429896ea08b2c9e81a19ad610b57ed641eafb26e2d663b81517a58e02a0c7d8"
+        },
+        "native_operations": {
+          "rows": 1,
+          "sha256": "de0249d04d62d28089fa842b11844e79ef697576af9f8082327847614b86083e"
+        },
+        "operations": {
+          "rows": 0,
+          "sha256": "22469d9e39752d2bae6899e3533e18d97880fa3b924e0f6763441779f24815d7"
+        },
+        "outbox": {
+          "rows": 0,
+          "sha256": "35e1464ac83829702360108a00d5dbf42099f381573e24e1a1dc22c4b6e43aaf"
+        },
+        "policies": {
+          "rows": 1,
+          "sha256": "d914b19a91b84c869b1c6aca01191cb8a8ba919895286bef2672285083a6563d"
+        },
+        "project_policy_heads": {
+          "rows": 1,
+          "sha256": "775e4240e07a7e7924b7a1f887d6a27d29e52f65a74a7334db8b7e31e6abca6a"
+        },
+        "projects": {
+          "rows": 1,
+          "sha256": "0e247b0d7a8f7862a57f2b0bfbc9d3c58ff277fa4d2111d31d39daad64e4ac5d"
+        },
+        "recovery_directives": {
+          "rows": 0,
+          "sha256": "166881e86a4cad612f636c3e9d19f30af082b3b3fc8c97607fcde1eaa2b16f0a"
+        },
+        "requirements": {
+          "rows": 1,
+          "sha256": "31ca30e9da741b2ad289f245786832b8f2ccf12f64daaa5e8ff008ae4ee44936"
+        },
+        "resource_leases": {
+          "rows": 0,
+          "sha256": "d1cfa7b2ea7ed2baa772309d375f44c330608cb9d00d86b442713583d5c779e4"
+        },
+        "runs": {
+          "rows": 1,
+          "sha256": "73cbba2ffae968cd36dbcd582e405048cb9de8e1cde841066d02d9dadcdd1aef"
+        },
+        "step_executions": {
+          "rows": 1,
+          "sha256": "491eca5277414eae325d5da63dd5463ca55b1143e4ebaf0b4d8e771dd2d2c7cc"
+        },
+        "synthetic_usage_settlements": {
+          "rows": 0,
+          "sha256": "436407edba18093185efd47dcdd0322efcd284d9a670924239554cf7d7a3f405"
+        },
+        "tasks": {
+          "rows": 1,
+          "sha256": "f157890f956ca13f0672d2891924f5b2cc9140a6170e03ab8bdc52da47f76802"
+        },
+        "usage_events": {
+          "rows": 0,
+          "sha256": "119566c0348c14e065a5c79e183164777b46c434051233a737c7f2ab9d728113"
+        },
+        "usage_sessions": {
+          "rows": 0,
+          "sha256": "960ce3a0de10bb469a8b6ab97eb8234b8f282e4ca77edcd61735a2664541eb7a"
+        },
+        "verification_abandonments": {
+          "rows": 0,
+          "sha256": "8de3fe142a4779937efb832e3c3abcc2ffcae9890b8f7a3fc88ec4ae52ae9bb6"
+        },
+        "verification_dispatch_claims": {
+          "rows": 0,
+          "sha256": "d3f4216e0d8635780c7b7226637a1a5dd2e7bfa4159197259f1a9ea6e9dceb14"
+        },
+        "verification_observations": {
+          "rows": 0,
+          "sha256": "7dfe2057416a5016e3e36d19db7061d3e1fde9c1e3dfeb5c01542405554dce3d"
+        },
+        "verification_runs": {
+          "rows": 0,
+          "sha256": "541fb549ed86e18cdd0b36cb37d62b19163dda7f46be599e5ba2690de918addd"
+        }
+      },
+      "migration_history_preserved": true,
+      "source_and_backup_unchanged": true,
+      "integrity_and_foreign_keys": "passed",
+      "oracle": {
+        "schema_version": 1,
+        "verified": true,
+        "expected": "incomplete",
+        "actual": "incomplete",
+        "run_id": "crash-after-effect-1",
+        "run_state": "running",
+        "database": "/tmp/historical-restore-_rdks_wq/crash-after-effect-1/restored.sqlite3",
+        "schema_versions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "schema_user_version": 8,
+        "migration_source_verified": true,
+        "contract_sha256": "bbe746a95f5adbc023551c8ff811ab09d650fff05e1014ce4e70a9352888fc3a",
+        "policy_sha256": "045653b465301d92b9a08e1a55249f65da4c5f79db358be1bc2cf90c50f90666",
+        "snapshot": null,
+        "decision": null,
+        "accounting": {
+          "charged_tokens": 100,
+          "token_limit": 1000,
+          "over_limit": false,
+          "owners": [
+            {
+              "owner": "crash-after-effect-1:attempt-1",
+              "role": "builder",
+              "state": "held",
+              "reserved_tokens": 100,
+              "observed_tokens": null,
+              "charged_tokens": 100,
+              "usage_complete": false
+            }
+          ],
+          "currency_cost": "not_reported; fixture and checker are explicitly unmetered"
+        },
+        "operations": [
+          {
+            "operation_id": "crash-after-effect-1:attempt-1:native-builder",
+            "role": "builder",
+            "state": "effect_confirmed",
+            "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:2270:start:553646:group:2270",
+            "request_digest": "8ffcb7f5de34b72510bc80ffc59f6213ba3a9a67e6cd8f330a38bce5c26bc923",
+            "effect_digest": "93f61f7a20c03b721f94824b9ad3690b3006a32d073fbbf97f9a349667cd8df3",
+            "usage_complete": 0,
+            "observed_tokens": null,
+            "teardown_confirmed": 1,
+            "quarantined": 0
+          }
+        ],
+        "counts": {
+          "attempts": 1,
+          "verifications": 0,
+          "native_operations": 1,
+          "decisions": 0,
+          "events": 7
+        },
+        "scope": "independent read-only oracle for controlled Linux native file fixture",
+        "limitations": [
+          "No live provider, authenticated network transport, sandbox containment, remote CI, or three-OS claim.",
+          "Process receipt preimages are checked; executable/argv/request preimages are not retained and only request digest bindings are checked.",
+          "Hashes bind the supplied records and bytes; they do not authenticate against an administrator replacing all inputs.",
+          "Filesystem metadata is rechecked after hashing; verification still requires a frozen candidate, not a concurrently mutable or adversarial filesystem.",
+          "Incomplete means no valid terminal acceptance; it does not prove an unrecorded process is absent."
+        ],
+        "recorded_at": "2026-11-28T15:44:30.075592+00:00"
+      }
+    },
+    {
+      "case": "crash-after-effect-2",
+      "expected": "incomplete",
+      "original_database_and_sidecar_sha256": {
+        "state.sqlite3-shm": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+        "state.sqlite3-wal": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "state.sqlite3": "5043e360f14b477f5ddb256589f64d0457be2ff0760ac558e543d25c314942a8"
+      },
+      "backup_sha256": "d8f8e9f141df77b342424c9e8116430ff32c07ab31fb72c2ab4752fbe5ef7648",
+      "restored_v8_sha256": "57f0ed3d2a068c56cbae8039c6540ffb4f4fc4df87afba8525f27d0689f5f3d7",
+      "business_table_digests": {
+        "acceptance_decisions": {
+          "rows": 0,
+          "sha256": "c12d56d56ff70931ccf4923c41737ba1ca03e29cd158899efb7a0d9c6dfa6f39"
+        },
+        "approvals": {
+          "rows": 0,
+          "sha256": "e7c93a3a1e846a14f4ae44b2ce64f393575b4b2b7bd03f134a1dd1f432ebf1a7"
+        },
+        "artifacts": {
+          "rows": 1,
+          "sha256": "9c015f41ebd32aa8b74b62e8b217ccb0cb2a5ae7e2ac936b06738564c8255f40"
+        },
+        "attempt_authorizations": {
+          "rows": 1,
+          "sha256": "8b3ecc95f6d830168c579b0ab481b92537f0f190dfc0db3c36507403e45b6375"
+        },
+        "attempts": {
+          "rows": 1,
+          "sha256": "d160ba3612343e06f9c4ba54be76420e7a09aa9b361b4239f3e5d648d40fa5c3"
+        },
+        "budget_reservations": {
+          "rows": 1,
+          "sha256": "fc7fe4ba90da1b63637f7f055714c04cfe1a25b689cd2c892f69b79da2af7625"
+        },
+        "builder_abandonments": {
+          "rows": 0,
+          "sha256": "50635d3078508a1d50d8ff9eb34f03b74c609d799057349cd502ad6a43887585"
+        },
+        "candidates": {
+          "rows": 0,
+          "sha256": "e3677492948c22cd505960f65ec38d7f2b3e43d1ced227910eaa7e2b48788929"
+        },
+        "contracts": {
+          "rows": 1,
+          "sha256": "e0bcad9ab5fd4aeeb68b6a2ca1a0666932cb2ba20913569b2c59861937a98f42"
+        },
+        "dispatch_claims": {
+          "rows": 1,
+          "sha256": "039981e22e8c717a36c13f071db36fa2a01f4928a8e6394671e0bd34548a01cb"
+        },
+        "events": {
+          "rows": 7,
+          "sha256": "05a68bb2d7b3954a5e10046d536652d48fe6d733601c6dbf29dbc6b9a6e69f8f"
+        },
+        "evidence": {
+          "rows": 0,
+          "sha256": "052d1e803e471c304123020c892851c17a77c6a050046e75822eb644db3984bb"
+        },
+        "invocations": {
+          "rows": 0,
+          "sha256": "53cbd11724f9e91dcba1b0dc36577715caec556653f0609bbefc3f9a5743fa0b"
+        },
+        "native_continuations": {
+          "rows": 0,
+          "sha256": "9d33a486fb00c7867684c0c67b9b971617a7ab62eaac412d4b43d56296019276"
+        },
+        "native_observations": {
+          "rows": 3,
+          "sha256": "96e0d1ab8936bbbb2d2b0b2c23cb754ee87ad4e89b1921c57fb0bbaf67d2f88f"
+        },
+        "native_operations": {
+          "rows": 1,
+          "sha256": "1fbad57e5c4b1abb1cbef176fd57772fd9f966780d29dbd0e41ffd42c2b0c74b"
+        },
+        "operations": {
+          "rows": 0,
+          "sha256": "22469d9e39752d2bae6899e3533e18d97880fa3b924e0f6763441779f24815d7"
+        },
+        "outbox": {
+          "rows": 0,
+          "sha256": "35e1464ac83829702360108a00d5dbf42099f381573e24e1a1dc22c4b6e43aaf"
+        },
+        "policies": {
+          "rows": 1,
+          "sha256": "d914b19a91b84c869b1c6aca01191cb8a8ba919895286bef2672285083a6563d"
+        },
+        "project_policy_heads": {
+          "rows": 1,
+          "sha256": "775e4240e07a7e7924b7a1f887d6a27d29e52f65a74a7334db8b7e31e6abca6a"
+        },
+        "projects": {
+          "rows": 1,
+          "sha256": "0e247b0d7a8f7862a57f2b0bfbc9d3c58ff277fa4d2111d31d39daad64e4ac5d"
+        },
+        "recovery_directives": {
+          "rows": 0,
+          "sha256": "166881e86a4cad612f636c3e9d19f30af082b3b3fc8c97607fcde1eaa2b16f0a"
+        },
+        "requirements": {
+          "rows": 1,
+          "sha256": "31ca30e9da741b2ad289f245786832b8f2ccf12f64daaa5e8ff008ae4ee44936"
+        },
+        "resource_leases": {
+          "rows": 0,
+          "sha256": "d1cfa7b2ea7ed2baa772309d375f44c330608cb9d00d86b442713583d5c779e4"
+        },
+        "runs": {
+          "rows": 1,
+          "sha256": "f1cab47a6238f30aa167d7e257c1ef2911f605e750f360eadde346aef3d7b2c6"
+        },
+        "step_executions": {
+          "rows": 1,
+          "sha256": "a12dee300e1ccdd706fdd5512b6f10440300a67b7cae881e6deaad0ffa5e1f38"
+        },
+        "synthetic_usage_settlements": {
+          "rows": 0,
+          "sha256": "436407edba18093185efd47dcdd0322efcd284d9a670924239554cf7d7a3f405"
+        },
+        "tasks": {
+          "rows": 1,
+          "sha256": "f157890f956ca13f0672d2891924f5b2cc9140a6170e03ab8bdc52da47f76802"
+        },
+        "usage_events": {
+          "rows": 0,
+          "sha256": "119566c0348c14e065a5c79e183164777b46c434051233a737c7f2ab9d728113"
+        },
+        "usage_sessions": {
+          "rows": 0,
+          "sha256": "960ce3a0de10bb469a8b6ab97eb8234b8f282e4ca77edcd61735a2664541eb7a"
+        },
+        "verification_abandonments": {
+          "rows": 0,
+          "sha256": "8de3fe142a4779937efb832e3c3abcc2ffcae9890b8f7a3fc88ec4ae52ae9bb6"
+        },
+        "verification_dispatch_claims": {
+          "rows": 0,
+          "sha256": "d3f4216e0d8635780c7b7226637a1a5dd2e7bfa4159197259f1a9ea6e9dceb14"
+        },
+        "verification_observations": {
+          "rows": 0,
+          "sha256": "7dfe2057416a5016e3e36d19db7061d3e1fde9c1e3dfeb5c01542405554dce3d"
+        },
+        "verification_runs": {
+          "rows": 0,
+          "sha256": "541fb549ed86e18cdd0b36cb37d62b19163dda7f46be599e5ba2690de918addd"
+        }
+      },
+      "migration_history_preserved": true,
+      "source_and_backup_unchanged": true,
+      "integrity_and_foreign_keys": "passed",
+      "oracle": {
+        "schema_version": 1,
+        "verified": true,
+        "expected": "incomplete",
+        "actual": "incomplete",
+        "run_id": "crash-after-effect-2",
+        "run_state": "running",
+        "database": "/tmp/historical-restore-_rdks_wq/crash-after-effect-2/restored.sqlite3",
+        "schema_versions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "schema_user_version": 8,
+        "migration_source_verified": true,
+        "contract_sha256": "bbe746a95f5adbc023551c8ff811ab09d650fff05e1014ce4e70a9352888fc3a",
+        "policy_sha256": "045653b465301d92b9a08e1a55249f65da4c5f79db358be1bc2cf90c50f90666",
+        "snapshot": null,
+        "decision": null,
+        "accounting": {
+          "charged_tokens": 100,
+          "token_limit": 1000,
+          "over_limit": false,
+          "owners": [
+            {
+              "owner": "crash-after-effect-2:attempt-1",
+              "role": "builder",
+              "state": "held",
+              "reserved_tokens": 100,
+              "observed_tokens": null,
+              "charged_tokens": 100,
+              "usage_complete": false
+            }
+          ],
+          "currency_cost": "not_reported; fixture and checker are explicitly unmetered"
+        },
+        "operations": [
+          {
+            "operation_id": "crash-after-effect-2:attempt-1:native-builder",
+            "role": "builder",
+            "state": "effect_confirmed",
+            "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:2304:start:553713:group:2304",
+            "request_digest": "5baf7ae17c2b437fe6feca6f3b0ecad27f3bbc7a9f262438145b89f367f989c1",
+            "effect_digest": "93f61f7a20c03b721f94824b9ad3690b3006a32d073fbbf97f9a349667cd8df3",
+            "usage_complete": 0,
+            "observed_tokens": null,
+            "teardown_confirmed": 1,
+            "quarantined": 0
+          }
+        ],
+        "counts": {
+          "attempts": 1,
+          "verifications": 0,
+          "native_operations": 1,
+          "decisions": 0,
+          "events": 7
+        },
+        "scope": "independent read-only oracle for controlled Linux native file fixture",
+        "limitations": [
+          "No live provider, authenticated network transport, sandbox containment, remote CI, or three-OS claim.",
+          "Process receipt preimages are checked; executable/argv/request preimages are not retained and only request digest bindings are checked.",
+          "Hashes bind the supplied records and bytes; they do not authenticate against an administrator replacing all inputs.",
+          "Filesystem metadata is rechecked after hashing; verification still requires a frozen candidate, not a concurrently mutable or adversarial filesystem.",
+          "Incomplete means no valid terminal acceptance; it does not prove an unrecorded process is absent."
+        ],
+        "recorded_at": "2026-11-28T15:44:30.117444+00:00"
+      }
+    },
+    {
+      "case": "crash-after-usage-1",
+      "expected": "incomplete",
+      "original_database_and_sidecar_sha256": {
+        "state.sqlite3-shm": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+        "state.sqlite3-wal": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "state.sqlite3": "e28980e17ccc8c47214c50bde292f30fc22d808b6aeb60885338e81cdb7a1b82"
+      },
+      "backup_sha256": "5e2ad5c3844b026ec521ac08c043fc31db307d20f5f86b29645cc97fb690b047",
+      "restored_v8_sha256": "309e10493687615ecf731b704bb9777a3d767ad35d92427ad93b9dbef1f3ee74",
+      "business_table_digests": {
+        "acceptance_decisions": {
+          "rows": 0,
+          "sha256": "c12d56d56ff70931ccf4923c41737ba1ca03e29cd158899efb7a0d9c6dfa6f39"
+        },
+        "approvals": {
+          "rows": 0,
+          "sha256": "e7c93a3a1e846a14f4ae44b2ce64f393575b4b2b7bd03f134a1dd1f432ebf1a7"
+        },
+        "artifacts": {
+          "rows": 1,
+          "sha256": "c49127490a691421003f99410f5b48bb1b99a3df297799b2c42d8804470850a1"
+        },
+        "attempt_authorizations": {
+          "rows": 1,
+          "sha256": "75d01626eb234b53de8fd90b1deacb3c8a8823c3dd6ba07d9a8a2d1551efdb5a"
+        },
+        "attempts": {
+          "rows": 1,
+          "sha256": "9057eaf66c4e8a14c755bd5fddd4a4e59c3ee5f379ef2d698d1fa2a4b00da7e9"
+        },
+        "budget_reservations": {
+          "rows": 1,
+          "sha256": "64d60d3b6a2cd3cc3887ec83ec919026a6e0c987c8f9c0a860b78fb45eab3786"
+        },
+        "builder_abandonments": {
+          "rows": 0,
+          "sha256": "50635d3078508a1d50d8ff9eb34f03b74c609d799057349cd502ad6a43887585"
+        },
+        "candidates": {
+          "rows": 0,
+          "sha256": "e3677492948c22cd505960f65ec38d7f2b3e43d1ced227910eaa7e2b48788929"
+        },
+        "contracts": {
+          "rows": 1,
+          "sha256": "e0bcad9ab5fd4aeeb68b6a2ca1a0666932cb2ba20913569b2c59861937a98f42"
+        },
+        "dispatch_claims": {
+          "rows": 1,
+          "sha256": "22bc59a6e3e7c4ad3c1ce5048865d44bd79b8bbb309cd9489ca987723a4d5bd4"
+        },
+        "events": {
+          "rows": 8,
+          "sha256": "1e93c264c21d4402d30df75eae1c7d804a0fa739072265dafc598ba94ce5aa8a"
+        },
+        "evidence": {
+          "rows": 0,
+          "sha256": "052d1e803e471c304123020c892851c17a77c6a050046e75822eb644db3984bb"
+        },
+        "invocations": {
+          "rows": 0,
+          "sha256": "53cbd11724f9e91dcba1b0dc36577715caec556653f0609bbefc3f9a5743fa0b"
+        },
+        "native_continuations": {
+          "rows": 0,
+          "sha256": "9d33a486fb00c7867684c0c67b9b971617a7ab62eaac412d4b43d56296019276"
+        },
+        "native_observations": {
+          "rows": 4,
+          "sha256": "fa6d55aaad7cebc1cedf302f699b27f042f87b2f16ba755b9174bdb42c837c35"
+        },
+        "native_operations": {
+          "rows": 1,
+          "sha256": "95e64b0658be0384ba75aa906ec854b52061216edd91399c9bb1b774a003512e"
+        },
+        "operations": {
+          "rows": 0,
+          "sha256": "22469d9e39752d2bae6899e3533e18d97880fa3b924e0f6763441779f24815d7"
+        },
+        "outbox": {
+          "rows": 0,
+          "sha256": "35e1464ac83829702360108a00d5dbf42099f381573e24e1a1dc22c4b6e43aaf"
+        },
+        "policies": {
+          "rows": 1,
+          "sha256": "d914b19a91b84c869b1c6aca01191cb8a8ba919895286bef2672285083a6563d"
+        },
+        "project_policy_heads": {
+          "rows": 1,
+          "sha256": "775e4240e07a7e7924b7a1f887d6a27d29e52f65a74a7334db8b7e31e6abca6a"
+        },
+        "projects": {
+          "rows": 1,
+          "sha256": "0e247b0d7a8f7862a57f2b0bfbc9d3c58ff277fa4d2111d31d39daad64e4ac5d"
+        },
+        "recovery_directives": {
+          "rows": 0,
+          "sha256": "166881e86a4cad612f636c3e9d19f30af082b3b3fc8c97607fcde1eaa2b16f0a"
+        },
+        "requirements": {
+          "rows": 1,
+          "sha256": "31ca30e9da741b2ad289f245786832b8f2ccf12f64daaa5e8ff008ae4ee44936"
+        },
+        "resource_leases": {
+          "rows": 0,
+          "sha256": "d1cfa7b2ea7ed2baa772309d375f44c330608cb9d00d86b442713583d5c779e4"
+        },
+        "runs": {
+          "rows": 1,
+          "sha256": "d87c50958c3807c1a1eb3c3cd696ca655a350acf2627f3055d47db0f249a4a59"
+        },
+        "step_executions": {
+          "rows": 1,
+          "sha256": "c7cbf0031896f0fa2a30992c881e25ec0ee255e24b04ddaacbf399f49974b283"
+        },
+        "synthetic_usage_settlements": {
+          "rows": 0,
+          "sha256": "436407edba18093185efd47dcdd0322efcd284d9a670924239554cf7d7a3f405"
+        },
+        "tasks": {
+          "rows": 1,
+          "sha256": "f157890f956ca13f0672d2891924f5b2cc9140a6170e03ab8bdc52da47f76802"
+        },
+        "usage_events": {
+          "rows": 1,
+          "sha256": "4d0c6e6d76bdf97dbb4485b120fdbe00fa16cc546f2dcabce5a3849d47528b43"
+        },
+        "usage_sessions": {
+          "rows": 1,
+          "sha256": "7fd06aa020423ae517cee008a20d0c611b533289ee6d8ff809432fad8a2af078"
+        },
+        "verification_abandonments": {
+          "rows": 0,
+          "sha256": "8de3fe142a4779937efb832e3c3abcc2ffcae9890b8f7a3fc88ec4ae52ae9bb6"
+        },
+        "verification_dispatch_claims": {
+          "rows": 0,
+          "sha256": "d3f4216e0d8635780c7b7226637a1a5dd2e7bfa4159197259f1a9ea6e9dceb14"
+        },
+        "verification_observations": {
+          "rows": 0,
+          "sha256": "7dfe2057416a5016e3e36d19db7061d3e1fde9c1e3dfeb5c01542405554dce3d"
+        },
+        "verification_runs": {
+          "rows": 0,
+          "sha256": "541fb549ed86e18cdd0b36cb37d62b19163dda7f46be599e5ba2690de918addd"
+        }
+      },
+      "migration_history_preserved": true,
+      "source_and_backup_unchanged": true,
+      "integrity_and_foreign_keys": "passed",
+      "oracle": {
+        "schema_version": 1,
+        "verified": true,
+        "expected": "incomplete",
+        "actual": "incomplete",
+        "run_id": "crash-after-usage-1",
+        "run_state": "running",
+        "database": "/tmp/historical-restore-_rdks_wq/crash-after-usage-1/restored.sqlite3",
+        "schema_versions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "schema_user_version": 8,
+        "migration_source_verified": true,
+        "contract_sha256": "bbe746a95f5adbc023551c8ff811ab09d650fff05e1014ce4e70a9352888fc3a",
+        "policy_sha256": "045653b465301d92b9a08e1a55249f65da4c5f79db358be1bc2cf90c50f90666",
+        "snapshot": null,
+        "decision": null,
+        "accounting": {
+          "charged_tokens": 100,
+          "token_limit": 1000,
+          "over_limit": false,
+          "owners": [
+            {
+              "owner": "crash-after-usage-1:attempt-1",
+              "role": "builder",
+              "state": "held",
+              "reserved_tokens": 100,
+              "observed_tokens": 0,
+              "charged_tokens": 100,
+              "usage_complete": true
+            }
+          ],
+          "currency_cost": "not_reported; fixture and checker are explicitly unmetered"
+        },
+        "operations": [
+          {
+            "operation_id": "crash-after-usage-1:attempt-1:native-builder",
+            "role": "builder",
+            "state": "terminal",
+            "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:2338:start:553785:group:2338",
+            "request_digest": "a9610ff772491acaf0cd0524d0825b254bf230f37d0dcb6ec493504b2ffb860e",
+            "effect_digest": "a8eaccbc152d71dc9c71541f98b301d8d48c7d31665329329449e76e84dc2703",
+            "usage_complete": 1,
+            "observed_tokens": 0,
+            "teardown_confirmed": 1,
+            "quarantined": 0
+          }
+        ],
+        "counts": {
+          "attempts": 1,
+          "verifications": 0,
+          "native_operations": 1,
+          "decisions": 0,
+          "events": 8
+        },
+        "scope": "independent read-only oracle for controlled Linux native file fixture",
+        "limitations": [
+          "No live provider, authenticated network transport, sandbox containment, remote CI, or three-OS claim.",
+          "Process receipt preimages are checked; executable/argv/request preimages are not retained and only request digest bindings are checked.",
+          "Hashes bind the supplied records and bytes; they do not authenticate against an administrator replacing all inputs.",
+          "Filesystem metadata is rechecked after hashing; verification still requires a frozen candidate, not a concurrently mutable or adversarial filesystem.",
+          "Incomplete means no valid terminal acceptance; it does not prove an unrecorded process is absent."
+        ],
+        "recorded_at": "2026-11-28T15:44:30.160967+00:00"
+      }
+    },
+    {
+      "case": "crash-after-usage-2",
+      "expected": "incomplete",
+      "original_database_and_sidecar_sha256": {
+        "state.sqlite3-shm": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+        "state.sqlite3-wal": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "state.sqlite3": "6df38d51b8b44660e108d863a8e20e630f35da26643925e4d30cea758bf4d625"
+      },
+      "backup_sha256": "1b2ea81b8043a053df34cfd7605449f128cc987d45d93fa30c9b14fcc817dd4e",
+      "restored_v8_sha256": "1d5ec30185047b6f6a7540c816e4cb534e40027c6657f1a65aa656c951620ab6",
+      "business_table_digests": {
+        "acceptance_decisions": {
+          "rows": 0,
+          "sha256": "c12d56d56ff70931ccf4923c41737ba1ca03e29cd158899efb7a0d9c6dfa6f39"
+        },
+        "approvals": {
+          "rows": 0,
+          "sha256": "e7c93a3a1e846a14f4ae44b2ce64f393575b4b2b7bd03f134a1dd1f432ebf1a7"
+        },
+        "artifacts": {
+          "rows": 1,
+          "sha256": "8a07d50298217d00635afba2736b4af44124577d65b538ae64defe17e135f51b"
+        },
+        "attempt_authorizations": {
+          "rows": 1,
+          "sha256": "498a90365d597082fc6117065f1bfb022c368699c96f19e1d3164f159e2140a0"
+        },
+        "attempts": {
+          "rows": 1,
+          "sha256": "599d0d2217db2b0de7e3994383ffd846a30441366c944df3273db5abbd422f2a"
+        },
+        "budget_reservations": {
+          "rows": 1,
+          "sha256": "0b5fe6af5d7fa3800cbfaf63fc2a24ecca3b66e1674a004bc766c2e4bc640ae1"
+        },
+        "builder_abandonments": {
+          "rows": 0,
+          "sha256": "50635d3078508a1d50d8ff9eb34f03b74c609d799057349cd502ad6a43887585"
+        },
+        "candidates": {
+          "rows": 0,
+          "sha256": "e3677492948c22cd505960f65ec38d7f2b3e43d1ced227910eaa7e2b48788929"
+        },
+        "contracts": {
+          "rows": 1,
+          "sha256": "e0bcad9ab5fd4aeeb68b6a2ca1a0666932cb2ba20913569b2c59861937a98f42"
+        },
+        "dispatch_claims": {
+          "rows": 1,
+          "sha256": "8573dbe6d50c3cd803a2cfdfc79c012123f86a6bec7d8bebb5912ecde7e078e6"
+        },
+        "events": {
+          "rows": 8,
+          "sha256": "6e88343d788483345cf0985cd96bbfe8795181b7559a4bcec63292fcbc7edc9e"
+        },
+        "evidence": {
+          "rows": 0,
+          "sha256": "052d1e803e471c304123020c892851c17a77c6a050046e75822eb644db3984bb"
+        },
+        "invocations": {
+          "rows": 0,
+          "sha256": "53cbd11724f9e91dcba1b0dc36577715caec556653f0609bbefc3f9a5743fa0b"
+        },
+        "native_continuations": {
+          "rows": 0,
+          "sha256": "9d33a486fb00c7867684c0c67b9b971617a7ab62eaac412d4b43d56296019276"
+        },
+        "native_observations": {
+          "rows": 4,
+          "sha256": "f620ce34e335474906f008fad8e95acbca06be90d928666d013eaf4a0208c69f"
+        },
+        "native_operations": {
+          "rows": 1,
+          "sha256": "88b3279cfb588138618ca7a2aae078a2c8e3ddd86dcef35d11d23febd97a9c3c"
+        },
+        "operations": {
+          "rows": 0,
+          "sha256": "22469d9e39752d2bae6899e3533e18d97880fa3b924e0f6763441779f24815d7"
+        },
+        "outbox": {
+          "rows": 0,
+          "sha256": "35e1464ac83829702360108a00d5dbf42099f381573e24e1a1dc22c4b6e43aaf"
+        },
+        "policies": {
+          "rows": 1,
+          "sha256": "d914b19a91b84c869b1c6aca01191cb8a8ba919895286bef2672285083a6563d"
+        },
+        "project_policy_heads": {
+          "rows": 1,
+          "sha256": "775e4240e07a7e7924b7a1f887d6a27d29e52f65a74a7334db8b7e31e6abca6a"
+        },
+        "projects": {
+          "rows": 1,
+          "sha256": "0e247b0d7a8f7862a57f2b0bfbc9d3c58ff277fa4d2111d31d39daad64e4ac5d"
+        },
+        "recovery_directives": {
+          "rows": 0,
+          "sha256": "166881e86a4cad612f636c3e9d19f30af082b3b3fc8c97607fcde1eaa2b16f0a"
+        },
+        "requirements": {
+          "rows": 1,
+          "sha256": "31ca30e9da741b2ad289f245786832b8f2ccf12f64daaa5e8ff008ae4ee44936"
+        },
+        "resource_leases": {
+          "rows": 0,
+          "sha256": "d1cfa7b2ea7ed2baa772309d375f44c330608cb9d00d86b442713583d5c779e4"
+        },
+        "runs": {
+          "rows": 1,
+          "sha256": "62dbec279b68f177a49b03279c322fcf24778f500faa7dafdd59ecb175259418"
+        },
+        "step_executions": {
+          "rows": 1,
+          "sha256": "4d51e440da84a91aefb9e83a8b75a76ff9281432fea2d93e1b881d0edd88efc5"
+        },
+        "synthetic_usage_settlements": {
+          "rows": 0,
+          "sha256": "436407edba18093185efd47dcdd0322efcd284d9a670924239554cf7d7a3f405"
+        },
+        "tasks": {
+          "rows": 1,
+          "sha256": "f157890f956ca13f0672d2891924f5b2cc9140a6170e03ab8bdc52da47f76802"
+        },
+        "usage_events": {
+          "rows": 1,
+          "sha256": "98d5643d36dbea4c43840a4bf2d4abdd03653b52e06bfeadfac02b1c34dee3f0"
+        },
+        "usage_sessions": {
+          "rows": 1,
+          "sha256": "58a071994dcc365c037d189f894bbc21b1615e2e460082c0ea0e5ec5ade864fb"
+        },
+        "verification_abandonments": {
+          "rows": 0,
+          "sha256": "8de3fe142a4779937efb832e3c3abcc2ffcae9890b8f7a3fc88ec4ae52ae9bb6"
+        },
+        "verification_dispatch_claims": {
+          "rows": 0,
+          "sha256": "d3f4216e0d8635780c7b7226637a1a5dd2e7bfa4159197259f1a9ea6e9dceb14"
+        },
+        "verification_observations": {
+          "rows": 0,
+          "sha256": "7dfe2057416a5016e3e36d19db7061d3e1fde9c1e3dfeb5c01542405554dce3d"
+        },
+        "verification_runs": {
+          "rows": 0,
+          "sha256": "541fb549ed86e18cdd0b36cb37d62b19163dda7f46be599e5ba2690de918addd"
+        }
+      },
+      "migration_history_preserved": true,
+      "source_and_backup_unchanged": true,
+      "integrity_and_foreign_keys": "passed",
+      "oracle": {
+        "schema_version": 1,
+        "verified": true,
+        "expected": "incomplete",
+        "actual": "incomplete",
+        "run_id": "crash-after-usage-2",
+        "run_state": "running",
+        "database": "/tmp/historical-restore-_rdks_wq/crash-after-usage-2/restored.sqlite3",
+        "schema_versions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "schema_user_version": 8,
+        "migration_source_verified": true,
+        "contract_sha256": "bbe746a95f5adbc023551c8ff811ab09d650fff05e1014ce4e70a9352888fc3a",
+        "policy_sha256": "045653b465301d92b9a08e1a55249f65da4c5f79db358be1bc2cf90c50f90666",
+        "snapshot": null,
+        "decision": null,
+        "accounting": {
+          "charged_tokens": 100,
+          "token_limit": 1000,
+          "over_limit": false,
+          "owners": [
+            {
+              "owner": "crash-after-usage-2:attempt-1",
+              "role": "builder",
+              "state": "held",
+              "reserved_tokens": 100,
+              "observed_tokens": 0,
+              "charged_tokens": 100,
+              "usage_complete": true
+            }
+          ],
+          "currency_cost": "not_reported; fixture and checker are explicitly unmetered"
+        },
+        "operations": [
+          {
+            "operation_id": "crash-after-usage-2:attempt-1:native-builder",
+            "role": "builder",
+            "state": "terminal",
+            "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:2372:start:553855:group:2372",
+            "request_digest": "3dc9f5f527c2257556b1fc464a2e0d8e915e0a4483e5cb1fd1febaaeb1de756f",
+            "effect_digest": "61b9404a5ccacc09106592a12aa45e8f0298fc8572331d6bcde399002bbb435a",
+            "usage_complete": 1,
+            "observed_tokens": 0,
+            "teardown_confirmed": 1,
+            "quarantined": 0
+          }
+        ],
+        "counts": {
+          "attempts": 1,
+          "verifications": 0,
+          "native_operations": 1,
+          "decisions": 0,
+          "events": 8
+        },
+        "scope": "independent read-only oracle for controlled Linux native file fixture",
+        "limitations": [
+          "No live provider, authenticated network transport, sandbox containment, remote CI, or three-OS claim.",
+          "Process receipt preimages are checked; executable/argv/request preimages are not retained and only request digest bindings are checked.",
+          "Hashes bind the supplied records and bytes; they do not authenticate against an administrator replacing all inputs.",
+          "Filesystem metadata is rechecked after hashing; verification still requires a frozen candidate, not a concurrently mutable or adversarial filesystem.",
+          "Incomplete means no valid terminal acceptance; it does not prove an unrecorded process is absent."
+        ],
+        "recorded_at": "2026-11-28T15:44:30.200860+00:00"
+      }
+    },
+    {
+      "case": "crash-after-freeze-1",
+      "expected": "incomplete",
+      "original_database_and_sidecar_sha256": {
+        "state.sqlite3-shm": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+        "state.sqlite3-wal": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "state.sqlite3": "c7b05adab74c14feb316f570acf1b40768c1bb43d27b6474606b7199277a9b0f"
+      },
+      "backup_sha256": "13669d377c5f7e980c02894841fea2c4c97936d63d53b227b34bd7d6e793eda4",
+      "restored_v8_sha256": "1bde2c5a87282da83e93d6f3d0cf9a8bdab9c54139ebd80129066474e83460d4",
+      "business_table_digests": {
+        "acceptance_decisions": {
+          "rows": 0,
+          "sha256": "c12d56d56ff70931ccf4923c41737ba1ca03e29cd158899efb7a0d9c6dfa6f39"
+        },
+        "approvals": {
+          "rows": 0,
+          "sha256": "e7c93a3a1e846a14f4ae44b2ce64f393575b4b2b7bd03f134a1dd1f432ebf1a7"
+        },
+        "artifacts": {
+          "rows": 1,
+          "sha256": "66c6c93d66c747a047bce20416f440e221f43df0266fb4f419abac6fe6bed790"
+        },
+        "attempt_authorizations": {
+          "rows": 1,
+          "sha256": "20e69987ab7ccf4e055c7a48813c2884698c47a8acec273ce3fb2a10422585cc"
+        },
+        "attempts": {
+          "rows": 1,
+          "sha256": "e1865bf3757adc38f79d962f9b388bc2ad69f4bea58324197e815e56d28edbd7"
+        },
+        "budget_reservations": {
+          "rows": 1,
+          "sha256": "f3887f19e4a92bf9ed9adac169f18147b034126124c94d69de88561c257d5a7c"
+        },
+        "builder_abandonments": {
+          "rows": 0,
+          "sha256": "50635d3078508a1d50d8ff9eb34f03b74c609d799057349cd502ad6a43887585"
+        },
+        "candidates": {
+          "rows": 1,
+          "sha256": "55c3b94ec5c5026d2b93c14e03d9390fe99be4fb41a826146007b13cd271dc83"
+        },
+        "contracts": {
+          "rows": 1,
+          "sha256": "e0bcad9ab5fd4aeeb68b6a2ca1a0666932cb2ba20913569b2c59861937a98f42"
+        },
+        "dispatch_claims": {
+          "rows": 1,
+          "sha256": "a1a39c73287655eb51b86f3ca522f9ab4a964ca4ef242ba3de7b6737ced448ec"
+        },
+        "events": {
+          "rows": 9,
+          "sha256": "8c1688d0942d4592a36b85844e6f2773fa6cfc5ef042e2cc3b8f0b44ee9508d4"
+        },
+        "evidence": {
+          "rows": 0,
+          "sha256": "052d1e803e471c304123020c892851c17a77c6a050046e75822eb644db3984bb"
+        },
+        "invocations": {
+          "rows": 0,
+          "sha256": "53cbd11724f9e91dcba1b0dc36577715caec556653f0609bbefc3f9a5743fa0b"
+        },
+        "native_continuations": {
+          "rows": 0,
+          "sha256": "9d33a486fb00c7867684c0c67b9b971617a7ab62eaac412d4b43d56296019276"
+        },
+        "native_observations": {
+          "rows": 4,
+          "sha256": "3f0e959a7df7567d3a7de92054b55f165a548d451b1372c5f32a5f6aeaa180d5"
+        },
+        "native_operations": {
+          "rows": 1,
+          "sha256": "74dfb50e17d6279a617fac51833c5586d504a9fc6b093c1fe143c5db579cfb53"
+        },
+        "operations": {
+          "rows": 0,
+          "sha256": "22469d9e39752d2bae6899e3533e18d97880fa3b924e0f6763441779f24815d7"
+        },
+        "outbox": {
+          "rows": 0,
+          "sha256": "35e1464ac83829702360108a00d5dbf42099f381573e24e1a1dc22c4b6e43aaf"
+        },
+        "policies": {
+          "rows": 1,
+          "sha256": "d914b19a91b84c869b1c6aca01191cb8a8ba919895286bef2672285083a6563d"
+        },
+        "project_policy_heads": {
+          "rows": 1,
+          "sha256": "775e4240e07a7e7924b7a1f887d6a27d29e52f65a74a7334db8b7e31e6abca6a"
+        },
+        "projects": {
+          "rows": 1,
+          "sha256": "0e247b0d7a8f7862a57f2b0bfbc9d3c58ff277fa4d2111d31d39daad64e4ac5d"
+        },
+        "recovery_directives": {
+          "rows": 0,
+          "sha256": "166881e86a4cad612f636c3e9d19f30af082b3b3fc8c97607fcde1eaa2b16f0a"
+        },
+        "requirements": {
+          "rows": 1,
+          "sha256": "31ca30e9da741b2ad289f245786832b8f2ccf12f64daaa5e8ff008ae4ee44936"
+        },
+        "resource_leases": {
+          "rows": 0,
+          "sha256": "d1cfa7b2ea7ed2baa772309d375f44c330608cb9d00d86b442713583d5c779e4"
+        },
+        "runs": {
+          "rows": 1,
+          "sha256": "3f45a6ae99f94aeb1447eb853ac09ba271b262fc849fd4948b638df5f90247eb"
+        },
+        "step_executions": {
+          "rows": 1,
+          "sha256": "b76bd9b6a4803ba97c7d478e8c48b6113c208577e06cea07bcb33f92cf957290"
+        },
+        "synthetic_usage_settlements": {
+          "rows": 0,
+          "sha256": "436407edba18093185efd47dcdd0322efcd284d9a670924239554cf7d7a3f405"
+        },
+        "tasks": {
+          "rows": 1,
+          "sha256": "f157890f956ca13f0672d2891924f5b2cc9140a6170e03ab8bdc52da47f76802"
+        },
+        "usage_events": {
+          "rows": 1,
+          "sha256": "685062c4143ef533f1ab4b3ffc50625d98f7957c2cffabbf8888647f50eb31c3"
+        },
+        "usage_sessions": {
+          "rows": 1,
+          "sha256": "8ef0755e80ca73a30f55cc9edca3bde90d44543cfb54abedf24c16781aed5dff"
+        },
+        "verification_abandonments": {
+          "rows": 0,
+          "sha256": "8de3fe142a4779937efb832e3c3abcc2ffcae9890b8f7a3fc88ec4ae52ae9bb6"
+        },
+        "verification_dispatch_claims": {
+          "rows": 0,
+          "sha256": "d3f4216e0d8635780c7b7226637a1a5dd2e7bfa4159197259f1a9ea6e9dceb14"
+        },
+        "verification_observations": {
+          "rows": 0,
+          "sha256": "7dfe2057416a5016e3e36d19db7061d3e1fde9c1e3dfeb5c01542405554dce3d"
+        },
+        "verification_runs": {
+          "rows": 0,
+          "sha256": "541fb549ed86e18cdd0b36cb37d62b19163dda7f46be599e5ba2690de918addd"
+        }
+      },
+      "migration_history_preserved": true,
+      "source_and_backup_unchanged": true,
+      "integrity_and_foreign_keys": "passed",
+      "oracle": {
+        "schema_version": 1,
+        "verified": true,
+        "expected": "incomplete",
+        "actual": "incomplete",
+        "run_id": "crash-after-freeze-1",
+        "run_state": "awaiting_verification",
+        "database": "/tmp/historical-restore-_rdks_wq/crash-after-freeze-1/restored.sqlite3",
+        "schema_versions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "schema_user_version": 8,
+        "migration_source_verified": true,
+        "contract_sha256": "bbe746a95f5adbc023551c8ff811ab09d650fff05e1014ce4e70a9352888fc3a",
+        "policy_sha256": "045653b465301d92b9a08e1a55249f65da4c5f79db358be1bc2cf90c50f90666",
+        "snapshot": {
+          "manifest_sha256": "61b9404a5ccacc09106592a12aa45e8f0298fc8572331d6bcde399002bbb435a",
+          "files": 2,
+          "entries": 2,
+          "bytes": 4,
+          "actual_value_sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+          "oracle_observed": true,
+          "base": {
+            "commit": "369d62e3cb0581bcf44bcd69d94f1292b9ac4702",
+            "tree": "3a7c3775daf1ded01bb4f14a3e4e5e969c281265"
+          }
+        },
+        "decision": null,
+        "accounting": {
+          "charged_tokens": 0,
+          "token_limit": 1000,
+          "over_limit": false,
+          "owners": [
+            {
+              "owner": "crash-after-freeze-1:attempt-1",
+              "role": "builder",
+              "state": "settled",
+              "reserved_tokens": 100,
+              "observed_tokens": 0,
+              "charged_tokens": 0,
+              "usage_complete": true
+            }
+          ],
+          "currency_cost": "not_reported; fixture and checker are explicitly unmetered"
+        },
+        "operations": [
+          {
+            "operation_id": "crash-after-freeze-1:attempt-1:native-builder",
+            "role": "builder",
+            "state": "terminal",
+            "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:2407:start:553926:group:2407",
+            "request_digest": "849d1800a782fc2dbf407e1d5d85cacd643a0acbb497df5b0092080974a28110",
+            "effect_digest": "61b9404a5ccacc09106592a12aa45e8f0298fc8572331d6bcde399002bbb435a",
+            "usage_complete": 1,
+            "observed_tokens": 0,
+            "teardown_confirmed": 1,
+            "quarantined": 0
+          }
+        ],
+        "counts": {
+          "attempts": 1,
+          "verifications": 0,
+          "native_operations": 1,
+          "decisions": 0,
+          "events": 9
+        },
+        "scope": "independent read-only oracle for controlled Linux native file fixture",
+        "limitations": [
+          "No live provider, authenticated network transport, sandbox containment, remote CI, or three-OS claim.",
+          "Process receipt preimages are checked; executable/argv/request preimages are not retained and only request digest bindings are checked.",
+          "Hashes bind the supplied records and bytes; they do not authenticate against an administrator replacing all inputs.",
+          "Filesystem metadata is rechecked after hashing; verification still requires a frozen candidate, not a concurrently mutable or adversarial filesystem.",
+          "Incomplete means no valid terminal acceptance; it does not prove an unrecorded process is absent."
+        ],
+        "recorded_at": "2026-11-28T15:44:30.242260+00:00"
+      }
+    },
+    {
+      "case": "crash-after-freeze-2",
+      "expected": "incomplete",
+      "original_database_and_sidecar_sha256": {
+        "state.sqlite3-shm": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+        "state.sqlite3-wal": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "state.sqlite3": "9577333275e12e77b75e3ddb91fac8c124e9b25bbb54b52117863f2fcc1907ef"
+      },
+      "backup_sha256": "5b1fe5c80c55a47a3a59d70d452c3850c3296c45c5a2964e6febc5a633c5f258",
+      "restored_v8_sha256": "f571f6cca2de5cee169e3dab57a3e83b356267e5d8166a55ede1c42477ddbd73",
+      "business_table_digests": {
+        "acceptance_decisions": {
+          "rows": 0,
+          "sha256": "c12d56d56ff70931ccf4923c41737ba1ca03e29cd158899efb7a0d9c6dfa6f39"
+        },
+        "approvals": {
+          "rows": 0,
+          "sha256": "e7c93a3a1e846a14f4ae44b2ce64f393575b4b2b7bd03f134a1dd1f432ebf1a7"
+        },
+        "artifacts": {
+          "rows": 1,
+          "sha256": "36af4ea4c9a37f3f5cf5ba189178b2c0e13465914726d475d73e028f24c75538"
+        },
+        "attempt_authorizations": {
+          "rows": 1,
+          "sha256": "24a11b936e0475c2347ef070b703d9c50bfbd0b8cde5e8297ec04e335acca2c2"
+        },
+        "attempts": {
+          "rows": 1,
+          "sha256": "86e5abbc5ba061a83ff1889514c488dcee2d5cd717687a8094000221c9234db2"
+        },
+        "budget_reservations": {
+          "rows": 1,
+          "sha256": "d27e33c4c713f296d85d5ea0de874a68c93ace0f8230cd2f6954d5c9db53a033"
+        },
+        "builder_abandonments": {
+          "rows": 0,
+          "sha256": "50635d3078508a1d50d8ff9eb34f03b74c609d799057349cd502ad6a43887585"
+        },
+        "candidates": {
+          "rows": 1,
+          "sha256": "5233a21ba104b41d4b9c1f0f09343b0d464f4bb48ed632da1cc026da166e2bf4"
+        },
+        "contracts": {
+          "rows": 1,
+          "sha256": "e0bcad9ab5fd4aeeb68b6a2ca1a0666932cb2ba20913569b2c59861937a98f42"
+        },
+        "dispatch_claims": {
+          "rows": 1,
+          "sha256": "4af24a78588f687ceb159067dccf12336fceea8212a04de7889c79871471dae8"
+        },
+        "events": {
+          "rows": 9,
+          "sha256": "d8a45be790c1f550cf75697861f0a7b5ead5e35729b7214e23e331ac199169ce"
+        },
+        "evidence": {
+          "rows": 0,
+          "sha256": "052d1e803e471c304123020c892851c17a77c6a050046e75822eb644db3984bb"
+        },
+        "invocations": {
+          "rows": 0,
+          "sha256": "53cbd11724f9e91dcba1b0dc36577715caec556653f0609bbefc3f9a5743fa0b"
+        },
+        "native_continuations": {
+          "rows": 0,
+          "sha256": "9d33a486fb00c7867684c0c67b9b971617a7ab62eaac412d4b43d56296019276"
+        },
+        "native_observations": {
+          "rows": 4,
+          "sha256": "45a1b6021ba7997ca6cdb37e306917c9d62333aa8c9efdba7ed18e4361b9bbfe"
+        },
+        "native_operations": {
+          "rows": 1,
+          "sha256": "6fd786afa9665cb0ac318309e579e951978ae36fb1383c420791125bf6d502b9"
+        },
+        "operations": {
+          "rows": 0,
+          "sha256": "22469d9e39752d2bae6899e3533e18d97880fa3b924e0f6763441779f24815d7"
+        },
+        "outbox": {
+          "rows": 0,
+          "sha256": "35e1464ac83829702360108a00d5dbf42099f381573e24e1a1dc22c4b6e43aaf"
+        },
+        "policies": {
+          "rows": 1,
+          "sha256": "d914b19a91b84c869b1c6aca01191cb8a8ba919895286bef2672285083a6563d"
+        },
+        "project_policy_heads": {
+          "rows": 1,
+          "sha256": "775e4240e07a7e7924b7a1f887d6a27d29e52f65a74a7334db8b7e31e6abca6a"
+        },
+        "projects": {
+          "rows": 1,
+          "sha256": "0e247b0d7a8f7862a57f2b0bfbc9d3c58ff277fa4d2111d31d39daad64e4ac5d"
+        },
+        "recovery_directives": {
+          "rows": 0,
+          "sha256": "166881e86a4cad612f636c3e9d19f30af082b3b3fc8c97607fcde1eaa2b16f0a"
+        },
+        "requirements": {
+          "rows": 1,
+          "sha256": "31ca30e9da741b2ad289f245786832b8f2ccf12f64daaa5e8ff008ae4ee44936"
+        },
+        "resource_leases": {
+          "rows": 0,
+          "sha256": "d1cfa7b2ea7ed2baa772309d375f44c330608cb9d00d86b442713583d5c779e4"
+        },
+        "runs": {
+          "rows": 1,
+          "sha256": "83e2995ac45c5d1b58c829734a30dc517f480e75f10d98363845e6c92a0792b9"
+        },
+        "step_executions": {
+          "rows": 1,
+          "sha256": "4aab9fc197ee294d70ad7919aaf4d89ed7cb3f89b72e56761a482e8e3dbc0bc8"
+        },
+        "synthetic_usage_settlements": {
+          "rows": 0,
+          "sha256": "436407edba18093185efd47dcdd0322efcd284d9a670924239554cf7d7a3f405"
+        },
+        "tasks": {
+          "rows": 1,
+          "sha256": "f157890f956ca13f0672d2891924f5b2cc9140a6170e03ab8bdc52da47f76802"
+        },
+        "usage_events": {
+          "rows": 1,
+          "sha256": "3322361c830e748fa65ec0c2977660a1cb4d3fdcb0ed94e1fb735d76dadc7a0f"
+        },
+        "usage_sessions": {
+          "rows": 1,
+          "sha256": "6b0213e54e823578da598ba2d4769bf6f1f3d0364e2a8c84811d9a3f83c0b0fc"
+        },
+        "verification_abandonments": {
+          "rows": 0,
+          "sha256": "8de3fe142a4779937efb832e3c3abcc2ffcae9890b8f7a3fc88ec4ae52ae9bb6"
+        },
+        "verification_dispatch_claims": {
+          "rows": 0,
+          "sha256": "d3f4216e0d8635780c7b7226637a1a5dd2e7bfa4159197259f1a9ea6e9dceb14"
+        },
+        "verification_observations": {
+          "rows": 0,
+          "sha256": "7dfe2057416a5016e3e36d19db7061d3e1fde9c1e3dfeb5c01542405554dce3d"
+        },
+        "verification_runs": {
+          "rows": 0,
+          "sha256": "541fb549ed86e18cdd0b36cb37d62b19163dda7f46be599e5ba2690de918addd"
+        }
+      },
+      "migration_history_preserved": true,
+      "source_and_backup_unchanged": true,
+      "integrity_and_foreign_keys": "passed",
+      "oracle": {
+        "schema_version": 1,
+        "verified": true,
+        "expected": "incomplete",
+        "actual": "incomplete",
+        "run_id": "crash-after-freeze-2",
+        "run_state": "awaiting_verification",
+        "database": "/tmp/historical-restore-_rdks_wq/crash-after-freeze-2/restored.sqlite3",
+        "schema_versions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "schema_user_version": 8,
+        "migration_source_verified": true,
+        "contract_sha256": "bbe746a95f5adbc023551c8ff811ab09d650fff05e1014ce4e70a9352888fc3a",
+        "policy_sha256": "045653b465301d92b9a08e1a55249f65da4c5f79db358be1bc2cf90c50f90666",
+        "snapshot": {
+          "manifest_sha256": "8e02fe831c97e3043b4a39286c25ae63a169e074bd43abc27ca0168574d58b18",
+          "files": 2,
+          "entries": 2,
+          "bytes": 4,
+          "actual_value_sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+          "oracle_observed": true,
+          "base": {
+            "commit": "5e226e713cfb10708188cfa9c7e0fde7fb47a469",
+            "tree": "3a7c3775daf1ded01bb4f14a3e4e5e969c281265"
+          }
+        },
+        "decision": null,
+        "accounting": {
+          "charged_tokens": 0,
+          "token_limit": 1000,
+          "over_limit": false,
+          "owners": [
+            {
+              "owner": "crash-after-freeze-2:attempt-1",
+              "role": "builder",
+              "state": "settled",
+              "reserved_tokens": 100,
+              "observed_tokens": 0,
+              "charged_tokens": 0,
+              "usage_complete": true
+            }
+          ],
+          "currency_cost": "not_reported; fixture and checker are explicitly unmetered"
+        },
+        "operations": [
+          {
+            "operation_id": "crash-after-freeze-2:attempt-1:native-builder",
+            "role": "builder",
+            "state": "terminal",
+            "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:2441:start:554000:group:2441",
+            "request_digest": "8094861d4bbaf061e8e89eb0e8e4b0ea607384652419dd8af5d50c783f7a6346",
+            "effect_digest": "8e02fe831c97e3043b4a39286c25ae63a169e074bd43abc27ca0168574d58b18",
+            "usage_complete": 1,
+            "observed_tokens": 0,
+            "teardown_confirmed": 1,
+            "quarantined": 0
+          }
+        ],
+        "counts": {
+          "attempts": 1,
+          "verifications": 0,
+          "native_operations": 1,
+          "decisions": 0,
+          "events": 9
+        },
+        "scope": "independent read-only oracle for controlled Linux native file fixture",
+        "limitations": [
+          "No live provider, authenticated network transport, sandbox containment, remote CI, or three-OS claim.",
+          "Process receipt preimages are checked; executable/argv/request preimages are not retained and only request digest bindings are checked.",
+          "Hashes bind the supplied records and bytes; they do not authenticate against an administrator replacing all inputs.",
+          "Filesystem metadata is rechecked after hashing; verification still requires a frozen candidate, not a concurrently mutable or adversarial filesystem.",
+          "Incomplete means no valid terminal acceptance; it does not prove an unrecorded process is absent."
+        ],
+        "recorded_at": "2026-11-28T15:44:30.283211+00:00"
+      }
+    },
+    {
+      "case": "crash-after-decision-1",
+      "expected": "accepted",
+      "original_database_and_sidecar_sha256": {
+        "state.sqlite3-shm": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+        "state.sqlite3-wal": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "state.sqlite3": "dfcaeeb928147835a4701361ad909e981e492bc09cfd434884653bdc3988f8d5"
+      },
+      "backup_sha256": "dd1b85319934fd06efbc8814abd491f706775616d1ad7869c25d3989680dad01",
+      "restored_v8_sha256": "addb173908b4ea9ba173b178cd2234aa5199868bed31e9735d41d318f8fd0774",
+      "business_table_digests": {
+        "acceptance_decisions": {
+          "rows": 1,
+          "sha256": "1092773306c8837a67419e409034762065f3dc79c2369b410b46398ce4dd7fb5"
+        },
+        "approvals": {
+          "rows": 0,
+          "sha256": "e7c93a3a1e846a14f4ae44b2ce64f393575b4b2b7bd03f134a1dd1f432ebf1a7"
+        },
+        "artifacts": {
+          "rows": 3,
+          "sha256": "d44313b4d3b841039851145903998170aced69d075be241d7084c49275879a01"
+        },
+        "attempt_authorizations": {
+          "rows": 1,
+          "sha256": "deb8d5134b2dbf529ddee986cc5a169ff89fb678496dfc67ddf70a9eaa29ba69"
+        },
+        "attempts": {
+          "rows": 1,
+          "sha256": "99d5dcd04becd1e8299260ecde80f457d175009a0e210818c056132ecf26168c"
+        },
+        "budget_reservations": {
+          "rows": 1,
+          "sha256": "2cf15d6152519caabecacb47917e445256608ccd30cc2dee98e88de444f0b2ba"
+        },
+        "builder_abandonments": {
+          "rows": 0,
+          "sha256": "50635d3078508a1d50d8ff9eb34f03b74c609d799057349cd502ad6a43887585"
+        },
+        "candidates": {
+          "rows": 1,
+          "sha256": "2a7b0fcc088cf6b47374119c9345fccdf08b71251b251cf202c1d85dfe7a22f8"
+        },
+        "contracts": {
+          "rows": 1,
+          "sha256": "e0bcad9ab5fd4aeeb68b6a2ca1a0666932cb2ba20913569b2c59861937a98f42"
+        },
+        "dispatch_claims": {
+          "rows": 1,
+          "sha256": "1a25cbd4d63279f4647dc19d920147fea5855a6bd955dd9e4d4edd9d8ce7156c"
+        },
+        "events": {
+          "rows": 17,
+          "sha256": "f8ba5b00809a17448a46673c6c097ba5f496b16f21dc9e131c9fabe0d9f41243"
+        },
+        "evidence": {
+          "rows": 1,
+          "sha256": "7b2c4506520715ff3f161613525de63826c83eed0ed539d14c855150ee4da136"
+        },
+        "invocations": {
+          "rows": 1,
+          "sha256": "6760708b3913056a09d60ee304c3eccd02c647cce25ea11bc0431ba0c3e68e63"
+        },
+        "native_continuations": {
+          "rows": 0,
+          "sha256": "9d33a486fb00c7867684c0c67b9b971617a7ab62eaac412d4b43d56296019276"
+        },
+        "native_observations": {
+          "rows": 8,
+          "sha256": "b5a6ba89d620c1da6a69de6021d4cc128f463739f99452452da24c0edb32d260"
+        },
+        "native_operations": {
+          "rows": 2,
+          "sha256": "bbead7be026730be12ff96ab79148729c0842465ff4f90d7e8a5e24f8bec81b0"
+        },
+        "operations": {
+          "rows": 0,
+          "sha256": "22469d9e39752d2bae6899e3533e18d97880fa3b924e0f6763441779f24815d7"
+        },
+        "outbox": {
+          "rows": 0,
+          "sha256": "35e1464ac83829702360108a00d5dbf42099f381573e24e1a1dc22c4b6e43aaf"
+        },
+        "policies": {
+          "rows": 1,
+          "sha256": "d914b19a91b84c869b1c6aca01191cb8a8ba919895286bef2672285083a6563d"
+        },
+        "project_policy_heads": {
+          "rows": 1,
+          "sha256": "775e4240e07a7e7924b7a1f887d6a27d29e52f65a74a7334db8b7e31e6abca6a"
+        },
+        "projects": {
+          "rows": 1,
+          "sha256": "0e247b0d7a8f7862a57f2b0bfbc9d3c58ff277fa4d2111d31d39daad64e4ac5d"
+        },
+        "recovery_directives": {
+          "rows": 0,
+          "sha256": "166881e86a4cad612f636c3e9d19f30af082b3b3fc8c97607fcde1eaa2b16f0a"
+        },
+        "requirements": {
+          "rows": 1,
+          "sha256": "31ca30e9da741b2ad289f245786832b8f2ccf12f64daaa5e8ff008ae4ee44936"
+        },
+        "resource_leases": {
+          "rows": 0,
+          "sha256": "d1cfa7b2ea7ed2baa772309d375f44c330608cb9d00d86b442713583d5c779e4"
+        },
+        "runs": {
+          "rows": 1,
+          "sha256": "40f07adc5703e69f416e2a1c84d015e66ab35544ccbb1baf387ca2da078244fa"
+        },
+        "step_executions": {
+          "rows": 1,
+          "sha256": "f0d9c0402c9e55070cd568dd5725961c52bd4939ebe42c9fd16f71aca1745bd1"
+        },
+        "synthetic_usage_settlements": {
+          "rows": 0,
+          "sha256": "436407edba18093185efd47dcdd0322efcd284d9a670924239554cf7d7a3f405"
+        },
+        "tasks": {
+          "rows": 1,
+          "sha256": "f157890f956ca13f0672d2891924f5b2cc9140a6170e03ab8bdc52da47f76802"
+        },
+        "usage_events": {
+          "rows": 1,
+          "sha256": "39a8c097d0b1ffb6c049e7a428e2d9cbdf1add5593bb2a70378ef12b55354475"
+        },
+        "usage_sessions": {
+          "rows": 1,
+          "sha256": "193ad484b6711bd2f3381a873b1e3e07759b461e55281f518274d60773593d3c"
+        },
+        "verification_abandonments": {
+          "rows": 0,
+          "sha256": "8de3fe142a4779937efb832e3c3abcc2ffcae9890b8f7a3fc88ec4ae52ae9bb6"
+        },
+        "verification_dispatch_claims": {
+          "rows": 1,
+          "sha256": "c7f56b8932e5c59bab40ab79d5a6240fb43e2cc3d181f67ce74a3ba7c75365d9"
+        },
+        "verification_observations": {
+          "rows": 1,
+          "sha256": "a25db5ef37220c2d7ef18f88a2439b80765cc2b4a4b2a4580c776e3370f4b0c5"
+        },
+        "verification_runs": {
+          "rows": 1,
+          "sha256": "f55a087decc0a366d749b9023caa284994d1f123554815a07ff7dba9acb27776"
+        }
+      },
+      "migration_history_preserved": true,
+      "source_and_backup_unchanged": true,
+      "integrity_and_foreign_keys": "passed",
+      "oracle": {
+        "schema_version": 1,
+        "verified": true,
+        "expected": "accepted",
+        "actual": "accepted",
+        "run_id": "crash-after-decision-1",
+        "run_state": "accepted",
+        "database": "/tmp/historical-restore-_rdks_wq/crash-after-decision-1/restored.sqlite3",
+        "schema_versions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "schema_user_version": 8,
+        "migration_source_verified": true,
+        "contract_sha256": "bbe746a95f5adbc023551c8ff811ab09d650fff05e1014ce4e70a9352888fc3a",
+        "policy_sha256": "045653b465301d92b9a08e1a55249f65da4c5f79db358be1bc2cf90c50f90666",
+        "snapshot": {
+          "manifest_sha256": "e8a52e6412d3082600c04ec8ffb542b114f9a58bc56c11d940ed64bb29d87eb3",
+          "files": 2,
+          "entries": 2,
+          "bytes": 4,
+          "actual_value_sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+          "oracle_observed": true,
+          "base": {
+            "commit": "3e225d3a79b96672f0985ca070c59341a8532201",
+            "tree": "3a7c3775daf1ded01bb4f14a3e4e5e969c281265"
+          }
+        },
+        "decision": {
+          "outcome": "accepted",
+          "verification_id": "crash-after-decision-1:verification-1",
+          "decision_id": "crash-after-decision-1:verification-1:decision",
+          "artifact_sha256": "42c0c23266e36b0c73bf109168657eb47dd4cdda9feafc94ad0e054ae5dd7fba",
+          "checker_receipt_sha256": "1fb8c7c949f330310ec9cd886fc517fd9c71b8dc3762abd934de0a7c23d4ff7a",
+          "native_verification_effect_sha256": "568380646db10cc30b58a41903c69d463f1656c22fd8769829fa4d6db4b19303",
+          "exact_coverage": [
+            "value.txt"
+          ],
+          "checker_sha256": "4f61d6d2d12c1e0eb8e20ddcbb88dbb4d05530da8c0c8fbcd5ae143bc0841a70"
+        },
+        "accounting": {
+          "charged_tokens": 0,
+          "token_limit": 1000,
+          "over_limit": false,
+          "owners": [
+            {
+              "owner": "crash-after-decision-1:attempt-1",
+              "role": "builder",
+              "state": "settled",
+              "reserved_tokens": 100,
+              "observed_tokens": 0,
+              "charged_tokens": 0,
+              "usage_complete": true
+            },
+            {
+              "owner": "crash-after-decision-1:verification-1",
+              "role": "verification",
+              "state": "settled",
+              "reserved_tokens": 10,
+              "observed_tokens": 0,
+              "charged_tokens": 0,
+              "usage_complete": true
+            }
+          ],
+          "currency_cost": "not_reported; fixture and checker are explicitly unmetered"
+        },
+        "operations": [
+          {
+            "operation_id": "crash-after-decision-1:attempt-1:native-builder",
+            "role": "builder",
+            "state": "terminal",
+            "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:2475:start:554074:group:2475",
+            "request_digest": "10d4d4b67534a115c84ba3661861714a7c9b39c65a91ea96bd6e5d1d84aa8680",
+            "effect_digest": "e8a52e6412d3082600c04ec8ffb542b114f9a58bc56c11d940ed64bb29d87eb3",
+            "usage_complete": 1,
+            "observed_tokens": 0,
+            "teardown_confirmed": 1,
+            "quarantined": 0
+          },
+          {
+            "operation_id": "crash-after-decision-1:verification-1:native-checker",
+            "role": "verification",
+            "state": "terminal",
+            "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:2480:start:554113:group:2480",
+            "request_digest": "d33123ae1831213424605ec8909980702c8f608a2e736bcd43c142116c8a8ac6",
+            "effect_digest": "568380646db10cc30b58a41903c69d463f1656c22fd8769829fa4d6db4b19303",
+            "usage_complete": 1,
+            "observed_tokens": 0,
+            "teardown_confirmed": 1,
+            "quarantined": 0
+          }
+        ],
+        "counts": {
+          "attempts": 1,
+          "verifications": 1,
+          "native_operations": 2,
+          "decisions": 1,
+          "events": 17
+        },
+        "scope": "independent read-only oracle for controlled Linux native file fixture",
+        "limitations": [
+          "No live provider, authenticated network transport, sandbox containment, remote CI, or three-OS claim.",
+          "Process receipt preimages are checked; executable/argv/request preimages are not retained and only request digest bindings are checked.",
+          "Hashes bind the supplied records and bytes; they do not authenticate against an administrator replacing all inputs.",
+          "Filesystem metadata is rechecked after hashing; verification still requires a frozen candidate, not a concurrently mutable or adversarial filesystem.",
+          "Incomplete means no valid terminal acceptance; it does not prove an unrecorded process is absent."
+        ],
+        "recorded_at": "2026-11-28T15:44:30.329545+00:00"
+      }
+    },
+    {
+      "case": "crash-after-decision-2",
+      "expected": "accepted",
+      "original_database_and_sidecar_sha256": {
+        "state.sqlite3-shm": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+        "state.sqlite3-wal": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "state.sqlite3": "5f0dc188e7610743fe98d6dd84fd2082ab166987be0910501db7483623e76251"
+      },
+      "backup_sha256": "28239924a016a78337f701c6ca0ee0fabcd738d5d954b538e8d4876bd32a2311",
+      "restored_v8_sha256": "b8174e11431ad0d8ac79e6829eae594f4ee8f84aa6fc0f09709b39c636c40b50",
+      "business_table_digests": {
+        "acceptance_decisions": {
+          "rows": 1,
+          "sha256": "bf74bf67c0f32b6a8393686ba9e43b4e36b86da087ab9425d713a54954905699"
+        },
+        "approvals": {
+          "rows": 0,
+          "sha256": "e7c93a3a1e846a14f4ae44b2ce64f393575b4b2b7bd03f134a1dd1f432ebf1a7"
+        },
+        "artifacts": {
+          "rows": 3,
+          "sha256": "e088dfa2e969fbe4cd2d0a865c66ea14d93b33e2957dda5f5dde41cfe3440fcb"
+        },
+        "attempt_authorizations": {
+          "rows": 1,
+          "sha256": "2130fc5f254f55525f59e4241b4043194dfc29b32ebfb1a8c24db83ce71a2271"
+        },
+        "attempts": {
+          "rows": 1,
+          "sha256": "1ad68d844b1e6f06359bf2a9d8bbd2bc977a84a41df40bccd2cf4f8e748912c3"
+        },
+        "budget_reservations": {
+          "rows": 1,
+          "sha256": "7e87ec212ae42c9bffb5ad7daa4393c7949a614a0189557ee6513be9ddf8d79e"
+        },
+        "builder_abandonments": {
+          "rows": 0,
+          "sha256": "50635d3078508a1d50d8ff9eb34f03b74c609d799057349cd502ad6a43887585"
+        },
+        "candidates": {
+          "rows": 1,
+          "sha256": "dff803a11a14c9d853ef14f2a33cacf3c03d8e2c61e68bb653568bc4e4de9ace"
+        },
+        "contracts": {
+          "rows": 1,
+          "sha256": "e0bcad9ab5fd4aeeb68b6a2ca1a0666932cb2ba20913569b2c59861937a98f42"
+        },
+        "dispatch_claims": {
+          "rows": 1,
+          "sha256": "557d392d6438211e8cb7ac57b27c027808458032ca69a6f8167c0356967764b5"
+        },
+        "events": {
+          "rows": 17,
+          "sha256": "27da40c11aa3d7c7bf4a39fc41d1700aa30c271c8921570b66d808c3c6962f17"
+        },
+        "evidence": {
+          "rows": 1,
+          "sha256": "244b980bd58c60c439c8842e39aa16a4b91b2a0703a1e2c866036475dd087a1d"
+        },
+        "invocations": {
+          "rows": 1,
+          "sha256": "26f015fd36943f25fd5e7d3e4af3a67e2f1ddbf431c81e338ec8c75a6452cd91"
+        },
+        "native_continuations": {
+          "rows": 0,
+          "sha256": "9d33a486fb00c7867684c0c67b9b971617a7ab62eaac412d4b43d56296019276"
+        },
+        "native_observations": {
+          "rows": 8,
+          "sha256": "a08e2b14dca37f81883fc3120426aa4497983af61a4b8b238683252bda0748f9"
+        },
+        "native_operations": {
+          "rows": 2,
+          "sha256": "f46b971ecfa806989827a3bae84feae17b6ef6298c9c5011085b50d4894f4bc3"
+        },
+        "operations": {
+          "rows": 0,
+          "sha256": "22469d9e39752d2bae6899e3533e18d97880fa3b924e0f6763441779f24815d7"
+        },
+        "outbox": {
+          "rows": 0,
+          "sha256": "35e1464ac83829702360108a00d5dbf42099f381573e24e1a1dc22c4b6e43aaf"
+        },
+        "policies": {
+          "rows": 1,
+          "sha256": "d914b19a91b84c869b1c6aca01191cb8a8ba919895286bef2672285083a6563d"
+        },
+        "project_policy_heads": {
+          "rows": 1,
+          "sha256": "775e4240e07a7e7924b7a1f887d6a27d29e52f65a74a7334db8b7e31e6abca6a"
+        },
+        "projects": {
+          "rows": 1,
+          "sha256": "0e247b0d7a8f7862a57f2b0bfbc9d3c58ff277fa4d2111d31d39daad64e4ac5d"
+        },
+        "recovery_directives": {
+          "rows": 0,
+          "sha256": "166881e86a4cad612f636c3e9d19f30af082b3b3fc8c97607fcde1eaa2b16f0a"
+        },
+        "requirements": {
+          "rows": 1,
+          "sha256": "31ca30e9da741b2ad289f245786832b8f2ccf12f64daaa5e8ff008ae4ee44936"
+        },
+        "resource_leases": {
+          "rows": 0,
+          "sha256": "d1cfa7b2ea7ed2baa772309d375f44c330608cb9d00d86b442713583d5c779e4"
+        },
+        "runs": {
+          "rows": 1,
+          "sha256": "5e056e15f00d718aec9bedf13e0d4cbd7e6051508ce05d87fda1908f1d467b72"
+        },
+        "step_executions": {
+          "rows": 1,
+          "sha256": "e4112065730c465c6178db821c85f8e318df1436e7734a03594061064affe314"
+        },
+        "synthetic_usage_settlements": {
+          "rows": 0,
+          "sha256": "436407edba18093185efd47dcdd0322efcd284d9a670924239554cf7d7a3f405"
+        },
+        "tasks": {
+          "rows": 1,
+          "sha256": "f157890f956ca13f0672d2891924f5b2cc9140a6170e03ab8bdc52da47f76802"
+        },
+        "usage_events": {
+          "rows": 1,
+          "sha256": "3ac67461c3ead2b650ab7fa4efbd5b78e1b6e87f4ce04905e873c3713f3084df"
+        },
+        "usage_sessions": {
+          "rows": 1,
+          "sha256": "12af9fd6b709cd4cdac1953526203d6d3f355dbca2e8c33d934a3c845992e1fb"
+        },
+        "verification_abandonments": {
+          "rows": 0,
+          "sha256": "8de3fe142a4779937efb832e3c3abcc2ffcae9890b8f7a3fc88ec4ae52ae9bb6"
+        },
+        "verification_dispatch_claims": {
+          "rows": 1,
+          "sha256": "50b260085418a4128e92d8d65c2c830243ebda62dec985d6f638c3c49d801d38"
+        },
+        "verification_observations": {
+          "rows": 1,
+          "sha256": "b6aa4f7a598225df63f86a76b892dbb55608839d50a537ac6c614a543ddaf0c4"
+        },
+        "verification_runs": {
+          "rows": 1,
+          "sha256": "09ce06905bd0abf5391cc8ec62412de123f02b405539517e07007a230d2e2297"
+        }
+      },
+      "migration_history_preserved": true,
+      "source_and_backup_unchanged": true,
+      "integrity_and_foreign_keys": "passed",
+      "oracle": {
+        "schema_version": 1,
+        "verified": true,
+        "expected": "accepted",
+        "actual": "accepted",
+        "run_id": "crash-after-decision-2",
+        "run_state": "accepted",
+        "database": "/tmp/historical-restore-_rdks_wq/crash-after-decision-2/restored.sqlite3",
+        "schema_versions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "schema_user_version": 8,
+        "migration_source_verified": true,
+        "contract_sha256": "bbe746a95f5adbc023551c8ff811ab09d650fff05e1014ce4e70a9352888fc3a",
+        "policy_sha256": "045653b465301d92b9a08e1a55249f65da4c5f79db358be1bc2cf90c50f90666",
+        "snapshot": {
+          "manifest_sha256": "6e8308e155f8aba1bb1ad26844461ac162cbf18fb38197d325d7a3412620bb14",
+          "files": 2,
+          "entries": 2,
+          "bytes": 4,
+          "actual_value_sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+          "oracle_observed": true,
+          "base": {
+            "commit": "a04234e513900d28d5d380e5b6383c0c8007bada",
+            "tree": "3a7c3775daf1ded01bb4f14a3e4e5e969c281265"
+          }
+        },
+        "decision": {
+          "outcome": "accepted",
+          "verification_id": "crash-after-decision-2:verification-1",
+          "decision_id": "crash-after-decision-2:verification-1:decision",
+          "artifact_sha256": "357d8b607bb147d7ccf82322a23e2070cedbaa2594f2b5b705ee6c397c824486",
+          "checker_receipt_sha256": "2c5dec9996f08a6712333ebfd67c674d95a7cf3fd2207b815ba01197114f4951",
+          "native_verification_effect_sha256": "7f8769292ff38ad2e42fea8b1f0ffe0dfa40877077a696b09f9a8d359b85e6a1",
+          "exact_coverage": [
+            "value.txt"
+          ],
+          "checker_sha256": "4f61d6d2d12c1e0eb8e20ddcbb88dbb4d05530da8c0c8fbcd5ae143bc0841a70"
+        },
+        "accounting": {
+          "charged_tokens": 0,
+          "token_limit": 1000,
+          "over_limit": false,
+          "owners": [
+            {
+              "owner": "crash-after-decision-2:attempt-1",
+              "role": "builder",
+              "state": "settled",
+              "reserved_tokens": 100,
+              "observed_tokens": 0,
+              "charged_tokens": 0,
+              "usage_complete": true
+            },
+            {
+              "owner": "crash-after-decision-2:verification-1",
+              "role": "verification",
+              "state": "settled",
+              "reserved_tokens": 10,
+              "observed_tokens": 0,
+              "charged_tokens": 0,
+              "usage_complete": true
+            }
+          ],
+          "currency_cost": "not_reported; fixture and checker are explicitly unmetered"
+        },
+        "operations": [
+          {
+            "operation_id": "crash-after-decision-2:attempt-1:native-builder",
+            "role": "builder",
+            "state": "terminal",
+            "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:2514:start:554189:group:2514",
+            "request_digest": "ec5490cf1d8b7ba5e6d8e96c8da5f764a7b6b1640d6ccc6bbaa4164ef2c8a9f0",
+            "effect_digest": "6e8308e155f8aba1bb1ad26844461ac162cbf18fb38197d325d7a3412620bb14",
+            "usage_complete": 1,
+            "observed_tokens": 0,
+            "teardown_confirmed": 1,
+            "quarantined": 0
+          },
+          {
+            "operation_id": "crash-after-decision-2:verification-1:native-checker",
+            "role": "verification",
+            "state": "terminal",
+            "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:2519:start:554228:group:2519",
+            "request_digest": "3de24bbb1a044d10cfdb1237feb8add127557348c7561cfd4c61a0142797e5f4",
+            "effect_digest": "7f8769292ff38ad2e42fea8b1f0ffe0dfa40877077a696b09f9a8d359b85e6a1",
+            "usage_complete": 1,
+            "observed_tokens": 0,
+            "teardown_confirmed": 1,
+            "quarantined": 0
+          }
+        ],
+        "counts": {
+          "attempts": 1,
+          "verifications": 1,
+          "native_operations": 2,
+          "decisions": 1,
+          "events": 17
+        },
+        "scope": "independent read-only oracle for controlled Linux native file fixture",
+        "limitations": [
+          "No live provider, authenticated network transport, sandbox containment, remote CI, or three-OS claim.",
+          "Process receipt preimages are checked; executable/argv/request preimages are not retained and only request digest bindings are checked.",
+          "Hashes bind the supplied records and bytes; they do not authenticate against an administrator replacing all inputs.",
+          "Filesystem metadata is rechecked after hashing; verification still requires a frozen candidate, not a concurrently mutable or adversarial filesystem.",
+          "Incomplete means no valid terminal acceptance; it does not prove an unrecorded process is absent."
+        ],
+        "recorded_at": "2026-11-28T15:44:30.370204+00:00"
+      }
+    }
+  ],
+  "current_binary_executed": false,
+  "production_accepted": false,
+  "wal": {
+    "committed_wal_included": true,
+    "uncommitted_writer_excluded": true,
+    "backup_sha256": "28a7dd13148ca8d1deb4a08829681c5988c357ce89e2053d363be5f867297e8a"
+  },
+  "passed": true
+}

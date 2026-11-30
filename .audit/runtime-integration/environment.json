@@ -1,0 +1,24 @@
+{
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "sqlite": "3.46.1",
+  "tools": {
+    "cargo": null,
+    "rustc": null,
+    "rustup": null,
+    "bwrap": null,
+    "codex": null,
+    "git": "/usr/bin/git",
+    "python3": "/opt/pyvenv/bin/python3"
+  },
+  "pin": "1.100.0",
+  "input_archive_sha256": "6febea57087b4531e5bd76ada9c61af6d869db43f44c88f9a5f064e774a29ea4",
+  "input_records_verified": 9400,
+  "github_search": "No matching accessible repository returned by exact name search; no remote writes",
+  "note": "No current Rust build, sandbox, live inference, remote CI or external review",
+  "rust_distribution_probe": {
+    "exit_code": 6,
+    "stderr": "  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\n                                 Dload  Upload   Total   Spent    Left  Speed\n\n  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0curl: (6) Could not resolve host: static.rust-lang.org\n"
+  },
+  "host_unix_socket_bind": "passed; not Rust authenticated transport conformance"
+}

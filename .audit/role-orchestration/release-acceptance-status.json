@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "source_sha256": "031c45c9a82fa902baedb4211afd7c3e398813c72fd237d7fbf36829fbb2e6d7",
+  "scope": "ADR 055 source-only proposal preflight; no compiled execution or release acceptance",
+  "criteria": [
+    {
+      "id": "AF-1",
+      "group": "Architecture Foundation",
+      "criterion": "Rust build, fmt, Clippy and regression tests",
+      "status": "blocked",
+      "evidence_summary": "362 component tests on current source; 14 ADR 055 and four ADR 054 Rust regression tests unexecuted; pinned Rust/Cargo absent.",
+      "exit_criteria": "Pinned compiler host; fix build/fmt/clippy/test failures on same source."
+    },
+    {
+      "id": "AF-2",
+      "group": "Architecture Foundation",
+      "criterion": "32 native fault cases",
+      "status": "blocked",
+      "evidence_summary": "32-case plan tests pass; no current native binary. Historical 20 cases do not meet this requirement.",
+      "exit_criteria": "Execute complete current fault matrix; retain every trial and fix discrepancies."
+    },
+    {
+      "id": "AF-3",
+      "group": "Architecture Foundation",
+      "criterion": "Close required architecture debt",
+      "status": "partial",
+      "evidence_summary": "Existing ports, read-only paths and guard improvements retained; AD-01 through AD-06 remain open.",
+      "exit_criteria": "Compile baseline, review and close each debt with behavioral evidence."
+    },
+    {
+      "id": "AF-4",
+      "group": "Architecture Foundation",
+      "criterion": "Rubric >=9.0 overall and >=8.5 each",
+      "status": "blocked",
+      "evidence_summary": "Current conservative rubric recalculated; no indicator promotion or official score.",
+      "exit_criteria": "Complete all mandatory gates and independent reviewer assessment."
+    },
+    {
+      "id": "RS-1",
+      "group": "Runtime & Security",
+      "criterion": "Process lifecycle, timeout and cancellation",
+      "status": "partial",
+      "evidence_summary": "19 guardian tests pass; OS mechanism reproduces descendant-held pipe and late effect; proposed Rust bounded probe repair uncompiled. No native supervisor/engine conformance.",
+      "exit_criteria": "Current native tests including crash and cancellation; verify actual process tree cleanup."
+    },
+    {
+      "id": "RS-2",
+      "group": "Runtime & Security",
+      "criterion": "Restricted isolation and credential boundary",
+      "status": "blocked",
+      "evidence_summary": "No bwrap or Codex installed in this host; live activation deliberately disabled; containment unverified.",
+      "exit_criteria": "Implement/prove restricted backend and scoped auth/egress on an authorized host."
+    },
+    {
+      "id": "RS-3",
+      "group": "Runtime & Security",
+      "criterion": "Crash recovery and accounting",
+      "status": "partial",
+      "evidence_summary": "Real test-owned controller death across committed/uncommitted running observation with SQLite v8: worker stopped, durable claim and held reservation preserved, guards reject unresolved mutations. Rust reconciliation/provider accounting unverified.",
+      "exit_criteria": "Current process/effect/usage reconciliation, provider billing and continuation-owner transfer."
+    },
+    {
+      "id": "RS-4",
+      "group": "Runtime & Security",
+      "criterion": "Backup, restore and migration drill",
+      "status": "partial",
+      "evidence_summary": "20 historical v7-to-v8 recovery roundtrips and WAL drill passed. Three actual CLI cases implemented but unexecuted.",
+      "exit_criteria": "Run current-binary recovery integration and real operational backup/restore drill including external evidence."
+    },
+    {
+      "id": "MVP-1",
+      "group": "Practical MVP",
+      "criterion": "One live engine end-to-end",
+      "status": "blocked",
+      "evidence_summary": "Read-only role route proposal validation source added; live engine not activated or verified.",
+      "exit_criteria": "Restricted Codex profile with auth, egress, version/protocol and terminal accounting conformance."
+    },
+    {
+      "id": "MVP-2",
+      "group": "Practical MVP",
+      "criterion": "Independent Builder, Reviewer and Verifier under policy",
+      "status": "partial",
+      "evidence_summary": "Exact embedded Builder/Checker scripts in separate guardians, test-owned pinned Git input, independent snapshot oracle checks four scenarios and candidate mutation. Actual policy isolation and separate authorized Reviewer remain unverified.",
+      "exit_criteria": "Execute real repository checker and independent review under enforced policy."
+    },
+    {
+      "id": "MVP-3",
+      "group": "Practical MVP",
+      "criterion": "Real repository workload acceptance",
+      "status": "blocked",
+      "evidence_summary": "A disposable Git component workload passed expected pass/reject/malformed cases, but not current Rust execution or an actual live coding-engine workload.",
+      "exit_criteria": "Run approved bounded real workload on disposable repository and independent verification."
+    },
+    {
+      "id": "MVP-4",
+      "group": "Practical MVP",
+      "criterion": "Repair loop and delivery",
+      "status": "blocked",
+      "evidence_summary": "Structured plan and handoff are proposal only; no repair loop or delivery implemented in ADR 055.",
+      "exit_criteria": "Bound repair/retry with effect reconciliation, validated patch delivery and explicit authority."
+    },
+    {
+      "id": "PR-1",
+      "group": "Production Release",
+      "criterion": "Benchmark regression <=3%",
+      "status": "blocked",
+      "evidence_summary": "Historical compiled comparator failed; no current binary or performance samples.",
+      "exit_criteria": "Build pinned G0/current release on same host; execute predeclared paired benchmark, profile failures."
+    },
+    {
+      "id": "PR-2",
+      "group": "Production Release",
+      "criterion": "Mandatory CI and platform conformance",
+      "status": "blocked",
+      "evidence_summary": "362 component tests; 23/37 local gates passed, 14 unavailable, 0 failed; current compiled and same-commit remote platform evidence absent.",
+      "exit_criteria": "Complete current gates and protected remote CI; verify promised native platform support."
+    },
+    {
+      "id": "PR-3",
+      "group": "Production Release",
+      "criterion": "Independent authorized review",
+      "status": "blocked",
+      "evidence_summary": "Scoped author review only, no external approval or repository protection.",
+      "exit_criteria": "Authorized independent reviewer inspects exact source, binary and receipts."
+    },
+    {
+      "id": "PR-4",
+      "group": "Production Release",
+      "criterion": "Installation, operation and release documentation",
+      "status": "partial",
+      "evidence_summary": "Existing release runbook plus ADR 053 and integration reproduction commands; install and operational instructions not rehearsed with current binary.",
+      "exit_criteria": "Rehearse on supported host, incorporate measured limitations and independent review."
+    }
+  ],
+  "status_counts": {
+    "blocked": 10,
+    "partial": 6
+  },
+  "fully_accepted": 0,
+  "total": 16,
+  "production_accepted": false,
+  "foundation_accepted": false,
+  "ci_receipt": ".audit/role-orchestration/current-ci/results.json",
+  "architecture_score": null,
+  "score_interval": [
+    4.1364,
+    9.0455
+  ],
+  "remaining_environment_blockers": [
+    "Rust/Cargo/rustup 1.100.0 unavailable",
+    "official distribution manifest inaccessible",
+    "bwrap and Codex absent",
+    "no authorized repository/remote CI or independent reviewer"
+  ],
+  "next_action": "Compile/fmt/Clippy/test exact candidate, then trusted role routing + durable plan and one restricted live engine; no new uncompiled runtime expansion."
+}

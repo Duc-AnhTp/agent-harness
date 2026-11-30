@@ -1,0 +1,69 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s
+     Running tests/native_control.rs (/workspace/scratch/8f58e417c482/build/native/debug/build/harness-adapters/72c5aeea5f19f056/out/native_control-72c5aeea5f19f056)
+
+running 5 tests
+test oversized_unauthenticated_frame_and_slow_client_are_bounded ... FAILED
+test incorrect_secret_cannot_reach_command_handler ... FAILED
+test response_limit_is_enforced_before_writing_a_frame ... FAILED
+test singleton_lifetime_permissions_authenticated_command_and_restart ... FAILED
+
+running 1 test
+test controller_crash_helper ... FAILED
+
+failures:
+
+---- controller_crash_helper stdout ----
+
+thread 'controller_crash_helper' (33) panicked at crates/harness-adapters/tests/native_control.rs:173:72:
+called `Result::unwrap()` on an `Err` value: CapabilityUnavailable
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    controller_crash_helper
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s
+
+test controller_survives_abrupt_restart ... FAILED
+
+failures:
+
+---- oversized_unauthenticated_frame_and_slow_client_are_bounded stdout ----
+
+thread 'oversized_unauthenticated_frame_and_slow_client_are_bounded' (29) panicked at crates/harness-adapters/tests/native_control.rs:124:54:
+called `Result::unwrap()` on an `Err` value: CapabilityUnavailable
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- incorrect_secret_cannot_reach_command_handler stdout ----
+
+thread 'incorrect_secret_cannot_reach_command_handler' (28) panicked at crates/harness-adapters/tests/native_control.rs:74:54:
+called `Result::unwrap()` on an `Err` value: CapabilityUnavailable
+
+---- response_limit_is_enforced_before_writing_a_frame stdout ----
+
+thread 'response_limit_is_enforced_before_writing_a_frame' (30) panicked at crates/harness-adapters/tests/native_control.rs:200:54:
+called `Result::unwrap()` on an `Err` value: CapabilityUnavailable
+
+---- singleton_lifetime_permissions_authenticated_command_and_restart stdout ----
+
+thread 'singleton_lifetime_permissions_authenticated_command_and_restart' (31) panicked at crates/harness-adapters/tests/native_control.rs:15:54:
+called `Result::unwrap()` on an `Err` value: CapabilityUnavailable
+
+---- controller_survives_abrupt_restart stdout ----
+
+thread 'controller_survives_abrupt_restart' (27) panicked at crates/harness-adapters/tests/native_control.rs:187:5:
+assertion `left == right` failed
+  left: Some(101)
+ right: Some(71)
+
+
+failures:
+    controller_survives_abrupt_restart
+    incorrect_secret_cannot_reach_command_handler
+    oversized_unauthenticated_frame_and_slow_client_are_bounded
+    response_limit_is_enforced_before_writing_a_frame
+    singleton_lifetime_permissions_authenticated_command_and_restart
+
+test result: FAILED. 0 passed; 5 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p harness-adapters --test native_control`

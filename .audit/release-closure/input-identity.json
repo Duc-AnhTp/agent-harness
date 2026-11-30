@@ -1,0 +1,12 @@
+{
+  "input_zip_sha256": "1fd689b53dd3649e83497aabf34bc992cbca55191d18667ae499fc3a385355a4",
+  "records": 9322,
+  "failures": [],
+  "unlisted": [],
+  "missing": [],
+  "source_sha256": "460d372bb5b346abb780f6be55aa80f9e78a0dc1e59b70a354e58e2a637c29da",
+  "manifest_source_sha256": "460d372bb5b346abb780f6be55aa80f9e78a0dc1e59b70a354e58e2a637c29da",
+  "g0_archive_sha256": "559c659335ab34e973aa367d2a45655bc3b8dd6a1b41a30cdd94b7fc65ba2d68",
+  "rustc": null,
+  "cargo": null
+}

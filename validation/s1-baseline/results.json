@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "stage": "S1 Foundation Hardening",
+  "recorded_at": "2026-11-28T02:01:07.868933+07:00",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+  "remote_ci": "not_observed_by_this_script",
+  "live_engine_conformance": "not_run",
+  "complete": true,
+  "all_requested_gates_passed": true,
+  "checks": [
+    {
+      "name": "format",
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.173,
+      "log": "format.txt"
+    },
+    {
+      "name": "clippy",
+      "command": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--locked",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.233,
+      "log": "clippy.txt"
+    },
+    {
+      "name": "tests",
+      "command": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--locked"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.06,
+      "log": "tests.txt"
+    },
+    {
+      "name": "structure",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/check_structure.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.04,
+      "log": "structure.txt"
+    },
+    {
+      "name": "architecture_negative",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/test_architecture.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.073,
+      "log": "architecture_negative.txt"
+    },
+    {
+      "name": "schema",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/check_schema.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.168,
+      "log": "schema.txt"
+    },
+    {
+      "name": "contract",
+      "command": [
+        "cargo",
+        "run",
+        "-p",
+        "harness-cli",
+        "--locked",
+        "--",
+        "check-contract",
+        "examples/contract.json"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.07,
+      "log": "contract.txt"
+    },
+    {
+      "name": "engines",
+      "command": [
+        "cargo",
+        "run",
+        "-p",
+        "harness-cli",
+        "--locked",
+        "--",
+        "engines"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.087,
+      "log": "engines.txt"
+    },
+    {
+      "name": "third_party_notices",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/third_party_notices.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.13,
+      "log": "third_party_notices.txt"
+    },
+    {
+      "name": "supply_chain",
+      "command": [
+        "cargo",
+        "deny",
+        "--locked",
+        "check"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 6.289,
+      "log": "supply_chain.txt"
+    }
+  ]
+}

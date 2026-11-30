@@ -1,0 +1,5 @@
+{
+  "candidate_exit": 2,
+  "database_unchanged": true,
+  "stderr": "usage: verify_native_run.py [-h] --database DATABASE --run RUN\n                            --expect {accepted,rejected,incomplete}\n                            [--candidate-root CANDIDATE_ROOT]\n                            [--source-root SOURCE_ROOT] [--output OUTPUT]\nverify_native_run.py: error: output receipt must be a new file\n"
+}

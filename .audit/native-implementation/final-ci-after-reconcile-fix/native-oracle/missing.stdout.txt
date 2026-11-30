@@ -1,0 +1,50 @@
+{
+  "accepted": false,
+  "candidate": "oracle-missing:attempt-1:native-candidate",
+  "charged_tokens": 0,
+  "database": "/workspace/scratch/8f58e417c482/native/rust-agent-harness/.audit/native-implementation/final-ci-after-reconcile-fix/native-oracle/original-missing/state.sqlite3",
+  "decision_count": 1,
+  "detail_code": null,
+  "evidence_count": 1,
+  "live_engine": false,
+  "native_complete": true,
+  "operations": [
+    {
+      "effect_digest": "6a7f16b5e6eaf11520cfc7789a77cc7fcb0e4fefa65bf8ce3f57070e625e3f93",
+      "fence": 2,
+      "observations": 4,
+      "observed_tokens": 0,
+      "operation_id": "oracle-missing:attempt-1:native-builder",
+      "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:1702:start:514562:group:1702",
+      "profile": "controlled-fixture",
+      "quarantined": false,
+      "request_digest": "c46b82043a32d9ecd9f7d2ed386093f6eb2d97321062e04ce439d8004f7d9390",
+      "revision": 1,
+      "role": "builder",
+      "state": "TerminalConfirmed",
+      "teardown_confirmed": true,
+      "usage_complete": true
+    },
+    {
+      "effect_digest": "cd516f1d1b450284f1020394d54d80d328e97196e6456aa2f79fe4f2ee513622",
+      "fence": 2,
+      "observations": 4,
+      "observed_tokens": 0,
+      "operation_id": "oracle-missing:verification-1:native-checker",
+      "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:1707:start:514600:group:1707",
+      "profile": "native-checker-controlled",
+      "quarantined": false,
+      "request_digest": "4e74f8e85b0c892b117256be7302d8af68b43b1789f39df72a04334089275580",
+      "revision": 3,
+      "role": "verification",
+      "state": "TerminalConfirmed",
+      "teardown_confirmed": true,
+      "usage_complete": true
+    }
+  ],
+  "profile": "controlled-native-fixture",
+  "run_id": "oracle-missing",
+  "schema_version": 1,
+  "security_isolation": false,
+  "state": "NeedsRepair"
+}

@@ -1,0 +1,42 @@
+{
+  "source_receipt": ".audit/native-implementation/benchmark_cli_optimized.json",
+  "scope": "descriptive decomposition of retained benchmark samples; no new timing trial",
+  "workers": {
+    "1": {
+      "demo_ms": {
+        "median": {
+          "baseline": 10.421448,
+          "candidate": 11.321852
+        },
+        "delta_ms": 0.900404,
+        "delta_percent": 8.639912610992262
+      },
+      "reopen_ms": {
+        "median": {
+          "baseline": 5.3307935,
+          "candidate": 5.9486255
+        },
+        "delta_ms": 0.6178319999999999,
+        "delta_percent": 11.589869313076928
+      }
+    },
+    "4": {
+      "demo_ms": {
+        "median": {
+          "baseline": 12.4277305,
+          "candidate": 13.700197
+        },
+        "delta_ms": 1.2724665000000002,
+        "delta_percent": 10.238928982246609
+      },
+      "reopen_ms": {
+        "median": {
+          "baseline": 5.2052925000000005,
+          "candidate": 6.065943
+        },
+        "delta_ms": 0.8606504999999993,
+        "delta_percent": 16.5341428939872
+      }
+    }
+  }
+}

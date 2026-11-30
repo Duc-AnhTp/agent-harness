@@ -1,0 +1,437 @@
+{
+  "id": "crash-after-effect-2",
+  "scenario": "pass",
+  "fault": "after-effect",
+  "expected": "incomplete",
+  "expected_exit": 97,
+  "checkpoint_projection": {
+    "run_state": "running",
+    "counts": {
+      "attempts": 1,
+      "candidates": 0,
+      "verification_runs": 0,
+      "native_operations": 1,
+      "acceptance_decisions": 0,
+      "invocations": 0,
+      "evidence": 0,
+      "builder_claims": 1,
+      "checker_claims": 0
+    },
+    "builder_state": "effect_confirmed",
+    "builder_observations": 3,
+    "builder_identity_present": true,
+    "builder_usage_complete": 0,
+    "builder_teardown_confirmed": 1,
+    "builder_effect_present": true
+  },
+  "status": "passed",
+  "run_id": "crash-after-effect-2",
+  "directory": "/workspace/scratch/8f58e417c482/native/rust-agent-harness/.audit/native-implementation/final-ci-optimized/native-faults/crash-after-effect-2",
+  "failures": [],
+  "execution": {
+    "command": [
+      "/workspace/scratch/8f58e417c482/build/native/debug/harness",
+      "native",
+      "fixture",
+      "--root",
+      "/workspace/scratch/8f58e417c482/native/rust-agent-harness/.audit/native-implementation/final-ci-optimized/native-faults/crash-after-effect-2/fixture",
+      "--run",
+      "crash-after-effect-2",
+      "--scenario",
+      "pass",
+      "--fault",
+      "after-effect"
+    ],
+    "stdout": "execution.stdout.txt",
+    "stderr": "execution.stderr.txt",
+    "exit_code": 97,
+    "timed_out": false,
+    "available": true,
+    "elapsed_seconds": 0.615427,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "before_summary": {
+    "run_state": "running",
+    "accepted_decisions": 0,
+    "counts": {
+      "attempts": 1,
+      "candidates": 0,
+      "verification_runs": 0,
+      "native_operations": 1,
+      "acceptance_decisions": 0,
+      "invocations": 0,
+      "builder_claims": 1,
+      "checker_claims": 0,
+      "evidence": 0
+    },
+    "operations": [
+      {
+        "operation_id": "crash-after-effect-2:attempt-1:native-builder",
+        "role": "builder",
+        "state": "effect_confirmed",
+        "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:2304:start:553713:group:2304",
+        "quarantined": 0,
+        "usage_complete": 0,
+        "observed_tokens": null,
+        "effect_digest": "93f61f7a20c03b721f94824b9ad3690b3006a32d073fbbf97f9a349667cd8df3",
+        "teardown_confirmed": 1,
+        "observations": 3
+      }
+    ]
+  },
+  "effect_before": {
+    "present": true,
+    "value": 1,
+    "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+  },
+  "inventory_before": [
+    {
+      "operation_id": "crash-after-effect-2:attempt-1:native-builder",
+      "signals_sent": 0,
+      "group_members": [],
+      "inventory_partial": false,
+      "status": "no_running_member_in_recorded_owned_group"
+    }
+  ],
+  "before_oracle": {
+    "schema_version": 1,
+    "verified": true,
+    "expected": "incomplete",
+    "actual": "incomplete",
+    "run_id": "crash-after-effect-2",
+    "run_state": "running",
+    "database": "/workspace/scratch/8f58e417c482/native/rust-agent-harness/.audit/native-implementation/final-ci-optimized/native-faults/crash-after-effect-2/fixture/state.sqlite3",
+    "schema_versions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "schema_user_version": 7,
+    "migration_source_verified": true,
+    "contract_sha256": "bbe746a95f5adbc023551c8ff811ab09d650fff05e1014ce4e70a9352888fc3a",
+    "policy_sha256": "045653b465301d92b9a08e1a55249f65da4c5f79db358be1bc2cf90c50f90666",
+    "snapshot": null,
+    "decision": null,
+    "accounting": {
+      "charged_tokens": 100,
+      "token_limit": 1000,
+      "over_limit": false,
+      "owners": [
+        {
+          "owner": "crash-after-effect-2:attempt-1",
+          "role": "builder",
+          "state": "held",
+          "reserved_tokens": 100,
+          "observed_tokens": null,
+          "charged_tokens": 100,
+          "usage_complete": false
+        }
+      ],
+      "currency_cost": "not_reported; fixture and checker are explicitly unmetered"
+    },
+    "operations": [
+      {
+        "operation_id": "crash-after-effect-2:attempt-1:native-builder",
+        "role": "builder",
+        "state": "effect_confirmed",
+        "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:2304:start:553713:group:2304",
+        "request_digest": "5baf7ae17c2b437fe6feca6f3b0ecad27f3bbc7a9f262438145b89f367f989c1",
+        "effect_digest": "93f61f7a20c03b721f94824b9ad3690b3006a32d073fbbf97f9a349667cd8df3",
+        "usage_complete": 0,
+        "observed_tokens": null,
+        "teardown_confirmed": 1,
+        "quarantined": 0
+      }
+    ],
+    "counts": {
+      "attempts": 1,
+      "verifications": 0,
+      "native_operations": 1,
+      "decisions": 0,
+      "events": 7
+    },
+    "scope": "independent read-only oracle for controlled Linux native file fixture",
+    "limitations": [
+      "No live provider, authenticated network transport, sandbox containment, remote CI, or three-OS claim.",
+      "Process receipt preimages are checked; executable/argv/request preimages are not retained and only request digest bindings are checked.",
+      "Hashes bind the supplied records and bytes; they do not authenticate against an administrator replacing all inputs.",
+      "Incomplete means no valid terminal acceptance; it does not prove an unrecorded process is absent."
+    ],
+    "recorded_at": "2026-11-27T22:14:04.297365+00:00"
+  },
+  "inspect": {
+    "command": [
+      "/workspace/scratch/8f58e417c482/build/native/debug/harness",
+      "native",
+      "inspect",
+      "--database",
+      "/workspace/scratch/8f58e417c482/native/rust-agent-harness/.audit/native-implementation/final-ci-optimized/native-faults/crash-after-effect-2/fixture/state.sqlite3",
+      "--run",
+      "crash-after-effect-2"
+    ],
+    "stdout": "inspect.stdout.txt",
+    "stderr": "inspect.stderr.txt",
+    "exit_code": 0,
+    "timed_out": false,
+    "available": true,
+    "elapsed_seconds": 0.015725,
+    "stdout_sha256": "f2b9a242539621f5e0c00cd4f0a0b9f1c5e69e186e566975c4f7e2391709e0de",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "reconcile": {
+    "command": [
+      "/workspace/scratch/8f58e417c482/build/native/debug/harness",
+      "native",
+      "reconcile",
+      "--database",
+      "/workspace/scratch/8f58e417c482/native/rust-agent-harness/.audit/native-implementation/final-ci-optimized/native-faults/crash-after-effect-2/fixture/state.sqlite3",
+      "--run",
+      "crash-after-effect-2"
+    ],
+    "stdout": "reconcile.stdout.txt",
+    "stderr": "reconcile.stderr.txt",
+    "exit_code": 0,
+    "timed_out": false,
+    "available": true,
+    "elapsed_seconds": 0.015919,
+    "stdout_sha256": "f2b9a242539621f5e0c00cd4f0a0b9f1c5e69e186e566975c4f7e2391709e0de",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "after_summary": {
+    "run_state": "running",
+    "accepted_decisions": 0,
+    "counts": {
+      "attempts": 1,
+      "candidates": 0,
+      "verification_runs": 0,
+      "native_operations": 1,
+      "acceptance_decisions": 0,
+      "invocations": 0,
+      "builder_claims": 1,
+      "checker_claims": 0,
+      "evidence": 0
+    },
+    "operations": [
+      {
+        "operation_id": "crash-after-effect-2:attempt-1:native-builder",
+        "role": "builder",
+        "state": "effect_confirmed",
+        "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:2304:start:553713:group:2304",
+        "quarantined": 0,
+        "usage_complete": 0,
+        "observed_tokens": null,
+        "effect_digest": "93f61f7a20c03b721f94824b9ad3690b3006a32d073fbbf97f9a349667cd8df3",
+        "teardown_confirmed": 1,
+        "observations": 3
+      }
+    ]
+  },
+  "after_oracle": {
+    "schema_version": 1,
+    "verified": true,
+    "expected": "incomplete",
+    "actual": "incomplete",
+    "run_id": "crash-after-effect-2",
+    "run_state": "running",
+    "database": "/workspace/scratch/8f58e417c482/native/rust-agent-harness/.audit/native-implementation/final-ci-optimized/native-faults/crash-after-effect-2/fixture/state.sqlite3",
+    "schema_versions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "schema_user_version": 7,
+    "migration_source_verified": true,
+    "contract_sha256": "bbe746a95f5adbc023551c8ff811ab09d650fff05e1014ce4e70a9352888fc3a",
+    "policy_sha256": "045653b465301d92b9a08e1a55249f65da4c5f79db358be1bc2cf90c50f90666",
+    "snapshot": null,
+    "decision": null,
+    "accounting": {
+      "charged_tokens": 100,
+      "token_limit": 1000,
+      "over_limit": false,
+      "owners": [
+        {
+          "owner": "crash-after-effect-2:attempt-1",
+          "role": "builder",
+          "state": "held",
+          "reserved_tokens": 100,
+          "observed_tokens": null,
+          "charged_tokens": 100,
+          "usage_complete": false
+        }
+      ],
+      "currency_cost": "not_reported; fixture and checker are explicitly unmetered"
+    },
+    "operations": [
+      {
+        "operation_id": "crash-after-effect-2:attempt-1:native-builder",
+        "role": "builder",
+        "state": "effect_confirmed",
+        "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:2304:start:553713:group:2304",
+        "request_digest": "5baf7ae17c2b437fe6feca6f3b0ecad27f3bbc7a9f262438145b89f367f989c1",
+        "effect_digest": "93f61f7a20c03b721f94824b9ad3690b3006a32d073fbbf97f9a349667cd8df3",
+        "usage_complete": 0,
+        "observed_tokens": null,
+        "teardown_confirmed": 1,
+        "quarantined": 0
+      }
+    ],
+    "counts": {
+      "attempts": 1,
+      "verifications": 0,
+      "native_operations": 1,
+      "decisions": 0,
+      "events": 7
+    },
+    "scope": "independent read-only oracle for controlled Linux native file fixture",
+    "limitations": [
+      "No live provider, authenticated network transport, sandbox containment, remote CI, or three-OS claim.",
+      "Process receipt preimages are checked; executable/argv/request preimages are not retained and only request digest bindings are checked.",
+      "Hashes bind the supplied records and bytes; they do not authenticate against an administrator replacing all inputs.",
+      "Incomplete means no valid terminal acceptance; it does not prove an unrecorded process is absent."
+    ],
+    "recorded_at": "2026-11-27T22:14:04.342027+00:00"
+  },
+  "reconcile_again": {
+    "command": [
+      "/workspace/scratch/8f58e417c482/build/native/debug/harness",
+      "native",
+      "reconcile",
+      "--database",
+      "/workspace/scratch/8f58e417c482/native/rust-agent-harness/.audit/native-implementation/final-ci-optimized/native-faults/crash-after-effect-2/fixture/state.sqlite3",
+      "--run",
+      "crash-after-effect-2"
+    ],
+    "stdout": "reconcile-again.stdout.txt",
+    "stderr": "reconcile-again.stderr.txt",
+    "exit_code": 0,
+    "timed_out": false,
+    "available": true,
+    "elapsed_seconds": 0.015742,
+    "stdout_sha256": "f2b9a242539621f5e0c00cd4f0a0b9f1c5e69e186e566975c4f7e2391709e0de",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "repeated_summary": {
+    "run_state": "running",
+    "accepted_decisions": 0,
+    "counts": {
+      "attempts": 1,
+      "candidates": 0,
+      "verification_runs": 0,
+      "native_operations": 1,
+      "acceptance_decisions": 0,
+      "invocations": 0,
+      "builder_claims": 1,
+      "checker_claims": 0,
+      "evidence": 0
+    },
+    "operations": [
+      {
+        "operation_id": "crash-after-effect-2:attempt-1:native-builder",
+        "role": "builder",
+        "state": "effect_confirmed",
+        "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:2304:start:553713:group:2304",
+        "quarantined": 0,
+        "usage_complete": 0,
+        "observed_tokens": null,
+        "effect_digest": "93f61f7a20c03b721f94824b9ad3690b3006a32d073fbbf97f9a349667cd8df3",
+        "teardown_confirmed": 1,
+        "observations": 3
+      }
+    ]
+  },
+  "repeated_oracle": {
+    "schema_version": 1,
+    "verified": true,
+    "expected": "incomplete",
+    "actual": "incomplete",
+    "run_id": "crash-after-effect-2",
+    "run_state": "running",
+    "database": "/workspace/scratch/8f58e417c482/native/rust-agent-harness/.audit/native-implementation/final-ci-optimized/native-faults/crash-after-effect-2/fixture/state.sqlite3",
+    "schema_versions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "schema_user_version": 7,
+    "migration_source_verified": true,
+    "contract_sha256": "bbe746a95f5adbc023551c8ff811ab09d650fff05e1014ce4e70a9352888fc3a",
+    "policy_sha256": "045653b465301d92b9a08e1a55249f65da4c5f79db358be1bc2cf90c50f90666",
+    "snapshot": null,
+    "decision": null,
+    "accounting": {
+      "charged_tokens": 100,
+      "token_limit": 1000,
+      "over_limit": false,
+      "owners": [
+        {
+          "owner": "crash-after-effect-2:attempt-1",
+          "role": "builder",
+          "state": "held",
+          "reserved_tokens": 100,
+          "observed_tokens": null,
+          "charged_tokens": 100,
+          "usage_complete": false
+        }
+      ],
+      "currency_cost": "not_reported; fixture and checker are explicitly unmetered"
+    },
+    "operations": [
+      {
+        "operation_id": "crash-after-effect-2:attempt-1:native-builder",
+        "role": "builder",
+        "state": "effect_confirmed",
+        "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:2304:start:553713:group:2304",
+        "request_digest": "5baf7ae17c2b437fe6feca6f3b0ecad27f3bbc7a9f262438145b89f367f989c1",
+        "effect_digest": "93f61f7a20c03b721f94824b9ad3690b3006a32d073fbbf97f9a349667cd8df3",
+        "usage_complete": 0,
+        "observed_tokens": null,
+        "teardown_confirmed": 1,
+        "quarantined": 0
+      }
+    ],
+    "counts": {
+      "attempts": 1,
+      "verifications": 0,
+      "native_operations": 1,
+      "decisions": 0,
+      "events": 7
+    },
+    "scope": "independent read-only oracle for controlled Linux native file fixture",
+    "limitations": [
+      "No live provider, authenticated network transport, sandbox containment, remote CI, or three-OS claim.",
+      "Process receipt preimages are checked; executable/argv/request preimages are not retained and only request digest bindings are checked.",
+      "Hashes bind the supplied records and bytes; they do not authenticate against an administrator replacing all inputs.",
+      "Incomplete means no valid terminal acceptance; it does not prove an unrecorded process is absent."
+    ],
+    "recorded_at": "2026-11-27T22:14:04.370004+00:00"
+  },
+  "effect_after": {
+    "present": true,
+    "value": 1,
+    "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+  },
+  "inventory_after": [
+    {
+      "operation_id": "crash-after-effect-2:attempt-1:native-builder",
+      "signals_sent": 0,
+      "group_members": [],
+      "inventory_partial": false,
+      "status": "no_running_member_in_recorded_owned_group"
+    }
+  ],
+  "false_acceptance": false
+}

@@ -1,0 +1,217 @@
+{
+  "scope": "SQL only; 5 interleaved trials x 200 operations per version; does not include compiled Rust/native path",
+  "source_inventory_sha256": "1c7a11c7cc66c133f581c31c81bd946819d4ae510a642081a740dd5c1e7e6c19",
+  "full_path_gate": "not_run",
+  "partial_zero_regression_passed": false,
+  "measurements": [
+    {
+      "workers": 1,
+      "operations_per_trial": 200,
+      "trials_per_configuration": 5,
+      "summaries": {
+        "baseline": {
+          "ops_sec": 275.52825071839476,
+          "p50_ms": 3.055793,
+          "p95_ms": 6.06637,
+          "p99_ms": 9.337082,
+          "sample_count": 1000,
+          "trial_p99_min_ms": 5.556322,
+          "trial_p99_max_ms": 14.157024
+        },
+        "previous": {
+          "ops_sec": 331.7834005421498,
+          "p50_ms": 2.793012,
+          "p95_ms": 5.237255,
+          "p99_ms": 8.257903,
+          "sample_count": 1000,
+          "trial_p99_min_ms": 5.918618,
+          "trial_p99_max_ms": 11.371206
+        },
+        "candidate": {
+          "ops_sec": 333.3520232698225,
+          "p50_ms": 2.673837,
+          "p95_ms": 5.893447,
+          "p99_ms": 9.612913,
+          "sample_count": 1000,
+          "trial_p99_min_ms": 4.830933,
+          "trial_p99_max_ms": 25.366703
+        }
+      },
+      "memory": {
+        "baseline": {
+          "workers": 1,
+          "operations": 200,
+          "seconds": 0.6536064109996005,
+          "ops_sec": 305.99455059525457,
+          "p50_ms": 2.905333,
+          "p95_ms": 5.2545,
+          "p99_ms": 7.39355,
+          "python_tracemalloc_peak_bytes": 64175,
+          "peak_rss_bytes": 106184704
+        },
+        "previous": {
+          "workers": 1,
+          "operations": 200,
+          "seconds": 0.7250013459997717,
+          "ops_sec": 275.8615568143552,
+          "p50_ms": 3.261264,
+          "p95_ms": 5.844308,
+          "p99_ms": 8.269556,
+          "python_tracemalloc_peak_bytes": 64279,
+          "peak_rss_bytes": 106577920
+        },
+        "candidate": {
+          "workers": 1,
+          "operations": 200,
+          "seconds": 0.6380040330004704,
+          "ops_sec": 313.4776422327922,
+          "p50_ms": 2.897082,
+          "p95_ms": 5.078943,
+          "p99_ms": 7.82118,
+          "python_tracemalloc_peak_bytes": 64279,
+          "peak_rss_bytes": 106844160
+        }
+      },
+      "deltas": {
+        "baseline": {
+          "metrics": {
+            "ops_sec": 20.98651314362927,
+            "p50_ms": -12.499406864273865,
+            "p95_ms": -2.8505185143669065,
+            "p99_ms": 2.954145631365357,
+            "python_tracemalloc_peak_bytes": 0.16205687573043193,
+            "peak_rss_bytes": 0.6210461348557406
+          },
+          "over_threshold": []
+        },
+        "previous": {
+          "metrics": {
+            "ops_sec": 0.47278517403506193,
+            "p50_ms": -4.266898960691911,
+            "p95_ms": 12.52931163367068,
+            "p99_ms": 16.408645148774447,
+            "python_tracemalloc_peak_bytes": 0.0,
+            "peak_rss_bytes": 0.24980784012298418
+          },
+          "over_threshold": [
+            "p95_ms",
+            "p99_ms"
+          ]
+        }
+      },
+      "partial_zero_regression_passed": false,
+      "sources": {
+        "baseline": {
+          "queries": "c77d2dfe7a752fcbf0ba056031aa697551af0bffe8cfa8246c60744703d5218d",
+          "migrations": {
+            "0001_foundation.sql": "bb3d272fd049053a21824beb18b7c6952311203ac2a387dd47fea1b9679201bf",
+            "0002_correctness.sql": "5caf314ffe28ad0a626159e774607f04e39c72714eb9bb8ac4a337f2afdb1256"
+          }
+        },
+        "previous": {
+          "queries": "a051c9140d4b0b520a6dadebc783124758f499e1fa087e8aa57eb3f567b84d1b",
+          "migrations": {
+            "0001_foundation.sql": "bb3d272fd049053a21824beb18b7c6952311203ac2a387dd47fea1b9679201bf",
+            "0002_correctness.sql": "5caf314ffe28ad0a626159e774607f04e39c72714eb9bb8ac4a337f2afdb1256",
+            "0003_rejection_guard.sql": "42f450d4a7154f7a2f51fe4e04583e083153caab9e87cc5b6c017de8888fbea1",
+            "0004_verification_dispatch.sql": "6afa05b90664a399c475d1a9a283439fb6792c448186e23f6f795d22f81f909b"
+          }
+        },
+        "candidate": {
+          "queries": "c84d4ae043c5fdaa6406c8527eac9c70dc00720c5a349a071c19c7571c222b56",
+          "migrations": {
+            "0001_foundation.sql": "bb3d272fd049053a21824beb18b7c6952311203ac2a387dd47fea1b9679201bf",
+            "0002_correctness.sql": "5caf314ffe28ad0a626159e774607f04e39c72714eb9bb8ac4a337f2afdb1256",
+            "0003_rejection_guard.sql": "42f450d4a7154f7a2f51fe4e04583e083153caab9e87cc5b6c017de8888fbea1",
+            "0004_verification_dispatch.sql": "6afa05b90664a399c475d1a9a283439fb6792c448186e23f6f795d22f81f909b",
+            "0005_maintenance.sql": "cc9d7f8f5e10fe45c23917334f19ed79f42df7c58664d6a1f5216443ace8aeaf"
+          }
+        }
+      }
+    },
+    {
+      "workers": 4,
+      "operations_per_trial": 200,
+      "trials_per_configuration": 5,
+      "summaries": {
+        "baseline": {
+          "ops_sec": 290.6840287469551,
+          "p50_ms": 2.758317,
+          "p95_ms": 5.408011,
+          "p99_ms": 187.373015,
+          "sample_count": 1000,
+          "trial_p99_min_ms": 182.020891,
+          "trial_p99_max_ms": 195.180947
+        },
+        "previous": {
+          "ops_sec": 288.1001251651542,
+          "p50_ms": 2.862514,
+          "p95_ms": 5.45583,
+          "p99_ms": 188.533013,
+          "sample_count": 1000,
+          "trial_p99_min_ms": 143.661428,
+          "trial_p99_max_ms": 188.533013
+        },
+        "candidate": {
+          "ops_sec": 296.39345363129195,
+          "p50_ms": 2.604694,
+          "p95_ms": 4.834434,
+          "p99_ms": 189.43133,
+          "sample_count": 1000,
+          "trial_p99_min_ms": 182.176841,
+          "trial_p99_max_ms": 189.43133
+        }
+      },
+      "memory": {},
+      "deltas": {
+        "baseline": {
+          "metrics": {
+            "ops_sec": 1.9641343588598037,
+            "p50_ms": -5.56944687648302,
+            "p95_ms": -10.606062006900508,
+            "p99_ms": 1.0985119708939894
+          },
+          "over_threshold": []
+        },
+        "previous": {
+          "metrics": {
+            "ops_sec": 2.8786271652549766,
+            "p50_ms": -9.006768176504998,
+            "p95_ms": -11.389577754438829,
+            "p99_ms": 0.4764772947218443
+          },
+          "over_threshold": []
+        }
+      },
+      "partial_zero_regression_passed": true,
+      "sources": {
+        "baseline": {
+          "queries": "c77d2dfe7a752fcbf0ba056031aa697551af0bffe8cfa8246c60744703d5218d",
+          "migrations": {
+            "0001_foundation.sql": "bb3d272fd049053a21824beb18b7c6952311203ac2a387dd47fea1b9679201bf",
+            "0002_correctness.sql": "5caf314ffe28ad0a626159e774607f04e39c72714eb9bb8ac4a337f2afdb1256"
+          }
+        },
+        "previous": {
+          "queries": "a051c9140d4b0b520a6dadebc783124758f499e1fa087e8aa57eb3f567b84d1b",
+          "migrations": {
+            "0001_foundation.sql": "bb3d272fd049053a21824beb18b7c6952311203ac2a387dd47fea1b9679201bf",
+            "0002_correctness.sql": "5caf314ffe28ad0a626159e774607f04e39c72714eb9bb8ac4a337f2afdb1256",
+            "0003_rejection_guard.sql": "42f450d4a7154f7a2f51fe4e04583e083153caab9e87cc5b6c017de8888fbea1",
+            "0004_verification_dispatch.sql": "6afa05b90664a399c475d1a9a283439fb6792c448186e23f6f795d22f81f909b"
+          }
+        },
+        "candidate": {
+          "queries": "c84d4ae043c5fdaa6406c8527eac9c70dc00720c5a349a071c19c7571c222b56",
+          "migrations": {
+            "0001_foundation.sql": "bb3d272fd049053a21824beb18b7c6952311203ac2a387dd47fea1b9679201bf",
+            "0002_correctness.sql": "5caf314ffe28ad0a626159e774607f04e39c72714eb9bb8ac4a337f2afdb1256",
+            "0003_rejection_guard.sql": "42f450d4a7154f7a2f51fe4e04583e083153caab9e87cc5b6c017de8888fbea1",
+            "0004_verification_dispatch.sql": "6afa05b90664a399c475d1a9a283439fb6792c448186e23f6f795d22f81f909b",
+            "0005_maintenance.sql": "cc9d7f8f5e10fe45c23917334f19ed79f42df7c58664d6a1f5216443ace8aeaf"
+          }
+        }
+      }
+    }
+  ]
+}

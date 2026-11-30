@@ -1,0 +1,269 @@
+{
+  "input_archive_sha256": "57d0e7710a581a8cc95f02cbc75232b834a145e7227216c35231e4a984c27de5",
+  "input_records": 8618,
+  "unchanged_input_records_at_review": 8593,
+  "historical_evidence_regular_files_preserved": 8424,
+  "protected_files_verified": [
+    "Cargo.lock",
+    "Cargo.toml",
+    "apps/harness-cli/Cargo.toml",
+    "configs/architecture_rubric.json",
+    "crates/harness-adapters/Cargo.toml",
+    "crates/harness-application/Cargo.toml",
+    "crates/harness-domain/Cargo.toml",
+    "crates/harness-protocol/Cargo.toml",
+    "migrations/0001_foundation.sql",
+    "migrations/0002_correctness.sql",
+    "migrations/0003_rejection_guard.sql",
+    "migrations/0004_verification_dispatch.sql",
+    "migrations/0005_maintenance.sql",
+    "migrations/0006_accounting_invariants.sql",
+    "migrations/0007_native_journal.sql",
+    "migrations/0008_native_lifecycle_guards.sql",
+    "planning/native_e2e_work_items.json",
+    "rust-toolchain.toml"
+  ],
+  "missing_input_files": [],
+  "moved_function_bodies_exact": [
+    "process_receipt_value",
+    "unmetered_usage"
+  ],
+  "changed_input_files": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "before_sha256": "36d3ba56828ba813bb2c864b5ef52445849309e1bc87376dd8bdfa752fd45aaa",
+      "after_sha256": "262b4b1b986541a822ff34264735039e21deff5c74a756b5728558864e101649"
+    },
+    {
+      "path": "AGENTS.md",
+      "before_sha256": "221e63f025a29704b15aa32b29a259e5a5fb5bd055c63073a583fe9e7d6ea14c",
+      "after_sha256": "ddca0a2f081fc79443845eaad084d3757677991ad0918e6c75dc9461e0f273f2"
+    },
+    {
+      "path": "apps/harness-cli/src/native.rs",
+      "before_sha256": "c8173c92fe28f042ec97b2dbe5be219a6c2f6732933dbdfa1e506c1f00cef18b",
+      "after_sha256": "8af0c893a5dca91aab421aac25b1660043ed7a5c754176c818c035f95f5a7aef"
+    },
+    {
+      "path": "crates/harness-adapters/src/checker.rs",
+      "before_sha256": "59b42c1113be338d18d95bdc6aecc108368d2b810c4ad9978238b84d618a0a5d",
+      "after_sha256": "a1bf683a99634334eeb551318376777914038e09feb0fd8c9c722d8937c2986a"
+    },
+    {
+      "path": "crates/harness-adapters/src/lib.rs",
+      "before_sha256": "bce01a449d10d1d251e258dc0cc9466036eaec8c4ea31aeaf9cda3e25cb9802e",
+      "after_sha256": "1ca2a9e7697fbb74c21f34ac4140370c367e2ff8ad1854fb3cdd54d8c2de170d"
+    },
+    {
+      "path": "crates/harness-adapters/src/native_fixture.rs",
+      "before_sha256": "6f379fa46ec9383b0e386d966564159a84040f4cf168cc24c02c6dc677b17ba4",
+      "after_sha256": "e7da557bb668c1ff669544700beb65004e38269d5b7746d6fda92a5371f5265a"
+    },
+    {
+      "path": "crates/harness-adapters/src/sqlite/native_backup.rs",
+      "before_sha256": "775e534895480eab77f6754e4b0969bc11e60000de27907a476cc3938a82b41a",
+      "after_sha256": "bb15032c72959a412886364869c472ae114f3ad2cb4485b0b9867569996b462a"
+    },
+    {
+      "path": "crates/harness-adapters/tests/native_backup.rs",
+      "before_sha256": "5a38ce4c81917000e16c9838a316fb3c354277cff421469c0fbc2318e704c8bd",
+      "after_sha256": "3daf2a110cbff435c7f056794026cde3c6a04e3edad9822ea5349c443b05aa2d"
+    },
+    {
+      "path": "crates/harness-adapters/tests/native_e2e.rs",
+      "before_sha256": "bc01727be6886856712bd507c0289b9b3bd8516f6b83761876a40d94c5fa4bc6",
+      "after_sha256": "61b910f129a758a916915d95b202c0bf6099439d6f5c58cf678a6db30a2870b2"
+    },
+    {
+      "path": "crates/harness-application/src/native_run/driver.rs",
+      "before_sha256": "9755849162e224ab5ebae6b58d2054482d62f1cbb1b86b9864d126b75b76baf5",
+      "after_sha256": "3a7b70dc5b719b95601dec6a1fdac6cd63ab937d67ba52043017e56d011d238a"
+    },
+    {
+      "path": "crates/harness-application/src/native_run/stages.rs",
+      "before_sha256": "35612f4149ee6149f8be4e8496a19859352e7fafa68aaf8807f4100b29ea2635",
+      "after_sha256": "a6a92835c9da20173d18e810f6755b6e3582cdce33f1159c1d91ce9590bf26ca"
+    },
+    {
+      "path": "docs/ADR.md",
+      "before_sha256": "42636a5a4e16fd3098d646854f0954569c1752ce9048e930328443e9de840909",
+      "after_sha256": "eefe58c5827d976cbc8c22bfb6bc77112979a1c700b07bc95a5135bece22b3e7"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "before_sha256": "ca093e111f6e157a56b246b666d068cf723558f7f888922653fc0aff69a782d4",
+      "after_sha256": "1a1dd21166471cf5839418a781f6d7630d56b2f7fdaf515288976c20d840ee7c"
+    },
+    {
+      "path": "docs/ARCHITECTURE_RUBRIC.md",
+      "before_sha256": "661eed8b2ef35bd8b20544a6070db4095963add1890ca773465218ee89dc40df",
+      "after_sha256": "5875299f9e20f9f0ad63b41354b2e1fd3763936dd40f2e7da733b116744948c1"
+    },
+    {
+      "path": "docs/ENGINEERING_PRINCIPLES.md",
+      "before_sha256": "eb5149f8851b3e01829cd04b4c68f2fd488d573104786123924b906313b19a1a",
+      "after_sha256": "9e42a1f07bd1995014d896649a5a17dac39fba5b56d737ff251ea0a97404675b"
+    },
+    {
+      "path": "scripts/benchmark_compare_cli.py",
+      "before_sha256": "2941e1265861dc20a25cdb8e7bef977b0a3cdff10622074dcaaaca894d876d91",
+      "after_sha256": "0cc3f436473271a2284008739de6825365779307619926331bdf0410bad3f94d"
+    },
+    {
+      "path": "scripts/check_architecture_rubric.py",
+      "before_sha256": "b54615f92d6169c7a50c9ed9be5870a5a6e4967bb8e50d5f2ad7c9efd60aa25c",
+      "after_sha256": "d33fa970d9a5ccfe5ea6b07ecf66cef284b0c7872e4e8be0734decbdcd59c556"
+    },
+    {
+      "path": "scripts/check_code_boundaries.py",
+      "before_sha256": "2f77bdd9d47c48e823d3c81b8f6c8ba87edc200b45339b85e68e8d4d3726bcfc",
+      "after_sha256": "0251b9e615d7a3d8d5d33c305c3300cb4c2ccb1970d9eda3ddea84d409469b78"
+    },
+    {
+      "path": "scripts/ci.py",
+      "before_sha256": "183a5f4f8b6b401da47809043aa91c38e3875b31fa95688f207623266733e2fe",
+      "after_sha256": "cf63752dc7b26be400eb3bb505cc2846032d844cea60027b831228be55ef89c1"
+    },
+    {
+      "path": "scripts/test_architecture_rubric.py",
+      "before_sha256": "d368fa33129ee1b18950932cf49615972a1dff081d4b9308ad0b5e79355f6130",
+      "after_sha256": "f5ae84dfee658e08a50a9d623038977cc501e716d64b1d7bde46f68e8a4ee6ea"
+    },
+    {
+      "path": "scripts/test_benchmark_cli.py",
+      "before_sha256": "669b48f02ce4de0cddf1a585841d7f6976947b3f5883589385810974d5893f64",
+      "after_sha256": "b5e81a69dc257686d14b453606efb8e510cf718f568502ff175be09633ebb39f"
+    },
+    {
+      "path": "scripts/test_ci_evidence.py",
+      "before_sha256": "b67b9713cfbabdd63dfe6c192261173e2a267685966a850373c029615af2f571",
+      "after_sha256": "c8cab24d67bfa366f1f249bd7bf679a2d6482e2e2b50c60feaca909bdb890d35"
+    },
+    {
+      "path": "scripts/test_code_boundaries.py",
+      "before_sha256": "1c79fb661b8f61aece754f2febb4763c3fc660c9a96e199354e5ad7f54f1f178",
+      "after_sha256": "1689d1cf8e8295402039e772841331375a1b94a3d904d54e6c1d267620b21eb6"
+    },
+    {
+      "path": "scripts/test_sqlite_query_contract.py",
+      "before_sha256": "ce2b3035e9b71bce11fdc5f85cb27831df3d2f1c55c996d5673f07b0527b13c4",
+      "after_sha256": "90ac2c0fd4d05803070adf146b196426f740c361339b5d00565cf09843420b81"
+    },
+    {
+      "path": "scripts/verify_native_run.py",
+      "before_sha256": "c786bbcca7b3caaf6b3c43571385326b7b4d9ab3abf8c1c269c6fbeb2478907e",
+      "after_sha256": "3ce57675867e9c0b62fcf31e3fcb05b9693c87198f003de4de38e9da4008bcec"
+    }
+  ],
+  "new_files_at_review": [
+    ".audit/architecture-excellence/architecture-review.json",
+    ".audit/architecture-excellence/baseline-probes.json",
+    ".audit/architecture-excellence/baseline/accounting_v6.txt",
+    ".audit/architecture-excellence/baseline/architecture_negative.txt",
+    ".audit/architecture-excellence/baseline/audit_runtime_v3.txt",
+    ".audit/architecture-excellence/baseline/benchmark_oracles.txt",
+    ".audit/architecture-excellence/baseline/build.txt",
+    ".audit/architecture-excellence/baseline/ci_evidence_negative.txt",
+    ".audit/architecture-excellence/baseline/clippy.txt",
+    ".audit/architecture-excellence/baseline/code_boundaries.txt",
+    ".audit/architecture-excellence/baseline/code_boundaries_negative.txt",
+    ".audit/architecture-excellence/baseline/contract.txt",
+    ".audit/architecture-excellence/baseline/correctness_v2.txt",
+    ".audit/architecture-excellence/baseline/engines.txt",
+    ".audit/architecture-excellence/baseline/format.txt",
+    ".audit/architecture-excellence/baseline/maintenance_v5.txt",
+    ".audit/architecture-excellence/baseline/native_fault_plan.txt",
+    ".audit/architecture-excellence/baseline/native_guardian_component.txt",
+    ".audit/architecture-excellence/baseline/native_lifecycle_v8.txt",
+    ".audit/architecture-excellence/baseline/native_plan.txt",
+    ".audit/architecture-excellence/baseline/native_plan_negative.txt",
+    ".audit/architecture-excellence/baseline/release_version.txt",
+    ".audit/architecture-excellence/baseline/release_version_negative.txt",
+    ".audit/architecture-excellence/baseline/results.json",
+    ".audit/architecture-excellence/baseline/rubric_definition.txt",
+    ".audit/architecture-excellence/baseline/rubric_negative.txt",
+    ".audit/architecture-excellence/baseline/schema_v1.txt",
+    ".audit/architecture-excellence/baseline/source_after.json",
+    ".audit/architecture-excellence/baseline/source_before.json",
+    ".audit/architecture-excellence/baseline/source_unchanged.txt",
+    ".audit/architecture-excellence/baseline/sqlite_query_contract.txt",
+    ".audit/architecture-excellence/baseline/structure.txt",
+    ".audit/architecture-excellence/baseline/supply_chain.txt",
+    ".audit/architecture-excellence/baseline/tests.txt",
+    ".audit/architecture-excellence/baseline/third_party_notices.txt",
+    ".audit/architecture-excellence/baseline/verification_dispatch_v4.txt",
+    ".audit/architecture-excellence/environment.json",
+    ".audit/architecture-excellence/final-ci-retry/accounting_v6.txt",
+    ".audit/architecture-excellence/final-ci-retry/architecture_negative.txt",
+    ".audit/architecture-excellence/final-ci-retry/audit_runtime_v3.txt",
+    ".audit/architecture-excellence/final-ci-retry/benchmark_oracles.txt",
+    ".audit/architecture-excellence/final-ci-retry/build.txt",
+    ".audit/architecture-excellence/final-ci-retry/ci_evidence_negative.txt",
+    ".audit/architecture-excellence/final-ci-retry/clippy.txt",
+    ".audit/architecture-excellence/final-ci-retry/code_boundaries.txt",
+    ".audit/architecture-excellence/final-ci-retry/code_boundaries_negative.txt",
+    ".audit/architecture-excellence/final-ci-retry/contract.txt",
+    ".audit/architecture-excellence/final-ci-retry/correctness_v2.txt",
+    ".audit/architecture-excellence/final-ci-retry/engines.txt",
+    ".audit/architecture-excellence/final-ci-retry/format.txt",
+    ".audit/architecture-excellence/final-ci-retry/maintenance_v5.txt",
+    ".audit/architecture-excellence/final-ci-retry/native_controller_conformance.txt",
+    ".audit/architecture-excellence/final-ci-retry/native_fault_matrix.txt",
+    ".audit/architecture-excellence/final-ci-retry/native_fault_plan.txt",
+    ".audit/architecture-excellence/final-ci-retry/native_fixture_capability.txt",
+    ".audit/architecture-excellence/final-ci-retry/native_guardian_component.txt",
+    ".audit/architecture-excellence/final-ci-retry/native_lifecycle_v8.txt",
+    ".audit/architecture-excellence/final-ci-retry/native_oracle_negative.txt",
+    ".audit/architecture-excellence/final-ci-retry/native_plan.txt",
+    ".audit/architecture-excellence/final-ci-retry/native_plan_negative.txt",
+    ".audit/architecture-excellence/final-ci-retry/release_version.txt",
+    ".audit/architecture-excellence/final-ci-retry/release_version_negative.txt",
+    ".audit/architecture-excellence/final-ci-retry/results.json",
+    ".audit/architecture-excellence/final-ci-retry/rubric_definition.txt",
+    ".audit/architecture-excellence/final-ci-retry/rubric_negative.txt",
+    ".audit/architecture-excellence/final-ci-retry/schema_v1.txt",
+    ".audit/architecture-excellence/final-ci-retry/source_after.json",
+    ".audit/architecture-excellence/final-ci-retry/source_before.json",
+    ".audit/architecture-excellence/final-ci-retry/source_unchanged.txt",
+    ".audit/architecture-excellence/final-ci-retry/sqlite_query_contract.txt",
+    ".audit/architecture-excellence/final-ci-retry/structure.txt",
+    ".audit/architecture-excellence/final-ci-retry/supply_chain.txt",
+    ".audit/architecture-excellence/final-ci-retry/tests.txt",
+    ".audit/architecture-excellence/final-ci-retry/third_party_notices.txt",
+    ".audit/architecture-excellence/final-ci-retry/verification_dispatch_v4.txt",
+    ".audit/architecture-excellence/final-ci/accounting_v6.txt",
+    ".audit/architecture-excellence/final-ci/architecture_negative.txt",
+    ".audit/architecture-excellence/final-ci/audit_runtime_v3.txt",
+    ".audit/architecture-excellence/final-ci/benchmark_oracles.txt",
+    ".audit/architecture-excellence/final-ci/build.txt",
+    ".audit/architecture-excellence/final-ci/ci_evidence_negative.txt",
+    ".audit/architecture-excellence/final-ci/clippy.txt",
+    ".audit/architecture-excellence/final-ci/code_boundaries.txt",
+    ".audit/architecture-excellence/final-ci/code_boundaries_negative.txt",
+    ".audit/architecture-excellence/final-ci/contract.txt",
+    ".audit/architecture-excellence/final-ci/correctness_v2.txt",
+    ".audit/architecture-excellence/final-ci/engines.txt",
+    ".audit/architecture-excellence/final-ci/format.txt",
+    ".audit/architecture-excellence/final-ci/maintenance_v5.txt",
+    ".audit/architecture-excellence/final-ci/native_fault_plan.txt",
+    ".audit/architecture-excellence/final-ci/native_lifecycle_v8.txt",
+    ".audit/architecture-excellence/final-ci/native_plan.txt",
+    ".audit/architecture-excellence/final-ci/native_plan_negative.txt",
+    ".audit/architecture-excellence/final-ci/release_version.txt",
+    ".audit/architecture-excellence/final-ci/release_version_negative.txt",
+    ".audit/architecture-excellence/final-ci/results.json",
+    ".audit/architecture-excellence/final-ci/rubric_definition.txt",
+    ".audit/architecture-excellence/final-ci/rubric_negative.txt",
+    ".audit/architecture-excellence/final-ci/schema_v1.txt",
+    ".audit/architecture-excellence/final-ci/source_before.json",
+    ".audit/architecture-excellence/final-ci/sqlite_query_contract.txt",
+    ".audit/architecture-excellence/final-ci/structure.txt",
+    ".audit/architecture-excellence/final-ci/tests.txt",
+    ".audit/architecture-excellence/final-ci/third_party_notices.txt",
+    ".audit/architecture-excellence/final-ci/verification_dispatch_v4.txt",
+    ".audit/architecture-excellence/guardian-retry.log",
+    "crates/harness-adapters/src/process_receipt.rs",
+    "docs/ARCHITECTURE_EXCELLENCE_REPORT.md"
+  ],
+  "limits": "Byte/source comparisons, not compiled behavioral equivalence"
+}

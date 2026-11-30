@@ -1,0 +1,42 @@
+{
+  "recorded_at": "2026-11-28T02:01:39.675229+07:00",
+  "scope": "review environment, not user workstation",
+  "engines": [
+    {
+      "engine": "codex",
+      "executable_found": true,
+      "path": "/opt/codex/bin/codex",
+      "live_conformance": "not_run",
+      "credential_accessed": false,
+      "authenticated_engine_task_run": false,
+      "version": "codex-cli 0.172.0-alpha.2",
+      "read_only_probe_commands": [
+        [
+          "/opt/codex/bin/codex",
+          "--version"
+        ],
+        [
+          "/opt/codex/bin/codex",
+          "exec",
+          "--help"
+        ]
+      ]
+    },
+    {
+      "engine": "claude",
+      "executable_found": false,
+      "path": null,
+      "live_conformance": "not_run",
+      "credential_accessed": false,
+      "authenticated_engine_task_run": false
+    },
+    {
+      "engine": "agy",
+      "executable_found": false,
+      "path": null,
+      "live_conformance": "not_run",
+      "credential_accessed": false,
+      "authenticated_engine_task_run": false
+    }
+  ]
+}

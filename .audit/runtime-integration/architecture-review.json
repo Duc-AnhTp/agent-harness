@@ -1,0 +1,1559 @@
+{
+  "schema_version": 1,
+  "source_sha256": "cf598c8c61cefeead4bedb95c427c8678b39394d14430da00e8afcf1b65ab008",
+  "rubric_sha256": "7c0a263730a2cb4743ee2707fc2e88d7e65171a8fdb3fcc06cc9e7617ac7d7d2",
+  "reviewer": "Implementation author; targeted source diff and actual component integration, not independent authorized review",
+  "scope": "ADR 053 cancellation and component integration; existing assessment carried forward conservatively, not Rust runtime/production acceptance",
+  "ci_receipts": [
+    {
+      "path": ".audit/runtime-integration/final-ci-retry/results.json",
+      "sha256": "ff1230dedc45aeb4805cef88f2253440d2e7c05076310d8a6a86e717d007f1fa"
+    }
+  ],
+  "checks": [
+    {
+      "id": "KISS-01",
+      "status": "partial",
+      "rationale": "One fixed recipe now owns scope, policy and request defaults for two real callers; no generic factory or new dependency. Receipt encode improvement retained. Transport complexity and compiled behavioral validation remain AD-01; partial unchanged. Current change uses a concrete bounded walker twice, hashing only once. Additional metadata scan is a correctness cost; transport debt remains.",
+      "evidence": [
+        {
+          "path": "crates/harness-application/src/native_run/driver.rs",
+          "sha256": "3a7b70dc5b719b95601dec6a1fdac6cd63ab937d67ba52043017e56d011d238a"
+        },
+        {
+          "path": "crates/harness-adapters/src/native_control/linux.rs",
+          "sha256": "7c1a46bcf6ef4239d6007d486059578b31b9cc8a5b963976e1ee793b0239022b"
+        },
+        {
+          "path": "docs/ADR.md",
+          "sha256": "e84666265494ed6d82afda6e225de993ea8c85e058c97b8c15b1665a1a0ea26c"
+        },
+        {
+          "path": "crates/harness-adapters/src/process_receipt.rs",
+          "sha256": "23097387920be846d25d4ef4d78d19019a40cf313239feeb512ad995606f01e0"
+        },
+        {
+          "path": "apps/harness-cli/src/native_controller.rs",
+          "sha256": "f3c38c6e80920d425b7c8e8860cb54a6e31cd8687def5c9f280e23411e47c5e3"
+        },
+        {
+          "path": "crates/harness-adapters/src/native_fixture.rs",
+          "sha256": "d72d02a64206bc23541b9e359f7e2de1286ee29f8afeafcd9c6d657d47b6dfbf"
+        },
+        {
+          "path": "scripts/ci.py",
+          "sha256": "06c4719c2c67ead1361c042d63bc4e4b7fa78811653c02ea47a5209acf06595c"
+        },
+        {
+          "path": "scripts/test_ci_evidence.py",
+          "sha256": "6a0dc2b8fcf912f35ef3ed6425766a4e684fa2983506d60fe309dd79db843a85"
+        },
+        {
+          "path": "scripts/benchmark_native.py",
+          "sha256": "ad4a101ea2b24ef133d6d239c70b8a49f30d95b6cbbef4c728064c13795f8f8b"
+        },
+        {
+          "path": ".audit/foundation-snapshot/source-preservation.json",
+          "sha256": "16f4144933da237d9321d02d8bca1a83015475f1f6ea49e4dee2d51653ff9567"
+        },
+        {
+          "path": "scripts/verify_native_run.py",
+          "sha256": "c9cac1be4f185f1d6f0bf609c151ab2785c71e4b2caab70b07c25ec4de62fe78"
+        },
+        {
+          "path": "scripts/test_native_snapshot.py",
+          "sha256": "7aa93ce8f37113f0f9e7e74dd01648d1dae5a1a7e94bae0954002943509b29b4"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/final-ci-retry/benchmark_oracles.txt",
+          "sha256": "cac40d4ddae8b3301edb85851cf2804b65a4ccb0ab81a45bf11d6b796af5bdc1"
+        },
+        {
+          "path": ".audit/foundation-snapshot/probes/history-replay.json",
+          "sha256": "bc38068a9513223de74894b231d6587059c0aeb3a4f11f5b53559ecd20fee74f"
+        }
+      ],
+      "debt_id": "AD-01",
+      "owner": "application/native execution and adapter transport",
+      "exit_criteria": "Remove repeated encoding only with receipt equality tests; separate transport on verified behavior.",
+      "existing_debt": true
+    },
+    {
+      "id": "KISS-02",
+      "status": "pass",
+      "rationale": "Current CLI and controller explicitly construct concrete ports; NativeWorkflowStore composes real capability traits, not a new DI container. Boundary suite passed; wiring compilation not asserted. Current Rust and migration inputs byte-identical; relevant local gates rerun.",
+      "evidence": [
+        {
+          "path": "apps/harness-cli/src/native.rs",
+          "sha256": "06a72d2b2ff588acd4045230d791d89d0b084bcf7d9d044200290eab7b440f53"
+        },
+        {
+          "path": "crates/harness-application/src/persistence.rs",
+          "sha256": "af6d82944403c995721358ff7b4f1ce323ab7021d55deb35c7de4df827539b4f"
+        },
+        {
+          "path": "apps/harness-cli/src/native_controller.rs",
+          "sha256": "f3c38c6e80920d425b7c8e8860cb54a6e31cd8687def5c9f280e23411e47c5e3"
+        },
+        {
+          "path": "crates/harness-adapters/src/native_fixture.rs",
+          "sha256": "d72d02a64206bc23541b9e359f7e2de1286ee29f8afeafcd9c6d657d47b6dfbf"
+        },
+        {
+          "path": "docs/ADR.md",
+          "sha256": "e84666265494ed6d82afda6e225de993ea8c85e058c97b8c15b1665a1a0ea26c"
+        },
+        {
+          "path": "scripts/ci.py",
+          "sha256": "06c4719c2c67ead1361c042d63bc4e4b7fa78811653c02ea47a5209acf06595c"
+        },
+        {
+          "path": "scripts/test_ci_evidence.py",
+          "sha256": "6a0dc2b8fcf912f35ef3ed6425766a4e684fa2983506d60fe309dd79db843a85"
+        },
+        {
+          "path": "scripts/benchmark_native.py",
+          "sha256": "ad4a101ea2b24ef133d6d239c70b8a49f30d95b6cbbef4c728064c13795f8f8b"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/final-ci-retry/code_boundaries.txt",
+          "sha256": "dd3069551ae8b64075a38b1658b24b6df4c870632ca74ff2a32db5506afb445f"
+        },
+        {
+          "path": ".audit/foundation-snapshot/source-preservation.json",
+          "sha256": "16f4144933da237d9321d02d8bca1a83015475f1f6ea49e4dee2d51653ff9567"
+        }
+      ]
+    },
+    {
+      "id": "KISS-03",
+      "status": "unverified",
+      "rationale": "Current-source mandatory compiled/native evidence is missing. Component tests and archived database replay cannot replace current Rust execution.",
+      "evidence": [
+        {
+          "path": "scripts/ci.py",
+          "sha256": "06c4719c2c67ead1361c042d63bc4e4b7fa78811653c02ea47a5209acf06595c"
+        },
+        {
+          "path": "scripts/test_ci_evidence.py",
+          "sha256": "6a0dc2b8fcf912f35ef3ed6425766a4e684fa2983506d60fe309dd79db843a85"
+        },
+        {
+          "path": "scripts/benchmark_native.py",
+          "sha256": "ad4a101ea2b24ef133d6d239c70b8a49f30d95b6cbbef4c728064c13795f8f8b"
+        },
+        {
+          "path": ".audit/foundation-snapshot/source-preservation.json",
+          "sha256": "16f4144933da237d9321d02d8bca1a83015475f1f6ea49e4dee2d51653ff9567"
+        }
+      ]
+    },
+    {
+      "id": "YAGNI-01",
+      "status": "partial",
+      "rationale": "Existing continuation schema and port have no live resume application caller. No continuation functionality added in this refactor. Current Rust and migration inputs byte-identical; relevant local gates rerun.",
+      "evidence": [
+        {
+          "path": "crates/harness-application/src/native_journal.rs",
+          "sha256": "dd028a6e255a098236524ecbc960280ba56a4bc22d92cea6521c7c4cd14f65ed"
+        },
+        {
+          "path": "crates/harness-adapters/src/sqlite/native/continuation.rs",
+          "sha256": "a20ae397b8cddeb3aae50b241802fc41f18c1eabeb285c0c0ff968a6ee50e9c8"
+        },
+        {
+          "path": "docs/ADR.md",
+          "sha256": "e84666265494ed6d82afda6e225de993ea8c85e058c97b8c15b1665a1a0ea26c"
+        },
+        {
+          "path": ".audit/foundation-snapshot/source-preservation.json",
+          "sha256": "16f4144933da237d9321d02d8bca1a83015475f1f6ea49e4dee2d51653ff9567"
+        }
+      ],
+      "debt_id": "AD-02",
+      "owner": "application continuation",
+      "exit_criteria": "Prove actual live resume requirement and caller, or decommission unused surface with reviewed compatibility ADR and immutable history.",
+      "existing_debt": true
+    },
+    {
+      "id": "YAGNI-02",
+      "status": "pass",
+      "rationale": "All workspace manifests and lockfile are byte identical; dependency graph unchanged, architecture negatives passed. Current Rust and migration inputs byte-identical; relevant local gates rerun.",
+      "evidence": [
+        {
+          "path": ".audit/foundation-journal-proof/final-ci-retry/structure.txt",
+          "sha256": "215eb7c333afb1b33deb92883f9c28118bd389f8155e2c9b8642f9e28274b399"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/final-ci-retry/architecture_negative.txt",
+          "sha256": "617eb3e282108d816cc9e9f5383f4aa9a5a213aff4657aa8b0f1f8085a61c026"
+        },
+        {
+          "path": ".audit/foundation-snapshot/source-preservation.json",
+          "sha256": "16f4144933da237d9321d02d8bca1a83015475f1f6ea49e4dee2d51653ff9567"
+        },
+        {
+          "path": "Cargo.toml",
+          "sha256": "24154cd70875bdd72e7842c92249a39fe39c0635c77e16f4d293117dcc23c2d2"
+        },
+        {
+          "path": "Cargo.lock",
+          "sha256": "84731dc5f470a386b03b8fbc2eed37eb0bfa85985171b54a6f69fbf2ec640177"
+        }
+      ]
+    },
+    {
+      "id": "YAGNI-03",
+      "status": "unverified",
+      "rationale": "Current-source mandatory compiled/native evidence is missing. Component tests and archived database replay cannot replace current Rust execution.",
+      "evidence": [
+        {
+          "path": ".audit/foundation-snapshot/source-preservation.json",
+          "sha256": "16f4144933da237d9321d02d8bca1a83015475f1f6ea49e4dee2d51653ff9567"
+        }
+      ]
+    },
+    {
+      "id": "ROT-01",
+      "status": "pass",
+      "rationale": "Shared recipe only for same fixture scope/contract/budget invariant across two concrete trusted entry points, not speculative abstraction. Existing receipt and backup shared invariants retained. ADR 045 documents Rule of Three exception. Current Rust and migration inputs byte-identical; relevant local gates rerun.",
+      "evidence": [
+        {
+          "path": "crates/harness-application/src/native_run.rs",
+          "sha256": "e8f00e352604f037ae16c91714205255a25e2ce15a11a18a186b18ae22e406ef"
+        },
+        {
+          "path": "crates/harness-application/src/persistence.rs",
+          "sha256": "af6d82944403c995721358ff7b4f1ce323ab7021d55deb35c7de4df827539b4f"
+        },
+        {
+          "path": "crates/harness-adapters/src/sqlite/native/receipt.rs",
+          "sha256": "26392ccfda2cf70997a61d2a4c2a11f565fe19a1a0181329e78c834569b60d48"
+        },
+        {
+          "path": "docs/ADR.md",
+          "sha256": "e84666265494ed6d82afda6e225de993ea8c85e058c97b8c15b1665a1a0ea26c"
+        },
+        {
+          "path": "crates/harness-adapters/src/sqlite/native_backup.rs",
+          "sha256": "bb15032c72959a412886364869c472ae114f3ad2cb4485b0b9867569996b462a"
+        },
+        {
+          "path": "crates/harness-application/src/native_run/stages.rs",
+          "sha256": "a6a92835c9da20173d18e810f6755b6e3582cdce33f1159c1d91ce9590bf26ca"
+        },
+        {
+          "path": "apps/harness-cli/src/native_controller.rs",
+          "sha256": "f3c38c6e80920d425b7c8e8860cb54a6e31cd8687def5c9f280e23411e47c5e3"
+        },
+        {
+          "path": "crates/harness-adapters/src/native_fixture.rs",
+          "sha256": "d72d02a64206bc23541b9e359f7e2de1286ee29f8afeafcd9c6d657d47b6dfbf"
+        },
+        {
+          "path": "scripts/benchmark_native.py",
+          "sha256": "ad4a101ea2b24ef133d6d239c70b8a49f30d95b6cbbef4c728064c13795f8f8b"
+        },
+        {
+          "path": ".audit/foundation-snapshot/source-preservation.json",
+          "sha256": "16f4144933da237d9321d02d8bca1a83015475f1f6ea49e4dee2d51653ff9567"
+        },
+        {
+          "path": "scripts/verify_native_run.py",
+          "sha256": "c9cac1be4f185f1d6f0bf609c151ab2785c71e4b2caab70b07c25ec4de62fe78"
+        },
+        {
+          "path": "scripts/test_native_snapshot.py",
+          "sha256": "7aa93ce8f37113f0f9e7e74dd01648d1dae5a1a7e94bae0954002943509b29b4"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/final-ci-retry/benchmark_oracles.txt",
+          "sha256": "cac40d4ddae8b3301edb85851cf2804b65a4ccb0ab81a45bf11d6b796af5bdc1"
+        },
+        {
+          "path": ".audit/foundation-snapshot/probes/history-replay.json",
+          "sha256": "bc38068a9513223de74894b231d6587059c0aeb3a4f11f5b53559ecd20fee74f"
+        }
+      ]
+    },
+    {
+      "id": "ROT-02",
+      "status": "pass",
+      "rationale": "Native observation and terminal assertion source bodies and accounting SQL preserved; lifecycle v8 SQL tests and guard pass. Scope is source/SQLite, not Rust integration. Current Rust and migration inputs byte-identical; relevant local gates rerun.",
+      "evidence": [
+        {
+          "path": "scripts/benchmark_native.py",
+          "sha256": "ad4a101ea2b24ef133d6d239c70b8a49f30d95b6cbbef4c728064c13795f8f8b"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/final-ci-retry/native_lifecycle_v8.txt",
+          "sha256": "1162fdab548b30e8b9c206dc84c47f73007b140069727e29142a55b148cd1725"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/final-ci-retry/code_boundaries.txt",
+          "sha256": "dd3069551ae8b64075a38b1658b24b6df4c870632ca74ff2a32db5506afb445f"
+        },
+        {
+          "path": ".audit/foundation-snapshot/source-preservation.json",
+          "sha256": "16f4144933da237d9321d02d8bca1a83015475f1f6ea49e4dee2d51653ff9567"
+        },
+        {
+          "path": "Cargo.toml",
+          "sha256": "24154cd70875bdd72e7842c92249a39fe39c0635c77e16f4d293117dcc23c2d2"
+        },
+        {
+          "path": "Cargo.lock",
+          "sha256": "84731dc5f470a386b03b8fbc2eed37eb0bfa85985171b54a6f69fbf2ec640177"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/final-ci-retry/structure.txt",
+          "sha256": "215eb7c333afb1b33deb92883f9c28118bd389f8155e2c9b8642f9e28274b399"
+        }
+      ]
+    },
+    {
+      "id": "ROT-03",
+      "status": "unverified",
+      "rationale": "Current-source mandatory compiled/native evidence is missing. Component tests and archived database replay cannot replace current Rust execution.",
+      "evidence": [
+        {
+          "path": "scripts/benchmark_native.py",
+          "sha256": "ad4a101ea2b24ef133d6d239c70b8a49f30d95b6cbbef4c728064c13795f8f8b"
+        },
+        {
+          "path": ".audit/foundation-snapshot/source-preservation.json",
+          "sha256": "16f4144933da237d9321d02d8bca1a83015475f1f6ea49e4dee2d51653ff9567"
+        }
+      ]
+    },
+    {
+      "id": "SOC-01",
+      "status": "pass",
+      "rationale": "Five-crate inward dependency and targeted direct core IO checks pass; no manifest changes. Static targeted check, not exhaustive semantic proof. Current Rust and migration inputs byte-identical; relevant local gates rerun. Current journal replay and exclusive receipt output regressions passed at Python/SQLite component scope; no Rust or independent authorized approval inferred.",
+      "evidence": [
+        {
+          "path": "scripts/ci.py",
+          "sha256": "06c4719c2c67ead1361c042d63bc4e4b7fa78811653c02ea47a5209acf06595c"
+        },
+        {
+          "path": "scripts/test_ci_evidence.py",
+          "sha256": "6a0dc2b8fcf912f35ef3ed6425766a4e684fa2983506d60fe309dd79db843a85"
+        },
+        {
+          "path": "scripts/benchmark_native.py",
+          "sha256": "ad4a101ea2b24ef133d6d239c70b8a49f30d95b6cbbef4c728064c13795f8f8b"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/final-ci-retry/structure.txt",
+          "sha256": "215eb7c333afb1b33deb92883f9c28118bd389f8155e2c9b8642f9e28274b399"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/final-ci-retry/architecture_negative.txt",
+          "sha256": "617eb3e282108d816cc9e9f5383f4aa9a5a213aff4657aa8b0f1f8085a61c026"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/final-ci-retry/code_boundaries.txt",
+          "sha256": "dd3069551ae8b64075a38b1658b24b6df4c870632ca74ff2a32db5506afb445f"
+        },
+        {
+          "path": ".audit/foundation-snapshot/source-preservation.json",
+          "sha256": "16f4144933da237d9321d02d8bca1a83015475f1f6ea49e4dee2d51653ff9567"
+        },
+        {
+          "path": "Cargo.toml",
+          "sha256": "24154cd70875bdd72e7842c92249a39fe39c0635c77e16f4d293117dcc23c2d2"
+        },
+        {
+          "path": "Cargo.lock",
+          "sha256": "84731dc5f470a386b03b8fbc2eed37eb0bfa85985171b54a6f69fbf2ec640177"
+        },
+        {
+          "path": "scripts/verify_native_run.py",
+          "sha256": "c9cac1be4f185f1d6f0bf609c151ab2785c71e4b2caab70b07c25ec4de62fe78"
+        },
+        {
+          "path": "scripts/test_native_history.py",
+          "sha256": "558941844fe5436e7de0d6efea83634b99346edfb006a0929e4e8c9a742a4f23"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/probes/after.json",
+          "sha256": "67b2b0e4bdf89259f63715fc6355400844d81ec1c1a7db3af7afda24caad5f6e"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/probes/output-overwrite-after.json",
+          "sha256": "55ec7bca496fcf43cf37a5464ea08da4c47125c44d3326b573c6c5541f9621fd"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/final-ci-retry/benchmark_oracles.txt",
+          "sha256": "cac40d4ddae8b3301edb85851cf2804b65a4ccb0ab81a45bf11d6b796af5bdc1"
+        }
+      ]
+    },
+    {
+      "id": "SOC-02",
+      "status": "partial",
+      "rationale": "Both CLI and controller delegate fixed fixture recipe to existing adapter and validate typed command before new job admission/fixture IO. CLI provisioning and composition still present; AD-03 remains partial pending compiled tests and further responsibility review. Current Rust and migration inputs byte-identical; relevant local gates rerun. Current journal replay and exclusive receipt output regressions passed at Python/SQLite component scope; no Rust or independent authorized approval inferred.",
+      "evidence": [
+        {
+          "path": "apps/harness-cli/src/native.rs",
+          "sha256": "06a72d2b2ff588acd4045230d791d89d0b084bcf7d9d044200290eab7b440f53"
+        },
+        {
+          "path": "crates/harness-application/src/native_recovery.rs",
+          "sha256": "1e4136f83b86f92eadf38ec4ae95c132499f76e2486c543760f9f629841e0fe2"
+        },
+        {
+          "path": "apps/harness-cli/src/native_controller.rs",
+          "sha256": "f3c38c6e80920d425b7c8e8860cb54a6e31cd8687def5c9f280e23411e47c5e3"
+        },
+        {
+          "path": "crates/harness-adapters/src/native_fixture.rs",
+          "sha256": "d72d02a64206bc23541b9e359f7e2de1286ee29f8afeafcd9c6d657d47b6dfbf"
+        },
+        {
+          "path": "docs/ADR.md",
+          "sha256": "e84666265494ed6d82afda6e225de993ea8c85e058c97b8c15b1665a1a0ea26c"
+        },
+        {
+          "path": "scripts/ci.py",
+          "sha256": "06c4719c2c67ead1361c042d63bc4e4b7fa78811653c02ea47a5209acf06595c"
+        },
+        {
+          "path": "scripts/test_ci_evidence.py",
+          "sha256": "6a0dc2b8fcf912f35ef3ed6425766a4e684fa2983506d60fe309dd79db843a85"
+        },
+        {
+          "path": "scripts/benchmark_native.py",
+          "sha256": "ad4a101ea2b24ef133d6d239c70b8a49f30d95b6cbbef4c728064c13795f8f8b"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/final-ci-retry/code_boundaries.txt",
+          "sha256": "dd3069551ae8b64075a38b1658b24b6df4c870632ca74ff2a32db5506afb445f"
+        },
+        {
+          "path": ".audit/foundation-snapshot/source-preservation.json",
+          "sha256": "16f4144933da237d9321d02d8bca1a83015475f1f6ea49e4dee2d51653ff9567"
+        },
+        {
+          "path": "scripts/verify_native_run.py",
+          "sha256": "c9cac1be4f185f1d6f0bf609c151ab2785c71e4b2caab70b07c25ec4de62fe78"
+        },
+        {
+          "path": "scripts/test_native_history.py",
+          "sha256": "558941844fe5436e7de0d6efea83634b99346edfb006a0929e4e8c9a742a4f23"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/probes/after.json",
+          "sha256": "67b2b0e4bdf89259f63715fc6355400844d81ec1c1a7db3af7afda24caad5f6e"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/probes/output-overwrite-after.json",
+          "sha256": "55ec7bca496fcf43cf37a5464ea08da4c47125c44d3326b573c6c5541f9621fd"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/final-ci-retry/benchmark_oracles.txt",
+          "sha256": "cac40d4ddae8b3301edb85851cf2804b65a4ccb0ab81a45bf11d6b796af5bdc1"
+        }
+      ],
+      "debt_id": "AD-03",
+      "owner": "CLI / application",
+      "exit_criteria": "Move only actual domain transitions into application use cases; leave fixture provisioning and explicit composition at CLI, validate with binary regression.",
+      "existing_debt": true
+    },
+    {
+      "id": "SOC-03",
+      "status": "unverified",
+      "rationale": "Current-source mandatory compiled/native evidence is missing. Component tests and archived database replay cannot replace current Rust execution. Current journal replay and exclusive receipt output regressions passed at Python/SQLite component scope; no Rust or independent authorized approval inferred.",
+      "evidence": [
+        {
+          "path": "scripts/ci.py",
+          "sha256": "06c4719c2c67ead1361c042d63bc4e4b7fa78811653c02ea47a5209acf06595c"
+        },
+        {
+          "path": "scripts/test_ci_evidence.py",
+          "sha256": "6a0dc2b8fcf912f35ef3ed6425766a4e684fa2983506d60fe309dd79db843a85"
+        },
+        {
+          "path": "scripts/benchmark_native.py",
+          "sha256": "ad4a101ea2b24ef133d6d239c70b8a49f30d95b6cbbef4c728064c13795f8f8b"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/final-ci-retry/native_lifecycle_v8.txt",
+          "sha256": "1162fdab548b30e8b9c206dc84c47f73007b140069727e29142a55b148cd1725"
+        },
+        {
+          "path": ".audit/foundation-snapshot/source-preservation.json",
+          "sha256": "16f4144933da237d9321d02d8bca1a83015475f1f6ea49e4dee2d51653ff9567"
+        },
+        {
+          "path": "scripts/verify_native_run.py",
+          "sha256": "c9cac1be4f185f1d6f0bf609c151ab2785c71e4b2caab70b07c25ec4de62fe78"
+        },
+        {
+          "path": "scripts/test_native_history.py",
+          "sha256": "558941844fe5436e7de0d6efea83634b99346edfb006a0929e4e8c9a742a4f23"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/probes/after.json",
+          "sha256": "67b2b0e4bdf89259f63715fc6355400844d81ec1c1a7db3af7afda24caad5f6e"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/probes/output-overwrite-after.json",
+          "sha256": "55ec7bca496fcf43cf37a5464ea08da4c47125c44d3326b573c6c5541f9621fd"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/final-ci-retry/benchmark_oracles.txt",
+          "sha256": "cac40d4ddae8b3301edb85851cf2804b65a4ccb0ab81a45bf11d6b796af5bdc1"
+        }
+      ]
+    },
+    {
+      "id": "SRP-01",
+      "status": "partial",
+      "rationale": "No core or SQL change. Shared recipe and reply classifier reduce duplication and separate transport from command semantics; fixture still has builder/checker/codec and Linux transport remains complex. AD-04 partial unchanged. Current oracle separates pure manifest validation, tree scan and comparison; transport/fixture debt remains. Current journal replay and exclusive receipt output regressions passed at Python/SQLite component scope; no Rust or independent authorized approval inferred. ADR 053: actual guardian cancellation, embedded fixture/Git/snapshot and SQLite crash integration pass at component level; no compiled Rust, native fault matrix or external review, so no status upgrade.",
+      "evidence": [
+        {
+          "path": "crates/harness-adapters/src/sqlite/native/observations.rs",
+          "sha256": "2139c943fd5bd874d3809a1a14bc865cd9e8923418cc4af7ac8b9ce18e1ea27b"
+        },
+        {
+          "path": "crates/harness-adapters/src/native_control/linux.rs",
+          "sha256": "7c1a46bcf6ef4239d6007d486059578b31b9cc8a5b963976e1ee793b0239022b"
+        },
+        {
+          "path": "crates/harness-adapters/src/native_fixture.rs",
+          "sha256": "d72d02a64206bc23541b9e359f7e2de1286ee29f8afeafcd9c6d657d47b6dfbf"
+        },
+        {
+          "path": "crates/harness-adapters/src/process_receipt.rs",
+          "sha256": "23097387920be846d25d4ef4d78d19019a40cf313239feeb512ad995606f01e0"
+        },
+        {
+          "path": "apps/harness-cli/src/native_controller.rs",
+          "sha256": "f3c38c6e80920d425b7c8e8860cb54a6e31cd8687def5c9f280e23411e47c5e3"
+        },
+        {
+          "path": "docs/ADR.md",
+          "sha256": "e84666265494ed6d82afda6e225de993ea8c85e058c97b8c15b1665a1a0ea26c"
+        },
+        {
+          "path": "scripts/ci.py",
+          "sha256": "06c4719c2c67ead1361c042d63bc4e4b7fa78811653c02ea47a5209acf06595c"
+        },
+        {
+          "path": "scripts/test_ci_evidence.py",
+          "sha256": "6a0dc2b8fcf912f35ef3ed6425766a4e684fa2983506d60fe309dd79db843a85"
+        },
+        {
+          "path": "scripts/benchmark_native.py",
+          "sha256": "ad4a101ea2b24ef133d6d239c70b8a49f30d95b6cbbef4c728064c13795f8f8b"
+        },
+        {
+          "path": ".audit/foundation-snapshot/source-preservation.json",
+          "sha256": "16f4144933da237d9321d02d8bca1a83015475f1f6ea49e4dee2d51653ff9567"
+        },
+        {
+          "path": "scripts/verify_native_run.py",
+          "sha256": "c9cac1be4f185f1d6f0bf609c151ab2785c71e4b2caab70b07c25ec4de62fe78"
+        },
+        {
+          "path": "scripts/test_native_snapshot.py",
+          "sha256": "7aa93ce8f37113f0f9e7e74dd01648d1dae5a1a7e94bae0954002943509b29b4"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/final-ci-retry/benchmark_oracles.txt",
+          "sha256": "cac40d4ddae8b3301edb85851cf2804b65a4ccb0ab81a45bf11d6b796af5bdc1"
+        },
+        {
+          "path": ".audit/foundation-snapshot/probes/history-replay.json",
+          "sha256": "bc38068a9513223de74894b231d6587059c0aeb3a4f11f5b53559ecd20fee74f"
+        },
+        {
+          "path": "scripts/test_native_history.py",
+          "sha256": "558941844fe5436e7de0d6efea83634b99346edfb006a0929e4e8c9a742a4f23"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/probes/after.json",
+          "sha256": "67b2b0e4bdf89259f63715fc6355400844d81ec1c1a7db3af7afda24caad5f6e"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/probes/output-overwrite-after.json",
+          "sha256": "55ec7bca496fcf43cf37a5464ea08da4c47125c44d3326b573c6c5541f9621fd"
+        },
+        {
+          "path": "crates/harness-adapters/src/native_process/guardian.py",
+          "sha256": "03c7f2a7a0703c1e84544f6b3c00cd379dcbebfb8ca7f39c684113d964c295b8"
+        },
+        {
+          "path": "scripts/test_native_guardian.py",
+          "sha256": "c4c05f19b491cee955ec790114e29aee73293ec31da5193b530acea89bc30df4"
+        },
+        {
+          "path": "scripts/test_native_lifecycle_guards.py",
+          "sha256": "c9d8cb8d507af1313d31bbd37f119b8df75962f705df2fdb906cc9939fbe65df"
+        },
+        {
+          "path": ".audit/runtime-integration/final-ci-retry/native_guardian_component.txt",
+          "sha256": "1b85f3ad99754f0c0ba4e3fe79fe84aa643f2c62c3a4f3c21583a910164cd3af"
+        }
+      ],
+      "debt_id": "AD-04",
+      "owner": "adapter transport / fixture",
+      "exit_criteria": "Extract transport authentication/framing and fixture roles when independent contract tests and real usage establish boundaries.",
+      "existing_debt": true
+    },
+    {
+      "id": "SRP-02",
+      "status": "pass",
+      "rationale": "Receipt validation module has no SQLite connection; extracted bodies preserved and boundary guard passed. No transaction fragmentation. Current Rust and migration inputs byte-identical; relevant local gates rerun. Current journal replay and exclusive receipt output regressions passed at Python/SQLite component scope; no Rust or independent authorized approval inferred.",
+      "evidence": [
+        {
+          "path": "crates/harness-adapters/src/sqlite/native/receipt.rs",
+          "sha256": "26392ccfda2cf70997a61d2a4c2a11f565fe19a1a0181329e78c834569b60d48"
+        },
+        {
+          "path": "scripts/ci.py",
+          "sha256": "06c4719c2c67ead1361c042d63bc4e4b7fa78811653c02ea47a5209acf06595c"
+        },
+        {
+          "path": "scripts/test_ci_evidence.py",
+          "sha256": "6a0dc2b8fcf912f35ef3ed6425766a4e684fa2983506d60fe309dd79db843a85"
+        },
+        {
+          "path": "scripts/benchmark_native.py",
+          "sha256": "ad4a101ea2b24ef133d6d239c70b8a49f30d95b6cbbef4c728064c13795f8f8b"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/final-ci-retry/code_boundaries.txt",
+          "sha256": "dd3069551ae8b64075a38b1658b24b6df4c870632ca74ff2a32db5506afb445f"
+        },
+        {
+          "path": ".audit/foundation-snapshot/source-preservation.json",
+          "sha256": "16f4144933da237d9321d02d8bca1a83015475f1f6ea49e4dee2d51653ff9567"
+        },
+        {
+          "path": "scripts/verify_native_run.py",
+          "sha256": "c9cac1be4f185f1d6f0bf609c151ab2785c71e4b2caab70b07c25ec4de62fe78"
+        },
+        {
+          "path": "scripts/test_native_snapshot.py",
+          "sha256": "7aa93ce8f37113f0f9e7e74dd01648d1dae5a1a7e94bae0954002943509b29b4"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/final-ci-retry/benchmark_oracles.txt",
+          "sha256": "cac40d4ddae8b3301edb85851cf2804b65a4ccb0ab81a45bf11d6b796af5bdc1"
+        },
+        {
+          "path": ".audit/foundation-snapshot/probes/history-replay.json",
+          "sha256": "bc38068a9513223de74894b231d6587059c0aeb3a4f11f5b53559ecd20fee74f"
+        },
+        {
+          "path": "scripts/test_native_history.py",
+          "sha256": "558941844fe5436e7de0d6efea83634b99346edfb006a0929e4e8c9a742a4f23"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/probes/after.json",
+          "sha256": "67b2b0e4bdf89259f63715fc6355400844d81ec1c1a7db3af7afda24caad5f6e"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/probes/output-overwrite-after.json",
+          "sha256": "55ec7bca496fcf43cf37a5464ea08da4c47125c44d3326b573c6c5541f9621fd"
+        }
+      ]
+    },
+    {
+      "id": "SRP-03",
+      "status": "unverified",
+      "rationale": "Current-source mandatory compiled/native evidence is missing. Component tests and archived database replay cannot replace current Rust execution. Current journal replay and exclusive receipt output regressions passed at Python/SQLite component scope; no Rust or independent authorized approval inferred. Historical SQLite recovery drill preserved all 20 v7-to-v8 states, including WAL committed/uncommitted isolation. Three real CLI recovery cases added but unexecuted; no status promotion.",
+      "evidence": [
+        {
+          "path": "scripts/ci.py",
+          "sha256": "06c4719c2c67ead1361c042d63bc4e4b7fa78811653c02ea47a5209acf06595c"
+        },
+        {
+          "path": "scripts/test_ci_evidence.py",
+          "sha256": "6a0dc2b8fcf912f35ef3ed6425766a4e684fa2983506d60fe309dd79db843a85"
+        },
+        {
+          "path": "scripts/benchmark_native.py",
+          "sha256": "ad4a101ea2b24ef133d6d239c70b8a49f30d95b6cbbef4c728064c13795f8f8b"
+        },
+        {
+          "path": ".audit/foundation-snapshot/source-preservation.json",
+          "sha256": "16f4144933da237d9321d02d8bca1a83015475f1f6ea49e4dee2d51653ff9567"
+        },
+        {
+          "path": "scripts/verify_native_run.py",
+          "sha256": "c9cac1be4f185f1d6f0bf609c151ab2785c71e4b2caab70b07c25ec4de62fe78"
+        },
+        {
+          "path": "scripts/test_native_history.py",
+          "sha256": "558941844fe5436e7de0d6efea83634b99346edfb006a0929e4e8c9a742a4f23"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/probes/after.json",
+          "sha256": "67b2b0e4bdf89259f63715fc6355400844d81ec1c1a7db3af7afda24caad5f6e"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/probes/output-overwrite-after.json",
+          "sha256": "55ec7bca496fcf43cf37a5464ea08da4c47125c44d3326b573c6c5541f9621fd"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/final-ci-retry/benchmark_oracles.txt",
+          "sha256": "cac40d4ddae8b3301edb85851cf2804b65a4ccb0ab81a45bf11d6b796af5bdc1"
+        },
+        {
+          "path": ".audit/release-closure/historical-restore-final.json",
+          "sha256": "2413ac14284b3bad99d7b3e44fbd8340a9498f307329f5083592cd0e147022f9"
+        },
+        {
+          "path": "scripts/test_native_oracle.py",
+          "sha256": "4c9f0cdaf1580b9be9045c88ee795a14e1cc822edf6e9391653062222dba425e"
+        }
+      ]
+    },
+    {
+      "id": "COH-01",
+      "status": "pass",
+      "rationale": "NativeWorkflowStore provides seven required workflow operations; abandonment separated; inventory reader cannot write. Shared VerificationStart enum still includes Claim (ADR 042), no claim of type-level impossibility. Current Rust and migration inputs byte-identical; relevant local gates rerun.",
+      "evidence": [
+        {
+          "path": "crates/harness-application/src/persistence.rs",
+          "sha256": "af6d82944403c995721358ff7b4f1ce323ab7021d55deb35c7de4df827539b4f"
+        },
+        {
+          "path": "crates/harness-application/src/maintenance.rs",
+          "sha256": "04b8e18617af8d536aaf5d25e98cd7a1ccff907227efa067497dd8764ee06b83"
+        },
+        {
+          "path": "crates/harness-application/src/native_run.rs",
+          "sha256": "e8f00e352604f037ae16c91714205255a25e2ce15a11a18a186b18ae22e406ef"
+        },
+        {
+          "path": "crates/harness-application/src/native_recovery.rs",
+          "sha256": "1e4136f83b86f92eadf38ec4ae95c132499f76e2486c543760f9f629841e0fe2"
+        },
+        {
+          "path": "docs/ADR.md",
+          "sha256": "e84666265494ed6d82afda6e225de993ea8c85e058c97b8c15b1665a1a0ea26c"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/final-ci-retry/code_boundaries.txt",
+          "sha256": "dd3069551ae8b64075a38b1658b24b6df4c870632ca74ff2a32db5506afb445f"
+        },
+        {
+          "path": ".audit/foundation-snapshot/source-preservation.json",
+          "sha256": "16f4144933da237d9321d02d8bca1a83015475f1f6ea49e4dee2d51653ff9567"
+        }
+      ]
+    },
+    {
+      "id": "COH-02",
+      "status": "partial",
+      "rationale": "Controlled fixture remains shared Builder/Checker/codec implementation despite separate interfaces; no new common utils bucket. Current Rust and migration inputs byte-identical; relevant local gates rerun.",
+      "evidence": [
+        {
+          "path": "crates/harness-adapters/src/native_fixture.rs",
+          "sha256": "d72d02a64206bc23541b9e359f7e2de1286ee29f8afeafcd9c6d657d47b6dfbf"
+        },
+        {
+          "path": "crates/harness-application/src/native_run/stages.rs",
+          "sha256": "a6a92835c9da20173d18e810f6755b6e3582cdce33f1159c1d91ce9590bf26ca"
+        },
+        {
+          "path": ".audit/foundation-snapshot/source-preservation.json",
+          "sha256": "16f4144933da237d9321d02d8bca1a83015475f1f6ea49e4dee2d51653ff9567"
+        }
+      ],
+      "debt_id": "AD-05",
+      "owner": "native fixture / production composition",
+      "exit_criteria": "Verify independent production adapters and restrict visibility/capabilities according to real caller needs.",
+      "existing_debt": true
+    },
+    {
+      "id": "COH-03",
+      "status": "unverified",
+      "rationale": "Current-source mandatory compiled/native evidence is missing. Component tests and archived database replay cannot replace current Rust execution.",
+      "evidence": [
+        {
+          "path": ".audit/foundation-snapshot/source-preservation.json",
+          "sha256": "16f4144933da237d9321d02d8bca1a83015475f1f6ea49e4dee2d51653ff9567"
+        }
+      ]
+    },
+    {
+      "id": "COMP-01",
+      "status": "pass",
+      "rationale": "Native workflow uses seven operations, abandonment-only port; StateStore retained for synthetic caller. Boundary tests pass, no generic forwarding framework. Current Rust and migration inputs byte-identical; relevant local gates rerun.",
+      "evidence": [
+        {
+          "path": "crates/harness-application/src/persistence.rs",
+          "sha256": "af6d82944403c995721358ff7b4f1ce323ab7021d55deb35c7de4df827539b4f"
+        },
+        {
+          "path": "crates/harness-application/src/native_run.rs",
+          "sha256": "e8f00e352604f037ae16c91714205255a25e2ce15a11a18a186b18ae22e406ef"
+        },
+        {
+          "path": "crates/harness-application/src/run_executor.rs",
+          "sha256": "5aa139e322dbb6613b7824d48f1888a5c47f4f27ae6bbb78b68e44499e878372"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/final-ci-retry/code_boundaries.txt",
+          "sha256": "dd3069551ae8b64075a38b1658b24b6df4c870632ca74ff2a32db5506afb445f"
+        },
+        {
+          "path": ".audit/foundation-snapshot/source-preservation.json",
+          "sha256": "16f4144933da237d9321d02d8bca1a83015475f1f6ea49e4dee2d51653ff9567"
+        }
+      ]
+    },
+    {
+      "id": "COMP-02",
+      "status": "unverified",
+      "rationale": "Current-source mandatory compiled/native evidence is missing. Component tests and archived database replay cannot replace current Rust execution. ADR 053: actual guardian cancellation, embedded fixture/Git/snapshot and SQLite crash integration pass at component level; no compiled Rust, native fault matrix or external review, so no status upgrade.",
+      "evidence": [
+        {
+          "path": ".audit/foundation-snapshot/source-preservation.json",
+          "sha256": "16f4144933da237d9321d02d8bca1a83015475f1f6ea49e4dee2d51653ff9567"
+        },
+        {
+          "path": "crates/harness-adapters/src/native_process/guardian.py",
+          "sha256": "03c7f2a7a0703c1e84544f6b3c00cd379dcbebfb8ca7f39c684113d964c295b8"
+        },
+        {
+          "path": "scripts/test_native_guardian.py",
+          "sha256": "c4c05f19b491cee955ec790114e29aee73293ec31da5193b530acea89bc30df4"
+        },
+        {
+          "path": "scripts/test_native_lifecycle_guards.py",
+          "sha256": "c9d8cb8d507af1313d31bbd37f119b8df75962f705df2fdb906cc9939fbe65df"
+        },
+        {
+          "path": ".audit/runtime-integration/final-ci-retry/native_guardian_component.txt",
+          "sha256": "1b85f3ad99754f0c0ba4e3fe79fe84aa643f2c62c3a4f3c21583a910164cd3af"
+        }
+      ]
+    },
+    {
+      "id": "COMP-03",
+      "status": "unverified",
+      "rationale": "Current-source mandatory compiled/native evidence is missing. Component tests and archived database replay cannot replace current Rust execution.",
+      "evidence": [
+        {
+          "path": ".audit/foundation-snapshot/source-preservation.json",
+          "sha256": "16f4144933da237d9321d02d8bca1a83015475f1f6ea49e4dee2d51653ff9567"
+        }
+      ]
+    },
+    {
+      "id": "DIP-01",
+      "status": "pass",
+      "rationale": "Manifest graph and targeted direct IO checks passed; domain dependency unchanged. Scope limited to static check. Current Rust and migration inputs byte-identical; relevant local gates rerun.",
+      "evidence": [
+        {
+          "path": ".audit/foundation-journal-proof/final-ci-retry/structure.txt",
+          "sha256": "215eb7c333afb1b33deb92883f9c28118bd389f8155e2c9b8642f9e28274b399"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/final-ci-retry/architecture_negative.txt",
+          "sha256": "617eb3e282108d816cc9e9f5383f4aa9a5a213aff4657aa8b0f1f8085a61c026"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/final-ci-retry/code_boundaries.txt",
+          "sha256": "dd3069551ae8b64075a38b1658b24b6df4c870632ca74ff2a32db5506afb445f"
+        },
+        {
+          "path": ".audit/foundation-snapshot/source-preservation.json",
+          "sha256": "16f4144933da237d9321d02d8bca1a83015475f1f6ea49e4dee2d51653ff9567"
+        },
+        {
+          "path": "Cargo.toml",
+          "sha256": "24154cd70875bdd72e7842c92249a39fe39c0635c77e16f4d293117dcc23c2d2"
+        },
+        {
+          "path": "Cargo.lock",
+          "sha256": "84731dc5f470a386b03b8fbc2eed37eb0bfa85985171b54a6f69fbf2ec640177"
+        }
+      ]
+    },
+    {
+      "id": "DIP-02",
+      "status": "partial",
+      "rationale": "Linux boot ID, PID namespace and teardown semantics remain visible in application. No general abstraction before second actual backend. Current Rust and migration inputs byte-identical; relevant local gates rerun.",
+      "evidence": [
+        {
+          "path": "crates/harness-application/src/native_process/identity.rs",
+          "sha256": "0ba869607467ff825063fd463d67ea7146daa1e2157f5ddf6077eabce8f60a42"
+        },
+        {
+          "path": "crates/harness-application/src/native_run/driver.rs",
+          "sha256": "3a7b70dc5b719b95601dec6a1fdac6cd63ab937d67ba52043017e56d011d238a"
+        },
+        {
+          "path": "crates/harness-application/src/native_recovery.rs",
+          "sha256": "1e4136f83b86f92eadf38ec4ae95c132499f76e2486c543760f9f629841e0fe2"
+        },
+        {
+          "path": ".audit/foundation-snapshot/source-preservation.json",
+          "sha256": "16f4144933da237d9321d02d8bca1a83015475f1f6ea49e4dee2d51653ff9567"
+        }
+      ],
+      "debt_id": "AD-06",
+      "owner": "application process contract",
+      "exit_criteria": "Introduce versioned neutral identity with second real backend, preserve historical receipts and run cross-platform contract suite.",
+      "existing_debt": true
+    },
+    {
+      "id": "DIP-03",
+      "status": "unverified",
+      "rationale": "Current-source mandatory compiled/native evidence is missing. Component tests and archived database replay cannot replace current Rust execution. ADR 053: actual guardian cancellation, embedded fixture/Git/snapshot and SQLite crash integration pass at component level; no compiled Rust, native fault matrix or external review, so no status upgrade.",
+      "evidence": [
+        {
+          "path": ".audit/foundation-snapshot/source-preservation.json",
+          "sha256": "16f4144933da237d9321d02d8bca1a83015475f1f6ea49e4dee2d51653ff9567"
+        },
+        {
+          "path": "crates/harness-adapters/src/native_process/guardian.py",
+          "sha256": "03c7f2a7a0703c1e84544f6b3c00cd379dcbebfb8ca7f39c684113d964c295b8"
+        },
+        {
+          "path": "scripts/test_native_guardian.py",
+          "sha256": "c4c05f19b491cee955ec790114e29aee73293ec31da5193b530acea89bc30df4"
+        },
+        {
+          "path": "scripts/test_native_lifecycle_guards.py",
+          "sha256": "c9d8cb8d507af1313d31bbd37f119b8df75962f705df2fdb906cc9939fbe65df"
+        },
+        {
+          "path": ".audit/runtime-integration/final-ci-retry/native_guardian_component.txt",
+          "sha256": "1b85f3ad99754f0c0ba4e3fe79fe84aa643f2c62c3a4f3c21583a910164cd3af"
+        }
+      ]
+    },
+    {
+      "id": "CQS-01",
+      "status": "unverified",
+      "rationale": "Current-source mandatory compiled/native evidence is missing. Component tests and archived database replay cannot replace current Rust execution. Current journal replay and exclusive receipt output regressions passed at Python/SQLite component scope; no Rust or independent authorized approval inferred. Historical SQLite recovery drill preserved all 20 v7-to-v8 states, including WAL committed/uncommitted isolation. Three real CLI recovery cases added but unexecuted; no status promotion. ADR 053: actual guardian cancellation, embedded fixture/Git/snapshot and SQLite crash integration pass at component level; no compiled Rust, native fault matrix or external review, so no status upgrade.",
+      "evidence": [
+        {
+          "path": "scripts/benchmark_native.py",
+          "sha256": "ad4a101ea2b24ef133d6d239c70b8a49f30d95b6cbbef4c728064c13795f8f8b"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/final-ci-retry/code_boundaries.txt",
+          "sha256": "dd3069551ae8b64075a38b1658b24b6df4c870632ca74ff2a32db5506afb445f"
+        },
+        {
+          "path": ".audit/foundation-snapshot/source-preservation.json",
+          "sha256": "16f4144933da237d9321d02d8bca1a83015475f1f6ea49e4dee2d51653ff9567"
+        },
+        {
+          "path": "scripts/verify_native_run.py",
+          "sha256": "c9cac1be4f185f1d6f0bf609c151ab2785c71e4b2caab70b07c25ec4de62fe78"
+        },
+        {
+          "path": "scripts/test_native_history.py",
+          "sha256": "558941844fe5436e7de0d6efea83634b99346edfb006a0929e4e8c9a742a4f23"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/probes/after.json",
+          "sha256": "67b2b0e4bdf89259f63715fc6355400844d81ec1c1a7db3af7afda24caad5f6e"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/probes/output-overwrite-after.json",
+          "sha256": "55ec7bca496fcf43cf37a5464ea08da4c47125c44d3326b573c6c5541f9621fd"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/final-ci-retry/benchmark_oracles.txt",
+          "sha256": "cac40d4ddae8b3301edb85851cf2804b65a4ccb0ab81a45bf11d6b796af5bdc1"
+        },
+        {
+          "path": ".audit/release-closure/historical-restore-final.json",
+          "sha256": "2413ac14284b3bad99d7b3e44fbd8340a9498f307329f5083592cd0e147022f9"
+        },
+        {
+          "path": "scripts/test_native_oracle.py",
+          "sha256": "4c9f0cdaf1580b9be9045c88ee795a14e1cc822edf6e9391653062222dba425e"
+        },
+        {
+          "path": "crates/harness-adapters/src/native_process/guardian.py",
+          "sha256": "03c7f2a7a0703c1e84544f6b3c00cd379dcbebfb8ca7f39c684113d964c295b8"
+        },
+        {
+          "path": "scripts/test_native_guardian.py",
+          "sha256": "c4c05f19b491cee955ec790114e29aee73293ec31da5193b530acea89bc30df4"
+        },
+        {
+          "path": "scripts/test_native_lifecycle_guards.py",
+          "sha256": "c9d8cb8d507af1313d31bbd37f119b8df75962f705df2fdb906cc9939fbe65df"
+        },
+        {
+          "path": ".audit/runtime-integration/final-ci-retry/native_guardian_component.txt",
+          "sha256": "1b85f3ad99754f0c0ba4e3fe79fe84aa643f2c62c3a4f3c21583a910164cd3af"
+        }
+      ]
+    },
+    {
+      "id": "CQS-02",
+      "status": "pass",
+      "rationale": "Status/inspect retain read-only capability; native backup now delegates to backup_existing, with explicit migrate command separate. Static guard and SQLite v7 read-only backup probe pass; Rust integration unverified. Current Rust and migration inputs byte-identical; relevant local gates rerun. Current journal replay and exclusive receipt output regressions passed at Python/SQLite component scope; no Rust or independent authorized approval inferred.",
+      "evidence": [
+        {
+          "path": "apps/harness-cli/src/main.rs",
+          "sha256": "251b6c818c9bc8d8ab7c943d9e94d8a847fea6e7de137f32650aac76ac4d95f0"
+        },
+        {
+          "path": "apps/harness-cli/src/native.rs",
+          "sha256": "06a72d2b2ff588acd4045230d791d89d0b084bcf7d9d044200290eab7b440f53"
+        },
+        {
+          "path": "crates/harness-adapters/src/sqlite/mod.rs",
+          "sha256": "9824aab3771b364df5128c86ef92f434a71f842da0c8e161c123d56af060388a"
+        },
+        {
+          "path": "crates/harness-application/src/native_recovery.rs",
+          "sha256": "1e4136f83b86f92eadf38ec4ae95c132499f76e2486c543760f9f629841e0fe2"
+        },
+        {
+          "path": "crates/harness-adapters/src/sqlite/native_backup.rs",
+          "sha256": "bb15032c72959a412886364869c472ae114f3ad2cb4485b0b9867569996b462a"
+        },
+        {
+          "path": "scripts/test_sqlite_query_contract.py",
+          "sha256": "90ac2c0fd4d05803070adf146b196426f740c361339b5d00565cf09843420b81"
+        },
+        {
+          "path": "scripts/benchmark_native.py",
+          "sha256": "ad4a101ea2b24ef133d6d239c70b8a49f30d95b6cbbef4c728064c13795f8f8b"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/final-ci-retry/code_boundaries.txt",
+          "sha256": "dd3069551ae8b64075a38b1658b24b6df4c870632ca74ff2a32db5506afb445f"
+        },
+        {
+          "path": ".audit/foundation-snapshot/source-preservation.json",
+          "sha256": "16f4144933da237d9321d02d8bca1a83015475f1f6ea49e4dee2d51653ff9567"
+        },
+        {
+          "path": "scripts/verify_native_run.py",
+          "sha256": "c9cac1be4f185f1d6f0bf609c151ab2785c71e4b2caab70b07c25ec4de62fe78"
+        },
+        {
+          "path": "scripts/test_native_history.py",
+          "sha256": "558941844fe5436e7de0d6efea83634b99346edfb006a0929e4e8c9a742a4f23"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/probes/after.json",
+          "sha256": "67b2b0e4bdf89259f63715fc6355400844d81ec1c1a7db3af7afda24caad5f6e"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/probes/output-overwrite-after.json",
+          "sha256": "55ec7bca496fcf43cf37a5464ea08da4c47125c44d3326b573c6c5541f9621fd"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/final-ci-retry/benchmark_oracles.txt",
+          "sha256": "cac40d4ddae8b3301edb85851cf2804b65a4ccb0ab81a45bf11d6b796af5bdc1"
+        }
+      ]
+    },
+    {
+      "id": "CQS-03",
+      "status": "unverified",
+      "rationale": "Current-source mandatory compiled/native evidence is missing. Component tests and archived database replay cannot replace current Rust execution. 11 snapshot component tests and 20 historical fixture replays pass; no compiled integration evidence. Current journal replay and exclusive receipt output regressions passed at Python/SQLite component scope; no Rust or independent authorized approval inferred.",
+      "evidence": [
+        {
+          "path": "scripts/benchmark_native.py",
+          "sha256": "ad4a101ea2b24ef133d6d239c70b8a49f30d95b6cbbef4c728064c13795f8f8b"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/final-ci-retry/sqlite_query_contract.txt",
+          "sha256": "c65a28b2aa54a6a929d18b171432bdefd73fa7b84e5181afca83f11fcfb40004"
+        },
+        {
+          "path": ".audit/foundation-snapshot/source-preservation.json",
+          "sha256": "16f4144933da237d9321d02d8bca1a83015475f1f6ea49e4dee2d51653ff9567"
+        },
+        {
+          "path": "scripts/verify_native_run.py",
+          "sha256": "c9cac1be4f185f1d6f0bf609c151ab2785c71e4b2caab70b07c25ec4de62fe78"
+        },
+        {
+          "path": "scripts/test_native_snapshot.py",
+          "sha256": "7aa93ce8f37113f0f9e7e74dd01648d1dae5a1a7e94bae0954002943509b29b4"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/final-ci-retry/benchmark_oracles.txt",
+          "sha256": "cac40d4ddae8b3301edb85851cf2804b65a4ccb0ab81a45bf11d6b796af5bdc1"
+        },
+        {
+          "path": ".audit/foundation-snapshot/probes/history-replay.json",
+          "sha256": "bc38068a9513223de74894b231d6587059c0aeb3a4f11f5b53559ecd20fee74f"
+        },
+        {
+          "path": "scripts/test_native_history.py",
+          "sha256": "558941844fe5436e7de0d6efea83634b99346edfb006a0929e4e8c9a742a4f23"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/probes/after.json",
+          "sha256": "67b2b0e4bdf89259f63715fc6355400844d81ec1c1a7db3af7afda24caad5f6e"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/probes/output-overwrite-after.json",
+          "sha256": "55ec7bca496fcf43cf37a5464ea08da4c47125c44d3326b573c6c5541f9621fd"
+        }
+      ]
+    },
+    {
+      "id": "FAST-01",
+      "status": "unverified",
+      "rationale": "Current-source mandatory compiled/native evidence is missing. Component tests and archived database replay cannot replace current Rust execution. 11 snapshot component tests and 20 historical fixture replays pass; no compiled integration evidence. Current journal replay and exclusive receipt output regressions passed at Python/SQLite component scope; no Rust or independent authorized approval inferred. ADR 053: actual guardian cancellation, embedded fixture/Git/snapshot and SQLite crash integration pass at component level; no compiled Rust, native fault matrix or external review, so no status upgrade.",
+      "evidence": [
+        {
+          "path": "apps/harness-cli/src/native_controller.rs",
+          "sha256": "f3c38c6e80920d425b7c8e8860cb54a6e31cd8687def5c9f280e23411e47c5e3"
+        },
+        {
+          "path": "crates/harness-adapters/src/native_fixture.rs",
+          "sha256": "d72d02a64206bc23541b9e359f7e2de1286ee29f8afeafcd9c6d657d47b6dfbf"
+        },
+        {
+          "path": "docs/ADR.md",
+          "sha256": "e84666265494ed6d82afda6e225de993ea8c85e058c97b8c15b1665a1a0ea26c"
+        },
+        {
+          "path": "scripts/ci.py",
+          "sha256": "06c4719c2c67ead1361c042d63bc4e4b7fa78811653c02ea47a5209acf06595c"
+        },
+        {
+          "path": "scripts/test_ci_evidence.py",
+          "sha256": "6a0dc2b8fcf912f35ef3ed6425766a4e684fa2983506d60fe309dd79db843a85"
+        },
+        {
+          "path": "scripts/benchmark_native.py",
+          "sha256": "ad4a101ea2b24ef133d6d239c70b8a49f30d95b6cbbef4c728064c13795f8f8b"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/final-ci-retry/code_boundaries.txt",
+          "sha256": "dd3069551ae8b64075a38b1658b24b6df4c870632ca74ff2a32db5506afb445f"
+        },
+        {
+          "path": ".audit/foundation-snapshot/source-preservation.json",
+          "sha256": "16f4144933da237d9321d02d8bca1a83015475f1f6ea49e4dee2d51653ff9567"
+        },
+        {
+          "path": "scripts/verify_native_run.py",
+          "sha256": "c9cac1be4f185f1d6f0bf609c151ab2785c71e4b2caab70b07c25ec4de62fe78"
+        },
+        {
+          "path": "scripts/test_native_snapshot.py",
+          "sha256": "7aa93ce8f37113f0f9e7e74dd01648d1dae5a1a7e94bae0954002943509b29b4"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/final-ci-retry/benchmark_oracles.txt",
+          "sha256": "cac40d4ddae8b3301edb85851cf2804b65a4ccb0ab81a45bf11d6b796af5bdc1"
+        },
+        {
+          "path": ".audit/foundation-snapshot/probes/history-replay.json",
+          "sha256": "bc38068a9513223de74894b231d6587059c0aeb3a4f11f5b53559ecd20fee74f"
+        },
+        {
+          "path": "scripts/test_native_history.py",
+          "sha256": "558941844fe5436e7de0d6efea83634b99346edfb006a0929e4e8c9a742a4f23"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/probes/after.json",
+          "sha256": "67b2b0e4bdf89259f63715fc6355400844d81ec1c1a7db3af7afda24caad5f6e"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/probes/output-overwrite-after.json",
+          "sha256": "55ec7bca496fcf43cf37a5464ea08da4c47125c44d3326b573c6c5541f9621fd"
+        },
+        {
+          "path": "crates/harness-adapters/src/native_process/guardian.py",
+          "sha256": "03c7f2a7a0703c1e84544f6b3c00cd379dcbebfb8ca7f39c684113d964c295b8"
+        },
+        {
+          "path": "scripts/test_native_guardian.py",
+          "sha256": "c4c05f19b491cee955ec790114e29aee73293ec31da5193b530acea89bc30df4"
+        },
+        {
+          "path": "scripts/test_native_lifecycle_guards.py",
+          "sha256": "c9d8cb8d507af1313d31bbd37f119b8df75962f705df2fdb906cc9939fbe65df"
+        },
+        {
+          "path": ".audit/runtime-integration/final-ci-retry/native_guardian_component.txt",
+          "sha256": "1b85f3ad99754f0c0ba4e3fe79fe84aa643f2c62c3a4f3c21583a910164cd3af"
+        }
+      ]
+    },
+    {
+      "id": "FAST-02",
+      "status": "unverified",
+      "rationale": "Current-source mandatory compiled/native evidence is missing. Component tests and archived database replay cannot replace current Rust execution. Current journal replay and exclusive receipt output regressions passed at Python/SQLite component scope; no Rust or independent authorized approval inferred. Historical SQLite recovery drill preserved all 20 v7-to-v8 states, including WAL committed/uncommitted isolation. Three real CLI recovery cases added but unexecuted; no status promotion. ADR 053: actual guardian cancellation, embedded fixture/Git/snapshot and SQLite crash integration pass at component level; no compiled Rust, native fault matrix or external review, so no status upgrade.",
+      "evidence": [
+        {
+          "path": "scripts/check_native_capability.py",
+          "sha256": "a25d46ea0e67afebfe8098b7bf04b020ab41f04929c5476c870138ab14e1d2b5"
+        },
+        {
+          "path": "scripts/ci.py",
+          "sha256": "06c4719c2c67ead1361c042d63bc4e4b7fa78811653c02ea47a5209acf06595c"
+        },
+        {
+          "path": "scripts/test_ci_evidence.py",
+          "sha256": "6a0dc2b8fcf912f35ef3ed6425766a4e684fa2983506d60fe309dd79db843a85"
+        },
+        {
+          "path": "scripts/benchmark_native.py",
+          "sha256": "ad4a101ea2b24ef133d6d239c70b8a49f30d95b6cbbef4c728064c13795f8f8b"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/final-ci-retry/native_lifecycle_v8.txt",
+          "sha256": "1162fdab548b30e8b9c206dc84c47f73007b140069727e29142a55b148cd1725"
+        },
+        {
+          "path": ".audit/foundation-snapshot/source-preservation.json",
+          "sha256": "16f4144933da237d9321d02d8bca1a83015475f1f6ea49e4dee2d51653ff9567"
+        },
+        {
+          "path": "scripts/verify_native_run.py",
+          "sha256": "c9cac1be4f185f1d6f0bf609c151ab2785c71e4b2caab70b07c25ec4de62fe78"
+        },
+        {
+          "path": "scripts/test_native_history.py",
+          "sha256": "558941844fe5436e7de0d6efea83634b99346edfb006a0929e4e8c9a742a4f23"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/probes/after.json",
+          "sha256": "67b2b0e4bdf89259f63715fc6355400844d81ec1c1a7db3af7afda24caad5f6e"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/probes/output-overwrite-after.json",
+          "sha256": "55ec7bca496fcf43cf37a5464ea08da4c47125c44d3326b573c6c5541f9621fd"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/final-ci-retry/benchmark_oracles.txt",
+          "sha256": "cac40d4ddae8b3301edb85851cf2804b65a4ccb0ab81a45bf11d6b796af5bdc1"
+        },
+        {
+          "path": ".audit/release-closure/historical-restore-final.json",
+          "sha256": "2413ac14284b3bad99d7b3e44fbd8340a9498f307329f5083592cd0e147022f9"
+        },
+        {
+          "path": "scripts/test_native_oracle.py",
+          "sha256": "4c9f0cdaf1580b9be9045c88ee795a14e1cc822edf6e9391653062222dba425e"
+        },
+        {
+          "path": "crates/harness-adapters/src/native_process/guardian.py",
+          "sha256": "03c7f2a7a0703c1e84544f6b3c00cd379dcbebfb8ca7f39c684113d964c295b8"
+        },
+        {
+          "path": "scripts/test_native_guardian.py",
+          "sha256": "c4c05f19b491cee955ec790114e29aee73293ec31da5193b530acea89bc30df4"
+        },
+        {
+          "path": "scripts/test_native_lifecycle_guards.py",
+          "sha256": "c9d8cb8d507af1313d31bbd37f119b8df75962f705df2fdb906cc9939fbe65df"
+        },
+        {
+          "path": ".audit/runtime-integration/final-ci-retry/native_guardian_component.txt",
+          "sha256": "1b85f3ad99754f0c0ba4e3fe79fe84aa643f2c62c3a4f3c21583a910164cd3af"
+        }
+      ]
+    },
+    {
+      "id": "FAST-03",
+      "status": "unverified",
+      "rationale": "Current-source mandatory compiled/native evidence is missing. Component tests and archived database replay cannot replace current Rust execution. 11 snapshot component tests and 20 historical fixture replays pass; no compiled integration evidence. Current journal replay and exclusive receipt output regressions passed at Python/SQLite component scope; no Rust or independent authorized approval inferred.",
+      "evidence": [
+        {
+          "path": "scripts/check_native_capability.py",
+          "sha256": "a25d46ea0e67afebfe8098b7bf04b020ab41f04929c5476c870138ab14e1d2b5"
+        },
+        {
+          "path": "scripts/ci.py",
+          "sha256": "06c4719c2c67ead1361c042d63bc4e4b7fa78811653c02ea47a5209acf06595c"
+        },
+        {
+          "path": "scripts/test_ci_evidence.py",
+          "sha256": "6a0dc2b8fcf912f35ef3ed6425766a4e684fa2983506d60fe309dd79db843a85"
+        },
+        {
+          "path": "scripts/benchmark_native.py",
+          "sha256": "ad4a101ea2b24ef133d6d239c70b8a49f30d95b6cbbef4c728064c13795f8f8b"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/final-ci-retry/ci_evidence_negative.txt",
+          "sha256": "795407a350dcd5a31a0c20cf12cd7bbc8ce249e124b65ff171c53a7da1db5fa6"
+        },
+        {
+          "path": ".audit/foundation-snapshot/source-preservation.json",
+          "sha256": "16f4144933da237d9321d02d8bca1a83015475f1f6ea49e4dee2d51653ff9567"
+        },
+        {
+          "path": "scripts/verify_native_run.py",
+          "sha256": "c9cac1be4f185f1d6f0bf609c151ab2785c71e4b2caab70b07c25ec4de62fe78"
+        },
+        {
+          "path": "scripts/test_native_snapshot.py",
+          "sha256": "7aa93ce8f37113f0f9e7e74dd01648d1dae5a1a7e94bae0954002943509b29b4"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/final-ci-retry/benchmark_oracles.txt",
+          "sha256": "cac40d4ddae8b3301edb85851cf2804b65a4ccb0ab81a45bf11d6b796af5bdc1"
+        },
+        {
+          "path": ".audit/foundation-snapshot/probes/history-replay.json",
+          "sha256": "bc38068a9513223de74894b231d6587059c0aeb3a4f11f5b53559ecd20fee74f"
+        },
+        {
+          "path": "scripts/test_native_history.py",
+          "sha256": "558941844fe5436e7de0d6efea83634b99346edfb006a0929e4e8c9a742a4f23"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/probes/after.json",
+          "sha256": "67b2b0e4bdf89259f63715fc6355400844d81ec1c1a7db3af7afda24caad5f6e"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/probes/output-overwrite-after.json",
+          "sha256": "55ec7bca496fcf43cf37a5464ea08da4c47125c44d3326b573c6c5541f9621fd"
+        }
+      ]
+    },
+    {
+      "id": "POLA-01",
+      "status": "unverified",
+      "rationale": "Current-source mandatory compiled/native evidence is missing. Component tests and archived database replay cannot replace current Rust execution. Current journal replay and exclusive receipt output regressions passed at Python/SQLite component scope; no Rust or independent authorized approval inferred. Historical SQLite recovery drill preserved all 20 v7-to-v8 states, including WAL committed/uncommitted isolation. Three real CLI recovery cases added but unexecuted; no status promotion. ADR 053: actual guardian cancellation, embedded fixture/Git/snapshot and SQLite crash integration pass at component level; no compiled Rust, native fault matrix or external review, so no status upgrade.",
+      "evidence": [
+        {
+          "path": "apps/harness-cli/src/native_controller.rs",
+          "sha256": "f3c38c6e80920d425b7c8e8860cb54a6e31cd8687def5c9f280e23411e47c5e3"
+        },
+        {
+          "path": "crates/harness-adapters/src/native_fixture.rs",
+          "sha256": "d72d02a64206bc23541b9e359f7e2de1286ee29f8afeafcd9c6d657d47b6dfbf"
+        },
+        {
+          "path": "docs/ADR.md",
+          "sha256": "e84666265494ed6d82afda6e225de993ea8c85e058c97b8c15b1665a1a0ea26c"
+        },
+        {
+          "path": "scripts/ci.py",
+          "sha256": "06c4719c2c67ead1361c042d63bc4e4b7fa78811653c02ea47a5209acf06595c"
+        },
+        {
+          "path": "scripts/test_ci_evidence.py",
+          "sha256": "6a0dc2b8fcf912f35ef3ed6425766a4e684fa2983506d60fe309dd79db843a85"
+        },
+        {
+          "path": "scripts/benchmark_native.py",
+          "sha256": "ad4a101ea2b24ef133d6d239c70b8a49f30d95b6cbbef4c728064c13795f8f8b"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/final-ci-retry/code_boundaries.txt",
+          "sha256": "dd3069551ae8b64075a38b1658b24b6df4c870632ca74ff2a32db5506afb445f"
+        },
+        {
+          "path": ".audit/foundation-snapshot/source-preservation.json",
+          "sha256": "16f4144933da237d9321d02d8bca1a83015475f1f6ea49e4dee2d51653ff9567"
+        },
+        {
+          "path": "scripts/verify_native_run.py",
+          "sha256": "c9cac1be4f185f1d6f0bf609c151ab2785c71e4b2caab70b07c25ec4de62fe78"
+        },
+        {
+          "path": "scripts/test_native_history.py",
+          "sha256": "558941844fe5436e7de0d6efea83634b99346edfb006a0929e4e8c9a742a4f23"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/probes/after.json",
+          "sha256": "67b2b0e4bdf89259f63715fc6355400844d81ec1c1a7db3af7afda24caad5f6e"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/probes/output-overwrite-after.json",
+          "sha256": "55ec7bca496fcf43cf37a5464ea08da4c47125c44d3326b573c6c5541f9621fd"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/final-ci-retry/benchmark_oracles.txt",
+          "sha256": "cac40d4ddae8b3301edb85851cf2804b65a4ccb0ab81a45bf11d6b796af5bdc1"
+        },
+        {
+          "path": ".audit/release-closure/historical-restore-final.json",
+          "sha256": "2413ac14284b3bad99d7b3e44fbd8340a9498f307329f5083592cd0e147022f9"
+        },
+        {
+          "path": "scripts/test_native_oracle.py",
+          "sha256": "4c9f0cdaf1580b9be9045c88ee795a14e1cc822edf6e9391653062222dba425e"
+        },
+        {
+          "path": "crates/harness-adapters/src/native_process/guardian.py",
+          "sha256": "03c7f2a7a0703c1e84544f6b3c00cd379dcbebfb8ca7f39c684113d964c295b8"
+        },
+        {
+          "path": "scripts/test_native_guardian.py",
+          "sha256": "c4c05f19b491cee955ec790114e29aee73293ec31da5193b530acea89bc30df4"
+        },
+        {
+          "path": "scripts/test_native_lifecycle_guards.py",
+          "sha256": "c9d8cb8d507af1313d31bbd37f119b8df75962f705df2fdb906cc9939fbe65df"
+        },
+        {
+          "path": ".audit/runtime-integration/final-ci-retry/native_guardian_component.txt",
+          "sha256": "1b85f3ad99754f0c0ba4e3fe79fe84aa643f2c62c3a4f3c21583a910164cd3af"
+        }
+      ]
+    },
+    {
+      "id": "POLA-02",
+      "status": "unverified",
+      "rationale": "Current-source mandatory compiled/native evidence is missing. Component tests and archived database replay cannot replace current Rust execution. Current journal replay and exclusive receipt output regressions passed at Python/SQLite component scope; no Rust or independent authorized approval inferred. Historical SQLite recovery drill preserved all 20 v7-to-v8 states, including WAL committed/uncommitted isolation. Three real CLI recovery cases added but unexecuted; no status promotion.",
+      "evidence": [
+        {
+          "path": "apps/harness-cli/src/native_controller.rs",
+          "sha256": "f3c38c6e80920d425b7c8e8860cb54a6e31cd8687def5c9f280e23411e47c5e3"
+        },
+        {
+          "path": "crates/harness-adapters/src/native_fixture.rs",
+          "sha256": "d72d02a64206bc23541b9e359f7e2de1286ee29f8afeafcd9c6d657d47b6dfbf"
+        },
+        {
+          "path": "docs/ADR.md",
+          "sha256": "e84666265494ed6d82afda6e225de993ea8c85e058c97b8c15b1665a1a0ea26c"
+        },
+        {
+          "path": "scripts/ci.py",
+          "sha256": "06c4719c2c67ead1361c042d63bc4e4b7fa78811653c02ea47a5209acf06595c"
+        },
+        {
+          "path": "scripts/test_ci_evidence.py",
+          "sha256": "6a0dc2b8fcf912f35ef3ed6425766a4e684fa2983506d60fe309dd79db843a85"
+        },
+        {
+          "path": "scripts/benchmark_native.py",
+          "sha256": "ad4a101ea2b24ef133d6d239c70b8a49f30d95b6cbbef4c728064c13795f8f8b"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/final-ci-retry/code_boundaries.txt",
+          "sha256": "dd3069551ae8b64075a38b1658b24b6df4c870632ca74ff2a32db5506afb445f"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/final-ci-retry/release_version.txt",
+          "sha256": "278210a11a8f7f4cb34db67af94c92e41ded9731cb386940b4226025ecb430fd"
+        },
+        {
+          "path": ".audit/foundation-snapshot/source-preservation.json",
+          "sha256": "16f4144933da237d9321d02d8bca1a83015475f1f6ea49e4dee2d51653ff9567"
+        },
+        {
+          "path": "scripts/verify_native_run.py",
+          "sha256": "c9cac1be4f185f1d6f0bf609c151ab2785c71e4b2caab70b07c25ec4de62fe78"
+        },
+        {
+          "path": "scripts/test_native_history.py",
+          "sha256": "558941844fe5436e7de0d6efea83634b99346edfb006a0929e4e8c9a742a4f23"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/probes/after.json",
+          "sha256": "67b2b0e4bdf89259f63715fc6355400844d81ec1c1a7db3af7afda24caad5f6e"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/probes/output-overwrite-after.json",
+          "sha256": "55ec7bca496fcf43cf37a5464ea08da4c47125c44d3326b573c6c5541f9621fd"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/final-ci-retry/benchmark_oracles.txt",
+          "sha256": "cac40d4ddae8b3301edb85851cf2804b65a4ccb0ab81a45bf11d6b796af5bdc1"
+        },
+        {
+          "path": ".audit/release-closure/historical-restore-final.json",
+          "sha256": "2413ac14284b3bad99d7b3e44fbd8340a9498f307329f5083592cd0e147022f9"
+        },
+        {
+          "path": "scripts/test_native_oracle.py",
+          "sha256": "4c9f0cdaf1580b9be9045c88ee795a14e1cc822edf6e9391653062222dba425e"
+        }
+      ]
+    },
+    {
+      "id": "POLA-03",
+      "status": "unverified",
+      "rationale": "Current-source mandatory compiled/native evidence is missing. Component tests and archived database replay cannot replace current Rust execution. 11 snapshot component tests and 20 historical fixture replays pass; no compiled integration evidence. Current journal replay and exclusive receipt output regressions passed at Python/SQLite component scope; no Rust or independent authorized approval inferred. Historical SQLite recovery drill preserved all 20 v7-to-v8 states, including WAL committed/uncommitted isolation. Three real CLI recovery cases added but unexecuted; no status promotion. ADR 053: actual guardian cancellation, embedded fixture/Git/snapshot and SQLite crash integration pass at component level; no compiled Rust, native fault matrix or external review, so no status upgrade.",
+      "evidence": [
+        {
+          "path": "scripts/check_native_capability.py",
+          "sha256": "a25d46ea0e67afebfe8098b7bf04b020ab41f04929c5476c870138ab14e1d2b5"
+        },
+        {
+          "path": "scripts/ci.py",
+          "sha256": "06c4719c2c67ead1361c042d63bc4e4b7fa78811653c02ea47a5209acf06595c"
+        },
+        {
+          "path": "scripts/test_ci_evidence.py",
+          "sha256": "6a0dc2b8fcf912f35ef3ed6425766a4e684fa2983506d60fe309dd79db843a85"
+        },
+        {
+          "path": "scripts/benchmark_native.py",
+          "sha256": "ad4a101ea2b24ef133d6d239c70b8a49f30d95b6cbbef4c728064c13795f8f8b"
+        },
+        {
+          "path": ".audit/foundation-snapshot/source-preservation.json",
+          "sha256": "16f4144933da237d9321d02d8bca1a83015475f1f6ea49e4dee2d51653ff9567"
+        },
+        {
+          "path": "scripts/verify_native_run.py",
+          "sha256": "c9cac1be4f185f1d6f0bf609c151ab2785c71e4b2caab70b07c25ec4de62fe78"
+        },
+        {
+          "path": "scripts/test_native_snapshot.py",
+          "sha256": "7aa93ce8f37113f0f9e7e74dd01648d1dae5a1a7e94bae0954002943509b29b4"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/final-ci-retry/benchmark_oracles.txt",
+          "sha256": "cac40d4ddae8b3301edb85851cf2804b65a4ccb0ab81a45bf11d6b796af5bdc1"
+        },
+        {
+          "path": ".audit/foundation-snapshot/probes/history-replay.json",
+          "sha256": "bc38068a9513223de74894b231d6587059c0aeb3a4f11f5b53559ecd20fee74f"
+        },
+        {
+          "path": "scripts/test_native_history.py",
+          "sha256": "558941844fe5436e7de0d6efea83634b99346edfb006a0929e4e8c9a742a4f23"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/probes/after.json",
+          "sha256": "67b2b0e4bdf89259f63715fc6355400844d81ec1c1a7db3af7afda24caad5f6e"
+        },
+        {
+          "path": ".audit/foundation-journal-proof/probes/output-overwrite-after.json",
+          "sha256": "55ec7bca496fcf43cf37a5464ea08da4c47125c44d3326b573c6c5541f9621fd"
+        },
+        {
+          "path": ".audit/release-closure/historical-restore-final.json",
+          "sha256": "2413ac14284b3bad99d7b3e44fbd8340a9498f307329f5083592cd0e147022f9"
+        },
+        {
+          "path": "scripts/test_native_oracle.py",
+          "sha256": "4c9f0cdaf1580b9be9045c88ee795a14e1cc822edf6e9391653062222dba425e"
+        },
+        {
+          "path": "crates/harness-adapters/src/native_process/guardian.py",
+          "sha256": "03c7f2a7a0703c1e84544f6b3c00cd379dcbebfb8ca7f39c684113d964c295b8"
+        },
+        {
+          "path": "scripts/test_native_guardian.py",
+          "sha256": "c4c05f19b491cee955ec790114e29aee73293ec31da5193b530acea89bc30df4"
+        },
+        {
+          "path": "scripts/test_native_lifecycle_guards.py",
+          "sha256": "c9d8cb8d507af1313d31bbd37f119b8df75962f705df2fdb906cc9939fbe65df"
+        },
+        {
+          "path": ".audit/runtime-integration/final-ci-retry/native_guardian_component.txt",
+          "sha256": "1b85f3ad99754f0c0ba4e3fe79fe84aa643f2c62c3a4f3c21583a910164cd3af"
+        }
+      ]
+    }
+  ],
+  "benchmark_receipt": null
+}

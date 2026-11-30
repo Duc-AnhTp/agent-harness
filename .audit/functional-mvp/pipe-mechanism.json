@@ -1,0 +1,20 @@
+{
+  "scope": "OS mechanism reproduction, not Rust executable or regression pass",
+  "requested_deadline_ms": 750,
+  "old_wait_then_drain": {
+    "leader_exit_ms": 31.83,
+    "elapsed_ms": 2022.14,
+    "late_effect": true,
+    "leader_exit_code": 0,
+    "stdout": "leader exited\n",
+    "stderr": ""
+  },
+  "owner_pinned_group_abort": {
+    "leader_exit_ms": 32.55,
+    "elapsed_ms": 750.89,
+    "late_effect": false,
+    "leader_exit_code": 0,
+    "stdout": "leader exited\n",
+    "stderr": ""
+  }
+}

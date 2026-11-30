@@ -1,0 +1,30 @@
+{
+  "inventory": [
+    {
+      "inventory": "NotRequired",
+      "operation_id": "crash-after-usage-1:attempt-1:native-builder"
+    }
+  ],
+  "operations": [
+    {
+      "effect_digest": "a8eaccbc152d71dc9c71541f98b301d8d48c7d31665329329449e76e84dc2703",
+      "fence": 2,
+      "observations": 4,
+      "observed_tokens": 0,
+      "operation_id": "crash-after-usage-1:attempt-1:native-builder",
+      "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:2338:start:553785:group:2338",
+      "profile": "controlled-fixture",
+      "quarantined": false,
+      "request_digest": "a9610ff772491acaf0cd0524d0825b254bf230f37d0dcb6ec493504b2ffb860e",
+      "revision": 1,
+      "role": "builder",
+      "state": "TerminalConfirmed",
+      "teardown_confirmed": true,
+      "usage_complete": true
+    }
+  ],
+  "reconciliation": "no_automatic_retry_or_inferred_effect",
+  "run_id": "crash-after-usage-1",
+  "schema_version": 1,
+  "state": "Running"
+}

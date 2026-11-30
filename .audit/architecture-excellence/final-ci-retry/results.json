@@ -1,0 +1,566 @@
+{
+  "schema_version": 2,
+  "stage": "Architecture excellence candidate; no release acceptance",
+  "requested_gates": [
+    "build",
+    "format",
+    "clippy",
+    "tests",
+    "structure",
+    "code_boundaries",
+    "code_boundaries_negative",
+    "rubric_definition",
+    "rubric_negative",
+    "sqlite_query_contract",
+    "native_plan",
+    "native_plan_negative",
+    "ci_evidence_negative",
+    "architecture_negative",
+    "schema_v1",
+    "correctness_v2",
+    "audit_runtime_v3",
+    "verification_dispatch_v4",
+    "maintenance_v5",
+    "accounting_v6",
+    "native_lifecycle_v8",
+    "native_fault_plan",
+    "release_version",
+    "release_version_negative",
+    "benchmark_oracles",
+    "contract",
+    "engines",
+    "third_party_notices",
+    "native_guardian_component",
+    "native_fixture_capability",
+    "native_oracle_negative",
+    "native_fault_matrix",
+    "native_controller_conformance",
+    "supply_chain",
+    "source_unchanged"
+  ],
+  "native_binary": null,
+  "source_before_sha256": "ddc376ac6780cdb66abdef8af5c1a28ae90ef2f3b57350353ba8bb23e856198b",
+  "source_after_sha256": "ddc376ac6780cdb66abdef8af5c1a28ae90ef2f3b57350353ba8bb23e856198b",
+  "offline": false,
+  "advisory_freshness": "fetch_requested_by_cargo_deny",
+  "advisory_snapshots_before": [],
+  "cargo_deny": null,
+  "commit": null,
+  "git_worktree_dirty_before_run": null,
+  "github_run_id": null,
+  "github_run_attempt": null,
+  "recorded_at": "2026-11-28T07:37:52.845478+07:00",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "rustc": null,
+  "cargo": null,
+  "remote_ci": "not_observed_by_this_script",
+  "live_engine_conformance": "not_run",
+  "native_gate_scope": "required_fixture_and_controller",
+  "production_accepted": false,
+  "os_scope": "only the platform recorded by this run; no inference to other OSes",
+  "complete": true,
+  "all_requested_gates_passed": false,
+  "checks": [
+    {
+      "name": "build",
+      "command": [
+        "cargo",
+        "build",
+        "--workspace",
+        "--locked",
+        "--message-format=json-render-diagnostics"
+      ],
+      "exit_code": 125,
+      "status": "unavailable",
+      "elapsed_seconds": 0.0,
+      "log": "build.txt",
+      "log_bytes": 44,
+      "log_sha256": "ebadf4ddfb73d00f6c38eb0aad98f44c73ddd8954453600889659343bf795022"
+    },
+    {
+      "name": "format",
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "exit_code": 125,
+      "status": "unavailable",
+      "elapsed_seconds": 0.0,
+      "log": "format.txt",
+      "log_bytes": 44,
+      "log_sha256": "ebadf4ddfb73d00f6c38eb0aad98f44c73ddd8954453600889659343bf795022"
+    },
+    {
+      "name": "clippy",
+      "command": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--locked",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 125,
+      "status": "unavailable",
+      "elapsed_seconds": 0.0,
+      "log": "clippy.txt",
+      "log_bytes": 44,
+      "log_sha256": "ebadf4ddfb73d00f6c38eb0aad98f44c73ddd8954453600889659343bf795022"
+    },
+    {
+      "name": "tests",
+      "command": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--locked"
+      ],
+      "exit_code": 125,
+      "status": "unavailable",
+      "elapsed_seconds": 0.0,
+      "log": "tests.txt",
+      "log_bytes": 44,
+      "log_sha256": "ebadf4ddfb73d00f6c38eb0aad98f44c73ddd8954453600889659343bf795022"
+    },
+    {
+      "name": "structure",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "scripts/check_structure.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.722,
+      "log": "structure.txt",
+      "log_bytes": 121,
+      "log_sha256": "215eb7c333afb1b33deb92883f9c28118bd389f8155e2c9b8642f9e28274b399"
+    },
+    {
+      "name": "code_boundaries",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "scripts/check_code_boundaries.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.687,
+      "log": "code_boundaries.txt",
+      "log_bytes": 152,
+      "log_sha256": "dd3069551ae8b64075a38b1658b24b6df4c870632ca74ff2a32db5506afb445f"
+    },
+    {
+      "name": "code_boundaries_negative",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "scripts/test_code_boundaries.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 1.405,
+      "log": "code_boundaries_negative.txt",
+      "log_bytes": 4927,
+      "log_sha256": "c531513c76372aae4c6afd7d8e2cc8bb3355371408491c22b4a05cde80fa5579"
+    },
+    {
+      "name": "rubric_definition",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "scripts/check_architecture_rubric.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.675,
+      "log": "rubric_definition.txt",
+      "log_bytes": 83,
+      "log_sha256": "4861ece01379aed8b9d50d625a4864b32df6fe3bdea1d308a94cf3137e1f7c31"
+    },
+    {
+      "name": "rubric_negative",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "scripts/test_architecture_rubric.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.702,
+      "log": "rubric_negative.txt",
+      "log_bytes": 2989,
+      "log_sha256": "b0bf1f8581a8161a931f0cd4904f259e0905474d636d7a0d94e61e110b120431"
+    },
+    {
+      "name": "sqlite_query_contract",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "scripts/test_sqlite_query_contract.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.96,
+      "log": "sqlite_query_contract.txt",
+      "log_bytes": 780,
+      "log_sha256": "acb3f57077f89269045e39f10d206bf8b1f5ebe0ddd08b79e0c046922236e448"
+    },
+    {
+      "name": "native_plan",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "scripts/check_native_plan.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.625,
+      "log": "native_plan.txt",
+      "log_bytes": 120,
+      "log_sha256": "43bed1b6c7374bd4acb5a753accfc87389a3491de8b367489f2f5d903934146a"
+    },
+    {
+      "name": "native_plan_negative",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "scripts/test_native_plan.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.67,
+      "log": "native_plan_negative.txt",
+      "log_bytes": 1175,
+      "log_sha256": "3d8b0e23b23853057cee69d96f3794d288367e2d83ca6f04a9512d907d6a390c"
+    },
+    {
+      "name": "ci_evidence_negative",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "scripts/test_ci_evidence.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.616,
+      "log": "ci_evidence_negative.txt",
+      "log_bytes": 1358,
+      "log_sha256": "c33eef38625f6698b4fad1ee3c32b8433d755f271f5fd8c7dc2dceb49246f253"
+    },
+    {
+      "name": "architecture_negative",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "scripts/test_architecture.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.607,
+      "log": "architecture_negative.txt",
+      "log_bytes": 3127,
+      "log_sha256": "c0923c318320f63d280de5e07475edf5c2b2ad9679c83f9d71d50547529f666f"
+    },
+    {
+      "name": "schema_v1",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "scripts/check_schema.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 2.617,
+      "log": "schema_v1.txt",
+      "log_bytes": 3839,
+      "log_sha256": "8b288e85f803a95682e6beceb1a1373d1c2ade22b8a19f0f4a9597e319262123"
+    },
+    {
+      "name": "correctness_v2",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "scripts/test_correctness.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 3.103,
+      "log": "correctness_v2.txt",
+      "log_bytes": 3171,
+      "log_sha256": "64aac1035e8c4bafaff129974cb00441364e0380014dde6d2db425730ad5a393"
+    },
+    {
+      "name": "audit_runtime_v3",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "scripts/test_audit_runtime.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 3.58,
+      "log": "audit_runtime_v3.txt",
+      "log_bytes": 2022,
+      "log_sha256": "26d0df58b4a0b1db775df380e2b74d18a18d1dd971b6c8376270ecbf2d8147c1"
+    },
+    {
+      "name": "verification_dispatch_v4",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "scripts/test_verification_dispatch.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 3.281,
+      "log": "verification_dispatch_v4.txt",
+      "log_bytes": 3405,
+      "log_sha256": "868842a976c6c16913e0d57ceb253995324e862f0db74ff924fc308a6921c020"
+    },
+    {
+      "name": "maintenance_v5",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "scripts/test_maintenance.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 1.688,
+      "log": "maintenance_v5.txt",
+      "log_bytes": 3576,
+      "log_sha256": "2375f1b6c00a5a11ec665dff384dc70a4ffe76ad5e53dadee3456078876ee9ac"
+    },
+    {
+      "name": "accounting_v6",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "scripts/test_accounting_invariants.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 1.45,
+      "log": "accounting_v6.txt",
+      "log_bytes": 2955,
+      "log_sha256": "6674e10a0df270b61552b3d538eb1e0edf134a059f070f9d5dfba952ee939643"
+    },
+    {
+      "name": "native_lifecycle_v8",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "scripts/test_native_lifecycle_guards.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 1.51,
+      "log": "native_lifecycle_v8.txt",
+      "log_bytes": 2566,
+      "log_sha256": "c66b0c6c62b6070bfba2deb927a18be3a03f4b6273ddf789455576ec6281b93b"
+    },
+    {
+      "name": "native_fault_plan",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "scripts/test_native_fault_plan.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.585,
+      "log": "native_fault_plan.txt",
+      "log_bytes": 529,
+      "log_sha256": "cd3552cbda5b3ce1ee9463388fd607baceb3d3df0a8075e19d14037501b4afed"
+    },
+    {
+      "name": "release_version",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "scripts/check_release_version.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.605,
+      "log": "release_version.txt",
+      "log_bytes": 87,
+      "log_sha256": "278210a11a8f7f4cb34db67af94c92e41ded9731cb386940b4226025ecb430fd"
+    },
+    {
+      "name": "release_version_negative",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "scripts/test_release_version.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.6,
+      "log": "release_version_negative.txt",
+      "log_bytes": 1619,
+      "log_sha256": "7eef00e816fbc75978352eec4fa8702c6c19031f9addef567a6f13eac81b156e"
+    },
+    {
+      "name": "benchmark_oracles",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "scripts/test_benchmark_cli.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 2.102,
+      "log": "benchmark_oracles.txt",
+      "log_bytes": 2210,
+      "log_sha256": "31030b0596c61ceae33c43e242718ecd7baa495659cee426bc5e343cb540e5a5"
+    },
+    {
+      "name": "contract",
+      "command": [
+        "cargo",
+        "run",
+        "-p",
+        "harness-cli",
+        "--locked",
+        "--",
+        "check-contract",
+        "examples/contract.json"
+      ],
+      "exit_code": 125,
+      "status": "unavailable",
+      "elapsed_seconds": 0.0,
+      "log": "contract.txt",
+      "log_bytes": 44,
+      "log_sha256": "ebadf4ddfb73d00f6c38eb0aad98f44c73ddd8954453600889659343bf795022"
+    },
+    {
+      "name": "engines",
+      "command": [
+        "cargo",
+        "run",
+        "-p",
+        "harness-cli",
+        "--locked",
+        "--",
+        "engines"
+      ],
+      "exit_code": 125,
+      "status": "unavailable",
+      "elapsed_seconds": 0.0,
+      "log": "engines.txt",
+      "log_bytes": 44,
+      "log_sha256": "ebadf4ddfb73d00f6c38eb0aad98f44c73ddd8954453600889659343bf795022"
+    },
+    {
+      "name": "third_party_notices",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "scripts/third_party_notices.py",
+        "--check"
+      ],
+      "exit_code": 125,
+      "status": "unavailable",
+      "elapsed_seconds": 0.0,
+      "log": "third_party_notices.txt",
+      "log_bytes": 57,
+      "log_sha256": "b27e407e4ea6bbb8b3d80c3945cd30bae9afb67380abff38488dcbacff26b2cb"
+    },
+    {
+      "name": "native_guardian_component",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "scripts/test_native_guardian.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 4.218,
+      "log": "native_guardian_component.txt",
+      "log_bytes": 902,
+      "log_sha256": "f38724eec46774ade78ea820ac29165dc0179f17118d11d2e9e17738178646ce"
+    },
+    {
+      "name": "native_fixture_capability",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "scripts/check_native_capability.py",
+        "--binary",
+        "/mnt/data/excellence-work/rust-agent-harness/target/debug/harness",
+        "--require",
+        "fixture"
+      ],
+      "exit_code": 125,
+      "status": "unavailable",
+      "elapsed_seconds": 0.0,
+      "log": "native_fixture_capability.txt",
+      "log_bytes": 77,
+      "log_sha256": "273265645ef155f836b6c81b34298e7cacd27b244e965c27d5124326e2a5d9fc"
+    },
+    {
+      "name": "native_oracle_negative",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "scripts/test_native_oracle.py",
+        "--binary",
+        "/mnt/data/excellence-work/rust-agent-harness/target/debug/harness",
+        "--output-dir",
+        "/mnt/data/excellence-work/rust-agent-harness/.audit/architecture-excellence/final-ci-retry/native-oracle"
+      ],
+      "exit_code": 125,
+      "status": "unavailable",
+      "elapsed_seconds": 0.0,
+      "log": "native_oracle_negative.txt",
+      "log_bytes": 77,
+      "log_sha256": "273265645ef155f836b6c81b34298e7cacd27b244e965c27d5124326e2a5d9fc"
+    },
+    {
+      "name": "native_fault_matrix",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "scripts/run_native_fault_matrix.py",
+        "--binary",
+        "/mnt/data/excellence-work/rust-agent-harness/target/debug/harness",
+        "--output-dir",
+        "/mnt/data/excellence-work/rust-agent-harness/.audit/architecture-excellence/final-ci-retry/native-faults"
+      ],
+      "exit_code": 125,
+      "status": "unavailable",
+      "elapsed_seconds": 0.0,
+      "log": "native_fault_matrix.txt",
+      "log_bytes": 77,
+      "log_sha256": "273265645ef155f836b6c81b34298e7cacd27b244e965c27d5124326e2a5d9fc"
+    },
+    {
+      "name": "native_controller_conformance",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "scripts/check_native_capability.py",
+        "--binary",
+        "/mnt/data/excellence-work/rust-agent-harness/target/debug/harness",
+        "--require",
+        "controller",
+        "--test-controller"
+      ],
+      "exit_code": 125,
+      "status": "unavailable",
+      "elapsed_seconds": 0.0,
+      "log": "native_controller_conformance.txt",
+      "log_bytes": 77,
+      "log_sha256": "273265645ef155f836b6c81b34298e7cacd27b244e965c27d5124326e2a5d9fc"
+    },
+    {
+      "name": "supply_chain",
+      "command": [
+        "cargo",
+        "deny",
+        "--locked",
+        "check"
+      ],
+      "exit_code": 125,
+      "status": "unavailable",
+      "elapsed_seconds": 0.0,
+      "log": "supply_chain.txt",
+      "log_bytes": 44,
+      "log_sha256": "ebadf4ddfb73d00f6c38eb0aad98f44c73ddd8954453600889659343bf795022"
+    },
+    {
+      "name": "source_unchanged",
+      "command": [
+        "internal",
+        "sha256_before_after"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0,
+      "log": "source_unchanged.txt",
+      "log_bytes": 36,
+      "log_sha256": "b2a1c81c37bbecf2be6947e813dfa822adbd3efac3f45e22cba1ba3d0f37b135"
+    }
+  ],
+  "advisory_snapshots_after": []
+}

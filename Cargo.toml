@@ -1,0 +1,42 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/harness-domain",
+    "crates/harness-application",
+    "crates/harness-adapters",
+    "crates/harness-protocol",
+    "apps/harness-cli",
+]
+
+[workspace.package]
+version = "0.2.1"
+edition = "2021"
+rust-version = "1.100"
+publish = false
+license = "Apache-2.0"
+
+[workspace.dependencies]
+harness-domain = { path = "crates/harness-domain", version = "=0.2.1" }
+harness-application = { path = "crates/harness-application", version = "=0.2.1" }
+harness-adapters = { path = "crates/harness-adapters", version = "=0.2.1" }
+harness-protocol = { path = "crates/harness-protocol", version = "=0.2.1" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+clap = { version = "4.5", features = ["derive"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time"] }
+rusqlite = { version = "0.43", features = ["bundled", "backup"] }
+sha2 = "0.10"
+tempfile = "3"
+rustix = { version = "1.1.6", features = ["net", "event", "fs", "process"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+dbg_macro = "deny"
+todo = "deny"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+

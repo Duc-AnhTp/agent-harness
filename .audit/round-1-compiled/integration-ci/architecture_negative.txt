@@ -1,0 +1,27 @@
+test_build_dependency_cannot_bypass_boundary (__main__.ArchitectureGuardTests.test_build_dependency_cannot_bypass_boundary) ... ok
+test_dev_dependency_cannot_bypass_boundary (__main__.ArchitectureGuardTests.test_dev_dependency_cannot_bypass_boundary) ... ok
+test_explicit_build_script_in_core_is_rejected (__main__.ArchitectureGuardTests.test_explicit_build_script_in_core_is_rejected) ... ok
+test_implicit_build_script_in_core_is_rejected (__main__.ArchitectureGuardTests.test_implicit_build_script_in_core_is_rejected) ... ok
+test_internal_package_cannot_silently_resolve_to_registry (__main__.ArchitectureGuardTests.test_internal_package_cannot_silently_resolve_to_registry) ... ok
+test_legacy_dev_dependency_spelling_cannot_bypass_boundary (__main__.ArchitectureGuardTests.test_legacy_dev_dependency_spelling_cannot_bypass_boundary) ... ok
+test_missing_workspace_definition_fails_closed (__main__.ArchitectureGuardTests.test_missing_workspace_definition_fails_closed) ... ok
+test_new_crate_requires_explicit_architecture_policy (__main__.ArchitectureGuardTests.test_new_crate_requires_explicit_architecture_policy) ... ok
+test_normal_allowed_dependency_and_workspace_globs (__main__.ArchitectureGuardTests.test_normal_allowed_dependency_and_workspace_globs) ... ok
+test_path_target_identifies_actual_package_even_without_package_key (__main__.ArchitectureGuardTests.test_path_target_identifies_actual_package_even_without_package_key) ... ok
+test_protocol_cannot_pull_runtime (__main__.ArchitectureGuardTests.test_protocol_cannot_pull_runtime) ... ok
+test_renamed_internal_dependency_is_rejected (__main__.ArchitectureGuardTests.test_renamed_internal_dependency_is_rejected) ... ok
+test_reverse_direct_dependency_is_rejected (__main__.ArchitectureGuardTests.test_reverse_direct_dependency_is_rejected) ... ok
+test_target_build_dependency_is_checked (__main__.ArchitectureGuardTests.test_target_build_dependency_is_checked) ... ok
+test_target_dev_dependency_is_checked (__main__.ArchitectureGuardTests.test_target_dev_dependency_is_checked) ... ok
+test_target_legacy_build_dependency_is_checked (__main__.ArchitectureGuardTests.test_target_legacy_build_dependency_is_checked) ... ok
+test_target_normal_dependency_is_checked (__main__.ArchitectureGuardTests.test_target_normal_dependency_is_checked) ... ok
+test_unknown_path_member_is_rejected (__main__.ArchitectureGuardTests.test_unknown_path_member_is_rejected) ... ok
+test_valid_workspace_inheritance_uses_root_relative_path (__main__.ArchitectureGuardTests.test_valid_workspace_inheritance_uses_root_relative_path) ... ok
+test_workspace_alias_resolves_actual_internal_package (__main__.ArchitectureGuardTests.test_workspace_alias_resolves_actual_internal_package) ... ok
+test_workspace_external_alias_and_optional_dependency_are_checked (__main__.ArchitectureGuardTests.test_workspace_external_alias_and_optional_dependency_are_checked) ... ok
+test_workspace_source_override_is_rejected (__main__.ArchitectureGuardTests.test_workspace_source_override_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.020s
+
+OK

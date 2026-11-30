@@ -1,0 +1,19 @@
+[
+  {
+    "case": "cancel_before_spawn",
+    "exit_code": 125,
+    "effect": false
+  },
+  {
+    "case": "worker_term_handler_exits_zero",
+    "exit_code": -15
+  },
+  {
+    "case": "inherited_blocked_term",
+    "exit_code": 0,
+    "worker": {
+      "term_blocked": false
+    },
+    "stderr": ""
+  }
+]

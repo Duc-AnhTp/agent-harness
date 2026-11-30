@@ -1,0 +1,19 @@
+    Blocking waiting for file lock on build directory
+   Compiling harness-adapters v0.2.1 (/workspace/scratch/8f58e417c482/native/rust-agent-harness/crates/harness-adapters)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.31s
+     Running tests/native_control.rs (/workspace/scratch/8f58e417c482/build/native/debug/build/harness-adapters/72c5aeea5f19f056/out/native_control-72c5aeea5f19f056)
+
+running 10 tests
+test controller_crash_helper ... ignored, subprocess helper invoked by controller_survives_abrupt_restart
+test controller_survives_abrupt_restart ... ignored, requires AF_UNIX runtime; run with --ignored
+test incorrect_secret_cannot_reach_command_handler ... ignored, requires AF_UNIX runtime; run with --ignored
+test oversized_unauthenticated_frame_and_slow_client_are_bounded ... ignored, requires AF_UNIX runtime; run with --ignored
+test response_limit_is_enforced_before_writing_a_frame ... ignored, requires AF_UNIX runtime; run with --ignored
+test singleton_lifetime_permissions_authenticated_command_and_restart ... ignored, requires AF_UNIX runtime; run with --ignored
+test unavailable_socket_capability_fails_closed_without_any_listener ... ok
+test database_authentication_rejects_symlinks_hardlinks_and_readable_by_others ... ok
+test commands_have_no_principal_or_argv_fields ... ok
+test untrusted_modes_symlink_and_preexisting_socket_collisions_are_rejected ... ok
+
+test result: ok. 4 passed; 0 failed; 6 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

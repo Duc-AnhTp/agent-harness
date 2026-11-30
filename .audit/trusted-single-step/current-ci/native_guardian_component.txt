@@ -1,0 +1,26 @@
+test_controller_death_after_spawn_stops_child_and_grandchild (__main__.GuardianTests.test_controller_death_after_spawn_stops_child_and_grandchild) ... ok
+test_controller_death_preserves_durable_claim_and_blocks_retry (__main__.GuardianTests.test_controller_death_preserves_durable_claim_and_blocks_retry)
+Real guardian + migrated SQLite, without a Rust controller. ... ok
+test_deadline_without_controller_monitor (__main__.GuardianTests.test_deadline_without_controller_monitor) ... ok
+test_direct_term_stops_worker_with_bounded_grace (__main__.GuardianTests.test_direct_term_stops_worker_with_bounded_grace) ... ok
+test_embedded_fixture_pipeline_on_pinned_git_commit (__main__.GuardianTests.test_embedded_fixture_pipeline_on_pinned_git_commit)
+Real component integration, NOT Rust journal or snapshot execution. ... ok
+test_guardian_inventory_accepts_unrelated_non_utf8_comm (__main__.GuardianTests.test_guardian_inventory_accepts_unrelated_non_utf8_comm) ... ok
+test_guardian_reaps_orphan_after_worker_exit (__main__.GuardianTests.test_guardian_reaps_orphan_after_worker_exit) ... ok
+test_inherited_sigchld_ignore_preserves_worker_error (__main__.GuardianTests.test_inherited_sigchld_ignore_preserves_worker_error) ... ok
+test_invalid_parent_start_never_spawns_worker (__main__.GuardianTests.test_invalid_parent_start_never_spawns_worker) ... ok
+test_launcher_exit_stops_remaining_in_group (__main__.GuardianTests.test_launcher_exit_stops_remaining_in_group) ... ok
+test_observed_term_before_spawn_prevents_effect (__main__.GuardianTests.test_observed_term_before_spawn_prevents_effect) ... ok
+test_pending_inherited_term_is_observed_before_spawn (__main__.GuardianTests.test_pending_inherited_term_is_observed_before_spawn) ... ok
+test_subreaper_refusal_prevents_spawn (__main__.GuardianTests.test_subreaper_refusal_prevents_spawn) ... ok
+test_success_preserves_literal_argv_stdin_and_exit_status (__main__.GuardianTests.test_success_preserves_literal_argv_stdin_and_exit_status) ... ok
+test_term_handler_exit_zero_does_not_report_success (__main__.GuardianTests.test_term_handler_exit_zero_does_not_report_success) ... ok
+test_term_mask_is_unblocked_for_worker (__main__.GuardianTests.test_term_mask_is_unblocked_for_worker) ... ok
+test_term_resistant_descendant_cannot_report_success (__main__.GuardianTests.test_term_resistant_descendant_cannot_report_success) ... ok
+test_worker_signal_exit_is_preserved_with_inherited_mask (__main__.GuardianTests.test_worker_signal_exit_is_preserved_with_inherited_mask) ... ok
+test_worker_signal_preserved (__main__.GuardianTests.test_worker_signal_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 9.665s
+
+OK

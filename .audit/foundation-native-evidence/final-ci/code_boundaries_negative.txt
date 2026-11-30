@@ -1,0 +1,46 @@
+test_agent_cannot_omit_review_rubric (__main__.CodeBoundaryTests.test_agent_cannot_omit_review_rubric) ... ok
+test_aggregate_port_cannot_spread_to_other_core_caller (__main__.CodeBoundaryTests.test_aggregate_port_cannot_spread_to_other_core_caller) ... ok
+test_architecture_job_must_not_be_skipped (__main__.CodeBoundaryTests.test_architecture_job_must_not_be_skipped) ... ok
+test_backup_cannot_open_writer (__main__.CodeBoundaryTests.test_backup_cannot_open_writer) ... ok
+test_builder_cannot_collect_checker (__main__.CodeBoundaryTests.test_builder_cannot_collect_checker) ... ok
+test_ci_failure_cannot_be_ignored (__main__.CodeBoundaryTests.test_ci_failure_cannot_be_ignored) ... ok
+test_ci_guard_must_not_be_removed (__main__.CodeBoundaryTests.test_ci_guard_must_not_be_removed) ... ok
+test_ci_must_run_guard_before_core (__main__.CodeBoundaryTests.test_ci_must_run_guard_before_core) ... ok
+test_controller_query_cannot_gain_writer (__main__.CodeBoundaryTests.test_controller_query_cannot_gain_writer) ... ok
+test_coordinator_cannot_hold_dispatch_permit (__main__.CodeBoundaryTests.test_coordinator_cannot_hold_dispatch_permit) ... ok
+test_current_boundaries (__main__.CodeBoundaryTests.test_current_boundaries) ... ok
+test_direct_std_io_in_domain_is_rejected (__main__.CodeBoundaryTests.test_direct_std_io_in_domain_is_rejected) ... ok
+test_driver_cannot_commit_decision (__main__.CodeBoundaryTests.test_driver_cannot_commit_decision) ... ok
+test_driver_cannot_receive_retry (__main__.CodeBoundaryTests.test_driver_cannot_receive_retry) ... ok
+test_grouped_std_io_in_application_is_rejected (__main__.CodeBoundaryTests.test_grouped_std_io_in_application_is_rejected) ... ok
+test_historical_migration_cannot_be_rewritten (__main__.CodeBoundaryTests.test_historical_migration_cannot_be_rewritten) ... ok
+test_inline_method_cannot_bypass_membership (__main__.CodeBoundaryTests.test_inline_method_cannot_bypass_membership) ... ok
+test_inline_writer_field_cannot_bypass_read_only_inventory (__main__.CodeBoundaryTests.test_inline_writer_field_cannot_bypass_read_only_inventory) ... ok
+test_inspect_cannot_validate_after_open (__main__.CodeBoundaryTests.test_inspect_cannot_validate_after_open) ... ok
+test_inventory_cannot_spawn (__main__.CodeBoundaryTests.test_inventory_cannot_spawn) ... ok
+test_inventory_default_cannot_claim_stopped (__main__.CodeBoundaryTests.test_inventory_default_cannot_claim_stopped) ... ok
+test_migration_checkout_eol_is_required (__main__.CodeBoundaryTests.test_migration_checkout_eol_is_required) ... ok
+test_missing_governance_reference (__main__.CodeBoundaryTests.test_missing_governance_reference) ... ok
+test_native_coordinator_cannot_receive_synthetic_maintenance (__main__.CodeBoundaryTests.test_native_coordinator_cannot_receive_synthetic_maintenance) ... ok
+test_native_reader_cannot_claim (__main__.CodeBoundaryTests.test_native_reader_cannot_claim) ... ok
+test_native_workflow_cannot_gain_legacy_failure_commands (__main__.CodeBoundaryTests.test_native_workflow_cannot_gain_legacy_failure_commands) ... ok
+test_query_cannot_return_dispatch_authority (__main__.CodeBoundaryTests.test_query_cannot_return_dispatch_authority) ... ok
+test_query_handle_cannot_create_database (__main__.CodeBoundaryTests.test_query_handle_cannot_create_database) ... ok
+test_query_schema_cannot_migrate (__main__.CodeBoundaryTests.test_query_schema_cannot_migrate) ... ok
+test_read_only_inventory_cannot_receive_writer (__main__.CodeBoundaryTests.test_read_only_inventory_cannot_receive_writer) ... ok
+test_reader_cannot_inherit_command_capability (__main__.CodeBoundaryTests.test_reader_cannot_inherit_command_capability) ... ok
+test_receipt_codec_cannot_regain_separate_encoding (__main__.CodeBoundaryTests.test_receipt_codec_cannot_regain_separate_encoding) ... ok
+test_receipt_validation_cannot_query_database (__main__.CodeBoundaryTests.test_receipt_validation_cannot_query_database) ... ok
+test_recovery_cannot_receive_supervisor (__main__.CodeBoundaryTests.test_recovery_cannot_receive_supervisor) ... ok
+test_retry_not_in_fresh_run_composition (__main__.CodeBoundaryTests.test_retry_not_in_fresh_run_composition) ... ok
+test_review_must_include_every_principle (__main__.CodeBoundaryTests.test_review_must_include_every_principle) ... ok
+test_run_reader_cannot_gain_command (__main__.CodeBoundaryTests.test_run_reader_cannot_gain_command) ... ok
+test_schema_cannot_return_to_sqlite_facade (__main__.CodeBoundaryTests.test_schema_cannot_return_to_sqlite_facade) ... ok
+test_status_cannot_open_writer (__main__.CodeBoundaryTests.test_status_cannot_open_writer) ... ok
+test_unreviewed_migration_cannot_be_added (__main__.CodeBoundaryTests.test_unreviewed_migration_cannot_be_added) ... ok
+test_workflow_composition_cannot_spread (__main__.CodeBoundaryTests.test_workflow_composition_cannot_spread) ... ok
+
+----------------------------------------------------------------------
+Ran 41 tests in 0.748s
+
+OK

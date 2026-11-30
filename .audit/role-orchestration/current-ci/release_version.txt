@@ -1,0 +1,1 @@
+PASS: workspace, lockfile, all effective internal pins and release markers match 0.2.1

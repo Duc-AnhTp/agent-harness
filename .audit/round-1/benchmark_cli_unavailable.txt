@@ -1,0 +1,3 @@
+usage: benchmark_cli_path.py [-h] --binary BINARY [--operations OPERATIONS]
+                             [--trials TRIALS] --output OUTPUT
+benchmark_cli_path.py: error: compiled release binary not found; build Rust first

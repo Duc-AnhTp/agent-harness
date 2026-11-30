@@ -1,0 +1,70 @@
+RUNNING build
+UNAVAILABLE build (0.0s)
+RUNNING format
+UNAVAILABLE format (0.0s)
+RUNNING clippy
+UNAVAILABLE clippy (0.0s)
+RUNNING tests
+UNAVAILABLE tests (0.0s)
+RUNNING structure
+PASSED structure (0.044s)
+RUNNING code_boundaries
+PASSED code_boundaries (0.06s)
+RUNNING code_boundaries_negative
+PASSED code_boundaries_negative (0.8s)
+RUNNING rubric_definition
+PASSED rubric_definition (0.052s)
+RUNNING rubric_negative
+PASSED rubric_negative (0.158s)
+RUNNING sqlite_query_contract
+PASSED sqlite_query_contract (0.45s)
+RUNNING native_plan
+PASSED native_plan (0.027s)
+RUNNING native_plan_negative
+PASSED native_plan_negative (0.047s)
+RUNNING ci_evidence_negative
+PASSED ci_evidence_negative (8.26s)
+RUNNING architecture_negative
+PASSED architecture_negative (0.09s)
+RUNNING schema_v1
+PASSED schema_v1 (2.035s)
+RUNNING correctness_v2
+PASSED correctness_v2 (2.615s)
+RUNNING audit_runtime_v3
+PASSED audit_runtime_v3 (1.109s)
+RUNNING verification_dispatch_v4
+PASSED verification_dispatch_v4 (1.188s)
+RUNNING maintenance_v5
+PASSED maintenance_v5 (1.151s)
+RUNNING accounting_v6
+PASSED accounting_v6 (0.926s)
+RUNNING native_lifecycle_v8
+PASSED native_lifecycle_v8 (1.09s)
+RUNNING native_fault_plan
+PASSED native_fault_plan (0.053s)
+RUNNING release_version
+PASSED release_version (0.033s)
+RUNNING release_version_negative
+PASSED release_version_negative (0.058s)
+RUNNING benchmark_oracles
+PASSED benchmark_oracles (0.372s)
+RUNNING contract
+UNAVAILABLE contract (0.0s)
+RUNNING engines
+UNAVAILABLE engines (0.0s)
+RUNNING third_party_notices
+UNAVAILABLE third_party_notices (0.0s)
+RUNNING native_guardian_component
+PASSED native_guardian_component (4.134s)
+RUNNING native_fixture_capability
+UNAVAILABLE native_fixture_capability (0.0s)
+RUNNING native_oracle_negative
+UNAVAILABLE native_oracle_negative (0.0s)
+RUNNING native_fault_matrix
+UNAVAILABLE native_fault_matrix (0.0s)
+RUNNING native_controller_conformance
+UNAVAILABLE native_controller_conformance (0.0s)
+RUNNING supply_chain
+UNAVAILABLE supply_chain (0.0s)
+PASSED source_unchanged
+Receipt: /mnt/data/foundation-current-work/rust-agent-harness/.audit/foundation-native-evidence/final-ci/results.json

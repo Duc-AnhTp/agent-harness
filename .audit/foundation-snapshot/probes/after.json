@@ -1,0 +1,12 @@
+{
+  "fifo": {
+    "returncode": 0,
+    "stdout": "{\"fault_injected\": true, \"accepted\": false, \"error\": \"candidate file changed while opening\"}\n",
+    "stderr": ""
+  },
+  "replace-root": {
+    "returncode": 0,
+    "stdout": "{\"fault_injected\": true, \"accepted\": false, \"error\": \"candidate directory changed while scanning\"}\n",
+    "stderr": ""
+  }
+}

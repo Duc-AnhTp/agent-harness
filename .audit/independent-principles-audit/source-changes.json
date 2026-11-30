@@ -1,0 +1,21 @@
+{
+  "patch_sha256": "bebbd7039f7492a0ccedb1af8f7da7009e49b0e625a305b79c1e2270df821612",
+  "apply_check": "passed",
+  "changed_paths": [
+    ".gitattributes",
+    ".github/pull_request_template.md",
+    ".github/workflows/ci.yml",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "IMPLEMENTATION_STATUS.md",
+    "README.md",
+    "docs/ADR.md",
+    "docs/ENGINEERING_PRINCIPLES.md",
+    "docs/INDEPENDENT_PRINCIPLES_AUDIT.md",
+    "scripts/check_code_boundaries.py",
+    "scripts/ci.py",
+    "scripts/test_ci_evidence.py",
+    "scripts/test_code_boundaries.py",
+    "scripts/verify_native_run.py"
+  ]
+}

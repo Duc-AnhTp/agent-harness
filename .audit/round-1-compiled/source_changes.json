@@ -1,0 +1,319 @@
+{
+  "scope": "Full textual source/docs/tests/tooling delta vs immutable immediate input; audit history, validation receipts and MANIFEST excluded; includes cargo fmt normalization",
+  "input_archive_sha256": "956348af10f76d40db3fb3a9c7474c7e6c796baba3ff512a0a68357c0c785e5a",
+  "patch_sha256": "05d829e869d6dff71a60a9c6f8d67681a495d2942d2101a7282521ade42de8a7",
+  "files": [
+    {
+      "path": "IMPLEMENTATION_STATUS.md",
+      "status": "modified",
+      "before_sha256": "87920841e06a818397fb64a6e0adb2a8e795e2d6fa62e475c3310b32da3faa28",
+      "after_sha256": "056dccc15eadbce6696bf29a73fafb5d590dede556d2fda07736273cc2b107c4"
+    },
+    {
+      "path": "README.md",
+      "status": "modified",
+      "before_sha256": "c3586662735a577a93b4176a917022e7eac779bafae013268efb8f94824d733c",
+      "after_sha256": "2d4053f8a3cbf553b6e5340461bde653bea78b28625023b51197fcd3c850c1b7"
+    },
+    {
+      "path": "apps/harness-cli/src/main.rs",
+      "status": "modified",
+      "before_sha256": "ee7a16754236a33fd3fbc05f6d81e4f2b82f4c2b78e7b7e5db6d7f890cb15fac",
+      "after_sha256": "3e9878fed8e3c436c21477d960f75d3127facde54805e68ffb6770c10dfc38c3"
+    },
+    {
+      "path": "apps/harness-cli/tests/cli.rs",
+      "status": "modified",
+      "before_sha256": "355310b334d6b50fbb155aaf742e9cc3eec3a07b68850c0f4464fad35917bb2b",
+      "after_sha256": "49a11cafa27abef5f26f4107a4b24a29075f9f9863df5d06a927fcff00dbf1ae"
+    },
+    {
+      "path": "crates/harness-adapters/src/engine_protocol/accounting.rs",
+      "status": "modified",
+      "before_sha256": "f2a66a1abcfa88380c5b5cd8822d92bc7e4ea9ef47622378efbdf3beea2af5e0",
+      "after_sha256": "ce56a3dab04a0060c0459e176d19571f24c9ec2f6209204b612fbf10ee6734e2"
+    },
+    {
+      "path": "crates/harness-adapters/src/engine_protocol/agy.rs",
+      "status": "modified",
+      "before_sha256": "0962e3678f7b27f306e332133cbafe27b30dccfb0e2cc7c2e99fc0d82987f941",
+      "after_sha256": "0cde9ab3642df019062ef80f1df62eca83643eb9ebe4f5138a4fb22f447b22d4"
+    },
+    {
+      "path": "crates/harness-adapters/src/engine_protocol/claude.rs",
+      "status": "modified",
+      "before_sha256": "7f8f695983963ef771756e4aed58a95f5dc3df22f9adda7e8bad19c9768f942b",
+      "after_sha256": "eceac2da50d14086143cc84200d017cc8457047bebd8ca85716566c485ce59d6"
+    },
+    {
+      "path": "crates/harness-adapters/src/engine_protocol/codex.rs",
+      "status": "modified",
+      "before_sha256": "70adedbe0f40ccefbb7c205ef57efcf28a3f25cb8b6236810e0dc4f566609eb2",
+      "after_sha256": "618498a38ac3ec2afd907666663385af719ccb84c76022f00c9567616992d89a"
+    },
+    {
+      "path": "crates/harness-adapters/src/engine_protocol/fixture.rs",
+      "status": "modified",
+      "before_sha256": "662bda16e9328fc360341bbd8c3ccb8416cef1bf767f81f1ef67ab4fe324d145",
+      "after_sha256": "0d7cbd617974c30a7f11de2b3ae0b80b5dd3cc584efe9cd63c269e36ffd42d94"
+    },
+    {
+      "path": "crates/harness-adapters/src/engine_protocol/mod.rs",
+      "status": "modified",
+      "before_sha256": "948f537516e6bafb109079ef3cff71346dac230731228352da481c907b334380",
+      "after_sha256": "2fc92ae41d953d38b4d15d6ea24bcf202fd077e97a892dec4124d620db78dc92"
+    },
+    {
+      "path": "crates/harness-adapters/src/sqlite/accounting.rs",
+      "status": "modified",
+      "before_sha256": "308a1678c7f4a55298a4a4d9091af42e8122c18526b553a584c7492afe47457d",
+      "after_sha256": "5fd78d578bace47fcc928c51139e0529540ac94b28c191394ee9414902b8a837"
+    },
+    {
+      "path": "crates/harness-adapters/src/sqlite/admission_tests.rs",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "0d097f463d291645be610a8a0ce0be7566ea1ae0ef1a233d685dc4ceacc8ee9d"
+    },
+    {
+      "path": "crates/harness-adapters/src/sqlite/dispatch.rs",
+      "status": "modified",
+      "before_sha256": "57f68f762eaf028185f9e4a9d37828a041fd11b3c714d55a9501d47a5e7bb4b9",
+      "after_sha256": "77caba61ee04e1b858cab1ddf7d4bd12f9735e69845afb106317cbc5276dabbe"
+    },
+    {
+      "path": "crates/harness-adapters/src/sqlite/maintenance.rs",
+      "status": "modified",
+      "before_sha256": "789f184a1fda442d1e4c97d2e14a1efe69665f0eb48c99279d3ec3a39291a959",
+      "after_sha256": "2ca92ef5deaf76b3ab8d6b6da1bf655ebbce45eb62f1380513e020879035caf7"
+    },
+    {
+      "path": "crates/harness-adapters/src/sqlite/mod.rs",
+      "status": "modified",
+      "before_sha256": "e9c333058a94f4f37026409d2212e9d57feb44925f53a92d61c322bc473bf156",
+      "after_sha256": "631ead4e7fa4db504c78c27236db5cd4e23afb317157e79d0ef5446dfa5c6672"
+    },
+    {
+      "path": "crates/harness-adapters/src/sqlite/recovery.rs",
+      "status": "modified",
+      "before_sha256": "c3ceb031881d6ecab4c40b70cf071cfc7b35a0b6055ae23f62a771e11061f432",
+      "after_sha256": "bdb7063000d1e845de85846ba31a0a4cb0592f16a7551fc4500bfa7688ac0e1c"
+    },
+    {
+      "path": "crates/harness-adapters/src/sqlite/registration.rs",
+      "status": "modified",
+      "before_sha256": "844e1f7b61d33c5490068a79f2114612d734b96aca0363b8397013ab77808eea",
+      "after_sha256": "38a21e90b52386839248a1bc485b90744bfab243496ffaf05cacfebc46e88ee6"
+    },
+    {
+      "path": "crates/harness-adapters/src/sqlite/startup_tests.rs",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "d9872a7d041e5697f5058b0c439ef8a7a8d6a4093481ec0e3922635825d320c6"
+    },
+    {
+      "path": "crates/harness-adapters/src/sqlite/store.rs",
+      "status": "modified",
+      "before_sha256": "78c0997bc4f6c3cce794a10a03ee675fa9242a1d1b6e6a86eb715927e3466359",
+      "after_sha256": "d4daeb276143d9b30941aab4d5cb10916fd6ddad0f9b1a7227dd57df47422804"
+    },
+    {
+      "path": "crates/harness-adapters/src/sqlite/verification.rs",
+      "status": "modified",
+      "before_sha256": "7b41b8f28a1a0701a42a5cf8df7807d7a1e02d22214b746d183be0e379008597",
+      "after_sha256": "48df701057755eae972ca213d62b4544f54d3afc6fbd75c193aae8553464d267"
+    },
+    {
+      "path": "crates/harness-adapters/src/synthetic.rs",
+      "status": "modified",
+      "before_sha256": "05fd613e5d9713c1389c7edf79ac3574dde11ae253f1c21083d20945500415e7",
+      "after_sha256": "c8cb9a0db26be32de95d3f27755925059b020aa50070062fed3eb25048024424"
+    },
+    {
+      "path": "crates/harness-adapters/tests/accounting_invariants.rs",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "67a4a3b1761a7035f87e04a667880a87f93f9698e71c6af03a7b057a8da3fe11"
+    },
+    {
+      "path": "crates/harness-adapters/tests/accounting_port.rs",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "1a24cbb8aea9f6b122e62cb1b38fbd96e4e341b9cf518521190027b433d78c07"
+    },
+    {
+      "path": "crates/harness-adapters/tests/crash_recovery.rs",
+      "status": "modified",
+      "before_sha256": "84091f16f8d9e11c65cd0a035178418bf51884a744b4c7f2f1fe9899a5448819",
+      "after_sha256": "33e4282050949fafdd0a89303f5eee3b5fa0ce05148ac0fcd10ec93a3005b043"
+    },
+    {
+      "path": "crates/harness-adapters/tests/engine_conformance.rs",
+      "status": "modified",
+      "before_sha256": "2ed7cef0af639e76628d27ab427a5abe556c62808f9be6fbf7db4092edef4a7c",
+      "after_sha256": "3ab3852f7fffb5064f4e87c4811ecd7c4479516b194532d7d131d5d378ebd2f5"
+    },
+    {
+      "path": "crates/harness-adapters/tests/persistence.rs",
+      "status": "modified",
+      "before_sha256": "16bcc05edeba412585cfd22540c3f260a9e838de9e171eac2e56debe68db64fd",
+      "after_sha256": "a6461725c0ff849ba8823ae27382599c796cd519e7ecaac1100b5177d5abe0fd"
+    },
+    {
+      "path": "crates/harness-adapters/tests/review_regressions.rs",
+      "status": "modified",
+      "before_sha256": "16046cfe778593560913e8eff9edd8deb2075a17c07e8c9dd0ecc4337292019f",
+      "after_sha256": "f0de430d80dd71bb9afc5f0e95b0bfdf1d4faa360072773515d1f1d7254fb62d"
+    },
+    {
+      "path": "crates/harness-application/Cargo.toml",
+      "status": "modified",
+      "before_sha256": "80d60b69f3f942ddec576dd3faad582ada2e5e4d3a4e275672687fc3c9cdd9d9",
+      "after_sha256": "bcd4593cfc601137de370d5d8dcfa2ffed5318e85af3aefdf7455eb1d7704f2e"
+    },
+    {
+      "path": "crates/harness-application/src/accounting.rs",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "c37bd6bed0eab02492b963caa196ba41418ee4437318c59e056c251e403cd440"
+    },
+    {
+      "path": "crates/harness-application/src/execution.rs",
+      "status": "modified",
+      "before_sha256": "7ddda03ee498049da255a58c0e1d90e9d4e34e7e609373994a9646e1c24ecac1",
+      "after_sha256": "9074a2248266072d8369b997d64a44ae64ac4df6bcaaea9fd9e7d031c73bd905"
+    },
+    {
+      "path": "crates/harness-application/src/lib.rs",
+      "status": "modified",
+      "before_sha256": "ebc3ff3cb36e8a081f6f864083aaee99167b6b65da23041421c60633bc405274",
+      "after_sha256": "26138675199a7ab913ec9f91f6a53dedeb1a422d7abf5640854972545fce2e32"
+    },
+    {
+      "path": "crates/harness-application/src/persistence.rs",
+      "status": "modified",
+      "before_sha256": "aa6ec2e4ca066762080b096233f26fd9b4ea509ce36bd085448b116d6ee8f77d",
+      "after_sha256": "11bd6c8310409c73f825bed6bdf7b90d9538cf676d5e26d2c857d8e72d2ae7e9"
+    },
+    {
+      "path": "crates/harness-application/src/run_executor.rs",
+      "status": "modified",
+      "before_sha256": "38de7670f9c54f958cf66905cda3485d96ed50016fa27dc4afee04838b9be6fc",
+      "after_sha256": "a968cbaf3e75d5399b562ee03972a6939f9e22ee4aee8d555cd13f77091d0302"
+    },
+    {
+      "path": "crates/harness-application/src/verification.rs",
+      "status": "modified",
+      "before_sha256": "a87e0b32cb1944421925c7bedb0573cf0948a8267c11c482cc78fa09d8d097b3",
+      "after_sha256": "14b76b01597f199141a915465939ca7491811d5eb94a438f0f410684c3b9e889"
+    },
+    {
+      "path": "crates/harness-domain/src/evidence.rs",
+      "status": "modified",
+      "before_sha256": "167c14f728122843b4cf0560fb4adebeea77b83df10f0998482c79207673b0f1",
+      "after_sha256": "e951377577395c080529950da8df2fca10c2ef3ffd2dbc18f3c7595b291a93d2"
+    },
+    {
+      "path": "crates/harness-domain/src/lib.rs",
+      "status": "modified",
+      "before_sha256": "a077e3a71858eb9b8c90cf59ab876bf56138c2c39fe5f32cc9e70264092e18a1",
+      "after_sha256": "8129eb64f5062c70a9497c18aa7e8f976754363c236df185a04845b2518565f6"
+    },
+    {
+      "path": "crates/harness-domain/src/scope.rs",
+      "status": "modified",
+      "before_sha256": "5837c2e17fd8fa2decee09ec19afda3a73d546cfbb7134323edbd1283f94b886",
+      "after_sha256": "0ec9604c20ecfa699a12e1cba118d81bc436cf3eaf39baaf8fbe54387c5817b4"
+    },
+    {
+      "path": "crates/harness-domain/src/task.rs",
+      "status": "modified",
+      "before_sha256": "fb4e40ff7514a47e9740a31c3ed7b4b4601ba333e369496113bc455d37823e1d",
+      "after_sha256": "6c26ae7253653bc7332ffa9a2fcd1a61acc6cf3ae73964117393b3d0edd0306b"
+    },
+    {
+      "path": "crates/harness-domain/tests/invariants.rs",
+      "status": "modified",
+      "before_sha256": "35706ac6e5a8a1f224096df904c383cf57132ec675ed6264c67d8897d3457938",
+      "after_sha256": "85a0beb4abe094182f4dd31a386c80819fd1c427055a7fbaaf74a096e159569e"
+    },
+    {
+      "path": "docs/ADR.md",
+      "status": "modified",
+      "before_sha256": "6e0b9bd45a67c15649f2870ca3c797bf5fcb3c9c6b5b93add5006ae8b74f3f67",
+      "after_sha256": "e86e81dfb9ce23754db3cd4324a2f5cabdef23515c1a96b0f4c50e079cd8f941"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "status": "modified",
+      "before_sha256": "c70650e9b0df079b74dfe88ac62bcf68ec11f83d03c23d5a2c9fafdb389fe890",
+      "after_sha256": "f47628943cd68d4ab6ffd85e620938a26708bd7b3f17b3540bbdf77e6bbb3162"
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "status": "modified",
+      "before_sha256": "53c4b36ce2f66aa7cb865231fadd80784c57329445bc0367f10d2c6041e82f3b",
+      "after_sha256": "dd068b14d0ae0bd1d9576ebfbb7ded8bc4b34ee9b9882ef0f9256f4fbfc5dc55"
+    },
+    {
+      "path": "docs/ROUND1_COMPILED_REVIEW.md",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "1ed7203393783be273a8784a59105ea7c274c1b3b58a025613a76fb4457ad39e"
+    },
+    {
+      "path": "docs/SECURITY_RECOVERY.md",
+      "status": "modified",
+      "before_sha256": "764cad5ed7633bd946e21172619aadae4f03540e3a03aa8c272eac2608a89ba3",
+      "after_sha256": "f5dcad935bbe7fd51bedf4cb37488083cdfd4ff7e414cce7877b4d340d390e07"
+    },
+    {
+      "path": "migrations/0006_accounting_invariants.sql",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "01f7df768bceb33a8e6f51f633b3499c9b69db9bbaf9597c5ca10cd705518707"
+    },
+    {
+      "path": "scripts/benchmark_compare_cli.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "2941e1265861dc20a25cdb8e7bef977b0a3cdff10622074dcaaaca894d876d91"
+    },
+    {
+      "path": "scripts/check_release_version.py",
+      "status": "modified",
+      "before_sha256": "ae2be473c91b59dff6f67c46ee9d68a77ba82f6723756f633e10f344ab57aca4",
+      "after_sha256": "7fd3832cfa270475a01e9e407dd8669e4c9d1e9bb34f92bfd0cb5a595152ed45"
+    },
+    {
+      "path": "scripts/check_structure.py",
+      "status": "modified",
+      "before_sha256": "a3f126ded69767ed719bc79c763c18931a954413e95417575b1f086216d85e93",
+      "after_sha256": "8a9929d20de4a89ff87256c235cda4305c193ab0d4097ccb82f686486e73f01a"
+    },
+    {
+      "path": "scripts/ci.py",
+      "status": "modified",
+      "before_sha256": "d34f86a95fdfcac70f368300da69e970734a2ba9608afe61840c2d15a25f3412",
+      "after_sha256": "eb012e3bdf7e380574bebfa2de01677604877c0bc0d023f6ceccbff763a11b79"
+    },
+    {
+      "path": "scripts/test_accounting_invariants.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "c1e65ae6b5caffd28503584eb9e6f95a68689cd3310d6e0579b38903acd128f0"
+    },
+    {
+      "path": "scripts/test_benchmark_cli.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "669b48f02ce4de0cddf1a585841d7f6976947b3f5883589385810974d5893f64"
+    },
+    {
+      "path": "scripts/test_release_version.py",
+      "status": "added",
+      "before_sha256": null,
+      "after_sha256": "ccaae13510ab299c0018be026082b691d9862d126e4733a7569c5515ecfac5ec"
+    }
+  ]
+}

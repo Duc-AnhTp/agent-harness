@@ -1,0 +1,30 @@
+{
+  "patch_sha256": "b86db2445d3146f050f0e0afb205ae0886f8e61345b268153b64a038af5df6c5",
+  "paths": [
+    ".audit/REFACTOR_LOOP_STATE.md",
+    "IMPLEMENTATION_STATUS.md",
+    "README.md",
+    "apps/harness-cli/src/main.rs",
+    "crates/harness-adapters/src/plan_input.rs",
+    "crates/harness-adapters/src/sqlite/mod.rs",
+    "crates/harness-adapters/src/sqlite/plan_registry.rs",
+    "crates/harness-adapters/src/sqlite/queries.rs",
+    "crates/harness-adapters/src/sqlite/schema.rs",
+    "crates/harness-adapters/tests/accounting_invariants.rs",
+    "crates/harness-adapters/tests/plan_registry.rs",
+    "docs/ADR.md",
+    "docs/ARCHITECTURE.md",
+    "docs/ROADMAP.md",
+    "docs/TRUSTED_SINGLE_STEP.md",
+    "docs/TRUSTED_SINGLE_STEP_REPORT.md",
+    "migrations/0009_trusted_plan_registry.sql",
+    "scripts/check_code_boundaries.py",
+    "scripts/test_native_history.py",
+    "scripts/test_native_oracle.py",
+    "scripts/test_plan_registry.py",
+    "scripts/test_sqlite_query_contract.py",
+    "scripts/verify_native_run.py"
+  ],
+  "git_apply_check": "passed",
+  "applied_bytes_match": true
+}

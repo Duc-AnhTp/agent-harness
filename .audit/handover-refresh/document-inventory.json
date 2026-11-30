@@ -1,0 +1,882 @@
+[
+  {
+    "path": ".github/pull_request_template.md",
+    "classification": "living / normative",
+    "action": "retained; current scope indexed",
+    "original_bytes": 2308,
+    "original_sha256": "1dcbea8bda38de9cf91afb8e1515f1c2d7fb1fb12f2b218d52253d53afd66cb9",
+    "heading_count": 3,
+    "title": "Scope and evidence",
+    "headings": [
+      "Scope and evidence",
+      "Mandatory engineering review (reviewer verifies; author checklist alone is not approval)",
+      "Merge requirements"
+    ]
+  },
+  {
+    "path": "AGENTS.md",
+    "classification": "living / normative",
+    "action": "retained; current scope indexed",
+    "original_bytes": 4488,
+    "original_sha256": "5caa137046bb9d5a2a284a6f018e754762ee5e374651659a104ef0d5695b516b",
+    "heading_count": 5,
+    "title": "Quy tắc phát triển Rust Agent Harness",
+    "headings": [
+      "Quy tắc phát triển Rust Agent Harness",
+      "Quy chuẩn kiến trúc bắt buộc",
+      "Phạm vi và nguồn sự thật",
+      "Code",
+      "Kiểm chứng và giao sản phẩm"
+    ]
+  },
+  {
+    "path": "CLAUDE.md",
+    "classification": "living / normative",
+    "action": "retained; current scope indexed",
+    "original_bytes": 1192,
+    "original_sha256": "6a9eee43550d81961cdf48b5de443c6fa19612219292bf7898f02f4d13ccf780",
+    "heading_count": 1,
+    "title": "Claude Code instructions",
+    "headings": [
+      "Claude Code instructions"
+    ]
+  },
+  {
+    "path": "IMPLEMENTATION_STATUS.md",
+    "classification": "living / normative",
+    "action": "updated; original bytes preserved",
+    "original_bytes": 15212,
+    "original_sha256": "5549cc887beaa79e9b1ac886b4de7301c17e88b55859ba9b690f34e4b51477db",
+    "heading_count": 7,
+    "title": "Trạng thái hiện thực và kiểm chứng",
+    "headings": [
+      "Trạng thái hiện thực và kiểm chứng",
+      "Kiểm chứng",
+      "Historical architecture checkpoint — Foundation Refactor Next",
+      "Historical architecture checkpoint — Native Evidence Contract (ADR 049)",
+      "Latest architecture checkpoint - Frozen Candidate Verifier (ADR 050)",
+      "Latest architecture checkpoint - Native Journal Proof (ADR 051)",
+      "ADR 056 — Trusted single-step registry (candidate)"
+    ]
+  },
+  {
+    "path": "README.md",
+    "classification": "living / normative",
+    "action": "updated; original bytes preserved",
+    "original_bytes": 18468,
+    "original_sha256": "0aa19eb0dcb00067376b1037a63a64aa58db395b5628aed217f69668a7ed425c",
+    "heading_count": 11,
+    "title": "Rust Agent Harness",
+    "headings": [
+      "Rust Agent Harness",
+      "Phạm vi đã xây dựng",
+      "Build và kiểm chứng",
+      "Chạy fixture thật",
+      "Persistence, migration và recovery",
+      "Tài liệu",
+      "Historical architecture checkpoint — Foundation Refactor Next",
+      "Historical architecture checkpoint — Native Evidence Contract (ADR 049)",
+      "Latest architecture checkpoint - Frozen Candidate Verifier (ADR 050)",
+      "Latest architecture checkpoint - Native Journal Proof (ADR 051)",
+      "ADR 056 — Trusted single-step planning (candidate)"
+    ]
+  },
+  {
+    "path": "THIRD_PARTY_NOTICES.md",
+    "classification": "living / normative",
+    "action": "retained; current scope indexed",
+    "original_bytes": 10619,
+    "original_sha256": "0d36fb39f21e82606d686aa05ac8ff62813acc4fa53757ef324a81c841a4b465",
+    "heading_count": 1,
+    "title": "Third-party dependency inventory",
+    "headings": [
+      "Third-party dependency inventory"
+    ]
+  },
+  {
+    "path": "docs/ADR.md",
+    "classification": "living / normative",
+    "action": "updated; original bytes preserved",
+    "original_bytes": 51726,
+    "original_sha256": "bc167aad1a8c6b31b9da28e4720d416c7d4e298f04ac5621a349bc8813772658",
+    "heading_count": 31,
+    "title": "Sổ quyết định kiến trúc",
+    "headings": [
+      "Sổ quyết định kiến trúc",
+      "Chi tiết quyết định S1",
+      "Nguồn mở và quyền sở hữu implementation",
+      "State, journal và persistence",
+      "Repair, blocked và lịch sử không bị ghi đè",
+      "Bằng chứng đạt foundation và giới hạn nghiệm thu",
+      "ADR 033–037 — Native implementation candidate (28/11/2026)",
+      "033. Một authority lưu bền, hai loại owner, permit chỉ từ claim mới",
+      "034. Process identity và exit proof là dữ liệu bền, inventory không thay receipt",
+      "035. Raw Git export và checker có provenance độc lập",
+      "036. Controller sở hữu job; authenticated local protocol tối thiểu",
+      "037. Evidence có scope, capability thiếu không là success",
+      "ADR 038 — Native workflow/operation lifecycle coupling (repair candidate)",
+      "ADR 039 — Controlled fixture guardian and role-specific fault evidence",
+      "ADR 040 — Capability composition và quy chuẩn phát triển bền vững (architecture refactor candidate)",
+      "ADR 041 — Guard chống architecture drift và review độc lập",
+      "ADR 042 — Query-only database access, minimal workflow capability and review rubric v1 (candidate)",
+      "ADR 043 — Single receipt encoding and explicit read-only backup (candidate)",
+      "ADR 044 — Source-bound evidence v2 and fail-closed benchmark (candidate)",
+      "ADR 045 — One concrete fixture recipe; command result distinct from transport success (candidate)",
+      "ADR 046 — Strict capability and measurement observations (candidate)",
+      "ADR 047 — Guardian reaping and pinned-toolchain evidence (candidate)",
+      "ADR 048 — Separate CI gate planning from process ownership (candidate)",
+      "ADR 049 — Native benchmark evidence contract (candidate)",
+      "ADR 050 — Bounded independent snapshot scan and change detection (candidate)",
+      "ADR 051 — Replay native observation state and isolate receipt output (candidate)",
+      "ADR 052 - Release closure, database restore evidence and host handoff",
+      "ADR 053 — Controlled runtime cancellation and component integration (candidate)",
+      "ADR 054 — Bound read-only probe pipe completion (uncompiled repair candidate)",
+      "ADR 055 — Operator role routes and read-only structured plan proposals (uncompiled)",
+      "ADR 056 — Trusted single-step plan approval, deliberately closed dispatch"
+    ]
+  },
+  {
+    "path": "docs/ARCHITECTURE.md",
+    "classification": "living / normative",
+    "action": "updated; original bytes preserved",
+    "original_bytes": 34945,
+    "original_sha256": "8f625b5f0fef6765100e59a871baa7c714a7b04c095ac875d85a45c0942c8e89",
+    "heading_count": 20,
+    "title": "Kiến trúc Rust Agent Harness",
+    "headings": [
+      "Kiến trúc Rust Agent Harness",
+      "Luồng native đã hiện thực",
+      "1. Quyết định tổng thể",
+      "2. Từ 12 lựa chọn đến trách nhiệm hệ thống",
+      "3. Kiến trúc triển khai mục tiêu",
+      "4. Bounded contexts và Rust Workspace",
+      "Năm crate được tạo ngay",
+      "Ownership và accounting đã được làm rõ trong vòng hiện hành",
+      "Thành phần bổ sung theo nhu cầu",
+      "SOLID cụ thể",
+      "5. Domain model và invariant",
+      "6. Workflow, review độc lập và song song",
+      "7. Nguồn công việc và quản lý scope",
+      "8. Engine routing, quota và failover",
+      "9. Memory và context",
+      "10. Kiểm chứng theo loại dự án",
+      "11. Stack mục tiêu và build-vs-reuse",
+      "Plugin và distributed evolution",
+      "12. Các quyết định chưa cố định",
+      "ADR 055 — Offline planning preflight slice (source only, uncompiled)"
+    ]
+  },
+  {
+    "path": "docs/ARCHITECTURE_CONTINUATION_REPORT.md",
+    "classification": "historical checkpoint",
+    "action": "retained byte-for-byte as historical",
+    "original_bytes": 8682,
+    "original_sha256": "630e25b856a2c213f17c3fba54228a5f770028f8a3d52352aef8fa2ddf86dd2c",
+    "heading_count": 7,
+    "title": "Architecture Excellence — vòng tiếp tục (Rust Agent Harness v0.2.1)",
+    "headings": [
+      "Architecture Excellence — vòng tiếp tục (Rust Agent Harness v0.2.1)",
+      "1. Baseline và phương pháp",
+      "2. Findings và sửa đổi thực tế",
+      "3. Bảo toàn kiến trúc",
+      "4. Kiểm chứng",
+      "5. Architecture rubric v1",
+      "6. Next checkpoint / rollback"
+    ]
+  },
+  {
+    "path": "docs/ARCHITECTURE_EXCELLENCE_REPORT.md",
+    "classification": "historical checkpoint",
+    "action": "retained byte-for-byte as historical",
+    "original_bytes": 11921,
+    "original_sha256": "a681711454447e0d8a143a7676043597874cf678b9d42b9f774e507619c4852f",
+    "heading_count": 8,
+    "title": "Architecture Excellence — báo cáo thực thi vòng 1 (candidate 0.2.1)",
+    "headings": [
+      "Architecture Excellence — báo cáo thực thi vòng 1 (candidate 0.2.1)",
+      "1. Baseline và phạm vi",
+      "2. Findings, sửa đổi và exit criteria",
+      "3. Kiến trúc và dependency",
+      "4. Kết quả kiểm thử",
+      "5. Chấm 33 chỉ báo và quyết định",
+      "6. Benchmark và behavioral acceptance",
+      "7. Khoản nợ và bước tiếp theo"
+    ]
+  },
+  {
+    "path": "docs/ARCHITECTURE_FOUNDATION_RECOVERY_REPORT.md",
+    "classification": "historical checkpoint",
+    "action": "retained byte-for-byte as historical",
+    "original_bytes": 8690,
+    "original_sha256": "749b0d5b87e23ddaa454ed8d9b459812fd6be67aa547c39fffb33406ac62d125",
+    "heading_count": 6,
+    "title": "Rust Agent Harness — Architecture Foundation Recovery",
+    "headings": [
+      "Rust Agent Harness — Architecture Foundation Recovery",
+      "1. Input continuity and scope",
+      "2. Findings and corrections",
+      "3. Verification (actual receipts)",
+      "4. Architecture score and remaining blockers",
+      "5. Next checkpoint (do not accumulate further uncompiled Rust changes)"
+    ]
+  },
+  {
+    "path": "docs/ARCHITECTURE_FOUNDATION_REFACTOR_NEXT_REPORT.md",
+    "classification": "historical checkpoint",
+    "action": "retained byte-for-byte as historical",
+    "original_bytes": 6445,
+    "original_sha256": "53a28b03de4ebaefa0770e0e09e9a80230596eb91d02c31acb507583ea3c930f",
+    "heading_count": 6,
+    "title": "Rust Agent Harness — Foundation Refactor Next",
+    "headings": [
+      "Rust Agent Harness — Foundation Refactor Next",
+      "1. Baseline and scope",
+      "2. Findings and implementation",
+      "3. Actual verification",
+      "4. Architecture rubric",
+      "5. Stop condition and next work"
+    ]
+  },
+  {
+    "path": "docs/ARCHITECTURE_JOURNAL_PROOF_REPORT.md",
+    "classification": "historical checkpoint",
+    "action": "retained byte-for-byte as historical",
+    "original_bytes": 6524,
+    "original_sha256": "a0ac07fd4c8ca45ed93a00517c2d2d5a1b3ce853b7fce23ab0399f26bfd3497b",
+    "heading_count": 6,
+    "title": "Rust Agent Harness — Native Journal Proof Refactor",
+    "headings": [
+      "Rust Agent Harness — Native Journal Proof Refactor",
+      "1. Input and scope",
+      "2. Findings and changes",
+      "3. Evidence",
+      "4. Rubric and decision",
+      "5. Limits and next step"
+    ]
+  },
+  {
+    "path": "docs/ARCHITECTURE_NATIVE_EVIDENCE_REPORT.md",
+    "classification": "historical checkpoint",
+    "action": "retained byte-for-byte as historical",
+    "original_bytes": 6126,
+    "original_sha256": "989fe2f5455347650880b3f2ff370b776c97d70d88ec355790edeb29186b4551",
+    "heading_count": 6,
+    "title": "Rust Agent Harness — Native Evidence Contract Refactor",
+    "headings": [
+      "Rust Agent Harness — Native Evidence Contract Refactor",
+      "1. Baseline và phạm vi",
+      "2. Findings và refactor",
+      "3. Verification",
+      "4. Rubric và quyết định",
+      "5. Hướng tiếp tục có giá trị nhất"
+    ]
+  },
+  {
+    "path": "docs/ARCHITECTURE_REFACTOR_REPORT.md",
+    "classification": "historical checkpoint",
+    "action": "retained byte-for-byte as historical",
+    "original_bytes": 6955,
+    "original_sha256": "71c6fbc7a3dce57cdec3f521c03c781f2594bae44c5d57df9f88484279715c37",
+    "heading_count": 7,
+    "title": "Architecture-first refactor — Rust Agent Harness v0.2.1",
+    "headings": [
+      "Architecture-first refactor — Rust Agent Harness v0.2.1",
+      "What changed",
+      "Engineering governance",
+      "Structural evidence",
+      "Remaining obligations",
+      "Rollback and verification",
+      "Actual verification result"
+    ]
+  },
+  {
+    "path": "docs/ARCHITECTURE_RUBRIC.md",
+    "classification": "living / normative",
+    "action": "retained; current scope indexed",
+    "original_bytes": 9736,
+    "original_sha256": "6e167227b2c177e91d50585cb8f8ff683a1d94592274210c5588ba19ebc90564",
+    "heading_count": 4,
+    "title": "Architecture rubric v1 — bắt buộc đối với refactor và phát triển",
+    "headings": [
+      "Architecture rubric v1 — bắt buộc đối với refactor và phát triển",
+      "Chấm điểm có thể tái lập",
+      "33 chỉ báo và evidence",
+      "Quy trình trước merge"
+    ]
+  },
+  {
+    "path": "docs/ARCHITECTURE_SNAPSHOT_VERIFIER_REPORT.md",
+    "classification": "historical checkpoint",
+    "action": "retained byte-for-byte as historical",
+    "original_bytes": 7267,
+    "original_sha256": "690874c1ee36a898bb98f8f037591fa5d889b736151c40ceef111bf62a65fb20",
+    "heading_count": 6,
+    "title": "Rust Agent Harness - Frozen candidate verifier refactor",
+    "headings": [
+      "Rust Agent Harness - Frozen candidate verifier refactor",
+      "1. Input and scope",
+      "2. Findings and correction",
+      "3. Historical fixture replay and current CI",
+      "4. Architecture evaluation",
+      "5. Limits and next checkpoint"
+    ]
+  },
+  {
+    "path": "docs/ARCHITECTURE_STRENGTHENING_REPORT.md",
+    "classification": "historical checkpoint",
+    "action": "retained byte-for-byte as historical",
+    "original_bytes": 9299,
+    "original_sha256": "9bdad0117a547fdb57231424e95d166d5a9ce0ba0cbc4fd30d48541319143a21",
+    "heading_count": 8,
+    "title": "Rust Agent Harness — củng cố architecture foundation và rubric v1",
+    "headings": [
+      "Rust Agent Harness — củng cố architecture foundation và rubric v1",
+      "1. Phạm vi thay đổi",
+      "2. Kiểm chứng thực tế",
+      "3. Rubric và điểm hiện tại",
+      "4. Nợ kiến trúc và exit criteria",
+      "5. Thực thi kiểm soát về sau",
+      "Reviewer fills actual evidence and all 33 ratings before scoring.",
+      "6. Next checkpoint"
+    ]
+  },
+  {
+    "path": "docs/DEPENDENCY_GOVERNANCE.md",
+    "classification": "living / normative",
+    "action": "updated; original bytes preserved",
+    "original_bytes": 8270,
+    "original_sha256": "3578dccb24119d5303ce199a62c85398d47b269612775c2d52e183b4c48aba2b",
+    "heading_count": 7,
+    "title": "License và quản trị dependency",
+    "headings": [
+      "License và quản trị dependency",
+      "1. Phạm vi và license dự án",
+      "2. Hai loại khóa khác nhau",
+      "3. Thêm và cập nhật dependency",
+      "4. Automated gates và giới hạn",
+      "5. Notices, SBOM và phạm vi phân phối",
+      "6. Definition of done cho F-013"
+    ]
+  },
+  {
+    "path": "docs/ENGINEERING_PRINCIPLES.md",
+    "classification": "living / normative",
+    "action": "retained; current scope indexed",
+    "original_bytes": 21816,
+    "original_sha256": "4e3620f2b0a3facfabc370d065b69f90be83ed9c7ce9e11f3bffe5974f462f96",
+    "heading_count": 8,
+    "title": "Engineering principles — quy chuẩn bắt buộc của Rust Agent Harness",
+    "headings": [
+      "Engineering principles — quy chuẩn bắt buộc của Rust Agent Harness",
+      "1. Mười một nguyên tắc",
+      "2. Bố cục và ownership",
+      "Boundary rules",
+      "3. Quy trình sửa code",
+      "4. Gate và checklist review",
+      "5. Chính sách bắt buộc cho mọi thay đổi tiếp theo",
+      "Frozen candidate observation (ADR 050)"
+    ]
+  },
+  {
+    "path": "docs/ENGINE_CONFORMANCE.md",
+    "classification": "living / normative",
+    "action": "updated; original bytes preserved",
+    "original_bytes": 8863,
+    "original_sha256": "517f6e5a32b2760aa63950ffd96947842df6ea2ba16c49eb363bc52cb1e2ccae",
+    "heading_count": 10,
+    "title": "F-008 và F-011 — Execution ports và engine conformance",
+    "headings": [
+      "F-008 và F-011 — Execution ports và engine conformance",
+      "Native Codex boundary hiện hành",
+      "Lịch sử foundation và thiết kế bổ sung",
+      "Kết luận kiểm chứng",
+      "1. Boundary đã có trong mã",
+      "2. Coverage được thực thi",
+      "3. Usage và quota: phần đã biết và phần chưa biết",
+      "4. Các gate chưa đạt để bật runtime adapter",
+      "5. Lệnh kiểm chứng",
+      "6. Nguồn và provenance"
+    ]
+  },
+  {
+    "path": "docs/ENGINE_SPEC.md",
+    "classification": "living / normative",
+    "action": "updated; original bytes preserved",
+    "original_bytes": 12251,
+    "original_sha256": "c851227b5f17a10893e17e4f77ef8a029fbbe97df76d8898c61a6b51f22a7198",
+    "heading_count": 14,
+    "title": "Đặc tả tích hợp Coding Engine",
+    "headings": [
+      "Đặc tả tích hợp Coding Engine",
+      "1. Ranh giới trách nhiệm",
+      "2. Ma trận khả năng công bố",
+      "3. Các khác biệt decoder phải giữ",
+      "Codex",
+      "Claude Code",
+      "Antigravity",
+      "4. Contract phát hiện khả năng",
+      "5. Interface nhỏ và luồng bất đồng bộ",
+      "6. Auth, quota và kế toán",
+      "7. Session và chuyển engine",
+      "8. Sandbox và nền tảng",
+      "9. Tiêu chí bật adapter",
+      "Nguồn chính thức"
+    ]
+  },
+  {
+    "path": "docs/FUNCTIONAL_MVP_INTEGRATION_REPORT.md",
+    "classification": "historical checkpoint",
+    "action": "retained byte-for-byte as historical",
+    "original_bytes": 5619,
+    "original_sha256": "6c8ae2f0c277d6ce53a0600dd8477971f66d6344a43d33bdb304b0b3eb044a3a",
+    "heading_count": 5,
+    "title": "Rust Agent Harness — Functional MVP integration checkpoint (ADR 054)",
+    "headings": [
+      "Rust Agent Harness — Functional MVP integration checkpoint (ADR 054)",
+      "Input and environment",
+      "Failure mechanism and proposed repair",
+      "Added Rust regression cases (not executed)",
+      "Current verification"
+    ]
+  },
+  {
+    "path": "docs/INDEPENDENT_PRINCIPLES_AUDIT.md",
+    "classification": "historical checkpoint",
+    "action": "retained byte-for-byte as historical",
+    "original_bytes": 14068,
+    "original_sha256": "15c2d1c1075fe87c08dc397e2b862fa2d4cb3444a8013e57d2886a00ddf151af",
+    "heading_count": 6,
+    "title": "Kiểm định độc lập 11 nguyên tắc kiến trúc — Rust Agent Harness",
+    "headings": [
+      "Kiểm định độc lập 11 nguyên tắc kiến trúc — Rust Agent Harness",
+      "1. Định danh và thực nghiệm",
+      "2. Đánh giá từng nguyên tắc (không chấm điểm hình thức)",
+      "3. Audit guard: kết quả mutation trước/sau",
+      "4. Governance thay đổi cụ thể",
+      "5. Thứ tự khắc phục trước khi phát triển feature"
+    ]
+  },
+  {
+    "path": "docs/INDEPENDENT_REVIEW_REPAIR_REPORT.md",
+    "classification": "historical checkpoint",
+    "action": "retained byte-for-byte as historical",
+    "original_bytes": 9521,
+    "original_sha256": "b421f7dcce5f14ed170209e1349a7175378aa190c06c658c4181f0c6d1f348bf",
+    "heading_count": 7,
+    "title": "Rust Agent Harness — Independent review repair candidate (0.2.1)",
+    "headings": [
+      "Rust Agent Harness — Independent review repair candidate (0.2.1)",
+      "1. Baseline, phạm vi và quyết định",
+      "2. Chi tiết IR-01 đến IR-06",
+      "3. Kiểm chứng mới và tính toàn vẹn",
+      "Benchmark",
+      "4. Tự review giới hạn và điều kiện còn lại",
+      "5. Checkpoint bắt buộc kế tiếp (không bỏ gate)"
+    ]
+  },
+  {
+    "path": "docs/INTERFACES.md",
+    "classification": "living / normative",
+    "action": "updated; original bytes preserved",
+    "original_bytes": 5230,
+    "original_sha256": "d9a7fd9217b299d737d40facade96564b53812bc90eb9cfd6d413e11033bc42a",
+    "heading_count": 7,
+    "title": "Giao diện, API và MCP — hợp đồng mục tiêu",
+    "headings": [
+      "Giao diện, API và MCP — hợp đồng mục tiêu",
+      "Một authority, nhiều client",
+      "REST draft v1",
+      "TUI",
+      "Web",
+      "MCP",
+      "ACP khác MCP"
+    ]
+  },
+  {
+    "path": "docs/NATIVE_E2E_IMPLEMENTATION_PLAN.md",
+    "classification": "living / normative",
+    "action": "retained; current scope indexed",
+    "original_bytes": 28432,
+    "original_sha256": "f1f45cda8f6a70c6361502541f158d46c4369cddc256eae658486edb9e394629",
+    "heading_count": 19,
+    "title": "Kế hoạch thực thi Native End-to-End — Rust Agent Harness",
+    "headings": [
+      "Kế hoạch thực thi Native End-to-End — Rust Agent Harness",
+      "1. Mục tiêu, phạm vi, chống scope creep",
+      "Năng lực tối thiểu phải đạt",
+      "Ngoài phạm vi lát M1 đầu tiên",
+      "2. Hiện trạng đúng từ source",
+      "3. Kiến trúc đích: modular monolith + process isolation",
+      "3.1. Bản đồ sở hữu thay đổi, không tăng crate",
+      "3.2. Durable authority model",
+      "3.3. Trạng thái operation và crash transition",
+      "3.4. Supervisor contract / isolation",
+      "4. Accounting: bất biến và tiếp diễn",
+      "5. Checker độc lập và candidate provenance",
+      "6. Các gate, trình tự và công việc song song",
+      "Các luồng có thể làm song song sau khi prerequisite đã verified",
+      "Bó PR triển khai để tránh big-bang refactor",
+      "7. Fault injection matrix (phải có actual observations)",
+      "8. Nghiệm thu định lượng và quy tắc chứng cứ",
+      "9. Cách theo dõi và tiếp tục công việc",
+      "Ghi chú về bản thay đổi kèm kế hoạch này"
+    ]
+  },
+  {
+    "path": "docs/NATIVE_E2E_IMPLEMENTATION_REPORT.md",
+    "classification": "historical checkpoint",
+    "action": "retained byte-for-byte as historical",
+    "original_bytes": 23444,
+    "original_sha256": "f92f2b03c462c4b18b967a4f2f45a28f31447a83f67c89abee69c40ca2fdb771",
+    "heading_count": 19,
+    "title": "Báo cáo thực thi Native E2E — Rust Agent Harness",
+    "headings": [
+      "Báo cáo thực thi Native E2E — Rust Agent Harness",
+      "Kết luận và phạm vi",
+      "1. Nguồn và khả năng tái lập",
+      "2. Kiến trúc và quyền",
+      "Durable ownership",
+      "Journal và terminal proof",
+      "Process supervision",
+      "Snapshot, checker và independent oracle",
+      "Accounting và continuation",
+      "Local controller",
+      "3. Những lỗi cụ thể đã phát hiện và sửa trong triển khai",
+      "4. Bằng chứng kiểm chứng",
+      "5. Các gate còn chặn nghiệm thu toàn bộ",
+      "6. Runbook hoàn tất trên môi trường phù hợp",
+      "7. Rollback và vận hành",
+      "8. Checkpoint nghiệm thu cuối trên source hiện hành",
+      "Tối ưu và kết quả regression giữ nguyên ngưỡng",
+      "Native fixture measurement riêng",
+      "Kết luận gate"
+    ]
+  },
+  {
+    "path": "docs/RELEASE_CLOSURE_REPORT.md",
+    "classification": "historical checkpoint",
+    "action": "retained byte-for-byte as historical",
+    "original_bytes": 3951,
+    "original_sha256": "d4da9260f5a84717fd6ec743c48e94634f96d93dc855a8953471cc81c8e43614",
+    "heading_count": 4,
+    "title": "Release closure candidate: implementation and validation report",
+    "headings": [
+      "Release closure candidate: implementation and validation report",
+      "Input, host and decisions",
+      "Executed evidence",
+      "Remaining 16-criterion work"
+    ]
+  },
+  {
+    "path": "docs/RELEASE_CLOSURE_RUNBOOK.md",
+    "classification": "living / normative",
+    "action": "updated; original bytes preserved",
+    "original_bytes": 10637,
+    "original_sha256": "7335da53e2725df64f7da570e48ff1709e5e0abc1420581c3727c7eb29e7008c",
+    "heading_count": 10,
+    "title": "Release closure: operator runbook (0.2.1 candidate)",
+    "headings": [
+      "Release closure: operator runbook (0.2.1 candidate)",
+      "1. Host and verified source",
+      "Bash, project root, unique output (not an existing run directory).",
+      "Inspect foundation/results.json. Nonzero blocks; stop here if rc is nonzero.",
+      "2. Backup, restore and migration drill",
+      "Restore to a *new* database using the same validated snapshot operation.",
+      "Copy candidate bytes only after the trusted fixture has stopped and frozen.",
+      "3. Compiled performance, review and production boundary",
+      "Do not continue if either build failed. Inspect compiler-artifact paths.",
+      "4. Remaining implementation, not a command checklist"
+    ]
+  },
+  {
+    "path": "docs/RESEARCH.md",
+    "classification": "living / normative",
+    "action": "updated; original bytes preserved",
+    "original_bytes": 20259,
+    "original_sha256": "72ec1be1cdc21d204bafda1b10e4840f8f153eed9ffc057f0be78097faac2c0f",
+    "heading_count": 14,
+    "title": "Khảo sát mã nguồn mở cho Rust Agent Harness",
+    "headings": [
+      "Khảo sát mã nguồn mở cho Rust Agent Harness",
+      "1. Kết luận kiến trúc",
+      "2. Phạm vi và độ tin cậy",
+      "3. Ma trận build-vs-reuse",
+      "3.1. Symphony: nguồn đối chiếu cho S1",
+      "4. Codex: Rust runtime và giao diện dùng chung",
+      "5. Goose và oi-kit: provider khác coding runtime",
+      "6. OpenHands SDK: tách core khỏi ứng dụng",
+      "7. OpenHands Automation: lifecycle ngoài agent",
+      "8. ACP: chuẩn giao tiếp tùy chọn",
+      "9. LangGraph và Temporal: phục hồi đúng nghĩa",
+      "10. Ánh xạ vào 12 lựa chọn dự án",
+      "11. SOLID và tiêu chí chọn dependency",
+      "12. Công việc khảo sát tiếp theo"
+    ]
+  },
+  {
+    "path": "docs/ROADMAP.md",
+    "classification": "living / normative",
+    "action": "updated; original bytes preserved",
+    "original_bytes": 22989,
+    "original_sha256": "09665c0b1ab05eb873421ee4727288f607c0adb5f2f5db0293fbfb85c52a3fd1",
+    "heading_count": 16,
+    "title": "Lộ trình triển khai Rust Agent Harness",
+    "headings": [
+      "Lộ trình triển khai Rust Agent Harness",
+      "Checkpoint native implementation lịch sử",
+      "Lịch sử kế hoạch trước implementation",
+      "1. Điểm xuất phát và các mốc sản phẩm",
+      "S1 đã giải quyết gì, còn giới hạn nào?",
+      "2. Critical path và dependency",
+      "3. M0 — Khảo sát thực nghiệm và chốt contract",
+      "4. M1 — MVP bền vững, tuần tự, một engine",
+      "5. M2 — Ba engine, routing và TUI",
+      "6. M3 — Verification độc lập và nhiều repository",
+      "7. M4 — Web, REST/MCP và GitHub intake",
+      "8. M5 — Tự động hóa tác động ngoài và production hardening",
+      "9. M6 — Plugin và remote workers",
+      "10. Backlog P0 ưu tiên",
+      "11. NFR, fault injection và benchmark",
+      "12. Traceability tới yêu cầu người dùng"
+    ]
+  },
+  {
+    "path": "docs/ROLE_ORCHESTRATION.md",
+    "classification": "living / normative",
+    "action": "updated; original bytes preserved",
+    "original_bytes": 5309,
+    "original_sha256": "3dffbdffa253da87c7d024656b304d77e29621218420f3e23ebf911369e031be",
+    "heading_count": 4,
+    "title": "Role-based orchestration — lát structured plan đầu tiên (ADR 055)",
+    "headings": [
+      "Role-based orchestration — lát structured plan đầu tiên (ADR 055)",
+      "Luồng sử dụng sau khi build thành công",
+      "Quy tắc validation",
+      "Những phần còn lại theo đề xuất được duyệt"
+    ]
+  },
+  {
+    "path": "docs/ROLE_ORCHESTRATION_REPORT.md",
+    "classification": "historical checkpoint",
+    "action": "retained byte-for-byte as historical",
+    "original_bytes": 4035,
+    "original_sha256": "2fe137b549da07c7601d2b653d803da188962f4371514f11c7396659f3a09604",
+    "heading_count": 4,
+    "title": "Rust Agent Harness — Role-Based Orchestration First Slice (ADR 055)",
+    "headings": [
+      "Rust Agent Harness — Role-Based Orchestration First Slice (ADR 055)",
+      "Scope and result",
+      "Actual verification",
+      "Next acceptance steps"
+    ]
+  },
+  {
+    "path": "docs/ROUND1_COMPILED_REVIEW.md",
+    "classification": "historical checkpoint",
+    "action": "retained byte-for-byte as historical",
+    "original_bytes": 17429,
+    "original_sha256": "1ed7203393783be273a8784a59105ea7c274c1b3b58a025613a76fb4457ad39e",
+    "heading_count": 16,
+    "title": "Review vòng 1 — compiled architecture continuation",
+    "headings": [
+      "Review vòng 1 — compiled architecture continuation",
+      "1. Nguồn và lịch sử",
+      "2. Thay đổi kiến trúc đã hoàn thành",
+      "Ownership trong domain",
+      "Accounting contract thuộc application",
+      "SQLite có giới hạn nhận việc",
+      "Migration 0006 bảo vệ ledger và projections",
+      "Giảm tranh writer lock khi startup",
+      "Guard và receipt gắn với nguồn thật",
+      "3. Kiểm chứng cuối",
+      "4. Benchmark release",
+      "Phạm vi và phương pháp",
+      "Kết quả cuối",
+      "Giữ đầy đủ những lần đo chưa đạt",
+      "5. Review và giới hạn nghiệm thu",
+      "6. Tái chạy và bàn giao"
+    ]
+  },
+  {
+    "path": "docs/RUNTIME_INTEGRATION_REPORT.md",
+    "classification": "historical checkpoint",
+    "action": "retained byte-for-byte as historical",
+    "original_bytes": 6579,
+    "original_sha256": "9a34317643dadc92ab7453c8a9c4196216ca66df8803bcaf94f8911582d9304f",
+    "heading_count": 6,
+    "title": "Rust Agent Harness — Runtime Integration Candidate (ADR 053)",
+    "headings": [
+      "Rust Agent Harness — Runtime Integration Candidate (ADR 053)",
+      "Input and host",
+      "Runtime defects and fixes",
+      "Real component integration",
+      "Reproduce",
+      "Final verification"
+    ]
+  },
+  {
+    "path": "docs/S1_1_REVIEW.md",
+    "classification": "historical checkpoint",
+    "action": "retained byte-for-byte as historical",
+    "original_bytes": 10306,
+    "original_sha256": "037b2eca123b5f25890e516a7435a6741779ad2a90cf9016295b77c60604ce55",
+    "heading_count": 8,
+    "title": "S1.1 Correctness Hardening — review và biên bản bàn giao 0.2.1 candidate",
+    "headings": [
+      "S1.1 Correctness Hardening — review và biên bản bàn giao 0.2.1 candidate",
+      "Phán quyết",
+      "Checklist S1.1",
+      "Đối chiếu A–E",
+      "Invariants và failure windows",
+      "Receipt kiểm chứng cuối",
+      "Kiểm tra còn phải thực hiện",
+      "Lựa chọn ngoài hướng dẫn"
+    ]
+  },
+  {
+    "path": "docs/S1_REVIEW.md",
+    "classification": "historical checkpoint",
+    "action": "retained byte-for-byte as historical",
+    "original_bytes": 20327,
+    "original_sha256": "561a8e34bf46be8be957a1c416bd84591b0a87045a77ee87efcdc62c12d3b2da",
+    "heading_count": 18,
+    "title": "Review độc lập sau sửa — S1 Foundation Hardening",
+    "headings": [
+      "Review độc lập sau sửa — S1 Foundation Hardening",
+      "1. Kết luận",
+      "2. Ma trận F-001–F-013",
+      "3. Tại sao kiến trúc mới vững hơn",
+      "3.1 Task không còn gánh execution lifecycle",
+      "3.2 Authority được giải quyết trước dispatch",
+      "3.3 Contract mô tả điều phải kiểm",
+      "3.4 Engine completion không cấp acceptance",
+      "3.5 Persistence là command transaction, không phải generic overwrite",
+      "3.6 Budget không tự được trả lại khi trạng thái chưa rõ",
+      "4. Những lỗi được tìm và sửa trong chính lượt review này",
+      "5. Bằng chứng kiểm chứng",
+      "Crash evidence chứng minh gì",
+      "6. Kết quả khảo sát nguồn mở",
+      "7. Review SOLID và phạm vi mở rộng",
+      "8. Các gate còn mở trước M1 có thể vận hành",
+      "9. Lộ trình được khuyến nghị sau review",
+      "Nguồn chính"
+    ]
+  },
+  {
+    "path": "docs/SECURITY_RECOVERY.md",
+    "classification": "living / normative",
+    "action": "updated; original bytes preserved",
+    "original_bytes": 17303,
+    "original_sha256": "6865bf6eef8699ea459aa421e3ee17b4537095b9c9564288329ba16d2cabcbec",
+    "heading_count": 14,
+    "title": "Bảo mật, tác động bên ngoài và phục hồi",
+    "headings": [
+      "Bảo mật, tác động bên ngoài và phục hồi",
+      "Native implementation hiện hành",
+      "Lịch sử foundation và thiết kế bổ sung",
+      "Phần đã có ở S1",
+      "1. Mô hình tin cậy và mức bảo đảm",
+      "2. Process supervision và credentials",
+      "3. Policy và approval phải gắn đúng thao tác",
+      "4. Persistence và ranh giới transaction",
+      "5. Không có exactly-once tự động",
+      "6. Leases, fencing và stale workers",
+      "7. Git và deploy qua broker",
+      "8. Trình tự recovery",
+      "9. Gate bắt buộc trước production",
+      "Nguồn chính thức"
+    ]
+  },
+  {
+    "path": "docs/TRUSTED_SINGLE_STEP.md",
+    "classification": "living / normative",
+    "action": "updated; original bytes preserved",
+    "original_bytes": 4294,
+    "original_sha256": "31f4c617d0a32c69f45dc3222690318483731c9aa518f90c41471e222dc8eaa6",
+    "heading_count": 4,
+    "title": "Trusted single-step planning registry — ADR 056",
+    "headings": [
+      "Trusted single-step planning registry — ADR 056",
+      "Current behavior",
+      "On an authorized compiler host",
+      "Next vertical slice (not implemented)"
+    ]
+  },
+  {
+    "path": "docs/TRUSTED_SINGLE_STEP_REPORT.md",
+    "classification": "historical checkpoint",
+    "action": "retained byte-for-byte as historical",
+    "original_bytes": 4297,
+    "original_sha256": "c01abfc4ed49c193c5b79ec9ced352609243488cad44d3c3581a6d265ed532a4",
+    "heading_count": 6,
+    "title": "Rust Agent Harness — Trusted Single-Step Registry (ADR 056)",
+    "headings": [
+      "Rust Agent Harness — Trusted Single-Step Registry (ADR 056)",
+      "Phạm vi và baseline",
+      "Thay đổi",
+      "Kiểm chứng",
+      "Giới hạn / quyết định",
+      "Bước tiếp"
+    ]
+  },
+  {
+    "path": "docs/VERIFICATION.md",
+    "classification": "living / normative",
+    "action": "updated; original bytes preserved",
+    "original_bytes": 9482,
+    "original_sha256": "2816392bf5d084a270bbd16fad8088ae00a090d3b20f88fb2d7aaa4e0be94e69",
+    "heading_count": 9,
+    "title": "Chiến lược kiểm chứng",
+    "headings": [
+      "Chiến lược kiểm chứng",
+      "Native implementation hiện hành",
+      "Lịch sử foundation và thiết kế bổ sung",
+      "1. Các tầng và oracle",
+      "2. Evidence production cần gì",
+      "3. Fault injection bắt buộc trước production",
+      "4. Verification profiles",
+      "5. CI/CD của Harness",
+      "6. Benchmark và tiêu chí sản phẩm"
+    ]
+  },
+  {
+    "path": "fixtures/engines/README.md",
+    "classification": "living / normative",
+    "action": "retained; current scope indexed",
+    "original_bytes": 3262,
+    "original_sha256": "10d67ccfa13caebf2e3722c4de30199246487e2e26dfff6dec120a9e5ce6aa2c",
+    "heading_count": 5,
+    "title": "Offline engine conformance fixtures",
+    "headings": [
+      "Offline engine conformance fixtures",
+      "Phạm vi đã hiện thực",
+      "Giới hạn phải giữ khi bật engine thật",
+      "Chạy",
+      "Primary sources"
+    ]
+  },
+  {
+    "path": "validation/README.md",
+    "classification": "living / normative",
+    "action": "retained; current scope indexed",
+    "original_bytes": 1206,
+    "original_sha256": "95eb312fa9cf0f3eb2df22b314a5edd9dfee16588660becb10b40d50cb7963c5",
+    "heading_count": 1,
+    "title": "Bằng chứng kiểm chứng S1.1 candidate",
+    "headings": [
+      "Bằng chứng kiểm chứng S1.1 candidate"
+    ]
+  },
+  {
+    "path": "validation/s1-baseline/README.md",
+    "classification": "living / normative",
+    "action": "retained; current scope indexed",
+    "original_bytes": 1126,
+    "original_sha256": "5832b52e6251157564623b71ef479299bcf897cc51fe33b0f224fbb53b105535",
+    "heading_count": 1,
+    "title": "Bằng chứng kiểm chứng S1",
+    "headings": [
+      "Bằng chứng kiểm chứng S1"
+    ]
+  }
+]

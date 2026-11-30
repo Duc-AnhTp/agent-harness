@@ -1,0 +1,15 @@
+test_failed_input_replaces_stale_success_receipt (__main__.BenchmarkOracleTests.test_failed_input_replaces_stale_success_receipt) ... ok
+test_missing_fields_are_rejected (__main__.BenchmarkOracleTests.test_missing_fields_are_rejected) ... ok
+test_nonzero_subprocess_never_becomes_a_sample (__main__.BenchmarkOracleTests.test_nonzero_subprocess_never_becomes_a_sample) ... ok
+test_reopen_mismatch_is_rejected (__main__.BenchmarkOracleTests.test_reopen_mismatch_is_rejected) ... ok
+test_rss_and_latency_regression_are_not_hidden_by_faster_throughput (__main__.BenchmarkOracleTests.test_rss_and_latency_regression_are_not_hidden_by_faster_throughput) ... ok
+test_successful_exit_with_invalid_json_is_rejected (__main__.BenchmarkOracleTests.test_successful_exit_with_invalid_json_is_rejected) ... ok
+test_three_percent_boundary_and_missing_memory_remain_explicit (__main__.BenchmarkOracleTests.test_three_percent_boundary_and_missing_memory_remain_explicit) ... ok
+test_timeout_invalidates_operation (__main__.BenchmarkOracleTests.test_timeout_invalidates_operation) ... ok
+test_undersized_or_unbalanced_trial_set_is_rejected (__main__.BenchmarkOracleTests.test_undersized_or_unbalanced_trial_set_is_rejected) ... ok
+test_wrong_acceptance_or_charge_or_durability_is_rejected (__main__.BenchmarkOracleTests.test_wrong_acceptance_or_charge_or_durability_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.311s
+
+OK

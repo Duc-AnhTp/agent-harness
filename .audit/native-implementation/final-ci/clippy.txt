@@ -1,0 +1,5 @@
+    Checking harness-protocol v0.2.1 (/workspace/scratch/8f58e417c482/native/rust-agent-harness/crates/harness-protocol)
+    Checking harness-application v0.2.1 (/workspace/scratch/8f58e417c482/native/rust-agent-harness/crates/harness-application)
+    Checking harness-cli v0.2.1 (/workspace/scratch/8f58e417c482/native/rust-agent-harness/apps/harness-cli)
+    Checking harness-domain v0.2.1 (/workspace/scratch/8f58e417c482/native/rust-agent-harness/crates/harness-domain)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.57s

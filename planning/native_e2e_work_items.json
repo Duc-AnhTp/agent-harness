@@ -1,0 +1,749 @@
+{
+  "schema_version": 1,
+  "name": "Native end-to-end execution and independent verification",
+  "source_baseline": "Rust Agent Harness S1.1 v0.2.1 Round 1 compiled maintenance candidate",
+  "release_policy": "No transition to production or native dispatch without recorded evidence for all required gates",
+  "status": "implemented_local_with_blocked_acceptance",
+  "work_items": [
+    {
+      "id": "Q-01",
+      "phase": "G0",
+      "title": "Persist cross-OS CI and supply-chain receipts",
+      "lane": "quality",
+      "priority": "P1",
+      "depends_on": [],
+      "write_scopes": [
+        "infra.ci"
+      ],
+      "deliverables": [
+        "GitHub Actions artifacts for each OS and supply chain"
+      ],
+      "acceptance": [
+        "Every matrix job uploads its receipt even after failure",
+        "SHA/run ID and per-command exit codes retained"
+      ],
+      "rollback": "Revert additive workflow steps",
+      "status": "implemented_local",
+      "evidence": [
+        "docs/NATIVE_E2E_IMPLEMENTATION_REPORT.md"
+      ],
+      "implementation_scope": "Pinned three-OS workflow retains failure receipts; Linux job invokes native fixture/controller gates.",
+      "remaining": [
+        "Remote GitHub runs on an identical commit have not been observed."
+      ]
+    },
+    {
+      "id": "Q-02",
+      "phase": "G0",
+      "title": "Machine-validate dependency-ordered native plan",
+      "lane": "quality",
+      "priority": "P1",
+      "depends_on": [],
+      "write_scopes": [
+        "planning.manifest",
+        "scripts.plan_gate"
+      ],
+      "deliverables": [
+        "Native work manifest and fail-closed validator"
+      ],
+      "acceptance": [
+        "Unknown prerequisites, dependency cycles and unsafe parallel resource overlaps fail",
+        "Unproven work cannot be marked verified"
+      ],
+      "rollback": "Remove additive plan gate without touching runtime",
+      "status": "verified",
+      "evidence": [
+        "validation/native_plan_validation_20261128.txt"
+      ],
+      "implementation_scope": "Fail-closed planning validator and negative cases retained.",
+      "remaining": [
+        "This verifies planning structure only, not runtime acceptance."
+      ]
+    },
+    {
+      "id": "G0-01",
+      "phase": "G0",
+      "title": "Lock baseline commit, toolchain, runtime fixture and evidence contract",
+      "lane": "quality",
+      "priority": "P0",
+      "depends_on": [
+        "Q-02"
+      ],
+      "write_scopes": [
+        "audit.baseline"
+      ],
+      "deliverables": [
+        "Clean commit SHA, Rust 1.100.0, exact build/test receipts, synthetic comparator and immutable native fixtures"
+      ],
+      "acceptance": [
+        "Reproducible baseline on supported OS",
+        "Source SHA, fixture SHA, binary SHA and CI run ID recorded"
+      ],
+      "rollback": "No production mutation; preserve baseline in audit",
+      "status": "implemented_local",
+      "evidence": [
+        "docs/NATIVE_E2E_IMPLEMENTATION_REPORT.md"
+      ],
+      "implementation_scope": "Exact input ZIP SHA verified; Rust 1.100.0 cached toolchain and local baseline gates rerun.",
+      "remaining": [
+        "No published commit/CI run ID or three-OS baseline exists for this artifact."
+      ]
+    },
+    {
+      "id": "G0-02",
+      "phase": "G0",
+      "title": "Approve authoritative execution state/identity ADR",
+      "lane": "architecture",
+      "priority": "P0",
+      "depends_on": [
+        "G0-01"
+      ],
+      "write_scopes": [
+        "docs.authority_adr"
+      ],
+      "deliverables": [
+        "State transitions, owner/epoch/claim semantics, error taxonomy, risk model"
+      ],
+      "acceptance": [
+        "Single durable claim authority defined for builder and checker",
+        "No unsupported exactly-once or OS sandbox claims"
+      ],
+      "rollback": "ADR supersession, no schema/code rollback",
+      "status": "implemented_local",
+      "evidence": [
+        "docs/NATIVE_E2E_IMPLEMENTATION_REPORT.md"
+      ],
+      "implementation_scope": "ADRs 033-037 encode single claim authority, namespace identity, receipt preimages and evidence scopes.",
+      "remaining": [
+        "Production architecture sign-off awaits all dependent runtime gates."
+      ]
+    },
+    {
+      "id": "Q-03",
+      "phase": "G0",
+      "title": "Real Rust concurrent fresh-database / WAL-startup regression",
+      "lane": "quality",
+      "priority": "P2",
+      "depends_on": [
+        "G0-01"
+      ],
+      "write_scopes": [
+        "tests.sqlite_startup"
+      ],
+      "deliverables": [
+        "Two independent processes starting on a missing DB, competing WAL/migration, digest/FK assertions"
+      ],
+      "acceptance": [
+        "No SQLITE_BUSY regression, exactly one migration history and valid WAL/FULL/FK",
+        "Rerun both Windows and Linux Rust integration tests"
+      ],
+      "rollback": "Revert test-only changes; repair implementation separately if red",
+      "status": "implemented_local",
+      "evidence": [
+        "docs/NATIVE_E2E_IMPLEMENTATION_REPORT.md",
+        ".audit/native-implementation/fresh-db-two-processes-final/receipt.json"
+      ],
+      "implementation_scope": "Six fresh nonexistent DB rounds with two independent Rust OS processes per round, distinct PIDs and readiness/hold barriers; WAL/FULL/FK/integrity and seven exact migration digests verified. Threaded regressions and bounded idempotent WAL configuration retry also retained.",
+      "remaining": [
+        "Windows rerun remains unobserved; Linux evidence does not certify other OSes or power loss."
+      ]
+    },
+    {
+      "id": "Q-04",
+      "phase": "G0",
+      "title": "Backup/restore and corruption drill",
+      "lane": "quality",
+      "priority": "P1",
+      "depends_on": [
+        "G0-01"
+      ],
+      "write_scopes": [
+        "tests.sqlite_backup"
+      ],
+      "deliverables": [
+        "Online SQLite backup API fixture, WAL, restore and corruption negative cases"
+      ],
+      "acceptance": [
+        "Restored schema/ledger/journal hashes and FK/integrity checks match source",
+        "Corruption or partial restore fails closed"
+      ],
+      "rollback": "No automated restore to user database; remove drill artifacts",
+      "status": "implemented_local",
+      "evidence": [
+        "docs/NATIVE_E2E_IMPLEMENTATION_REPORT.md"
+      ],
+      "implementation_scope": "SQLite online backup API, no-overwrite destination, restore/hash/FK/integrity and corruption tests.",
+      "remaining": [
+        "Production restore rehearsal and cross-OS evidence remain unobserved."
+      ]
+    },
+    {
+      "id": "G1-01",
+      "phase": "G1",
+      "title": "Hydrate aggregate and align persisted Builder ExecutionOwner",
+      "lane": "ownership",
+      "priority": "P0",
+      "depends_on": [
+        "G0-02"
+      ],
+      "write_scopes": [
+        "domain.builder_owner",
+        "application.execution_owner"
+      ],
+      "deliverables": [
+        "Typed owner projection from persisted epoch/revision/attempt/scope",
+        "No public authority minted from stale DB snapshots"
+      ],
+      "acceptance": [
+        "Stale epoch/scope/attempt cannot freeze or record failure",
+        "Interrupted reload never reclaims dispatch authority"
+      ],
+      "rollback": "Keep migration additive; retain old read adapter until conformance",
+      "status": "implemented_local",
+      "evidence": [
+        "docs/NATIVE_E2E_IMPLEMENTATION_REPORT.md"
+      ],
+      "implementation_scope": "Persisted attempt hydration retains history and aligns domain owner scope/epoch/revision/fence.",
+      "remaining": [
+        "Prerequisite acceptance remains open; no authority is restored from a read snapshot."
+      ]
+    },
+    {
+      "id": "G1-02",
+      "phase": "G1",
+      "title": "Separate immutable VerificationOwner from reloadable QA lease",
+      "lane": "ownership",
+      "priority": "P0",
+      "depends_on": [
+        "G1-01"
+      ],
+      "write_scopes": [
+        "domain.verification_owner",
+        "application.verification"
+      ],
+      "deliverables": [
+        "Move-only verification authority tied to claim, candidate and contract"
+      ],
+      "acceptance": [
+        "Replay and policy rotation rejected before independent checker spawn",
+        "Only one checker permit per durable claim"
+      ],
+      "rollback": "Keep old entry disabled, preserve one-time claims",
+      "status": "implemented_local",
+      "evidence": [
+        "docs/NATIVE_E2E_IMPLEMENTATION_REPORT.md"
+      ],
+      "implementation_scope": "VerificationOwner and separate one-use native QA claim; ownerless decision path rejects hydrated durable owner.",
+      "remaining": [
+        "Strong isolated checker and live integration gates remain open."
+      ]
+    },
+    {
+      "id": "G1-03",
+      "phase": "G1",
+      "title": "Forward-only native operation intent/claim/reconciliation schema",
+      "lane": "persistence",
+      "priority": "P0",
+      "depends_on": [
+        "G0-02"
+      ],
+      "write_scopes": [
+        "sqlite.native_ops",
+        "migrations.native_ops"
+      ],
+      "deliverables": [
+        "Migration 0007 intent + claim + process/effect observation model",
+        "CAS predicates, idempotency and index plan"
+      ],
+      "acceptance": [
+        "Intent committed before spawn; duplicate/replayed claim denied",
+        "Upgrade v1-v6 preserves bytes/history; crash boundaries tested"
+      ],
+      "rollback": "Transaction rollback before deployment; forward migration after deployment",
+      "status": "implemented_local",
+      "evidence": [
+        "docs/NATIVE_E2E_IMPLEMENTATION_REPORT.md"
+      ],
+      "implementation_scope": "Forward migration0007, atomic observations/artifacts, CAS, claim replay denial and crash tests.",
+      "remaining": [
+        "Full independent three-OS and deployment migration acceptance remain open."
+      ]
+    },
+    {
+      "id": "G2-01",
+      "phase": "G2",
+      "title": "Introduce narrow ProcessSupervisor and ExecutionDriver ports",
+      "lane": "runtime",
+      "priority": "P0",
+      "depends_on": [
+        "G1-03"
+      ],
+      "write_scopes": [
+        "application.supervisor_port"
+      ],
+      "deliverables": [
+        "Spawn request/receipt, handle identity, deadline/cancel/result, bounded stdout/stderr"
+      ],
+      "acceptance": [
+        "No shell interpolation; explicit program/argv/env/CWD",
+        "Unauthorized or unclaimed request cannot reach spawn"
+      ],
+      "rollback": "Keep native capability behind disabled feature/capability flag",
+      "status": "implemented_local",
+      "evidence": [
+        "docs/NATIVE_E2E_IMPLEMENTATION_REPORT.md"
+      ],
+      "implementation_scope": "Runtime-neutral ProcessSupervisor, NativeStages, NativeRunExecutor and move-only dispatch permit.",
+      "remaining": [
+        "Live restricted profile activation is deliberately unavailable."
+      ]
+    },
+    {
+      "id": "G2-02",
+      "phase": "G2",
+      "title": "Implement Linux process lifecycle and durable process receipt",
+      "lane": "runtime",
+      "priority": "P0",
+      "depends_on": [
+        "G2-01"
+      ],
+      "write_scopes": [
+        "adapters.native_linux",
+        "tests.process_linux"
+      ],
+      "deliverables": [
+        "Process groups, timeout, cancellation, stdout limits, create/exit receipts"
+      ],
+      "acceptance": [
+        "Parent/child cleanup under kill/timeout",
+        "Crash between spawn and registration is detected/quarantined"
+      ],
+      "rollback": "Disable native profile; no implicit retry",
+      "status": "implemented_local",
+      "evidence": [
+        "docs/NATIVE_E2E_IMPLEMENTATION_REPORT.md"
+      ],
+      "implementation_scope": "Linux process groups, bounded IO, deadline/cancel, RAII cleanup, boot/namespace/start identity and exit receipts.",
+      "remaining": [
+        "Controlled group scope does not contain malicious setsid; restricted crash recovery cannot infer inner namespace teardown."
+      ]
+    },
+    {
+      "id": "G2-03",
+      "phase": "G2",
+      "title": "Enforce isolated workspace and capability containment",
+      "lane": "runtime",
+      "priority": "P0",
+      "depends_on": [
+        "G2-02"
+      ],
+      "write_scopes": [
+        "adapters.sandbox",
+        "tests.sandbox"
+      ],
+      "deliverables": [
+        "Read/write allowlists, worktree containment, secrets boundary, verified OS support matrix"
+      ],
+      "acceptance": [
+        "Attempts to access trusted SQLite/credentials/control socket fail",
+        "If isolation cannot be attested, native capability stays disabled"
+      ],
+      "rollback": "Fail closed; quarantine worktree and disable profile",
+      "status": "blocked",
+      "evidence": [
+        "docs/NATIVE_E2E_IMPLEMENTATION_REPORT.md"
+      ],
+      "implementation_scope": "Restricted bubblewrap backend and fail-closed capability probe implemented.",
+      "remaining": [
+        "Host denies required namespace/network setup; no verified sandbox or escape/secret-access proof."
+      ]
+    },
+    {
+      "id": "G2-04",
+      "phase": "G2",
+      "title": "Pin one live engine and capture protocol conformance",
+      "lane": "engine",
+      "priority": "P0",
+      "depends_on": [
+        "G2-02"
+      ],
+      "write_scopes": [
+        "adapters.engine_live",
+        "tests.engine_capture"
+      ],
+      "deliverables": [
+        "Versioned Codex profile (subject to live probe), bounded decoder, error/quota/terminal fixtures"
+      ],
+      "acceptance": [
+        "Malformed and contradictory terminal events fail closed",
+        "Live capture binds executable version and session identity"
+      ],
+      "rollback": "Disable live adapter; retain offline fixtures",
+      "status": "blocked",
+      "evidence": [
+        "docs/NATIVE_E2E_IMPLEMENTATION_REPORT.md"
+      ],
+      "implementation_scope": "Installed Codex executable/version/help probe, bounded launch plan and strict offline protocol tests.",
+      "remaining": [
+        "No live auth/egress/inference/quota/terminal/cancellation conformance; live execution remains disabled."
+      ]
+    },
+    {
+      "id": "G3-01",
+      "phase": "G3",
+      "title": "Implement typed claimed-unknown reconciliation",
+      "lane": "recovery",
+      "priority": "P0",
+      "depends_on": [
+        "G1-03",
+        "G2-02"
+      ],
+      "write_scopes": [
+        "application.reconciliation",
+        "sqlite.reconciliation"
+      ],
+      "deliverables": [
+        "Immutable observation, manual-review decision, no-effect/known-effect/unknown classifications"
+      ],
+      "acceptance": [
+        "Unknown is never silently retried or converted to failed",
+        "Crash + lost ACK + duplicate/restarted controller tests"
+      ],
+      "rollback": "Keep unknown quarantined; never auto-reconcile",
+      "status": "implemented_local",
+      "evidence": [
+        "docs/NATIVE_E2E_IMPLEMENTATION_REPORT.md"
+      ],
+      "implementation_scope": "Typed read-only inventory and conservative quarantined stopped-process reconciliation; no retry from claimed/unknown.",
+      "remaining": [
+        "No automatic recovery of missing effect/usage; daemon transport crash suite requires AF_UNIX-capable host."
+      ]
+    },
+    {
+      "id": "G3-02",
+      "phase": "G3",
+      "title": "Bind live engine usage to atomic accounting settlement",
+      "lane": "accounting",
+      "priority": "P0",
+      "depends_on": [
+        "G1-03",
+        "G2-04"
+      ],
+      "write_scopes": [
+        "application.live_accounting",
+        "sqlite.live_accounting"
+      ],
+      "deliverables": [
+        "Provider terminal receipts, sequence/dedup, reserved vs observed invariants, bounded unknown usage"
+      ],
+      "acceptance": [
+        "Partial usage remains pending or unknown, not complete",
+        "No replay, integer overflow, double charge, or budget reset after reopen"
+      ],
+      "rollback": "Block further dispatch and leave reserved usage for reconciliation",
+      "status": "implemented_local",
+      "evidence": [
+        "docs/NATIVE_E2E_IMPLEMENTATION_REPORT.md"
+      ],
+      "implementation_scope": "Atomic usage high-water/dedup/binding, unknown counters retained, known-zero allowed only trusted non-LLM profiles.",
+      "remaining": [
+        "Real provider stream and terminal billing completeness are unverified."
+      ]
+    },
+    {
+      "id": "G3-03",
+      "phase": "G3",
+      "title": "Session continuation grant tied to identity, workspace and model",
+      "lane": "accounting",
+      "priority": "P0",
+      "depends_on": [
+        "G3-01",
+        "G3-02"
+      ],
+      "write_scopes": [
+        "application.continuation",
+        "sqlite.continuation"
+      ],
+      "deliverables": [
+        "ContinuationGrant policy and auditable session binding"
+      ],
+      "acceptance": [
+        "Engine/model/worktree/policy change fails continuation",
+        "Budget and sequence remain monotonic across resume"
+      ],
+      "rollback": "Disable continuation; start fresh session with explicit accounting",
+      "status": "implemented_local",
+      "evidence": [
+        "docs/NATIVE_E2E_IMPLEMENTATION_REPORT.md"
+      ],
+      "implementation_scope": "Exact session/model/workspace/policy/expiry-bound grant with one-use claim and tests.",
+      "remaining": [
+        "No resumed engine process or accounting-owner transfer wired; monotonic real resume needs live gate."
+      ]
+    },
+    {
+      "id": "G4-01",
+      "phase": "G4",
+      "title": "Create immutable source snapshot and candidate manifest",
+      "lane": "verification",
+      "priority": "P0",
+      "depends_on": [
+        "G0-02"
+      ],
+      "write_scopes": [
+        "adapters.git_snapshot",
+        "tests.git_snapshot"
+      ],
+      "deliverables": [
+        "Pinned base/head/tree digest and isolated writable worktree",
+        "Candidate checksum, toolchain and environment provenance"
+      ],
+      "acceptance": [
+        "Dirty/changed source cannot reuse stale evidence",
+        "No Git hooks/filters execute with broker credentials"
+      ],
+      "rollback": "Discard disposable worktree; leave original repository untouched",
+      "status": "implemented_local",
+      "evidence": [
+        "docs/NATIVE_E2E_IMPLEMENTATION_REPORT.md"
+      ],
+      "implementation_scope": "Pinned raw Git export and bounded immutable manifest/bytes verification; no hooks/filters/shared metadata.",
+      "remaining": [
+        "Strong isolated filesystem boundary and live toolchain/environment provenance remain open."
+      ]
+    },
+    {
+      "id": "G4-02",
+      "phase": "G4",
+      "title": "Build independent checker subprocess and evidence collector",
+      "lane": "verification",
+      "priority": "P0",
+      "depends_on": [
+        "G1-02",
+        "G2-03",
+        "G4-01"
+      ],
+      "write_scopes": [
+        "adapters.checker",
+        "application.checker",
+        "tests.checker"
+      ],
+      "deliverables": [
+        "Distinct read-only checker profile, allowlisted commands and bounded artifact hashing"
+      ],
+      "acceptance": [
+        "Checker cannot mutate candidate or use builder authority",
+        "Fail/skip/timeout/missing evidence cannot be accepted"
+      ],
+      "rollback": "Disable real verification profile; preserve original evidence",
+      "status": "implemented_local",
+      "evidence": [
+        "docs/NATIVE_E2E_IMPLEMENTATION_REPORT.md"
+      ],
+      "implementation_scope": "Separate native checker process and trusted collector with exact fixture contract/coverage/hash checks.",
+      "remaining": [
+        "Only trusted controlled fixture; restricted sandbox checker cannot be attested on this host."
+      ]
+    },
+    {
+      "id": "G4-03",
+      "phase": "G4",
+      "title": "Wire one real native end-to-end local run",
+      "lane": "integration",
+      "priority": "P0",
+      "depends_on": [
+        "G1-01",
+        "G1-02",
+        "G2-04",
+        "G3-01",
+        "G3-02",
+        "G4-02"
+      ],
+      "write_scopes": [
+        "application.orchestration",
+        "cli.native_command",
+        "tests.native_e2e"
+      ],
+      "deliverables": [
+        "Authorize -> reserve -> claim -> spawn -> candidate -> checker -> decision -> settle -> reopen"
+      ],
+      "acceptance": [
+        "Independent oracle verifies exact candidate, contract and persisted decision",
+        "Denied/unknown/stale never accepted and never cause an unauthorized side effect"
+      ],
+      "rollback": "Native dispatch feature remains off by default until complete",
+      "status": "implemented_local",
+      "evidence": [
+        "docs/NATIVE_E2E_IMPLEMENTATION_REPORT.md"
+      ],
+      "implementation_scope": "Real OS fixture pipeline and independent SQLite/candidate-bytes oracle implemented.",
+      "remaining": [
+        "Fixture uses no live engine; live native E2E acceptance remains blocked by G2-03/G2-04."
+      ]
+    },
+    {
+      "id": "G5-01",
+      "phase": "G5",
+      "title": "Run native fault matrix and threat-model gates",
+      "lane": "quality",
+      "priority": "P0",
+      "depends_on": [
+        "G4-03",
+        "G3-03"
+      ],
+      "write_scopes": [
+        "tests.native_faults",
+        "audit.faults"
+      ],
+      "deliverables": [
+        "Kill at all intent/claim/spawn/effect/ACK/settlement transitions, leak/secret/path escapes"
+      ],
+      "acceptance": [
+        "No duplicate effect without observable authorization",
+        "Every injected failure has durable terminal or quarantined recoverable state"
+      ],
+      "rollback": "Disable affected capability; preserve failed evidence",
+      "status": "implemented_local",
+      "evidence": [
+        "docs/NATIVE_E2E_IMPLEMENTATION_REPORT.md"
+      ],
+      "implementation_scope": "Predeclared20-case controlled fault matrix plus independent corruption oracle; retained failures and source bindings.",
+      "remaining": [
+        "Does not certify live engine, all kernel threats or socket-backed daemon restart."
+      ]
+    },
+    {
+      "id": "G5-02",
+      "phase": "G5",
+      "title": "Cross-platform native profiles and authenticated daemon boundary",
+      "lane": "runtime",
+      "priority": "P0",
+      "depends_on": [
+        "G5-01"
+      ],
+      "write_scopes": [
+        "adapters.native_windows_macos",
+        "application.daemon",
+        "tests.cross_os"
+      ],
+      "deliverables": [
+        "Verified Linux/macOS/Windows process handling, Job Objects where needed, daemon restart tests"
+      ],
+      "acceptance": [
+        "Three OS CI receipts on identical commit; capability refusal where isolation cannot be enforced",
+        "Transport authentication and single-controller DB ownership confirmed"
+      ],
+      "rollback": "Disable unsupported OS profile; do not generalize Linux evidence",
+      "status": "blocked",
+      "evidence": [
+        "docs/NATIVE_E2E_IMPLEMENTATION_REPORT.md"
+      ],
+      "implementation_scope": "Authenticated Linux local controller and singleton DB lock implemented; unsupported OS profiles fail closed.",
+      "remaining": [
+        "AF_UNIX denied here; actual socket conformance, Windows/macOS native backends and same-commit CI receipts missing."
+      ]
+    },
+    {
+      "id": "G5-03",
+      "phase": "G5",
+      "title": "Native/live benchmark, correctness and allocator profile",
+      "lane": "quality",
+      "priority": "P0",
+      "depends_on": [
+        "G4-03"
+      ],
+      "write_scopes": [
+        "bench.native",
+        "audit.performance"
+      ],
+      "deliverables": [
+        "Locked AB/BA benchmark (latency, RSS, tokens, false completion), raw outcomes and profile"
+      ],
+      "acceptance": [
+        "All user-mandated <=3% non-regression gates measured against pinned comparator",
+        "No passing average can hide critical tail/memory/failure regression"
+      ],
+      "rollback": "Revert optimization only, never weaken correctness guard",
+      "status": "blocked",
+      "evidence": [
+        "docs/NATIVE_E2E_IMPLEMENTATION_REPORT.md"
+      ],
+      "implementation_scope": "Native observational benchmark and compiled synthetic AB/BA comparator scripts retain raw trials and binding.",
+      "remaining": [
+        "Native/live historical comparator, allocator and monetary cost unavailable; all required <=3% gates cannot be certified."
+      ]
+    },
+    {
+      "id": "G5-04",
+      "phase": "G5",
+      "title": "Production-readiness adjudication and bounded release profile",
+      "lane": "architecture",
+      "priority": "P0",
+      "depends_on": [
+        "Q-03",
+        "Q-04",
+        "G5-02",
+        "G5-03",
+        "Q-01"
+      ],
+      "write_scopes": [
+        "docs.release_evidence",
+        "audit.release"
+      ],
+      "deliverables": [
+        "Human review of CI/profiles/backup/threat model with explicit exclusions"
+      ],
+      "acceptance": [
+        "No blocker or unproven hard gate is masked by a score",
+        "Signed-off scope limited to tested OS/engine/capabilities"
+      ],
+      "rollback": "Candidate remains blocked; no deployment on failed gate",
+      "status": "blocked",
+      "evidence": [
+        "docs/NATIVE_E2E_IMPLEMENTATION_REPORT.md"
+      ],
+      "implementation_scope": "Explicit local scope and unresolved gate adjudication documented.",
+      "remaining": [
+        "Production/release/Round2 remains blocked until all original required gates and scoped human sign-off are complete."
+      ]
+    }
+  ],
+  "parallel_pairs": [
+    [
+      "Q-01",
+      "Q-02"
+    ],
+    [
+      "Q-03",
+      "Q-04"
+    ],
+    [
+      "G1-01",
+      "G1-03"
+    ],
+    [
+      "G2-03",
+      "G2-04"
+    ],
+    [
+      "G3-01",
+      "G3-02"
+    ],
+    [
+      "G4-01",
+      "G1-03"
+    ],
+    [
+      "G5-01",
+      "G5-03"
+    ]
+  ],
+  "implementation_report": "docs/NATIVE_E2E_IMPLEMENTATION_REPORT.md",
+  "production_accepted": false,
+  "independent_review_repair": {
+    "status": "implemented_local_partial_verification",
+    "report": "docs/INDEPENDENT_REVIEW_REPAIR_REPORT.md",
+    "evidence": ".audit/independent-review-fix/final-ci/results.json",
+    "note": "IR-01 through IR-05 repair source; IR-06 history-query optimization only. Rust/native integration and performance not reverified in this environment. No original acceptance criteria or verified statuses promoted."
+  }
+}

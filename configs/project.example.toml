@@ -1,0 +1,68 @@
+# Target configuration SPECIFICATION. The reference CLI does not load this yet.
+schema_version = 1
+project_id = "example-platform"
+name = "Example multi-repository platform"
+workflow = "sdlc-v1"
+
+[[repositories]]
+id = "backend"
+source = "./repos/backend"
+base_branch = "main"
+instructions = ["AGENTS.md", "docs/architecture.md"]
+
+[[repositories]]
+id = "frontend"
+source = "./repos/frontend"
+base_branch = "main"
+depends_on = ["backend"]
+instructions = ["AGENTS.md"]
+
+[routing]
+mode = "prefer_manual_then_auto"
+planner = "claude-local"
+builder = "codex-local"
+evaluator = "agy-local"
+fallbacks = ["codex-local", "claude-local", "agy-local"]
+max_engine_switches = 2
+
+[execution]
+backend = "sandbox"
+require_verified_isolation = true
+max_parallel_attempts = 1
+max_repair_attempts = 3
+max_infrastructure_retries = 2
+
+[budget]
+wall_time_seconds = 3600
+max_output_tokens = 100000
+cost_limit_currency = "USD"
+# No money limit is guessed when billing data is unavailable.
+unknown_cost_policy = "use_time_and_token_limits"
+
+[verification]
+contract = "examples/contract.json"
+required_profiles = ["build", "unit", "integration", "independent_review"]
+artifact_policy = "retain_required_evidence"
+
+[[verification.commands]]
+id = "build"
+repository = "backend"
+program = "cargo"
+args = ["build", "--locked"]
+timeout_seconds = 600
+# Program/argv is an explicit command spec; never interpolate an Issue body into a shell.
+
+[delivery]
+commit = "allow_after_verification"
+push = "require_approval"
+pull_request = "require_approval"
+merge = "require_approval"
+deploy = "require_approval"
+destroy = "require_approval"
+
+[memory]
+project_scope = true
+session_reuse = "same_engine_profile_worktree_role"
+retrieval = "lexical_first"
+semantic_index = "on_demand"
+

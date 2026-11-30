@@ -1,0 +1,50 @@
+{
+  "accepted": false,
+  "candidate": "oracle-malformed-checker:attempt-1:native-candidate",
+  "charged_tokens": 10,
+  "database": "/workspace/scratch/8f58e417c482/native/rust-agent-harness/.audit/native-implementation/final-ci-optimized/native-oracle/original-malformed-checker/state.sqlite3",
+  "decision_count": 0,
+  "detail_code": "state store: Invalid(\"malformed independent checker observation\")",
+  "evidence_count": 0,
+  "live_engine": false,
+  "native_complete": false,
+  "operations": [
+    {
+      "effect_digest": "47409cdb82eadb21a7a774d159e55a90dd1e4065afe8ef2e383b62e4244ba791",
+      "fence": 2,
+      "observations": 4,
+      "observed_tokens": 0,
+      "operation_id": "oracle-malformed-checker:attempt-1:native-builder",
+      "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:1827:start:552490:group:1827",
+      "profile": "controlled-fixture",
+      "quarantined": false,
+      "request_digest": "a9ef5536fee8a877ca79784c21e14288c5c9ceab79326f526c8e9c322609d4e3",
+      "revision": 1,
+      "role": "builder",
+      "state": "TerminalConfirmed",
+      "teardown_confirmed": true,
+      "usage_complete": true
+    },
+    {
+      "effect_digest": null,
+      "fence": 2,
+      "observations": 3,
+      "observed_tokens": null,
+      "operation_id": "oracle-malformed-checker:verification-1:native-checker",
+      "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:1833:start:552529:group:1833",
+      "profile": "native-checker-controlled",
+      "quarantined": true,
+      "request_digest": "5ecfb4ceacdfc9e092c3cbd7dae5aeb9ab5741661ecd24386693013444ab47be",
+      "revision": 3,
+      "role": "verification",
+      "state": "OutcomeUnknown",
+      "teardown_confirmed": true,
+      "usage_complete": false
+    }
+  ],
+  "profile": "controlled-native-fixture",
+  "run_id": "oracle-malformed-checker",
+  "schema_version": 1,
+  "security_isolation": false,
+  "state": "AwaitingVerification"
+}

@@ -1,0 +1,364 @@
+{
+  "input_archive_sha256": "c3683e59167066fbd905ae7dddeafb73dddc4eec6ccddb3b43d308e3fa02315c",
+  "scope": "Structural comparison of moved bodies, known call-site rewiring and immutable inputs; not compiler or runtime conformance",
+  "checks": [
+    {
+      "check": "crates/harness-adapters/src/sqlite/store.rs:create_run",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "crates/harness-adapters/src/sqlite/store.rs:load_run",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "crates/harness-adapters/src/sqlite/store.rs:load_contract",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "crates/harness-adapters/src/sqlite/store.rs:begin_attempt",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "crates/harness-adapters/src/sqlite/store.rs:load_attempt_lease",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "crates/harness-adapters/src/sqlite/store.rs:inspect_dispatch",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "crates/harness-adapters/src/sqlite/store.rs:claim_dispatch",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "crates/harness-adapters/src/sqlite/store.rs:freeze_candidate",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "crates/harness-adapters/src/sqlite/store.rs:load_verification_lease",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "crates/harness-adapters/src/sqlite/store.rs:acknowledge_retry",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "crates/harness-adapters/src/sqlite/store.rs:begin_verification",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "crates/harness-adapters/src/sqlite/store.rs:claim_verification_dispatch",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "crates/harness-adapters/src/sqlite/store.rs:inspect_verification_dispatch",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "crates/harness-adapters/src/sqlite/store.rs:abandon_unclaimed_verification",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "crates/harness-adapters/src/sqlite/store.rs:interrupt_verification",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "crates/harness-adapters/src/sqlite/store.rs:commit_verification",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "crates/harness-adapters/src/sqlite/store.rs:record_failure",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "crates/harness-adapters/src/sqlite/native.rs:prepare_native",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "crates/harness-adapters/src/sqlite/native.rs:claim_native",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "crates/harness-adapters/src/sqlite/native.rs:load_native",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "crates/harness-adapters/src/sqlite/native.rs:list_native",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "crates/harness-adapters/src/sqlite/native.rs:observe_native",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "crates/harness-adapters/src/sqlite/native.rs:issue_continuation",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "crates/harness-adapters/src/sqlite/native.rs:claim_continuation",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "crates/harness-adapters/src/native_fixture.rs:prepare_builder",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "crates/harness-adapters/src/native_fixture.rs:collect_builder",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "crates/harness-adapters/src/native_fixture.rs:prepare_checker",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "crates/harness-adapters/src/native_fixture.rs:collect_checker",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "crates/harness-adapters/src/native_fixture.rs:receipt_digest",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "crates/harness-adapters/src/native_fixture.rs:receipt_bytes",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "crates/harness-adapters/src/native_process/mod.rs:capability",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "crates/harness-adapters/src/native_process/mod.rs:start",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "crates/harness-adapters/src/native_process/mod.rs:inspect",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "crates/harness-adapters/src/native_process/mod.rs:inspect_tree",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "sqlite/schema.rs:ensure_schema",
+      "passed": true,
+      "comparison": "text_normalized"
+    },
+    {
+      "check": "sqlite/schema.rs:migrate_schema",
+      "passed": true,
+      "comparison": "text_normalized"
+    },
+    {
+      "check": "sqlite/schema.rs:validate_schema_history",
+      "passed": true,
+      "comparison": "text_normalized"
+    },
+    {
+      "check": "sqlite/schema.rs:validate_foreign_keys",
+      "passed": true,
+      "comparison": "text_normalized"
+    },
+    {
+      "check": "sqlite/connection.rs:connect",
+      "passed": true,
+      "comparison": "text_normalized"
+    },
+    {
+      "check": "sqlite/connection.rs:db",
+      "passed": true,
+      "comparison": "text_normalized"
+    },
+    {
+      "check": "sqlite/policy.rs:current_policy",
+      "passed": true,
+      "comparison": "text_normalized"
+    },
+    {
+      "check": "sqlite/journal.rs:append_event",
+      "passed": true,
+      "comparison": "text_normalized"
+    },
+    {
+      "check": "sqlite/projection.rs:run_view",
+      "passed": true,
+      "comparison": "text_normalized"
+    },
+    {
+      "check": "sqlite/projection.rs:assert_lease",
+      "passed": true,
+      "comparison": "text_normalized"
+    },
+    {
+      "check": "sqlite/policy.rs:install_policy",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "native driver:execute",
+      "passed": true,
+      "comparison": "text_normalized"
+    },
+    {
+      "check": "native driver:complete",
+      "passed": true,
+      "comparison": "text_normalized"
+    },
+    {
+      "check": "native driver:quarantine",
+      "passed": true,
+      "comparison": "text_normalized"
+    },
+    {
+      "check": "native coordinator:run_once",
+      "passed": true,
+      "comparison": "text_normalized"
+    },
+    {
+      "check": "native recovery:inspect",
+      "passed": true,
+      "comparison": "text_normalized"
+    },
+    {
+      "check": "native recovery:reconcile_stopped",
+      "passed": true,
+      "comparison": "text_normalized"
+    },
+    {
+      "check": "identity codec:identity_text",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "identity codec:parse_process_identity",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "Cargo.lock",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "Cargo.toml",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "apps/harness-cli/Cargo.toml",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "crates/harness-adapters/Cargo.toml",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "crates/harness-application/Cargo.toml",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "crates/harness-domain/Cargo.toml",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "crates/harness-protocol/Cargo.toml",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "migrations/0001_foundation.sql",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "migrations/0002_correctness.sql",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "migrations/0003_rejection_guard.sql",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "migrations/0004_verification_dispatch.sql",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "migrations/0005_maintenance.sql",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "migrations/0006_accounting_invariants.sql",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "migrations/0007_native_journal.sql",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "migrations/0008_native_lifecycle_guards.sql",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "rust-toolchain.toml",
+      "passed": true,
+      "comparison": "exact"
+    },
+    {
+      "check": "historical audit evidence preserved",
+      "passed": true,
+      "files": 8218,
+      "changed": []
+    },
+    {
+      "check": "all original files retained",
+      "passed": true,
+      "missing": []
+    }
+  ],
+  "passed": 71,
+  "failed": 0
+}

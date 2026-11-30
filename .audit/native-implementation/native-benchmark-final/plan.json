@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "profile": "controlled-native-fixture",
+  "binary": "/workspace/scratch/8f58e417c482/build/native/release/harness",
+  "binary_sha256": "a0b0c79fe34dab7a7ea1bb038541f957ca3aa493f3449bed7e644fe75748edca",
+  "harness_sha256": "5e3245fe209f2e03cb9abe07afbea48c30ec8f90d3958aa2a9392228eeab284c",
+  "oracle_sha256": "783cb50fc8eb925b205ff4ea04223155f171c541616fc55999c3c63ec700a744",
+  "source_before_sha256": "a8b6958365044763c03f2be1cc75a4a57894eaddbac88057a5a0030c4223b362",
+  "workers": [
+    1,
+    4
+  ],
+  "trials_per_worker": 4,
+  "operations_per_trial": 8,
+  "warmup_trials_per_worker": 1,
+  "all_raw_trials_retained": true,
+  "no_optional_extension": true,
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "cpu_count": 9,
+  "rss_sampling_interval_seconds": 0.005,
+  "native_regression_comparator": null,
+  "non_regression_3_percent": "unavailable_no_native_baseline",
+  "rust_allocator_profile": "unavailable_no_allocator_profiler",
+  "live_engine_cost": "not_measured",
+  "monetary_cost": null
+}

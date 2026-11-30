@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "ci_receipt": "final-ci/results.json",
+  "ci_receipt_sha256": "2ffc5449bac496e660d35c07f96d7e7a885939284ca95b19076fc588c855f44f",
+  "passed_gates": 20,
+  "total_gates": 20,
+  "rust": {
+    "passed": 113,
+    "failed": 0,
+    "ignored_helpers": 1
+  },
+  "rust_ignored_note": "One crash helper is invoked by two passing parent subprocess tests; not counted as an additional independent pass",
+  "python_by_suite": {
+    "accounting_v6": 18,
+    "architecture_negative": 22,
+    "audit_runtime_v3": 16,
+    "benchmark_oracles": 10,
+    "correctness_v2": 24,
+    "maintenance_v5": 25,
+    "release_version_negative": 11,
+    "schema_v1": 25,
+    "verification_dispatch_v4": 23
+  },
+  "python_total": 174,
+  "ci_source_sha256": "12d9b2489b2709a2fd9dee3678e70d2459f6c6174850b1d3a3eb1e8953a33f74",
+  "release_build_inputs_sha256": "2ae0861f16fc16f116bc5c6e6efc6c8256099ba2ab294f6a418d4703265ee6f3",
+  "release_binary_sha256": "7080e1fe2c2a76c1fd4152398a4a5567cf95723dc537719930bff9470e637b62",
+  "benchmark_receipt": "benchmark_cli.json",
+  "benchmark_measured_operations": 19200,
+  "benchmark_comparisons": {
+    "1": {
+      "delta_percent": {
+        "ops_sec": 9.307222033540885,
+        "p50_ms": -10.253631064268632,
+        "p95_ms": -10.530588322187839,
+        "p99_ms": 1.8042668071489576,
+        "median_peak_child_rss_bytes": 0.0
+      },
+      "over_threshold": [],
+      "measured_metrics_passed": true
+    },
+    "4": {
+      "delta_percent": {
+        "ops_sec": 52.35725013764125,
+        "p50_ms": -32.69608823973662,
+        "p95_ms": -34.16960997584248,
+        "p99_ms": -25.5040947882496,
+        "median_peak_child_rss_bytes": 0.0
+      },
+      "over_threshold": [],
+      "measured_metrics_passed": true
+    }
+  },
+  "production_full_path_gate": "not_run",
+  "rust_allocator_footprint": "not_measured",
+  "advisory_freshness": "cached_snapshot_no_refresh"
+}

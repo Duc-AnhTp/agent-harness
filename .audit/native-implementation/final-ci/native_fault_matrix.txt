@@ -1,0 +1,30 @@
+PASSED scenario-pass: expected accepted; actual accepted
+PASSED scenario-fail: expected rejected; actual rejected
+PASSED scenario-missing: expected rejected; actual rejected
+FAILED scenario-malformed-checker: expected incomplete; actual incomplete
+PASSED crash-after-intent-1: expected incomplete; actual incomplete
+PASSED crash-after-intent-2: expected incomplete; actual incomplete
+PASSED crash-after-claim-1: expected incomplete; actual incomplete
+PASSED crash-after-claim-2: expected incomplete; actual incomplete
+PASSED crash-after-spawn-1: expected incomplete; actual incomplete
+PASSED crash-after-spawn-2: expected incomplete; actual incomplete
+PASSED crash-after-exit-1: expected incomplete; actual incomplete
+PASSED crash-after-exit-2: expected incomplete; actual incomplete
+PASSED crash-after-effect-1: expected incomplete; actual incomplete
+PASSED crash-after-effect-2: expected incomplete; actual incomplete
+PASSED crash-after-usage-1: expected incomplete; actual incomplete
+PASSED crash-after-usage-2: expected incomplete; actual incomplete
+PASSED crash-after-freeze-1: expected incomplete; actual incomplete
+PASSED crash-after-freeze-2: expected incomplete; actual incomplete
+PASSED crash-after-decision-1: expected accepted; actual accepted
+PASSED crash-after-decision-2: expected accepted; actual accepted
+{
+  "complete": true,
+  "all_passed": false,
+  "sample_count": 20,
+  "passed_count": 19,
+  "false_acceptances_observed": 0,
+  "source_unchanged": true,
+  "binary_unchanged": true,
+  "fatal_error": null
+}

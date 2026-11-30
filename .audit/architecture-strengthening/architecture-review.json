@@ -1,0 +1,562 @@
+{
+  "schema_version": 1,
+  "source_sha256": "5d9910da029ba9b7bf40bf7da2086fc93ac0ba135ccbbfb126af14ca7d220892",
+  "rubric_sha256": "7c0a263730a2cb4743ee2707fc2e88d7e65171a8fdb3fcc06cc9e7617ac7d7d2",
+  "reviewer": "AI author self-review; independent authorized review pending",
+  "scope": "Current architecture foundation snapshot; static review and current Python/SQLite evidence only; not compiled native or release certification.",
+  "ci_receipts": [
+    {
+      "path": ".audit/architecture-strengthening/final-ci/results.json",
+      "sha256": "58a7e1df861a90a30b8252b9a8b71c83d4a123bc1e11739640a956941b153585"
+    }
+  ],
+  "checks": [
+    {
+      "id": "KISS-01",
+      "status": "partial",
+      "rationale": "Existing native receipt encoding and transport complexity remain. ADR 042 chooses direct composition and read-only connection rather than new layers. No new complexity justified solely by future use.",
+      "evidence": [
+        {
+          "path": "crates/harness-application/src/native_run/driver.rs",
+          "sha256": "9755849162e224ab5ebae6b58d2054482d62f1cbb1b86b9864d126b75b76baf5"
+        },
+        {
+          "path": "crates/harness-adapters/src/native_control/linux.rs",
+          "sha256": "7c1a46bcf6ef4239d6007d486059578b31b9cc8a5b963976e1ee793b0239022b"
+        },
+        {
+          "path": "docs/ADR.md",
+          "sha256": "42636a5a4e16fd3098d646854f0954569c1752ce9048e930328443e9de840909"
+        }
+      ],
+      "debt_id": "AD-01",
+      "owner": "application/native execution and adapter transport",
+      "exit_criteria": "Remove repeated encoding only with receipt equality tests; separate transport on verified behavior.",
+      "existing_debt": true
+    },
+    {
+      "id": "KISS-02",
+      "status": "pass",
+      "rationale": "Current CLI and controller explicitly construct concrete ports; NativeWorkflowStore composes real capability traits, not a new DI container. Boundary suite passed; wiring compilation not asserted.",
+      "evidence": [
+        {
+          "path": "apps/harness-cli/src/native.rs",
+          "sha256": "c8173c92fe28f042ec97b2dbe5be219a6c2f6732933dbdfa1e506c1f00cef18b"
+        },
+        {
+          "path": "crates/harness-application/src/persistence.rs",
+          "sha256": "af6d82944403c995721358ff7b4f1ce323ab7021d55deb35c7de4df827539b4f"
+        },
+        {
+          "path": ".audit/architecture-strengthening/final-ci/code_boundaries_negative.txt",
+          "sha256": "30ac74e6009ac935d5f71e9233fd384f2955a3934641dff2d7e2ef238a69eb2a"
+        }
+      ]
+    },
+    {
+      "id": "KISS-03",
+      "status": "unverified",
+      "rationale": "Current required Rust/native gate evidence missing: build, clippy, tests. Historical receipts are not accepted for this source.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-strengthening/final-ci/results.json",
+          "sha256": "58a7e1df861a90a30b8252b9a8b71c83d4a123bc1e11739640a956941b153585"
+        }
+      ]
+    },
+    {
+      "id": "YAGNI-01",
+      "status": "partial",
+      "rationale": "Existing continuation schema and port have no live resume application caller. No continuation functionality added in this refactor.",
+      "evidence": [
+        {
+          "path": "crates/harness-application/src/native_journal.rs",
+          "sha256": "dd028a6e255a098236524ecbc960280ba56a4bc22d92cea6521c7c4cd14f65ed"
+        },
+        {
+          "path": "crates/harness-adapters/src/sqlite/native/continuation.rs",
+          "sha256": "a20ae397b8cddeb3aae50b241802fc41f18c1eabeb285c0c0ff968a6ee50e9c8"
+        },
+        {
+          "path": "docs/ADR.md",
+          "sha256": "42636a5a4e16fd3098d646854f0954569c1752ce9048e930328443e9de840909"
+        }
+      ],
+      "debt_id": "AD-02",
+      "owner": "application continuation",
+      "exit_criteria": "Prove actual live resume requirement and caller, or decommission unused surface with reviewed compatibility ADR and immutable history.",
+      "existing_debt": true
+    },
+    {
+      "id": "YAGNI-02",
+      "status": "pass",
+      "rationale": "All workspace manifests and lockfile are byte identical; dependency graph unchanged, architecture negatives passed.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-strengthening/source-preservation.json",
+          "sha256": "ee0a77830caa639c15b2944a2caa4022224a5cc034e9d4511faf5054f791234e"
+        },
+        {
+          "path": ".audit/architecture-strengthening/final-ci/structure.txt",
+          "sha256": "215eb7c333afb1b33deb92883f9c28118bd389f8155e2c9b8642f9e28274b399"
+        },
+        {
+          "path": ".audit/architecture-strengthening/final-ci/architecture_negative.txt",
+          "sha256": "e1aea63b8eaeceb41294063415636300a0bc670413ba2bda04b15cb95a17822d"
+        }
+      ]
+    },
+    {
+      "id": "YAGNI-03",
+      "status": "unverified",
+      "rationale": "Current required Rust/native gate evidence missing: clippy, tests. Historical receipts are not accepted for this source.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-strengthening/final-ci/results.json",
+          "sha256": "58a7e1df861a90a30b8252b9a8b71c83d4a123bc1e11739640a956941b153585"
+        }
+      ]
+    },
+    {
+      "id": "ROT-01",
+      "status": "pass",
+      "rationale": "For this refactor, splitting receipt validation and metering follows existing invariant ownership rather than generalizing two similar implementations. Narrow port has real NativeRunExecutor caller; explicit read-only access enforces authority boundary.",
+      "evidence": [
+        {
+          "path": "crates/harness-application/src/native_run.rs",
+          "sha256": "e8f00e352604f037ae16c91714205255a25e2ce15a11a18a186b18ae22e406ef"
+        },
+        {
+          "path": "crates/harness-application/src/persistence.rs",
+          "sha256": "af6d82944403c995721358ff7b4f1ce323ab7021d55deb35c7de4df827539b4f"
+        },
+        {
+          "path": "crates/harness-adapters/src/sqlite/native/receipt.rs",
+          "sha256": "26392ccfda2cf70997a61d2a4c2a11f565fe19a1a0181329e78c834569b60d48"
+        },
+        {
+          "path": ".audit/architecture-strengthening/source-preservation.json",
+          "sha256": "ee0a77830caa639c15b2944a2caa4022224a5cc034e9d4511faf5054f791234e"
+        },
+        {
+          "path": "docs/ADR.md",
+          "sha256": "42636a5a4e16fd3098d646854f0954569c1752ce9048e930328443e9de840909"
+        }
+      ]
+    },
+    {
+      "id": "ROT-02",
+      "status": "pass",
+      "rationale": "Native observation and terminal assertion source bodies and accounting SQL preserved; lifecycle v8 SQL tests and guard pass. Scope is source/SQLite, not Rust integration.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-strengthening/source-preservation.json",
+          "sha256": "ee0a77830caa639c15b2944a2caa4022224a5cc034e9d4511faf5054f791234e"
+        },
+        {
+          "path": ".audit/architecture-strengthening/final-ci/native_lifecycle_v8.txt",
+          "sha256": "74d12ab73520870038195aa901154b354f88b46cc252ac3da757c8d09b802d00"
+        },
+        {
+          "path": ".audit/architecture-strengthening/final-ci/code_boundaries.txt",
+          "sha256": "dd3069551ae8b64075a38b1658b24b6df4c870632ca74ff2a32db5506afb445f"
+        }
+      ]
+    },
+    {
+      "id": "ROT-03",
+      "status": "unverified",
+      "rationale": "Current required Rust/native gate evidence missing: tests, native_fault_matrix. Historical receipts are not accepted for this source.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-strengthening/final-ci/results.json",
+          "sha256": "58a7e1df861a90a30b8252b9a8b71c83d4a123bc1e11739640a956941b153585"
+        }
+      ]
+    },
+    {
+      "id": "SOC-01",
+      "status": "pass",
+      "rationale": "Five-crate inward dependency and targeted direct core IO checks pass; no manifest changes. Static targeted check, not exhaustive semantic proof.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-strengthening/source-preservation.json",
+          "sha256": "ee0a77830caa639c15b2944a2caa4022224a5cc034e9d4511faf5054f791234e"
+        },
+        {
+          "path": ".audit/architecture-strengthening/final-ci/structure.txt",
+          "sha256": "215eb7c333afb1b33deb92883f9c28118bd389f8155e2c9b8642f9e28274b399"
+        },
+        {
+          "path": ".audit/architecture-strengthening/final-ci/architecture_negative.txt",
+          "sha256": "e1aea63b8eaeceb41294063415636300a0bc670413ba2bda04b15cb95a17822d"
+        },
+        {
+          "path": ".audit/architecture-strengthening/final-ci/code_boundaries_negative.txt",
+          "sha256": "30ac74e6009ac935d5f71e9233fd384f2955a3934641dff2d7e2ef238a69eb2a"
+        }
+      ]
+    },
+    {
+      "id": "SOC-02",
+      "status": "partial",
+      "rationale": "Reconciliation loop moved to NativeReconciler; CLI still performs fixture setup/provisioning. No new workflow transition in presentation.",
+      "evidence": [
+        {
+          "path": "apps/harness-cli/src/native.rs",
+          "sha256": "c8173c92fe28f042ec97b2dbe5be219a6c2f6732933dbdfa1e506c1f00cef18b"
+        },
+        {
+          "path": "crates/harness-application/src/native_recovery.rs",
+          "sha256": "1e4136f83b86f92eadf38ec4ae95c132499f76e2486c543760f9f629841e0fe2"
+        }
+      ],
+      "debt_id": "AD-03",
+      "owner": "CLI / application",
+      "exit_criteria": "Move only actual domain transitions into application use cases; leave fixture provisioning and explicit composition at CLI, validate with binary regression.",
+      "existing_debt": true
+    },
+    {
+      "id": "SOC-03",
+      "status": "unverified",
+      "rationale": "Current required Rust/native gate evidence missing: tests, native_lifecycle_v8. Historical receipts are not accepted for this source.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-strengthening/final-ci/results.json",
+          "sha256": "58a7e1df861a90a30b8252b9a8b71c83d4a123bc1e11739640a956941b153585"
+        }
+      ]
+    },
+    {
+      "id": "SRP-01",
+      "status": "partial",
+      "rationale": "Observation transaction split from receipt/metering, but existing Linux transport and fixture adapter retain multiple reasons to change.",
+      "evidence": [
+        {
+          "path": "crates/harness-adapters/src/sqlite/native/observations.rs",
+          "sha256": "2139c943fd5bd874d3809a1a14bc865cd9e8923418cc4af7ac8b9ce18e1ea27b"
+        },
+        {
+          "path": "crates/harness-adapters/src/native_control/linux.rs",
+          "sha256": "7c1a46bcf6ef4239d6007d486059578b31b9cc8a5b963976e1ee793b0239022b"
+        },
+        {
+          "path": "crates/harness-adapters/src/native_fixture.rs",
+          "sha256": "6f379fa46ec9383b0e386d966564159a84040f4cf168cc24c02c6dc677b17ba4"
+        }
+      ],
+      "debt_id": "AD-04",
+      "owner": "adapter transport / fixture",
+      "exit_criteria": "Extract transport authentication/framing and fixture roles when independent contract tests and real usage establish boundaries.",
+      "existing_debt": true
+    },
+    {
+      "id": "SRP-02",
+      "status": "pass",
+      "rationale": "Receipt validation module has no SQLite connection; extracted bodies preserved and boundary guard passed. No transaction fragmentation.",
+      "evidence": [
+        {
+          "path": "crates/harness-adapters/src/sqlite/native/receipt.rs",
+          "sha256": "26392ccfda2cf70997a61d2a4c2a11f565fe19a1a0181329e78c834569b60d48"
+        },
+        {
+          "path": ".audit/architecture-strengthening/source-preservation.json",
+          "sha256": "ee0a77830caa639c15b2944a2caa4022224a5cc034e9d4511faf5054f791234e"
+        },
+        {
+          "path": ".audit/architecture-strengthening/final-ci/code_boundaries.txt",
+          "sha256": "dd3069551ae8b64075a38b1658b24b6df4c870632ca74ff2a32db5506afb445f"
+        }
+      ]
+    },
+    {
+      "id": "SRP-03",
+      "status": "unverified",
+      "rationale": "Current required Rust/native gate evidence missing: tests. Historical receipts are not accepted for this source.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-strengthening/final-ci/results.json",
+          "sha256": "58a7e1df861a90a30b8252b9a8b71c83d4a123bc1e11739640a956941b153585"
+        }
+      ]
+    },
+    {
+      "id": "COH-01",
+      "status": "pass",
+      "rationale": "NativeWorkflowStore provides seven required workflow operations; abandonment separated; inventory reader cannot write. Shared VerificationStart enum still includes Claim (ADR 042), no claim of type-level impossibility.",
+      "evidence": [
+        {
+          "path": "crates/harness-application/src/persistence.rs",
+          "sha256": "af6d82944403c995721358ff7b4f1ce323ab7021d55deb35c7de4df827539b4f"
+        },
+        {
+          "path": "crates/harness-application/src/maintenance.rs",
+          "sha256": "04b8e18617af8d536aaf5d25e98cd7a1ccff907227efa067497dd8764ee06b83"
+        },
+        {
+          "path": "crates/harness-application/src/native_run.rs",
+          "sha256": "e8f00e352604f037ae16c91714205255a25e2ce15a11a18a186b18ae22e406ef"
+        },
+        {
+          "path": "crates/harness-application/src/native_recovery.rs",
+          "sha256": "1e4136f83b86f92eadf38ec4ae95c132499f76e2486c543760f9f629841e0fe2"
+        },
+        {
+          "path": "docs/ADR.md",
+          "sha256": "42636a5a4e16fd3098d646854f0954569c1752ce9048e930328443e9de840909"
+        },
+        {
+          "path": ".audit/architecture-strengthening/final-ci/code_boundaries.txt",
+          "sha256": "dd3069551ae8b64075a38b1658b24b6df4c870632ca74ff2a32db5506afb445f"
+        }
+      ]
+    },
+    {
+      "id": "COH-02",
+      "status": "partial",
+      "rationale": "Controlled fixture remains shared Builder/Checker/codec implementation despite separate interfaces; no new common utils bucket.",
+      "evidence": [
+        {
+          "path": "crates/harness-adapters/src/native_fixture.rs",
+          "sha256": "6f379fa46ec9383b0e386d966564159a84040f4cf168cc24c02c6dc677b17ba4"
+        },
+        {
+          "path": "crates/harness-application/src/native_run/stages.rs",
+          "sha256": "35612f4149ee6149f8be4e8496a19859352e7fafa68aaf8807f4100b29ea2635"
+        }
+      ],
+      "debt_id": "AD-05",
+      "owner": "native fixture / production composition",
+      "exit_criteria": "Verify independent production adapters and restrict visibility/capabilities according to real caller needs.",
+      "existing_debt": true
+    },
+    {
+      "id": "COH-03",
+      "status": "unverified",
+      "rationale": "Current required Rust/native gate evidence missing: tests, native_controller_conformance. Historical receipts are not accepted for this source.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-strengthening/final-ci/results.json",
+          "sha256": "58a7e1df861a90a30b8252b9a8b71c83d4a123bc1e11739640a956941b153585"
+        }
+      ]
+    },
+    {
+      "id": "COMP-01",
+      "status": "pass",
+      "rationale": "Native workflow uses seven operations, abandonment-only port; StateStore retained for synthetic caller. Boundary tests pass, no generic forwarding framework.",
+      "evidence": [
+        {
+          "path": "crates/harness-application/src/persistence.rs",
+          "sha256": "af6d82944403c995721358ff7b4f1ce323ab7021d55deb35c7de4df827539b4f"
+        },
+        {
+          "path": "crates/harness-application/src/native_run.rs",
+          "sha256": "e8f00e352604f037ae16c91714205255a25e2ce15a11a18a186b18ae22e406ef"
+        },
+        {
+          "path": "crates/harness-application/src/run_executor.rs",
+          "sha256": "5aa139e322dbb6613b7824d48f1888a5c47f4f27ae6bbb78b68e44499e878372"
+        },
+        {
+          "path": ".audit/architecture-strengthening/final-ci/code_boundaries_negative.txt",
+          "sha256": "30ac74e6009ac935d5f71e9233fd384f2955a3934641dff2d7e2ef238a69eb2a"
+        }
+      ]
+    },
+    {
+      "id": "COMP-02",
+      "status": "unverified",
+      "rationale": "Current required Rust/native gate evidence missing: native_oracle_negative. Historical receipts are not accepted for this source.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-strengthening/final-ci/results.json",
+          "sha256": "58a7e1df861a90a30b8252b9a8b71c83d4a123bc1e11739640a956941b153585"
+        }
+      ]
+    },
+    {
+      "id": "COMP-03",
+      "status": "unverified",
+      "rationale": "Current required Rust/native gate evidence missing: tests. Historical receipts are not accepted for this source.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-strengthening/final-ci/results.json",
+          "sha256": "58a7e1df861a90a30b8252b9a8b71c83d4a123bc1e11739640a956941b153585"
+        }
+      ]
+    },
+    {
+      "id": "DIP-01",
+      "status": "pass",
+      "rationale": "Manifest graph and targeted direct IO checks passed; domain dependency unchanged. Scope limited to static check.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-strengthening/source-preservation.json",
+          "sha256": "ee0a77830caa639c15b2944a2caa4022224a5cc034e9d4511faf5054f791234e"
+        },
+        {
+          "path": ".audit/architecture-strengthening/final-ci/structure.txt",
+          "sha256": "215eb7c333afb1b33deb92883f9c28118bd389f8155e2c9b8642f9e28274b399"
+        },
+        {
+          "path": ".audit/architecture-strengthening/final-ci/architecture_negative.txt",
+          "sha256": "e1aea63b8eaeceb41294063415636300a0bc670413ba2bda04b15cb95a17822d"
+        },
+        {
+          "path": ".audit/architecture-strengthening/final-ci/code_boundaries_negative.txt",
+          "sha256": "30ac74e6009ac935d5f71e9233fd384f2955a3934641dff2d7e2ef238a69eb2a"
+        }
+      ]
+    },
+    {
+      "id": "DIP-02",
+      "status": "partial",
+      "rationale": "Linux boot ID, PID namespace and teardown semantics remain visible in application. No general abstraction before second actual backend.",
+      "evidence": [
+        {
+          "path": "crates/harness-application/src/native_process/identity.rs",
+          "sha256": "0ba869607467ff825063fd463d67ea7146daa1e2157f5ddf6077eabce8f60a42"
+        },
+        {
+          "path": "crates/harness-application/src/native_run/driver.rs",
+          "sha256": "9755849162e224ab5ebae6b58d2054482d62f1cbb1b86b9864d126b75b76baf5"
+        },
+        {
+          "path": "crates/harness-application/src/native_recovery.rs",
+          "sha256": "1e4136f83b86f92eadf38ec4ae95c132499f76e2486c543760f9f629841e0fe2"
+        }
+      ],
+      "debt_id": "AD-06",
+      "owner": "application process contract",
+      "exit_criteria": "Introduce versioned neutral identity with second real backend, preserve historical receipts and run cross-platform contract suite.",
+      "existing_debt": true
+    },
+    {
+      "id": "DIP-03",
+      "status": "unverified",
+      "rationale": "Current required Rust/native gate evidence missing: tests, native_fault_matrix. Historical receipts are not accepted for this source.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-strengthening/final-ci/results.json",
+          "sha256": "58a7e1df861a90a30b8252b9a8b71c83d4a123bc1e11739640a956941b153585"
+        }
+      ]
+    },
+    {
+      "id": "CQS-01",
+      "status": "unverified",
+      "rationale": "Current required Rust/native gate evidence missing: code_boundaries, tests. Historical receipts are not accepted for this source.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-strengthening/final-ci/results.json",
+          "sha256": "58a7e1df861a90a30b8252b9a8b71c83d4a123bc1e11739640a956941b153585"
+        }
+      ]
+    },
+    {
+      "id": "CQS-02",
+      "status": "pass",
+      "rationale": "Explicit migrate and reconcile commands; status/inspect use read-only opaque reader capabilities, inventory receives reader only. Guard passes; compiled behavior not asserted.",
+      "evidence": [
+        {
+          "path": "apps/harness-cli/src/main.rs",
+          "sha256": "251b6c818c9bc8d8ab7c943d9e94d8a847fea6e7de137f32650aac76ac4d95f0"
+        },
+        {
+          "path": "apps/harness-cli/src/native.rs",
+          "sha256": "c8173c92fe28f042ec97b2dbe5be219a6c2f6732933dbdfa1e506c1f00cef18b"
+        },
+        {
+          "path": "crates/harness-adapters/src/sqlite/mod.rs",
+          "sha256": "9824aab3771b364df5128c86ef92f434a71f842da0c8e161c123d56af060388a"
+        },
+        {
+          "path": "crates/harness-application/src/native_recovery.rs",
+          "sha256": "1e4136f83b86f92eadf38ec4ae95c132499f76e2486c543760f9f629841e0fe2"
+        },
+        {
+          "path": ".audit/architecture-strengthening/final-ci/code_boundaries_negative.txt",
+          "sha256": "30ac74e6009ac935d5f71e9233fd384f2955a3934641dff2d7e2ef238a69eb2a"
+        }
+      ]
+    },
+    {
+      "id": "CQS-03",
+      "status": "unverified",
+      "rationale": "Current required Rust/native gate evidence missing: tests, sqlite_query_contract. Historical receipts are not accepted for this source.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-strengthening/final-ci/results.json",
+          "sha256": "58a7e1df861a90a30b8252b9a8b71c83d4a123bc1e11739640a956941b153585"
+        }
+      ]
+    },
+    {
+      "id": "FAST-01",
+      "status": "unverified",
+      "rationale": "Current required Rust/native gate evidence missing: code_boundaries, tests. Historical receipts are not accepted for this source.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-strengthening/final-ci/results.json",
+          "sha256": "58a7e1df861a90a30b8252b9a8b71c83d4a123bc1e11739640a956941b153585"
+        }
+      ]
+    },
+    {
+      "id": "FAST-02",
+      "status": "unverified",
+      "rationale": "Current required Rust/native gate evidence missing: native_lifecycle_v8, native_fault_matrix. Historical receipts are not accepted for this source.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-strengthening/final-ci/results.json",
+          "sha256": "58a7e1df861a90a30b8252b9a8b71c83d4a123bc1e11739640a956941b153585"
+        }
+      ]
+    },
+    {
+      "id": "FAST-03",
+      "status": "unverified",
+      "rationale": "Current required Rust/native gate evidence missing: clippy, tests, ci_evidence_negative. Historical receipts are not accepted for this source.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-strengthening/final-ci/results.json",
+          "sha256": "58a7e1df861a90a30b8252b9a8b71c83d4a123bc1e11739640a956941b153585"
+        }
+      ]
+    },
+    {
+      "id": "POLA-01",
+      "status": "unverified",
+      "rationale": "Current required Rust/native gate evidence missing: code_boundaries, tests. Historical receipts are not accepted for this source.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-strengthening/final-ci/results.json",
+          "sha256": "58a7e1df861a90a30b8252b9a8b71c83d4a123bc1e11739640a956941b153585"
+        }
+      ]
+    },
+    {
+      "id": "POLA-02",
+      "status": "unverified",
+      "rationale": "Current required Rust/native gate evidence missing: code_boundaries, release_version, tests. Historical receipts are not accepted for this source.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-strengthening/final-ci/results.json",
+          "sha256": "58a7e1df861a90a30b8252b9a8b71c83d4a123bc1e11739640a956941b153585"
+        }
+      ]
+    },
+    {
+      "id": "POLA-03",
+      "status": "unverified",
+      "rationale": "Current required Rust/native gate evidence missing: native_oracle_negative, native_fault_matrix. Historical receipts are not accepted for this source.",
+      "evidence": [
+        {
+          "path": ".audit/architecture-strengthening/final-ci/results.json",
+          "sha256": "58a7e1df861a90a30b8252b9a8b71c83d4a123bc1e11739640a956941b153585"
+        }
+      ]
+    }
+  ]
+}

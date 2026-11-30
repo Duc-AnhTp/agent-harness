@@ -1,0 +1,12 @@
+{
+  "git_apply_check": "pass",
+  "applied_and_byte_compared": [
+    ".audit/REFACTOR_LOOP_STATE.md",
+    "IMPLEMENTATION_STATUS.md",
+    "README.md",
+    "crates/harness-adapters/src/bounded_command.rs",
+    "docs/ADR.md",
+    "docs/FUNCTIONAL_MVP_INTEGRATION_REPORT.md"
+  ],
+  "patch_sha256": "95615ea2c8275fa041eaffc38e576d014283f3c13d50194ef7536d08a232d745"
+}

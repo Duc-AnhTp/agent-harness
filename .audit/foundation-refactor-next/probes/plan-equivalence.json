@@ -1,0 +1,1352 @@
+{
+  "status": "passed",
+  "source_sha256": "6de2fe0e500153574b698e51fee0b26efae2e7404f17361a84f0018bb29e9c21",
+  "baseline_archive_sha256": "f75cf4ae0596ca241debc52c25f4037e949e39bf0999c4423d8770d96a5fef27",
+  "cases": 192,
+  "comparisons": [
+    {
+      "platform": "linux",
+      "mode": "core",
+      "offline": false,
+      "target": null,
+      "codex": false
+    },
+    {
+      "platform": "linux",
+      "mode": "core",
+      "offline": false,
+      "target": null,
+      "codex": true
+    },
+    {
+      "platform": "linux",
+      "mode": "core",
+      "offline": false,
+      "target": "custom-target",
+      "codex": false
+    },
+    {
+      "platform": "linux",
+      "mode": "core",
+      "offline": false,
+      "target": "custom-target",
+      "codex": true
+    },
+    {
+      "platform": "linux",
+      "mode": "core",
+      "offline": true,
+      "target": null,
+      "codex": false
+    },
+    {
+      "platform": "linux",
+      "mode": "core",
+      "offline": true,
+      "target": null,
+      "codex": true
+    },
+    {
+      "platform": "linux",
+      "mode": "core",
+      "offline": true,
+      "target": "custom-target",
+      "codex": false
+    },
+    {
+      "platform": "linux",
+      "mode": "core",
+      "offline": true,
+      "target": "custom-target",
+      "codex": true
+    },
+    {
+      "platform": "linux",
+      "mode": "core-supply",
+      "offline": false,
+      "target": null,
+      "codex": false
+    },
+    {
+      "platform": "linux",
+      "mode": "core-supply",
+      "offline": false,
+      "target": null,
+      "codex": true
+    },
+    {
+      "platform": "linux",
+      "mode": "core-supply",
+      "offline": false,
+      "target": "custom-target",
+      "codex": false
+    },
+    {
+      "platform": "linux",
+      "mode": "core-supply",
+      "offline": false,
+      "target": "custom-target",
+      "codex": true
+    },
+    {
+      "platform": "linux",
+      "mode": "core-supply",
+      "offline": true,
+      "target": null,
+      "codex": false
+    },
+    {
+      "platform": "linux",
+      "mode": "core-supply",
+      "offline": true,
+      "target": null,
+      "codex": true
+    },
+    {
+      "platform": "linux",
+      "mode": "core-supply",
+      "offline": true,
+      "target": "custom-target",
+      "codex": false
+    },
+    {
+      "platform": "linux",
+      "mode": "core-supply",
+      "offline": true,
+      "target": "custom-target",
+      "codex": true
+    },
+    {
+      "platform": "linux",
+      "mode": "fixture",
+      "offline": false,
+      "target": null,
+      "codex": false
+    },
+    {
+      "platform": "linux",
+      "mode": "fixture",
+      "offline": false,
+      "target": null,
+      "codex": true
+    },
+    {
+      "platform": "linux",
+      "mode": "fixture",
+      "offline": false,
+      "target": "custom-target",
+      "codex": false
+    },
+    {
+      "platform": "linux",
+      "mode": "fixture",
+      "offline": false,
+      "target": "custom-target",
+      "codex": true
+    },
+    {
+      "platform": "linux",
+      "mode": "fixture",
+      "offline": true,
+      "target": null,
+      "codex": false
+    },
+    {
+      "platform": "linux",
+      "mode": "fixture",
+      "offline": true,
+      "target": null,
+      "codex": true
+    },
+    {
+      "platform": "linux",
+      "mode": "fixture",
+      "offline": true,
+      "target": "custom-target",
+      "codex": false
+    },
+    {
+      "platform": "linux",
+      "mode": "fixture",
+      "offline": true,
+      "target": "custom-target",
+      "codex": true
+    },
+    {
+      "platform": "linux",
+      "mode": "fixture-supply",
+      "offline": false,
+      "target": null,
+      "codex": false
+    },
+    {
+      "platform": "linux",
+      "mode": "fixture-supply",
+      "offline": false,
+      "target": null,
+      "codex": true
+    },
+    {
+      "platform": "linux",
+      "mode": "fixture-supply",
+      "offline": false,
+      "target": "custom-target",
+      "codex": false
+    },
+    {
+      "platform": "linux",
+      "mode": "fixture-supply",
+      "offline": false,
+      "target": "custom-target",
+      "codex": true
+    },
+    {
+      "platform": "linux",
+      "mode": "fixture-supply",
+      "offline": true,
+      "target": null,
+      "codex": false
+    },
+    {
+      "platform": "linux",
+      "mode": "fixture-supply",
+      "offline": true,
+      "target": null,
+      "codex": true
+    },
+    {
+      "platform": "linux",
+      "mode": "fixture-supply",
+      "offline": true,
+      "target": "custom-target",
+      "codex": false
+    },
+    {
+      "platform": "linux",
+      "mode": "fixture-supply",
+      "offline": true,
+      "target": "custom-target",
+      "codex": true
+    },
+    {
+      "platform": "linux",
+      "mode": "native-only",
+      "offline": false,
+      "target": null,
+      "codex": false
+    },
+    {
+      "platform": "linux",
+      "mode": "native-only",
+      "offline": false,
+      "target": null,
+      "codex": true
+    },
+    {
+      "platform": "linux",
+      "mode": "native-only",
+      "offline": false,
+      "target": "custom-target",
+      "codex": false
+    },
+    {
+      "platform": "linux",
+      "mode": "native-only",
+      "offline": false,
+      "target": "custom-target",
+      "codex": true
+    },
+    {
+      "platform": "linux",
+      "mode": "native-only",
+      "offline": true,
+      "target": null,
+      "codex": false
+    },
+    {
+      "platform": "linux",
+      "mode": "native-only",
+      "offline": true,
+      "target": null,
+      "codex": true
+    },
+    {
+      "platform": "linux",
+      "mode": "native-only",
+      "offline": true,
+      "target": "custom-target",
+      "codex": false
+    },
+    {
+      "platform": "linux",
+      "mode": "native-only",
+      "offline": true,
+      "target": "custom-target",
+      "codex": true
+    },
+    {
+      "platform": "linux",
+      "mode": "native-full",
+      "offline": false,
+      "target": null,
+      "codex": false
+    },
+    {
+      "platform": "linux",
+      "mode": "native-full",
+      "offline": false,
+      "target": null,
+      "codex": true
+    },
+    {
+      "platform": "linux",
+      "mode": "native-full",
+      "offline": false,
+      "target": "custom-target",
+      "codex": false
+    },
+    {
+      "platform": "linux",
+      "mode": "native-full",
+      "offline": false,
+      "target": "custom-target",
+      "codex": true
+    },
+    {
+      "platform": "linux",
+      "mode": "native-full",
+      "offline": true,
+      "target": null,
+      "codex": false
+    },
+    {
+      "platform": "linux",
+      "mode": "native-full",
+      "offline": true,
+      "target": null,
+      "codex": true
+    },
+    {
+      "platform": "linux",
+      "mode": "native-full",
+      "offline": true,
+      "target": "custom-target",
+      "codex": false
+    },
+    {
+      "platform": "linux",
+      "mode": "native-full",
+      "offline": true,
+      "target": "custom-target",
+      "codex": true
+    },
+    {
+      "platform": "linux",
+      "mode": "native-full-only",
+      "offline": false,
+      "target": null,
+      "codex": false
+    },
+    {
+      "platform": "linux",
+      "mode": "native-full-only",
+      "offline": false,
+      "target": null,
+      "codex": true
+    },
+    {
+      "platform": "linux",
+      "mode": "native-full-only",
+      "offline": false,
+      "target": "custom-target",
+      "codex": false
+    },
+    {
+      "platform": "linux",
+      "mode": "native-full-only",
+      "offline": false,
+      "target": "custom-target",
+      "codex": true
+    },
+    {
+      "platform": "linux",
+      "mode": "native-full-only",
+      "offline": true,
+      "target": null,
+      "codex": false
+    },
+    {
+      "platform": "linux",
+      "mode": "native-full-only",
+      "offline": true,
+      "target": null,
+      "codex": true
+    },
+    {
+      "platform": "linux",
+      "mode": "native-full-only",
+      "offline": true,
+      "target": "custom-target",
+      "codex": false
+    },
+    {
+      "platform": "linux",
+      "mode": "native-full-only",
+      "offline": true,
+      "target": "custom-target",
+      "codex": true
+    },
+    {
+      "platform": "linux",
+      "mode": "supply-only",
+      "offline": false,
+      "target": null,
+      "codex": false
+    },
+    {
+      "platform": "linux",
+      "mode": "supply-only",
+      "offline": false,
+      "target": null,
+      "codex": true
+    },
+    {
+      "platform": "linux",
+      "mode": "supply-only",
+      "offline": false,
+      "target": "custom-target",
+      "codex": false
+    },
+    {
+      "platform": "linux",
+      "mode": "supply-only",
+      "offline": false,
+      "target": "custom-target",
+      "codex": true
+    },
+    {
+      "platform": "linux",
+      "mode": "supply-only",
+      "offline": true,
+      "target": null,
+      "codex": false
+    },
+    {
+      "platform": "linux",
+      "mode": "supply-only",
+      "offline": true,
+      "target": null,
+      "codex": true
+    },
+    {
+      "platform": "linux",
+      "mode": "supply-only",
+      "offline": true,
+      "target": "custom-target",
+      "codex": false
+    },
+    {
+      "platform": "linux",
+      "mode": "supply-only",
+      "offline": true,
+      "target": "custom-target",
+      "codex": true
+    },
+    {
+      "platform": "win32",
+      "mode": "core",
+      "offline": false,
+      "target": null,
+      "codex": false
+    },
+    {
+      "platform": "win32",
+      "mode": "core",
+      "offline": false,
+      "target": null,
+      "codex": true
+    },
+    {
+      "platform": "win32",
+      "mode": "core",
+      "offline": false,
+      "target": "custom-target",
+      "codex": false
+    },
+    {
+      "platform": "win32",
+      "mode": "core",
+      "offline": false,
+      "target": "custom-target",
+      "codex": true
+    },
+    {
+      "platform": "win32",
+      "mode": "core",
+      "offline": true,
+      "target": null,
+      "codex": false
+    },
+    {
+      "platform": "win32",
+      "mode": "core",
+      "offline": true,
+      "target": null,
+      "codex": true
+    },
+    {
+      "platform": "win32",
+      "mode": "core",
+      "offline": true,
+      "target": "custom-target",
+      "codex": false
+    },
+    {
+      "platform": "win32",
+      "mode": "core",
+      "offline": true,
+      "target": "custom-target",
+      "codex": true
+    },
+    {
+      "platform": "win32",
+      "mode": "core-supply",
+      "offline": false,
+      "target": null,
+      "codex": false
+    },
+    {
+      "platform": "win32",
+      "mode": "core-supply",
+      "offline": false,
+      "target": null,
+      "codex": true
+    },
+    {
+      "platform": "win32",
+      "mode": "core-supply",
+      "offline": false,
+      "target": "custom-target",
+      "codex": false
+    },
+    {
+      "platform": "win32",
+      "mode": "core-supply",
+      "offline": false,
+      "target": "custom-target",
+      "codex": true
+    },
+    {
+      "platform": "win32",
+      "mode": "core-supply",
+      "offline": true,
+      "target": null,
+      "codex": false
+    },
+    {
+      "platform": "win32",
+      "mode": "core-supply",
+      "offline": true,
+      "target": null,
+      "codex": true
+    },
+    {
+      "platform": "win32",
+      "mode": "core-supply",
+      "offline": true,
+      "target": "custom-target",
+      "codex": false
+    },
+    {
+      "platform": "win32",
+      "mode": "core-supply",
+      "offline": true,
+      "target": "custom-target",
+      "codex": true
+    },
+    {
+      "platform": "win32",
+      "mode": "fixture",
+      "offline": false,
+      "target": null,
+      "codex": false
+    },
+    {
+      "platform": "win32",
+      "mode": "fixture",
+      "offline": false,
+      "target": null,
+      "codex": true
+    },
+    {
+      "platform": "win32",
+      "mode": "fixture",
+      "offline": false,
+      "target": "custom-target",
+      "codex": false
+    },
+    {
+      "platform": "win32",
+      "mode": "fixture",
+      "offline": false,
+      "target": "custom-target",
+      "codex": true
+    },
+    {
+      "platform": "win32",
+      "mode": "fixture",
+      "offline": true,
+      "target": null,
+      "codex": false
+    },
+    {
+      "platform": "win32",
+      "mode": "fixture",
+      "offline": true,
+      "target": null,
+      "codex": true
+    },
+    {
+      "platform": "win32",
+      "mode": "fixture",
+      "offline": true,
+      "target": "custom-target",
+      "codex": false
+    },
+    {
+      "platform": "win32",
+      "mode": "fixture",
+      "offline": true,
+      "target": "custom-target",
+      "codex": true
+    },
+    {
+      "platform": "win32",
+      "mode": "fixture-supply",
+      "offline": false,
+      "target": null,
+      "codex": false
+    },
+    {
+      "platform": "win32",
+      "mode": "fixture-supply",
+      "offline": false,
+      "target": null,
+      "codex": true
+    },
+    {
+      "platform": "win32",
+      "mode": "fixture-supply",
+      "offline": false,
+      "target": "custom-target",
+      "codex": false
+    },
+    {
+      "platform": "win32",
+      "mode": "fixture-supply",
+      "offline": false,
+      "target": "custom-target",
+      "codex": true
+    },
+    {
+      "platform": "win32",
+      "mode": "fixture-supply",
+      "offline": true,
+      "target": null,
+      "codex": false
+    },
+    {
+      "platform": "win32",
+      "mode": "fixture-supply",
+      "offline": true,
+      "target": null,
+      "codex": true
+    },
+    {
+      "platform": "win32",
+      "mode": "fixture-supply",
+      "offline": true,
+      "target": "custom-target",
+      "codex": false
+    },
+    {
+      "platform": "win32",
+      "mode": "fixture-supply",
+      "offline": true,
+      "target": "custom-target",
+      "codex": true
+    },
+    {
+      "platform": "win32",
+      "mode": "native-only",
+      "offline": false,
+      "target": null,
+      "codex": false
+    },
+    {
+      "platform": "win32",
+      "mode": "native-only",
+      "offline": false,
+      "target": null,
+      "codex": true
+    },
+    {
+      "platform": "win32",
+      "mode": "native-only",
+      "offline": false,
+      "target": "custom-target",
+      "codex": false
+    },
+    {
+      "platform": "win32",
+      "mode": "native-only",
+      "offline": false,
+      "target": "custom-target",
+      "codex": true
+    },
+    {
+      "platform": "win32",
+      "mode": "native-only",
+      "offline": true,
+      "target": null,
+      "codex": false
+    },
+    {
+      "platform": "win32",
+      "mode": "native-only",
+      "offline": true,
+      "target": null,
+      "codex": true
+    },
+    {
+      "platform": "win32",
+      "mode": "native-only",
+      "offline": true,
+      "target": "custom-target",
+      "codex": false
+    },
+    {
+      "platform": "win32",
+      "mode": "native-only",
+      "offline": true,
+      "target": "custom-target",
+      "codex": true
+    },
+    {
+      "platform": "win32",
+      "mode": "native-full",
+      "offline": false,
+      "target": null,
+      "codex": false
+    },
+    {
+      "platform": "win32",
+      "mode": "native-full",
+      "offline": false,
+      "target": null,
+      "codex": true
+    },
+    {
+      "platform": "win32",
+      "mode": "native-full",
+      "offline": false,
+      "target": "custom-target",
+      "codex": false
+    },
+    {
+      "platform": "win32",
+      "mode": "native-full",
+      "offline": false,
+      "target": "custom-target",
+      "codex": true
+    },
+    {
+      "platform": "win32",
+      "mode": "native-full",
+      "offline": true,
+      "target": null,
+      "codex": false
+    },
+    {
+      "platform": "win32",
+      "mode": "native-full",
+      "offline": true,
+      "target": null,
+      "codex": true
+    },
+    {
+      "platform": "win32",
+      "mode": "native-full",
+      "offline": true,
+      "target": "custom-target",
+      "codex": false
+    },
+    {
+      "platform": "win32",
+      "mode": "native-full",
+      "offline": true,
+      "target": "custom-target",
+      "codex": true
+    },
+    {
+      "platform": "win32",
+      "mode": "native-full-only",
+      "offline": false,
+      "target": null,
+      "codex": false
+    },
+    {
+      "platform": "win32",
+      "mode": "native-full-only",
+      "offline": false,
+      "target": null,
+      "codex": true
+    },
+    {
+      "platform": "win32",
+      "mode": "native-full-only",
+      "offline": false,
+      "target": "custom-target",
+      "codex": false
+    },
+    {
+      "platform": "win32",
+      "mode": "native-full-only",
+      "offline": false,
+      "target": "custom-target",
+      "codex": true
+    },
+    {
+      "platform": "win32",
+      "mode": "native-full-only",
+      "offline": true,
+      "target": null,
+      "codex": false
+    },
+    {
+      "platform": "win32",
+      "mode": "native-full-only",
+      "offline": true,
+      "target": null,
+      "codex": true
+    },
+    {
+      "platform": "win32",
+      "mode": "native-full-only",
+      "offline": true,
+      "target": "custom-target",
+      "codex": false
+    },
+    {
+      "platform": "win32",
+      "mode": "native-full-only",
+      "offline": true,
+      "target": "custom-target",
+      "codex": true
+    },
+    {
+      "platform": "win32",
+      "mode": "supply-only",
+      "offline": false,
+      "target": null,
+      "codex": false
+    },
+    {
+      "platform": "win32",
+      "mode": "supply-only",
+      "offline": false,
+      "target": null,
+      "codex": true
+    },
+    {
+      "platform": "win32",
+      "mode": "supply-only",
+      "offline": false,
+      "target": "custom-target",
+      "codex": false
+    },
+    {
+      "platform": "win32",
+      "mode": "supply-only",
+      "offline": false,
+      "target": "custom-target",
+      "codex": true
+    },
+    {
+      "platform": "win32",
+      "mode": "supply-only",
+      "offline": true,
+      "target": null,
+      "codex": false
+    },
+    {
+      "platform": "win32",
+      "mode": "supply-only",
+      "offline": true,
+      "target": null,
+      "codex": true
+    },
+    {
+      "platform": "win32",
+      "mode": "supply-only",
+      "offline": true,
+      "target": "custom-target",
+      "codex": false
+    },
+    {
+      "platform": "win32",
+      "mode": "supply-only",
+      "offline": true,
+      "target": "custom-target",
+      "codex": true
+    },
+    {
+      "platform": "darwin",
+      "mode": "core",
+      "offline": false,
+      "target": null,
+      "codex": false
+    },
+    {
+      "platform": "darwin",
+      "mode": "core",
+      "offline": false,
+      "target": null,
+      "codex": true
+    },
+    {
+      "platform": "darwin",
+      "mode": "core",
+      "offline": false,
+      "target": "custom-target",
+      "codex": false
+    },
+    {
+      "platform": "darwin",
+      "mode": "core",
+      "offline": false,
+      "target": "custom-target",
+      "codex": true
+    },
+    {
+      "platform": "darwin",
+      "mode": "core",
+      "offline": true,
+      "target": null,
+      "codex": false
+    },
+    {
+      "platform": "darwin",
+      "mode": "core",
+      "offline": true,
+      "target": null,
+      "codex": true
+    },
+    {
+      "platform": "darwin",
+      "mode": "core",
+      "offline": true,
+      "target": "custom-target",
+      "codex": false
+    },
+    {
+      "platform": "darwin",
+      "mode": "core",
+      "offline": true,
+      "target": "custom-target",
+      "codex": true
+    },
+    {
+      "platform": "darwin",
+      "mode": "core-supply",
+      "offline": false,
+      "target": null,
+      "codex": false
+    },
+    {
+      "platform": "darwin",
+      "mode": "core-supply",
+      "offline": false,
+      "target": null,
+      "codex": true
+    },
+    {
+      "platform": "darwin",
+      "mode": "core-supply",
+      "offline": false,
+      "target": "custom-target",
+      "codex": false
+    },
+    {
+      "platform": "darwin",
+      "mode": "core-supply",
+      "offline": false,
+      "target": "custom-target",
+      "codex": true
+    },
+    {
+      "platform": "darwin",
+      "mode": "core-supply",
+      "offline": true,
+      "target": null,
+      "codex": false
+    },
+    {
+      "platform": "darwin",
+      "mode": "core-supply",
+      "offline": true,
+      "target": null,
+      "codex": true
+    },
+    {
+      "platform": "darwin",
+      "mode": "core-supply",
+      "offline": true,
+      "target": "custom-target",
+      "codex": false
+    },
+    {
+      "platform": "darwin",
+      "mode": "core-supply",
+      "offline": true,
+      "target": "custom-target",
+      "codex": true
+    },
+    {
+      "platform": "darwin",
+      "mode": "fixture",
+      "offline": false,
+      "target": null,
+      "codex": false
+    },
+    {
+      "platform": "darwin",
+      "mode": "fixture",
+      "offline": false,
+      "target": null,
+      "codex": true
+    },
+    {
+      "platform": "darwin",
+      "mode": "fixture",
+      "offline": false,
+      "target": "custom-target",
+      "codex": false
+    },
+    {
+      "platform": "darwin",
+      "mode": "fixture",
+      "offline": false,
+      "target": "custom-target",
+      "codex": true
+    },
+    {
+      "platform": "darwin",
+      "mode": "fixture",
+      "offline": true,
+      "target": null,
+      "codex": false
+    },
+    {
+      "platform": "darwin",
+      "mode": "fixture",
+      "offline": true,
+      "target": null,
+      "codex": true
+    },
+    {
+      "platform": "darwin",
+      "mode": "fixture",
+      "offline": true,
+      "target": "custom-target",
+      "codex": false
+    },
+    {
+      "platform": "darwin",
+      "mode": "fixture",
+      "offline": true,
+      "target": "custom-target",
+      "codex": true
+    },
+    {
+      "platform": "darwin",
+      "mode": "fixture-supply",
+      "offline": false,
+      "target": null,
+      "codex": false
+    },
+    {
+      "platform": "darwin",
+      "mode": "fixture-supply",
+      "offline": false,
+      "target": null,
+      "codex": true
+    },
+    {
+      "platform": "darwin",
+      "mode": "fixture-supply",
+      "offline": false,
+      "target": "custom-target",
+      "codex": false
+    },
+    {
+      "platform": "darwin",
+      "mode": "fixture-supply",
+      "offline": false,
+      "target": "custom-target",
+      "codex": true
+    },
+    {
+      "platform": "darwin",
+      "mode": "fixture-supply",
+      "offline": true,
+      "target": null,
+      "codex": false
+    },
+    {
+      "platform": "darwin",
+      "mode": "fixture-supply",
+      "offline": true,
+      "target": null,
+      "codex": true
+    },
+    {
+      "platform": "darwin",
+      "mode": "fixture-supply",
+      "offline": true,
+      "target": "custom-target",
+      "codex": false
+    },
+    {
+      "platform": "darwin",
+      "mode": "fixture-supply",
+      "offline": true,
+      "target": "custom-target",
+      "codex": true
+    },
+    {
+      "platform": "darwin",
+      "mode": "native-only",
+      "offline": false,
+      "target": null,
+      "codex": false
+    },
+    {
+      "platform": "darwin",
+      "mode": "native-only",
+      "offline": false,
+      "target": null,
+      "codex": true
+    },
+    {
+      "platform": "darwin",
+      "mode": "native-only",
+      "offline": false,
+      "target": "custom-target",
+      "codex": false
+    },
+    {
+      "platform": "darwin",
+      "mode": "native-only",
+      "offline": false,
+      "target": "custom-target",
+      "codex": true
+    },
+    {
+      "platform": "darwin",
+      "mode": "native-only",
+      "offline": true,
+      "target": null,
+      "codex": false
+    },
+    {
+      "platform": "darwin",
+      "mode": "native-only",
+      "offline": true,
+      "target": null,
+      "codex": true
+    },
+    {
+      "platform": "darwin",
+      "mode": "native-only",
+      "offline": true,
+      "target": "custom-target",
+      "codex": false
+    },
+    {
+      "platform": "darwin",
+      "mode": "native-only",
+      "offline": true,
+      "target": "custom-target",
+      "codex": true
+    },
+    {
+      "platform": "darwin",
+      "mode": "native-full",
+      "offline": false,
+      "target": null,
+      "codex": false
+    },
+    {
+      "platform": "darwin",
+      "mode": "native-full",
+      "offline": false,
+      "target": null,
+      "codex": true
+    },
+    {
+      "platform": "darwin",
+      "mode": "native-full",
+      "offline": false,
+      "target": "custom-target",
+      "codex": false
+    },
+    {
+      "platform": "darwin",
+      "mode": "native-full",
+      "offline": false,
+      "target": "custom-target",
+      "codex": true
+    },
+    {
+      "platform": "darwin",
+      "mode": "native-full",
+      "offline": true,
+      "target": null,
+      "codex": false
+    },
+    {
+      "platform": "darwin",
+      "mode": "native-full",
+      "offline": true,
+      "target": null,
+      "codex": true
+    },
+    {
+      "platform": "darwin",
+      "mode": "native-full",
+      "offline": true,
+      "target": "custom-target",
+      "codex": false
+    },
+    {
+      "platform": "darwin",
+      "mode": "native-full",
+      "offline": true,
+      "target": "custom-target",
+      "codex": true
+    },
+    {
+      "platform": "darwin",
+      "mode": "native-full-only",
+      "offline": false,
+      "target": null,
+      "codex": false
+    },
+    {
+      "platform": "darwin",
+      "mode": "native-full-only",
+      "offline": false,
+      "target": null,
+      "codex": true
+    },
+    {
+      "platform": "darwin",
+      "mode": "native-full-only",
+      "offline": false,
+      "target": "custom-target",
+      "codex": false
+    },
+    {
+      "platform": "darwin",
+      "mode": "native-full-only",
+      "offline": false,
+      "target": "custom-target",
+      "codex": true
+    },
+    {
+      "platform": "darwin",
+      "mode": "native-full-only",
+      "offline": true,
+      "target": null,
+      "codex": false
+    },
+    {
+      "platform": "darwin",
+      "mode": "native-full-only",
+      "offline": true,
+      "target": null,
+      "codex": true
+    },
+    {
+      "platform": "darwin",
+      "mode": "native-full-only",
+      "offline": true,
+      "target": "custom-target",
+      "codex": false
+    },
+    {
+      "platform": "darwin",
+      "mode": "native-full-only",
+      "offline": true,
+      "target": "custom-target",
+      "codex": true
+    },
+    {
+      "platform": "darwin",
+      "mode": "supply-only",
+      "offline": false,
+      "target": null,
+      "codex": false
+    },
+    {
+      "platform": "darwin",
+      "mode": "supply-only",
+      "offline": false,
+      "target": null,
+      "codex": true
+    },
+    {
+      "platform": "darwin",
+      "mode": "supply-only",
+      "offline": false,
+      "target": "custom-target",
+      "codex": false
+    },
+    {
+      "platform": "darwin",
+      "mode": "supply-only",
+      "offline": false,
+      "target": "custom-target",
+      "codex": true
+    },
+    {
+      "platform": "darwin",
+      "mode": "supply-only",
+      "offline": true,
+      "target": null,
+      "codex": false
+    },
+    {
+      "platform": "darwin",
+      "mode": "supply-only",
+      "offline": true,
+      "target": null,
+      "codex": true
+    },
+    {
+      "platform": "darwin",
+      "mode": "supply-only",
+      "offline": true,
+      "target": "custom-target",
+      "codex": false
+    },
+    {
+      "platform": "darwin",
+      "mode": "supply-only",
+      "offline": true,
+      "target": "custom-target",
+      "codex": true
+    }
+  ]
+}

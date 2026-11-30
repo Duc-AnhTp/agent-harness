@@ -1,0 +1,28 @@
+Native E2E G0 — local evidence (2026-11-28 Asia/Bangkok)
+Input: rust-agent-harness-round1-maintenance-candidate.zip
+Change scope: planning/native_e2e_work_items.json, scripts/check_native_plan.py,
+scripts/test_native_plan.py, scripts/test_ci_evidence.py, scripts/ci.py,
+.github/workflows/ci.yml, docs/README/IMPLEMENTATION_STATUS and audit.
+
+Full requested local CI command:
+  python scripts/ci.py --output-dir .audit/native-e2e-g0/local-ci --with-supply-chain
+Result: exit 1, 15/23 gates passed, 8/23 unavailable due to missing Rust/Cargo,
+        0 observed failures among runnable gates; no full Rust/local gate pass claim.
+Python regressions: 187 tests executed and passed across 11 test scripts:
+  25 schema v1, 24 correctness v2, 16 runtime v3, 23 verification v4,
+  25 maintenance v5, 18 accounting v6, 22 architecture,
+  11 release version, 10 benchmark oracles, 10 native plan, 3 CI evidence.
+Structure, native plan, release-version static guard, source unchanged gates passed.
+Rust build, format, Clippy, Rust tests, contract CLI, engines CLI,
+third-party notices and cargo-deny: UNAVAILABLE, not failed in Rust.
+Remote GitHub CI and supply-chain upload steps: SOURCE PATCHED, NOT EXECUTED.
+All new runtime features: NOT IMPLEMENTED; native dispatch remains disabled.
+Native Plan manifest work status: Q-02 verified on local plan guard only;
+Q-01 implemented_local, not remote-verified. G0-01 may start on its local prerequisite;
+release G5-04 still depends on Q-01 remote receipts.
+Source fingerprints (before and after runnable gates):
+  6e57f36f21e93142931a730c6c33ee77cf15ebaae1d935392c255276baf83c3c
+  6e57f36f21e93142931a730c6c33ee77cf15ebaae1d935392c255276baf83c3c
+Source identity has changed from previous 0.2.1 candidate; old 20/20 Rust receipt
+is historical baseline only, not verification of this addendum.
+Audit details: .audit/native-e2e-g0/local-ci/results.json.

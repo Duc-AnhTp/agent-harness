@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-28T05:21:05.047745+07:00",
+  "scope": "controlled Linux native fixture; source/test/profile-specific evidence, not production acceptance",
+  "source_sha256": "a8b6958365044763c03f2be1cc75a4a57894eaddbac88057a5a0030c4223b362",
+  "release_binary_sha256": "a0b0c79fe34dab7a7ea1bb038541f957ca3aa493f3449bed7e644fe75748edca",
+  "ci_status_counts": {
+    "passed": 26,
+    "unavailable": 3
+  },
+  "all_requested_gates_passed": false,
+  "rust_tests": {
+    "passed": 199,
+    "failed": 0,
+    "ignored": 9,
+    "ignored_scope": "three child helpers exercised by passing parents; five socket cases plus their child helper unavailable"
+  },
+  "python_tests": {
+    "core": 188,
+    "independent_oracle": 26,
+    "passed_total": 214
+  },
+  "native_fault_matrix": {
+    "all_passed": true,
+    "sample_count": 20,
+    "passed_count": 20,
+    "false_acceptances_observed": 0,
+    "source_unchanged": true,
+    "binary_unchanged": true
+  },
+  "compiled_synthetic_regression": {
+    "receipt": "benchmark_cli_optimized.json",
+    "passed": false,
+    "comparisons": {
+      "1": {
+        "delta_percent": {
+          "ops_sec": -6.6422060076547496,
+          "p50_ms": 9.485458711359929,
+          "p95_ms": 4.118955990587847,
+          "p99_ms": -0.8798840959165499,
+          "median_peak_child_rss_bytes": 0.0
+        },
+        "over_threshold": [
+          "ops_sec",
+          "p50_ms",
+          "p95_ms"
+        ],
+        "measured_metrics_passed": false
+      },
+      "4": {
+        "delta_percent": {
+          "ops_sec": -3.126144051337043,
+          "p50_ms": 11.207680528854635,
+          "p95_ms": -5.584033946542366,
+          "p99_ms": -15.583771920116796,
+          "median_peak_child_rss_bytes": 0.0
+        },
+        "over_threshold": [
+          "ops_sec",
+          "p50_ms"
+        ],
+        "measured_metrics_passed": false
+      }
+    },
+    "operations_per_version_per_worker": 1200,
+    "total_measured_operations": 4800
+  },
+  "native_observation": {
+    "receipt": "native-benchmark-final/results.json",
+    "all_fixture_operations_verified": true,
+    "measured_operations": 64,
+    "warmup_operations": 16,
+    "summaries": [
+      {
+        "workers": 1,
+        "measured_operations": 32,
+        "median_ops_sec_including_oracle": 4.73722987551286,
+        "latency_sample_count": 32,
+        "p50_ms": 160.430985,
+        "p95_ms": 169.471924,
+        "p99_ms": 178.468351,
+        "maximum_sampled_per_operation_tree_rss_bytes": 9203712,
+        "errors": 0,
+        "accepted_declarations": 32,
+        "observed_false_completions": 0,
+        "false_completion_outcomes_unknown": 0,
+        "nominal_binomial_95pct_wilson_interval": [
+          0,
+          0.1071791982550706
+        ]
+      },
+      {
+        "workers": 4,
+        "measured_operations": 32,
+        "median_ops_sec_including_oracle": 15.718698684368455,
+        "latency_sample_count": 32,
+        "p50_ms": 191.933591,
+        "p95_ms": 211.571413,
+        "p99_ms": 214.159552,
+        "maximum_sampled_per_operation_tree_rss_bytes": 9256960,
+        "errors": 0,
+        "accepted_declarations": 32,
+        "observed_false_completions": 0,
+        "false_completion_outcomes_unknown": 0,
+        "nominal_binomial_95pct_wilson_interval": [
+          0,
+          0.1071791982550706
+        ]
+      }
+    ],
+    "native_regression_comparator": null,
+    "rust_allocator_profile": "unavailable",
+    "monetary_cost": null
+  },
+  "remote_ci": "not_observed",
+  "production_accepted": false,
+  "round_2_started": false,
+  "required_unavailable": [
+    "AF_UNIX controller transport conformance",
+    "restricted process isolation",
+    "live engine auth/egress/protocol/billing conformance",
+    "native Windows/macOS backend and same-commit remote CI",
+    "native/live comparator and allocator profile"
+  ],
+  "required_failed": [
+    "compiled synthetic <=3percent non-regression gate"
+  ],
+  "implementation_remaining": [
+    "live activation and scoped authentication/egress transport",
+    "actual session resume and accounting-owner transfer",
+    "Windows/macOS native backends",
+    "general recovery for missing effect/usage and old redundant-quarantine histories"
+  ]
+}

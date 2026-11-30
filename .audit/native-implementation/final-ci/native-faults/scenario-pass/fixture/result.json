@@ -1,0 +1,50 @@
+{
+  "accepted": true,
+  "candidate": "scenario-pass:attempt-1:native-candidate",
+  "charged_tokens": 0,
+  "database": "/workspace/scratch/8f58e417c482/native/rust-agent-harness/.audit/native-implementation/final-ci/native-faults/scenario-pass/fixture/state.sqlite3",
+  "decision_count": 1,
+  "detail_code": null,
+  "evidence_count": 1,
+  "live_engine": false,
+  "native_complete": true,
+  "operations": [
+    {
+      "effect_digest": "4e26321843b5cdaa1b7821502cbef47640854310ba823aec80a8d15148ec81ae",
+      "fence": 2,
+      "observations": 4,
+      "observed_tokens": 0,
+      "operation_id": "scenario-pass:attempt-1:native-builder",
+      "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:3799:start:503133:group:3799",
+      "profile": "controlled-fixture",
+      "quarantined": false,
+      "request_digest": "3fed4ef0dc227f687f2c2853ccd1e861b5a68022f2984a7dd511a46eddc41210",
+      "revision": 1,
+      "role": "builder",
+      "state": "TerminalConfirmed",
+      "teardown_confirmed": true,
+      "usage_complete": true
+    },
+    {
+      "effect_digest": "127a38c07ad71784f46eb372a11dbefd59e14f5795b207f96fdbabff593ae106",
+      "fence": 2,
+      "observations": 4,
+      "observed_tokens": 0,
+      "operation_id": "scenario-pass:verification-1:native-checker",
+      "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:3804:start:503173:group:3804",
+      "profile": "native-checker-controlled",
+      "quarantined": false,
+      "request_digest": "2293156af845a1526b0d27696b9fcbee712ee44113a012e2d674badea9451b3e",
+      "revision": 3,
+      "role": "verification",
+      "state": "TerminalConfirmed",
+      "teardown_confirmed": true,
+      "usage_complete": true
+    }
+  ],
+  "profile": "controlled-native-fixture",
+  "run_id": "scenario-pass",
+  "schema_version": 1,
+  "security_isolation": false,
+  "state": "Accepted"
+}

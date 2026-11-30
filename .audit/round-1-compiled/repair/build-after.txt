@@ -1,0 +1,5 @@
+   Compiling harness-domain v0.2.1 (/workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-domain)
+   Compiling harness-application v0.2.1 (/workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-application)
+   Compiling harness-adapters v0.2.1 (/workspace/scratch/8f58e417c482/source/rust-agent-harness/crates/harness-adapters)
+   Compiling harness-cli v0.2.1 (/workspace/scratch/8f58e417c482/source/rust-agent-harness/apps/harness-cli)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.06s

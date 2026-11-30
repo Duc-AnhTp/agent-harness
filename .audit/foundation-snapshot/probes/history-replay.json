@@ -1,0 +1,1916 @@
+{
+  "scope": "Historical v7 native fixture copies upgraded to v8; oracle replay only, no current compiled execution",
+  "results": [
+    {
+      "case": "scenario-pass",
+      "expected": "accepted",
+      "original_database_sha256": "4df8b263a4e651b8a71b771eda99bd4b7191a22e90222dd38e564bde10ed52cf",
+      "v8_database_sha256": "af0ff9931428bd884c3badce9611f422c1bed1d704462fb647780cd9824c0f55",
+      "unchanged": true,
+      "old_verified": true,
+      "new_verified": true,
+      "outcome_equal_except_documented_limitations_and_timestamp": true,
+      "new_report": {
+        "schema_version": 1,
+        "verified": true,
+        "expected": "accepted",
+        "actual": "accepted",
+        "run_id": "scenario-pass",
+        "run_state": "accepted",
+        "database": "/tmp/tmpn31_vss9/scenario-pass/state.sqlite3",
+        "schema_versions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "schema_user_version": 8,
+        "migration_source_verified": true,
+        "contract_sha256": "bbe746a95f5adbc023551c8ff811ab09d650fff05e1014ce4e70a9352888fc3a",
+        "policy_sha256": "045653b465301d92b9a08e1a55249f65da4c5f79db358be1bc2cf90c50f90666",
+        "snapshot": {
+          "manifest_sha256": "6dc602a8d2114a232df8652af153223cf323af135c275b3db02213189eb46318",
+          "files": 2,
+          "entries": 2,
+          "bytes": 4,
+          "actual_value_sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+          "oracle_observed": true,
+          "base": {
+            "commit": "f499b16820c2651a110662cc436253595e381d6d",
+            "tree": "3a7c3775daf1ded01bb4f14a3e4e5e969c281265"
+          }
+        },
+        "decision": {
+          "outcome": "accepted",
+          "verification_id": "scenario-pass:verification-1",
+          "decision_id": "scenario-pass:verification-1:decision",
+          "artifact_sha256": "4ce9434eee1d26bb7fbf7c972d63e7970b122e243a596c2b245f3920ad501229",
+          "checker_receipt_sha256": "8c33366d5ab192819dcb15f3788c0a9a08b8dc3805ee21fe1b29a5ebff3284e3",
+          "native_verification_effect_sha256": "3d2154bb8f375510e0126e1ace6cc1754cd117eb7ab034413df70835582fb85a",
+          "exact_coverage": [
+            "value.txt"
+          ],
+          "checker_sha256": "4f61d6d2d12c1e0eb8e20ddcbb88dbb4d05530da8c0c8fbcd5ae143bc0841a70"
+        },
+        "accounting": {
+          "charged_tokens": 0,
+          "token_limit": 1000,
+          "over_limit": false,
+          "owners": [
+            {
+              "owner": "scenario-pass:attempt-1",
+              "role": "builder",
+              "state": "settled",
+              "reserved_tokens": 100,
+              "observed_tokens": 0,
+              "charged_tokens": 0,
+              "usage_complete": true
+            },
+            {
+              "owner": "scenario-pass:verification-1",
+              "role": "verification",
+              "state": "settled",
+              "reserved_tokens": 10,
+              "observed_tokens": 0,
+              "charged_tokens": 0,
+              "usage_complete": true
+            }
+          ],
+          "currency_cost": "not_reported; fixture and checker are explicitly unmetered"
+        },
+        "operations": [
+          {
+            "operation_id": "scenario-pass:attempt-1:native-builder",
+            "role": "builder",
+            "state": "terminal",
+            "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:1862:start:552762:group:1862",
+            "request_digest": "1ab77e3cc769f2001471633c3e13e465a2a1d99205ffe850b78f4060a59c4e77",
+            "effect_digest": "6dc602a8d2114a232df8652af153223cf323af135c275b3db02213189eb46318",
+            "usage_complete": 1,
+            "observed_tokens": 0,
+            "teardown_confirmed": 1,
+            "quarantined": 0
+          },
+          {
+            "operation_id": "scenario-pass:verification-1:native-checker",
+            "role": "verification",
+            "state": "terminal",
+            "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:1867:start:552800:group:1867",
+            "request_digest": "7791503e2920b7a3d403208b66172eec622d67b93248403b25f7c60e03b1f278",
+            "effect_digest": "3d2154bb8f375510e0126e1ace6cc1754cd117eb7ab034413df70835582fb85a",
+            "usage_complete": 1,
+            "observed_tokens": 0,
+            "teardown_confirmed": 1,
+            "quarantined": 0
+          }
+        ],
+        "counts": {
+          "attempts": 1,
+          "verifications": 1,
+          "native_operations": 2,
+          "decisions": 1,
+          "events": 17
+        },
+        "scope": "independent read-only oracle for controlled Linux native file fixture",
+        "limitations": [
+          "No live provider, authenticated network transport, sandbox containment, remote CI, or three-OS claim.",
+          "Process receipt preimages are checked; executable/argv/request preimages are not retained and only request digest bindings are checked.",
+          "Hashes bind the supplied records and bytes; they do not authenticate against an administrator replacing all inputs.",
+          "Filesystem metadata is rechecked after hashing; verification still requires a frozen candidate, not a concurrently mutable or adversarial filesystem.",
+          "Incomplete means no valid terminal acceptance; it does not prove an unrecorded process is absent."
+        ],
+        "recorded_at": "2026-11-28T09:50:44.071693+00:00"
+      }
+    },
+    {
+      "case": "scenario-fail",
+      "expected": "rejected",
+      "original_database_sha256": "10fd557df9dce943e558fd72774251511fff15be1f1ab5a662945aff25f94957",
+      "v8_database_sha256": "5f400cab48c2c2c0725f2833f03a187c289626f0af225df6fcd1f9c1d458b8b7",
+      "unchanged": true,
+      "old_verified": true,
+      "new_verified": true,
+      "outcome_equal_except_documented_limitations_and_timestamp": true,
+      "new_report": {
+        "schema_version": 1,
+        "verified": true,
+        "expected": "rejected",
+        "actual": "rejected",
+        "run_id": "scenario-fail",
+        "run_state": "needs_repair",
+        "database": "/tmp/tmpn31_vss9/scenario-fail/state.sqlite3",
+        "schema_versions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "schema_user_version": 8,
+        "migration_source_verified": true,
+        "contract_sha256": "bbe746a95f5adbc023551c8ff811ab09d650fff05e1014ce4e70a9352888fc3a",
+        "policy_sha256": "045653b465301d92b9a08e1a55249f65da4c5f79db358be1bc2cf90c50f90666",
+        "snapshot": {
+          "manifest_sha256": "7d81e2f7e4182b456bba004f23747bff4e2365358c8c2a2a05b4cd0738dfbddb",
+          "files": 2,
+          "entries": 2,
+          "bytes": 4,
+          "actual_value_sha256": "040316eca5e77dbb2212c1efe8b81cb23bc67ce0ac8cb5c9d902d98bd45ddfa1",
+          "oracle_observed": false,
+          "base": {
+            "commit": "4bb869353063e32c9d786d9c1486952a2167009a",
+            "tree": "3a7c3775daf1ded01bb4f14a3e4e5e969c281265"
+          }
+        },
+        "decision": {
+          "outcome": "rejected",
+          "verification_id": "scenario-fail:verification-1",
+          "decision_id": "scenario-fail:verification-1:decision",
+          "artifact_sha256": "8a600ce64d5dce2f84902e38f0cef340d0c7685b43f47896e66bb4c3a48e300b",
+          "checker_receipt_sha256": "203bd559ead8b493ec14d9cfc87bc1896d26d95656e42af993704888daacc367",
+          "native_verification_effect_sha256": "476a5f7ac2a8662ce95b9eb0833ed2b83cd67e6952c91e971630b9dd7a29db3b",
+          "exact_coverage": [
+            "value.txt"
+          ],
+          "checker_sha256": "4f61d6d2d12c1e0eb8e20ddcbb88dbb4d05530da8c0c8fbcd5ae143bc0841a70"
+        },
+        "accounting": {
+          "charged_tokens": 0,
+          "token_limit": 1000,
+          "over_limit": false,
+          "owners": [
+            {
+              "owner": "scenario-fail:attempt-1",
+              "role": "builder",
+              "state": "settled",
+              "reserved_tokens": 100,
+              "observed_tokens": 0,
+              "charged_tokens": 0,
+              "usage_complete": true
+            },
+            {
+              "owner": "scenario-fail:verification-1",
+              "role": "verification",
+              "state": "settled",
+              "reserved_tokens": 10,
+              "observed_tokens": 0,
+              "charged_tokens": 0,
+              "usage_complete": true
+            }
+          ],
+          "currency_cost": "not_reported; fixture and checker are explicitly unmetered"
+        },
+        "operations": [
+          {
+            "operation_id": "scenario-fail:attempt-1:native-builder",
+            "role": "builder",
+            "state": "terminal",
+            "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:1900:start:552866:group:1900",
+            "request_digest": "1e5f24bda80c95b1df611969b1869b8fa3ee456b306a85fb976e092369b7d783",
+            "effect_digest": "7d81e2f7e4182b456bba004f23747bff4e2365358c8c2a2a05b4cd0738dfbddb",
+            "usage_complete": 1,
+            "observed_tokens": 0,
+            "teardown_confirmed": 1,
+            "quarantined": 0
+          },
+          {
+            "operation_id": "scenario-fail:verification-1:native-checker",
+            "role": "verification",
+            "state": "terminal",
+            "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:1906:start:552903:group:1906",
+            "request_digest": "4559db5b1740180d538b113896f68046b32168328f60ac99a9cb9ce1d4186dd4",
+            "effect_digest": "476a5f7ac2a8662ce95b9eb0833ed2b83cd67e6952c91e971630b9dd7a29db3b",
+            "usage_complete": 1,
+            "observed_tokens": 0,
+            "teardown_confirmed": 1,
+            "quarantined": 0
+          }
+        ],
+        "counts": {
+          "attempts": 1,
+          "verifications": 1,
+          "native_operations": 2,
+          "decisions": 1,
+          "events": 17
+        },
+        "scope": "independent read-only oracle for controlled Linux native file fixture",
+        "limitations": [
+          "No live provider, authenticated network transport, sandbox containment, remote CI, or three-OS claim.",
+          "Process receipt preimages are checked; executable/argv/request preimages are not retained and only request digest bindings are checked.",
+          "Hashes bind the supplied records and bytes; they do not authenticate against an administrator replacing all inputs.",
+          "Filesystem metadata is rechecked after hashing; verification still requires a frozen candidate, not a concurrently mutable or adversarial filesystem.",
+          "Incomplete means no valid terminal acceptance; it does not prove an unrecorded process is absent."
+        ],
+        "recorded_at": "2026-11-28T09:50:44.096508+00:00"
+      }
+    },
+    {
+      "case": "scenario-missing",
+      "expected": "rejected",
+      "original_database_sha256": "f9ee8a2319afddb40632be7e33b9bae02db826edb4d82e9e83c16feb7582d5f4",
+      "v8_database_sha256": "950958799a964a5f3745a48ea9b3c5c47908ef5d8ebad66768d2e4b46fd60017",
+      "unchanged": true,
+      "old_verified": true,
+      "new_verified": true,
+      "outcome_equal_except_documented_limitations_and_timestamp": true,
+      "new_report": {
+        "schema_version": 1,
+        "verified": true,
+        "expected": "rejected",
+        "actual": "rejected",
+        "run_id": "scenario-missing",
+        "run_state": "needs_repair",
+        "database": "/tmp/tmpn31_vss9/scenario-missing/state.sqlite3",
+        "schema_versions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "schema_user_version": 8,
+        "migration_source_verified": true,
+        "contract_sha256": "bbe746a95f5adbc023551c8ff811ab09d650fff05e1014ce4e70a9352888fc3a",
+        "policy_sha256": "045653b465301d92b9a08e1a55249f65da4c5f79db358be1bc2cf90c50f90666",
+        "snapshot": {
+          "manifest_sha256": "aca2649070f1db78846ebf832d0c7a6b4327d05267b4814cde05987d777a07f2",
+          "files": 1,
+          "entries": 1,
+          "bytes": 1,
+          "actual_value_sha256": null,
+          "oracle_observed": false,
+          "base": {
+            "commit": "e5a96b65ffe1d8d379f134059b02968522fa9c2a",
+            "tree": "3a7c3775daf1ded01bb4f14a3e4e5e969c281265"
+          }
+        },
+        "decision": {
+          "outcome": "rejected",
+          "verification_id": "scenario-missing:verification-1",
+          "decision_id": "scenario-missing:verification-1:decision",
+          "artifact_sha256": "b3d77c6064967d8e87e000d8e24937e552fb901ef1f996de34e95f6f912034ff",
+          "checker_receipt_sha256": "ef717500113a60ed3fbc9822977f948be0b7a39eb7a6c1ee7252fd360d7ab7e8",
+          "native_verification_effect_sha256": "61cf409e28266f2e14ee89413ca617d0bf139b710c1d84db5c330bdf75babe46",
+          "exact_coverage": [
+            "value.txt"
+          ],
+          "checker_sha256": "4f61d6d2d12c1e0eb8e20ddcbb88dbb4d05530da8c0c8fbcd5ae143bc0841a70"
+        },
+        "accounting": {
+          "charged_tokens": 0,
+          "token_limit": 1000,
+          "over_limit": false,
+          "owners": [
+            {
+              "owner": "scenario-missing:attempt-1",
+              "role": "builder",
+              "state": "settled",
+              "reserved_tokens": 100,
+              "observed_tokens": 0,
+              "charged_tokens": 0,
+              "usage_complete": true
+            },
+            {
+              "owner": "scenario-missing:verification-1",
+              "role": "verification",
+              "state": "settled",
+              "reserved_tokens": 10,
+              "observed_tokens": 0,
+              "charged_tokens": 0,
+              "usage_complete": true
+            }
+          ],
+          "currency_cost": "not_reported; fixture and checker are explicitly unmetered"
+        },
+        "operations": [
+          {
+            "operation_id": "scenario-missing:attempt-1:native-builder",
+            "role": "builder",
+            "state": "terminal",
+            "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:1940:start:552974:group:1940",
+            "request_digest": "15fdb5f1b35bd2357a068750abe9993c1749eab1d0f813305d4fa9518c48deae",
+            "effect_digest": "aca2649070f1db78846ebf832d0c7a6b4327d05267b4814cde05987d777a07f2",
+            "usage_complete": 1,
+            "observed_tokens": 0,
+            "teardown_confirmed": 1,
+            "quarantined": 0
+          },
+          {
+            "operation_id": "scenario-missing:verification-1:native-checker",
+            "role": "verification",
+            "state": "terminal",
+            "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:1945:start:553013:group:1945",
+            "request_digest": "7ccb2efede1650e1f8d03fa744418b062cba0c6942bd48c7de1cecd3bc394134",
+            "effect_digest": "61cf409e28266f2e14ee89413ca617d0bf139b710c1d84db5c330bdf75babe46",
+            "usage_complete": 1,
+            "observed_tokens": 0,
+            "teardown_confirmed": 1,
+            "quarantined": 0
+          }
+        ],
+        "counts": {
+          "attempts": 1,
+          "verifications": 1,
+          "native_operations": 2,
+          "decisions": 1,
+          "events": 17
+        },
+        "scope": "independent read-only oracle for controlled Linux native file fixture",
+        "limitations": [
+          "No live provider, authenticated network transport, sandbox containment, remote CI, or three-OS claim.",
+          "Process receipt preimages are checked; executable/argv/request preimages are not retained and only request digest bindings are checked.",
+          "Hashes bind the supplied records and bytes; they do not authenticate against an administrator replacing all inputs.",
+          "Filesystem metadata is rechecked after hashing; verification still requires a frozen candidate, not a concurrently mutable or adversarial filesystem.",
+          "Incomplete means no valid terminal acceptance; it does not prove an unrecorded process is absent."
+        ],
+        "recorded_at": "2026-11-28T09:50:44.119145+00:00"
+      }
+    },
+    {
+      "case": "scenario-malformed-checker",
+      "expected": "incomplete",
+      "original_database_sha256": "1ad9a18fe1718d3c41ff6c5e4bc6f2e0f5d2e58c9a55fbb6c46d14d6b898330c",
+      "v8_database_sha256": "f80592985b42602dd4f305fe69c5cfeb73c66f911af2fc8bc1abeb9c3b93adcd",
+      "unchanged": true,
+      "old_verified": true,
+      "new_verified": true,
+      "outcome_equal_except_documented_limitations_and_timestamp": true,
+      "new_report": {
+        "schema_version": 1,
+        "verified": true,
+        "expected": "incomplete",
+        "actual": "incomplete",
+        "run_id": "scenario-malformed-checker",
+        "run_state": "awaiting_verification",
+        "database": "/tmp/tmpn31_vss9/scenario-malformed-checker/state.sqlite3",
+        "schema_versions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "schema_user_version": 8,
+        "migration_source_verified": true,
+        "contract_sha256": "bbe746a95f5adbc023551c8ff811ab09d650fff05e1014ce4e70a9352888fc3a",
+        "policy_sha256": "045653b465301d92b9a08e1a55249f65da4c5f79db358be1bc2cf90c50f90666",
+        "snapshot": {
+          "manifest_sha256": "8d0adc5816bc22e5c11e9a7442d6808d0e31c1d10174c6eb4b46e14c7694f201",
+          "files": 2,
+          "entries": 2,
+          "bytes": 4,
+          "actual_value_sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+          "oracle_observed": true,
+          "base": {
+            "commit": "b7e8ab600455bc09b5317d49a77cacca42cff437",
+            "tree": "3a7c3775daf1ded01bb4f14a3e4e5e969c281265"
+          }
+        },
+        "decision": null,
+        "accounting": {
+          "charged_tokens": 10,
+          "token_limit": 1000,
+          "over_limit": false,
+          "owners": [
+            {
+              "owner": "scenario-malformed-checker:attempt-1",
+              "role": "builder",
+              "state": "settled",
+              "reserved_tokens": 100,
+              "observed_tokens": 0,
+              "charged_tokens": 0,
+              "usage_complete": true
+            },
+            {
+              "owner": "scenario-malformed-checker:verification-1",
+              "role": "verification",
+              "state": "held",
+              "reserved_tokens": 10,
+              "observed_tokens": null,
+              "charged_tokens": 10,
+              "usage_complete": false
+            }
+          ],
+          "currency_cost": "not_reported; fixture and checker are explicitly unmetered"
+        },
+        "operations": [
+          {
+            "operation_id": "scenario-malformed-checker:attempt-1:native-builder",
+            "role": "builder",
+            "state": "terminal",
+            "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:1979:start:553081:group:1979",
+            "request_digest": "213cea7a4f1a563a5dbb00e1215de871b72fa8ca50a8b054b161b338beb2ca55",
+            "effect_digest": "8d0adc5816bc22e5c11e9a7442d6808d0e31c1d10174c6eb4b46e14c7694f201",
+            "usage_complete": 1,
+            "observed_tokens": 0,
+            "teardown_confirmed": 1,
+            "quarantined": 0
+          },
+          {
+            "operation_id": "scenario-malformed-checker:verification-1:native-checker",
+            "role": "verification",
+            "state": "exited",
+            "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:1984:start:553120:group:1984",
+            "request_digest": "26f12b02e12cb1e9a60378bea78c2b2f827fac35eee3e132a6db06c40c67801b",
+            "effect_digest": null,
+            "usage_complete": 0,
+            "observed_tokens": null,
+            "teardown_confirmed": 1,
+            "quarantined": 0
+          }
+        ],
+        "counts": {
+          "attempts": 1,
+          "verifications": 1,
+          "native_operations": 2,
+          "decisions": 0,
+          "events": 16
+        },
+        "scope": "independent read-only oracle for controlled Linux native file fixture",
+        "limitations": [
+          "No live provider, authenticated network transport, sandbox containment, remote CI, or three-OS claim.",
+          "Process receipt preimages are checked; executable/argv/request preimages are not retained and only request digest bindings are checked.",
+          "Hashes bind the supplied records and bytes; they do not authenticate against an administrator replacing all inputs.",
+          "Filesystem metadata is rechecked after hashing; verification still requires a frozen candidate, not a concurrently mutable or adversarial filesystem.",
+          "Incomplete means no valid terminal acceptance; it does not prove an unrecorded process is absent."
+        ],
+        "recorded_at": "2026-11-28T09:50:44.141927+00:00"
+      }
+    },
+    {
+      "case": "crash-after-intent-1",
+      "expected": "incomplete",
+      "original_database_sha256": "9f84da61012f274257f90ef2d330db1974b6bb92168a40c95dc4592a341d433d",
+      "v8_database_sha256": "6719676f538bd3eb4692180f8c496141a7d1b7faf839f32309c632bd7faf823a",
+      "unchanged": true,
+      "old_verified": true,
+      "new_verified": true,
+      "outcome_equal_except_documented_limitations_and_timestamp": true,
+      "new_report": {
+        "schema_version": 1,
+        "verified": true,
+        "expected": "incomplete",
+        "actual": "incomplete",
+        "run_id": "crash-after-intent-1",
+        "run_state": "running",
+        "database": "/tmp/tmpn31_vss9/crash-after-intent-1/state.sqlite3",
+        "schema_versions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "schema_user_version": 8,
+        "migration_source_verified": true,
+        "contract_sha256": "bbe746a95f5adbc023551c8ff811ab09d650fff05e1014ce4e70a9352888fc3a",
+        "policy_sha256": "045653b465301d92b9a08e1a55249f65da4c5f79db358be1bc2cf90c50f90666",
+        "snapshot": null,
+        "decision": null,
+        "accounting": {
+          "charged_tokens": 100,
+          "token_limit": 1000,
+          "over_limit": false,
+          "owners": [
+            {
+              "owner": "crash-after-intent-1:attempt-1",
+              "role": "builder",
+              "state": "held",
+              "reserved_tokens": 100,
+              "observed_tokens": null,
+              "charged_tokens": 100,
+              "usage_complete": false
+            }
+          ],
+          "currency_cost": "not_reported; fixture and checker are explicitly unmetered"
+        },
+        "operations": [
+          {
+            "operation_id": "crash-after-intent-1:attempt-1:native-builder",
+            "role": "builder",
+            "state": "prepared",
+            "process_identity": null,
+            "request_digest": "40279d0cb25f4f396beae11e29400ca06e219ab1f90f606474c78971cd54577c",
+            "effect_digest": null,
+            "usage_complete": 0,
+            "observed_tokens": null,
+            "teardown_confirmed": 0,
+            "quarantined": 0
+          }
+        ],
+        "counts": {
+          "attempts": 1,
+          "verifications": 0,
+          "native_operations": 1,
+          "decisions": 0,
+          "events": 3
+        },
+        "scope": "independent read-only oracle for controlled Linux native file fixture",
+        "limitations": [
+          "No live provider, authenticated network transport, sandbox containment, remote CI, or three-OS claim.",
+          "Process receipt preimages are checked; executable/argv/request preimages are not retained and only request digest bindings are checked.",
+          "Hashes bind the supplied records and bytes; they do not authenticate against an administrator replacing all inputs.",
+          "Filesystem metadata is rechecked after hashing; verification still requires a frozen candidate, not a concurrently mutable or adversarial filesystem.",
+          "Incomplete means no valid terminal acceptance; it does not prove an unrecorded process is absent."
+        ],
+        "recorded_at": "2026-11-28T09:50:44.163287+00:00"
+      }
+    },
+    {
+      "case": "crash-after-intent-2",
+      "expected": "incomplete",
+      "original_database_sha256": "36445f38acd73dc97905b708fc2f7ae2110a15ddffc2cc32798037cc78de9275",
+      "v8_database_sha256": "1e3c4f5f434cd8779ebbca7c406f24944567d0cb15cdf6a6f82f34a0ee144f25",
+      "unchanged": true,
+      "old_verified": true,
+      "new_verified": true,
+      "outcome_equal_except_documented_limitations_and_timestamp": true,
+      "new_report": {
+        "schema_version": 1,
+        "verified": true,
+        "expected": "incomplete",
+        "actual": "incomplete",
+        "run_id": "crash-after-intent-2",
+        "run_state": "running",
+        "database": "/tmp/tmpn31_vss9/crash-after-intent-2/state.sqlite3",
+        "schema_versions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "schema_user_version": 8,
+        "migration_source_verified": true,
+        "contract_sha256": "bbe746a95f5adbc023551c8ff811ab09d650fff05e1014ce4e70a9352888fc3a",
+        "policy_sha256": "045653b465301d92b9a08e1a55249f65da4c5f79db358be1bc2cf90c50f90666",
+        "snapshot": null,
+        "decision": null,
+        "accounting": {
+          "charged_tokens": 100,
+          "token_limit": 1000,
+          "over_limit": false,
+          "owners": [
+            {
+              "owner": "crash-after-intent-2:attempt-1",
+              "role": "builder",
+              "state": "held",
+              "reserved_tokens": 100,
+              "observed_tokens": null,
+              "charged_tokens": 100,
+              "usage_complete": false
+            }
+          ],
+          "currency_cost": "not_reported; fixture and checker are explicitly unmetered"
+        },
+        "operations": [
+          {
+            "operation_id": "crash-after-intent-2:attempt-1:native-builder",
+            "role": "builder",
+            "state": "prepared",
+            "process_identity": null,
+            "request_digest": "9424a36c93157d551ab113dee0cbf198279ad64e9b49f9b71820ce3acdb2ab4a",
+            "effect_digest": null,
+            "usage_complete": 0,
+            "observed_tokens": null,
+            "teardown_confirmed": 0,
+            "quarantined": 0
+          }
+        ],
+        "counts": {
+          "attempts": 1,
+          "verifications": 0,
+          "native_operations": 1,
+          "decisions": 0,
+          "events": 3
+        },
+        "scope": "independent read-only oracle for controlled Linux native file fixture",
+        "limitations": [
+          "No live provider, authenticated network transport, sandbox containment, remote CI, or three-OS claim.",
+          "Process receipt preimages are checked; executable/argv/request preimages are not retained and only request digest bindings are checked.",
+          "Hashes bind the supplied records and bytes; they do not authenticate against an administrator replacing all inputs.",
+          "Filesystem metadata is rechecked after hashing; verification still requires a frozen candidate, not a concurrently mutable or adversarial filesystem.",
+          "Incomplete means no valid terminal acceptance; it does not prove an unrecorded process is absent."
+        ],
+        "recorded_at": "2026-11-28T09:50:44.184862+00:00"
+      }
+    },
+    {
+      "case": "crash-after-claim-1",
+      "expected": "incomplete",
+      "original_database_sha256": "e3158462941cf2d281a8a46bb36433d249fed5395e9d45ee9c2d5ebbdc075554",
+      "v8_database_sha256": "e570af14385a7410c12039dd2fb50c712dca70cf2ed4567fce2362715f7a4b40",
+      "unchanged": true,
+      "old_verified": true,
+      "new_verified": true,
+      "outcome_equal_except_documented_limitations_and_timestamp": true,
+      "new_report": {
+        "schema_version": 1,
+        "verified": true,
+        "expected": "incomplete",
+        "actual": "incomplete",
+        "run_id": "crash-after-claim-1",
+        "run_state": "running",
+        "database": "/tmp/tmpn31_vss9/crash-after-claim-1/state.sqlite3",
+        "schema_versions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "schema_user_version": 8,
+        "migration_source_verified": true,
+        "contract_sha256": "bbe746a95f5adbc023551c8ff811ab09d650fff05e1014ce4e70a9352888fc3a",
+        "policy_sha256": "045653b465301d92b9a08e1a55249f65da4c5f79db358be1bc2cf90c50f90666",
+        "snapshot": null,
+        "decision": null,
+        "accounting": {
+          "charged_tokens": 100,
+          "token_limit": 1000,
+          "over_limit": false,
+          "owners": [
+            {
+              "owner": "crash-after-claim-1:attempt-1",
+              "role": "builder",
+              "state": "held",
+              "reserved_tokens": 100,
+              "observed_tokens": null,
+              "charged_tokens": 100,
+              "usage_complete": false
+            }
+          ],
+          "currency_cost": "not_reported; fixture and checker are explicitly unmetered"
+        },
+        "operations": [
+          {
+            "operation_id": "crash-after-claim-1:attempt-1:native-builder",
+            "role": "builder",
+            "state": "unknown",
+            "process_identity": null,
+            "request_digest": "a509343661385612962b581cc831eeef7adceb1af7f783246de2a94e12e056da",
+            "effect_digest": null,
+            "usage_complete": 0,
+            "observed_tokens": null,
+            "teardown_confirmed": 0,
+            "quarantined": 1
+          }
+        ],
+        "counts": {
+          "attempts": 1,
+          "verifications": 0,
+          "native_operations": 1,
+          "decisions": 0,
+          "events": 5
+        },
+        "scope": "independent read-only oracle for controlled Linux native file fixture",
+        "limitations": [
+          "No live provider, authenticated network transport, sandbox containment, remote CI, or three-OS claim.",
+          "Process receipt preimages are checked; executable/argv/request preimages are not retained and only request digest bindings are checked.",
+          "Hashes bind the supplied records and bytes; they do not authenticate against an administrator replacing all inputs.",
+          "Filesystem metadata is rechecked after hashing; verification still requires a frozen candidate, not a concurrently mutable or adversarial filesystem.",
+          "Incomplete means no valid terminal acceptance; it does not prove an unrecorded process is absent."
+        ],
+        "recorded_at": "2026-11-28T09:50:44.205589+00:00"
+      }
+    },
+    {
+      "case": "crash-after-claim-2",
+      "expected": "incomplete",
+      "original_database_sha256": "a2fcb9acc293af4c6aaaf365f6fe73bc7d0c3452597ef275d8bd5f93527d3b59",
+      "v8_database_sha256": "482a7d267fddb98a22aaef7544454736fe03388dc5be539e40b5c4d6299064bc",
+      "unchanged": true,
+      "old_verified": true,
+      "new_verified": true,
+      "outcome_equal_except_documented_limitations_and_timestamp": true,
+      "new_report": {
+        "schema_version": 1,
+        "verified": true,
+        "expected": "incomplete",
+        "actual": "incomplete",
+        "run_id": "crash-after-claim-2",
+        "run_state": "running",
+        "database": "/tmp/tmpn31_vss9/crash-after-claim-2/state.sqlite3",
+        "schema_versions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "schema_user_version": 8,
+        "migration_source_verified": true,
+        "contract_sha256": "bbe746a95f5adbc023551c8ff811ab09d650fff05e1014ce4e70a9352888fc3a",
+        "policy_sha256": "045653b465301d92b9a08e1a55249f65da4c5f79db358be1bc2cf90c50f90666",
+        "snapshot": null,
+        "decision": null,
+        "accounting": {
+          "charged_tokens": 100,
+          "token_limit": 1000,
+          "over_limit": false,
+          "owners": [
+            {
+              "owner": "crash-after-claim-2:attempt-1",
+              "role": "builder",
+              "state": "held",
+              "reserved_tokens": 100,
+              "observed_tokens": null,
+              "charged_tokens": 100,
+              "usage_complete": false
+            }
+          ],
+          "currency_cost": "not_reported; fixture and checker are explicitly unmetered"
+        },
+        "operations": [
+          {
+            "operation_id": "crash-after-claim-2:attempt-1:native-builder",
+            "role": "builder",
+            "state": "unknown",
+            "process_identity": null,
+            "request_digest": "26d9ef78762d3a657fdad36431ec4f2ef9d53711e8db56ef06f58a773c377f14",
+            "effect_digest": null,
+            "usage_complete": 0,
+            "observed_tokens": null,
+            "teardown_confirmed": 0,
+            "quarantined": 1
+          }
+        ],
+        "counts": {
+          "attempts": 1,
+          "verifications": 0,
+          "native_operations": 1,
+          "decisions": 0,
+          "events": 5
+        },
+        "scope": "independent read-only oracle for controlled Linux native file fixture",
+        "limitations": [
+          "No live provider, authenticated network transport, sandbox containment, remote CI, or three-OS claim.",
+          "Process receipt preimages are checked; executable/argv/request preimages are not retained and only request digest bindings are checked.",
+          "Hashes bind the supplied records and bytes; they do not authenticate against an administrator replacing all inputs.",
+          "Filesystem metadata is rechecked after hashing; verification still requires a frozen candidate, not a concurrently mutable or adversarial filesystem.",
+          "Incomplete means no valid terminal acceptance; it does not prove an unrecorded process is absent."
+        ],
+        "recorded_at": "2026-11-28T09:50:44.226768+00:00"
+      }
+    },
+    {
+      "case": "crash-after-spawn-1",
+      "expected": "incomplete",
+      "original_database_sha256": "72cfe220961a0dd759cc9d4eb8b75aba80c31b49453518bcd272257fdaf6d713",
+      "v8_database_sha256": "c3b361d7be3a2c904107c90ea7339e04c65211f083c6e93652e5ef5d6973df48",
+      "unchanged": true,
+      "old_verified": true,
+      "new_verified": true,
+      "outcome_equal_except_documented_limitations_and_timestamp": true,
+      "new_report": {
+        "schema_version": 1,
+        "verified": true,
+        "expected": "incomplete",
+        "actual": "incomplete",
+        "run_id": "crash-after-spawn-1",
+        "run_state": "running",
+        "database": "/tmp/tmpn31_vss9/crash-after-spawn-1/state.sqlite3",
+        "schema_versions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "schema_user_version": 8,
+        "migration_source_verified": true,
+        "contract_sha256": "bbe746a95f5adbc023551c8ff811ab09d650fff05e1014ce4e70a9352888fc3a",
+        "policy_sha256": "045653b465301d92b9a08e1a55249f65da4c5f79db358be1bc2cf90c50f90666",
+        "snapshot": null,
+        "decision": null,
+        "accounting": {
+          "charged_tokens": 100,
+          "token_limit": 1000,
+          "over_limit": false,
+          "owners": [
+            {
+              "owner": "crash-after-spawn-1:attempt-1",
+              "role": "builder",
+              "state": "held",
+              "reserved_tokens": 100,
+              "observed_tokens": null,
+              "charged_tokens": 100,
+              "usage_complete": false
+            }
+          ],
+          "currency_cost": "not_reported; fixture and checker are explicitly unmetered"
+        },
+        "operations": [
+          {
+            "operation_id": "crash-after-spawn-1:attempt-1:native-builder",
+            "role": "builder",
+            "state": "unknown",
+            "process_identity": null,
+            "request_digest": "433a417fcbb066a8d7de74cd60d568acf41c613ee5c747d183f3796e1656a64c",
+            "effect_digest": null,
+            "usage_complete": 0,
+            "observed_tokens": null,
+            "teardown_confirmed": 0,
+            "quarantined": 1
+          }
+        ],
+        "counts": {
+          "attempts": 1,
+          "verifications": 0,
+          "native_operations": 1,
+          "decisions": 0,
+          "events": 5
+        },
+        "scope": "independent read-only oracle for controlled Linux native file fixture",
+        "limitations": [
+          "No live provider, authenticated network transport, sandbox containment, remote CI, or three-OS claim.",
+          "Process receipt preimages are checked; executable/argv/request preimages are not retained and only request digest bindings are checked.",
+          "Hashes bind the supplied records and bytes; they do not authenticate against an administrator replacing all inputs.",
+          "Filesystem metadata is rechecked after hashing; verification still requires a frozen candidate, not a concurrently mutable or adversarial filesystem.",
+          "Incomplete means no valid terminal acceptance; it does not prove an unrecorded process is absent."
+        ],
+        "recorded_at": "2026-11-28T09:50:44.249693+00:00"
+      }
+    },
+    {
+      "case": "crash-after-spawn-2",
+      "expected": "incomplete",
+      "original_database_sha256": "69e72df86f5b50c3c65c090186488b938e635eb48b11d67f837f4810511e1147",
+      "v8_database_sha256": "2110027fa1c3a2198442348b4e8375727eb4dd81fd6394a0bbbcba4da8c4e97b",
+      "unchanged": true,
+      "old_verified": true,
+      "new_verified": true,
+      "outcome_equal_except_documented_limitations_and_timestamp": true,
+      "new_report": {
+        "schema_version": 1,
+        "verified": true,
+        "expected": "incomplete",
+        "actual": "incomplete",
+        "run_id": "crash-after-spawn-2",
+        "run_state": "running",
+        "database": "/tmp/tmpn31_vss9/crash-after-spawn-2/state.sqlite3",
+        "schema_versions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "schema_user_version": 8,
+        "migration_source_verified": true,
+        "contract_sha256": "bbe746a95f5adbc023551c8ff811ab09d650fff05e1014ce4e70a9352888fc3a",
+        "policy_sha256": "045653b465301d92b9a08e1a55249f65da4c5f79db358be1bc2cf90c50f90666",
+        "snapshot": null,
+        "decision": null,
+        "accounting": {
+          "charged_tokens": 100,
+          "token_limit": 1000,
+          "over_limit": false,
+          "owners": [
+            {
+              "owner": "crash-after-spawn-2:attempt-1",
+              "role": "builder",
+              "state": "held",
+              "reserved_tokens": 100,
+              "observed_tokens": null,
+              "charged_tokens": 100,
+              "usage_complete": false
+            }
+          ],
+          "currency_cost": "not_reported; fixture and checker are explicitly unmetered"
+        },
+        "operations": [
+          {
+            "operation_id": "crash-after-spawn-2:attempt-1:native-builder",
+            "role": "builder",
+            "state": "unknown",
+            "process_identity": null,
+            "request_digest": "04d452bacbdf8e7e930fbca4be7581c572bc0bd6db53f926b10186ecf900ea44",
+            "effect_digest": null,
+            "usage_complete": 0,
+            "observed_tokens": null,
+            "teardown_confirmed": 0,
+            "quarantined": 1
+          }
+        ],
+        "counts": {
+          "attempts": 1,
+          "verifications": 0,
+          "native_operations": 1,
+          "decisions": 0,
+          "events": 5
+        },
+        "scope": "independent read-only oracle for controlled Linux native file fixture",
+        "limitations": [
+          "No live provider, authenticated network transport, sandbox containment, remote CI, or three-OS claim.",
+          "Process receipt preimages are checked; executable/argv/request preimages are not retained and only request digest bindings are checked.",
+          "Hashes bind the supplied records and bytes; they do not authenticate against an administrator replacing all inputs.",
+          "Filesystem metadata is rechecked after hashing; verification still requires a frozen candidate, not a concurrently mutable or adversarial filesystem.",
+          "Incomplete means no valid terminal acceptance; it does not prove an unrecorded process is absent."
+        ],
+        "recorded_at": "2026-11-28T09:50:44.272104+00:00"
+      }
+    },
+    {
+      "case": "crash-after-exit-1",
+      "expected": "incomplete",
+      "original_database_sha256": "1cd50082b396cd4bbbd3c7aa4c6263268a7b004a75dfff98258c618d4705cdaf",
+      "v8_database_sha256": "67d8d3bc9e4e44309fb79e001dc7a638556b30c8b06e9323647a61f76f8553df",
+      "unchanged": true,
+      "old_verified": true,
+      "new_verified": true,
+      "outcome_equal_except_documented_limitations_and_timestamp": true,
+      "new_report": {
+        "schema_version": 1,
+        "verified": true,
+        "expected": "incomplete",
+        "actual": "incomplete",
+        "run_id": "crash-after-exit-1",
+        "run_state": "running",
+        "database": "/tmp/tmpn31_vss9/crash-after-exit-1/state.sqlite3",
+        "schema_versions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "schema_user_version": 8,
+        "migration_source_verified": true,
+        "contract_sha256": "bbe746a95f5adbc023551c8ff811ab09d650fff05e1014ce4e70a9352888fc3a",
+        "policy_sha256": "045653b465301d92b9a08e1a55249f65da4c5f79db358be1bc2cf90c50f90666",
+        "snapshot": null,
+        "decision": null,
+        "accounting": {
+          "charged_tokens": 100,
+          "token_limit": 1000,
+          "over_limit": false,
+          "owners": [
+            {
+              "owner": "crash-after-exit-1:attempt-1",
+              "role": "builder",
+              "state": "held",
+              "reserved_tokens": 100,
+              "observed_tokens": null,
+              "charged_tokens": 100,
+              "usage_complete": false
+            }
+          ],
+          "currency_cost": "not_reported; fixture and checker are explicitly unmetered"
+        },
+        "operations": [
+          {
+            "operation_id": "crash-after-exit-1:attempt-1:native-builder",
+            "role": "builder",
+            "state": "exited",
+            "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:2201:start:553509:group:2201",
+            "request_digest": "8d33b51645fc3f68f1b0d9058eeb63841d5d7ad00335d6078cd7fbbcf8e3398e",
+            "effect_digest": null,
+            "usage_complete": 0,
+            "observed_tokens": null,
+            "teardown_confirmed": 1,
+            "quarantined": 0
+          }
+        ],
+        "counts": {
+          "attempts": 1,
+          "verifications": 0,
+          "native_operations": 1,
+          "decisions": 0,
+          "events": 6
+        },
+        "scope": "independent read-only oracle for controlled Linux native file fixture",
+        "limitations": [
+          "No live provider, authenticated network transport, sandbox containment, remote CI, or three-OS claim.",
+          "Process receipt preimages are checked; executable/argv/request preimages are not retained and only request digest bindings are checked.",
+          "Hashes bind the supplied records and bytes; they do not authenticate against an administrator replacing all inputs.",
+          "Filesystem metadata is rechecked after hashing; verification still requires a frozen candidate, not a concurrently mutable or adversarial filesystem.",
+          "Incomplete means no valid terminal acceptance; it does not prove an unrecorded process is absent."
+        ],
+        "recorded_at": "2026-11-28T09:50:44.293979+00:00"
+      }
+    },
+    {
+      "case": "crash-after-exit-2",
+      "expected": "incomplete",
+      "original_database_sha256": "d1f117f89c25187af4480275286d5797b238e78bf4b06135b1755b60954618f6",
+      "v8_database_sha256": "21788adb3628a75b893f48a0df913551b32d8e7d8c0e211b8f66f8e128a560b0",
+      "unchanged": true,
+      "old_verified": true,
+      "new_verified": true,
+      "outcome_equal_except_documented_limitations_and_timestamp": true,
+      "new_report": {
+        "schema_version": 1,
+        "verified": true,
+        "expected": "incomplete",
+        "actual": "incomplete",
+        "run_id": "crash-after-exit-2",
+        "run_state": "running",
+        "database": "/tmp/tmpn31_vss9/crash-after-exit-2/state.sqlite3",
+        "schema_versions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "schema_user_version": 8,
+        "migration_source_verified": true,
+        "contract_sha256": "bbe746a95f5adbc023551c8ff811ab09d650fff05e1014ce4e70a9352888fc3a",
+        "policy_sha256": "045653b465301d92b9a08e1a55249f65da4c5f79db358be1bc2cf90c50f90666",
+        "snapshot": null,
+        "decision": null,
+        "accounting": {
+          "charged_tokens": 100,
+          "token_limit": 1000,
+          "over_limit": false,
+          "owners": [
+            {
+              "owner": "crash-after-exit-2:attempt-1",
+              "role": "builder",
+              "state": "held",
+              "reserved_tokens": 100,
+              "observed_tokens": null,
+              "charged_tokens": 100,
+              "usage_complete": false
+            }
+          ],
+          "currency_cost": "not_reported; fixture and checker are explicitly unmetered"
+        },
+        "operations": [
+          {
+            "operation_id": "crash-after-exit-2:attempt-1:native-builder",
+            "role": "builder",
+            "state": "exited",
+            "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:2236:start:553575:group:2236",
+            "request_digest": "30b40d1806177a61eaae638dca61b8f8f1642043c9986fc5a4fd8641809a9568",
+            "effect_digest": null,
+            "usage_complete": 0,
+            "observed_tokens": null,
+            "teardown_confirmed": 1,
+            "quarantined": 0
+          }
+        ],
+        "counts": {
+          "attempts": 1,
+          "verifications": 0,
+          "native_operations": 1,
+          "decisions": 0,
+          "events": 6
+        },
+        "scope": "independent read-only oracle for controlled Linux native file fixture",
+        "limitations": [
+          "No live provider, authenticated network transport, sandbox containment, remote CI, or three-OS claim.",
+          "Process receipt preimages are checked; executable/argv/request preimages are not retained and only request digest bindings are checked.",
+          "Hashes bind the supplied records and bytes; they do not authenticate against an administrator replacing all inputs.",
+          "Filesystem metadata is rechecked after hashing; verification still requires a frozen candidate, not a concurrently mutable or adversarial filesystem.",
+          "Incomplete means no valid terminal acceptance; it does not prove an unrecorded process is absent."
+        ],
+        "recorded_at": "2026-11-28T09:50:44.315000+00:00"
+      }
+    },
+    {
+      "case": "crash-after-effect-1",
+      "expected": "incomplete",
+      "original_database_sha256": "e6c9240a8b2e8ff42bd7c9dc1ebeab393e9c7e237250e60f5e380c6afeab7120",
+      "v8_database_sha256": "ae8789f14e82ed260f2532595b4d2328511cf0d8fa7eda6db48fc0b94c703671",
+      "unchanged": true,
+      "old_verified": true,
+      "new_verified": true,
+      "outcome_equal_except_documented_limitations_and_timestamp": true,
+      "new_report": {
+        "schema_version": 1,
+        "verified": true,
+        "expected": "incomplete",
+        "actual": "incomplete",
+        "run_id": "crash-after-effect-1",
+        "run_state": "running",
+        "database": "/tmp/tmpn31_vss9/crash-after-effect-1/state.sqlite3",
+        "schema_versions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "schema_user_version": 8,
+        "migration_source_verified": true,
+        "contract_sha256": "bbe746a95f5adbc023551c8ff811ab09d650fff05e1014ce4e70a9352888fc3a",
+        "policy_sha256": "045653b465301d92b9a08e1a55249f65da4c5f79db358be1bc2cf90c50f90666",
+        "snapshot": null,
+        "decision": null,
+        "accounting": {
+          "charged_tokens": 100,
+          "token_limit": 1000,
+          "over_limit": false,
+          "owners": [
+            {
+              "owner": "crash-after-effect-1:attempt-1",
+              "role": "builder",
+              "state": "held",
+              "reserved_tokens": 100,
+              "observed_tokens": null,
+              "charged_tokens": 100,
+              "usage_complete": false
+            }
+          ],
+          "currency_cost": "not_reported; fixture and checker are explicitly unmetered"
+        },
+        "operations": [
+          {
+            "operation_id": "crash-after-effect-1:attempt-1:native-builder",
+            "role": "builder",
+            "state": "effect_confirmed",
+            "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:2270:start:553646:group:2270",
+            "request_digest": "8ffcb7f5de34b72510bc80ffc59f6213ba3a9a67e6cd8f330a38bce5c26bc923",
+            "effect_digest": "93f61f7a20c03b721f94824b9ad3690b3006a32d073fbbf97f9a349667cd8df3",
+            "usage_complete": 0,
+            "observed_tokens": null,
+            "teardown_confirmed": 1,
+            "quarantined": 0
+          }
+        ],
+        "counts": {
+          "attempts": 1,
+          "verifications": 0,
+          "native_operations": 1,
+          "decisions": 0,
+          "events": 7
+        },
+        "scope": "independent read-only oracle for controlled Linux native file fixture",
+        "limitations": [
+          "No live provider, authenticated network transport, sandbox containment, remote CI, or three-OS claim.",
+          "Process receipt preimages are checked; executable/argv/request preimages are not retained and only request digest bindings are checked.",
+          "Hashes bind the supplied records and bytes; they do not authenticate against an administrator replacing all inputs.",
+          "Filesystem metadata is rechecked after hashing; verification still requires a frozen candidate, not a concurrently mutable or adversarial filesystem.",
+          "Incomplete means no valid terminal acceptance; it does not prove an unrecorded process is absent."
+        ],
+        "recorded_at": "2026-11-28T09:50:44.338617+00:00"
+      }
+    },
+    {
+      "case": "crash-after-effect-2",
+      "expected": "incomplete",
+      "original_database_sha256": "5043e360f14b477f5ddb256589f64d0457be2ff0760ac558e543d25c314942a8",
+      "v8_database_sha256": "b2ce869b7e89c110e3e67d0f1d0159819ac77c0e54fb5d7caee011e8e5145c11",
+      "unchanged": true,
+      "old_verified": true,
+      "new_verified": true,
+      "outcome_equal_except_documented_limitations_and_timestamp": true,
+      "new_report": {
+        "schema_version": 1,
+        "verified": true,
+        "expected": "incomplete",
+        "actual": "incomplete",
+        "run_id": "crash-after-effect-2",
+        "run_state": "running",
+        "database": "/tmp/tmpn31_vss9/crash-after-effect-2/state.sqlite3",
+        "schema_versions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "schema_user_version": 8,
+        "migration_source_verified": true,
+        "contract_sha256": "bbe746a95f5adbc023551c8ff811ab09d650fff05e1014ce4e70a9352888fc3a",
+        "policy_sha256": "045653b465301d92b9a08e1a55249f65da4c5f79db358be1bc2cf90c50f90666",
+        "snapshot": null,
+        "decision": null,
+        "accounting": {
+          "charged_tokens": 100,
+          "token_limit": 1000,
+          "over_limit": false,
+          "owners": [
+            {
+              "owner": "crash-after-effect-2:attempt-1",
+              "role": "builder",
+              "state": "held",
+              "reserved_tokens": 100,
+              "observed_tokens": null,
+              "charged_tokens": 100,
+              "usage_complete": false
+            }
+          ],
+          "currency_cost": "not_reported; fixture and checker are explicitly unmetered"
+        },
+        "operations": [
+          {
+            "operation_id": "crash-after-effect-2:attempt-1:native-builder",
+            "role": "builder",
+            "state": "effect_confirmed",
+            "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:2304:start:553713:group:2304",
+            "request_digest": "5baf7ae17c2b437fe6feca6f3b0ecad27f3bbc7a9f262438145b89f367f989c1",
+            "effect_digest": "93f61f7a20c03b721f94824b9ad3690b3006a32d073fbbf97f9a349667cd8df3",
+            "usage_complete": 0,
+            "observed_tokens": null,
+            "teardown_confirmed": 1,
+            "quarantined": 0
+          }
+        ],
+        "counts": {
+          "attempts": 1,
+          "verifications": 0,
+          "native_operations": 1,
+          "decisions": 0,
+          "events": 7
+        },
+        "scope": "independent read-only oracle for controlled Linux native file fixture",
+        "limitations": [
+          "No live provider, authenticated network transport, sandbox containment, remote CI, or three-OS claim.",
+          "Process receipt preimages are checked; executable/argv/request preimages are not retained and only request digest bindings are checked.",
+          "Hashes bind the supplied records and bytes; they do not authenticate against an administrator replacing all inputs.",
+          "Filesystem metadata is rechecked after hashing; verification still requires a frozen candidate, not a concurrently mutable or adversarial filesystem.",
+          "Incomplete means no valid terminal acceptance; it does not prove an unrecorded process is absent."
+        ],
+        "recorded_at": "2026-11-28T09:50:44.360840+00:00"
+      }
+    },
+    {
+      "case": "crash-after-usage-1",
+      "expected": "incomplete",
+      "original_database_sha256": "e28980e17ccc8c47214c50bde292f30fc22d808b6aeb60885338e81cdb7a1b82",
+      "v8_database_sha256": "5e14036d86d3caf7a610695de5f5c0020a586bf97c9d5f1da93b3250e46f2594",
+      "unchanged": true,
+      "old_verified": true,
+      "new_verified": true,
+      "outcome_equal_except_documented_limitations_and_timestamp": true,
+      "new_report": {
+        "schema_version": 1,
+        "verified": true,
+        "expected": "incomplete",
+        "actual": "incomplete",
+        "run_id": "crash-after-usage-1",
+        "run_state": "running",
+        "database": "/tmp/tmpn31_vss9/crash-after-usage-1/state.sqlite3",
+        "schema_versions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "schema_user_version": 8,
+        "migration_source_verified": true,
+        "contract_sha256": "bbe746a95f5adbc023551c8ff811ab09d650fff05e1014ce4e70a9352888fc3a",
+        "policy_sha256": "045653b465301d92b9a08e1a55249f65da4c5f79db358be1bc2cf90c50f90666",
+        "snapshot": null,
+        "decision": null,
+        "accounting": {
+          "charged_tokens": 100,
+          "token_limit": 1000,
+          "over_limit": false,
+          "owners": [
+            {
+              "owner": "crash-after-usage-1:attempt-1",
+              "role": "builder",
+              "state": "held",
+              "reserved_tokens": 100,
+              "observed_tokens": 0,
+              "charged_tokens": 100,
+              "usage_complete": true
+            }
+          ],
+          "currency_cost": "not_reported; fixture and checker are explicitly unmetered"
+        },
+        "operations": [
+          {
+            "operation_id": "crash-after-usage-1:attempt-1:native-builder",
+            "role": "builder",
+            "state": "terminal",
+            "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:2338:start:553785:group:2338",
+            "request_digest": "a9610ff772491acaf0cd0524d0825b254bf230f37d0dcb6ec493504b2ffb860e",
+            "effect_digest": "a8eaccbc152d71dc9c71541f98b301d8d48c7d31665329329449e76e84dc2703",
+            "usage_complete": 1,
+            "observed_tokens": 0,
+            "teardown_confirmed": 1,
+            "quarantined": 0
+          }
+        ],
+        "counts": {
+          "attempts": 1,
+          "verifications": 0,
+          "native_operations": 1,
+          "decisions": 0,
+          "events": 8
+        },
+        "scope": "independent read-only oracle for controlled Linux native file fixture",
+        "limitations": [
+          "No live provider, authenticated network transport, sandbox containment, remote CI, or three-OS claim.",
+          "Process receipt preimages are checked; executable/argv/request preimages are not retained and only request digest bindings are checked.",
+          "Hashes bind the supplied records and bytes; they do not authenticate against an administrator replacing all inputs.",
+          "Filesystem metadata is rechecked after hashing; verification still requires a frozen candidate, not a concurrently mutable or adversarial filesystem.",
+          "Incomplete means no valid terminal acceptance; it does not prove an unrecorded process is absent."
+        ],
+        "recorded_at": "2026-11-28T09:50:44.383289+00:00"
+      }
+    },
+    {
+      "case": "crash-after-usage-2",
+      "expected": "incomplete",
+      "original_database_sha256": "6df38d51b8b44660e108d863a8e20e630f35da26643925e4d30cea758bf4d625",
+      "v8_database_sha256": "2a23c8bcb195238b1faca1071190a661ba2aa648e6180e79efbe94e2563ed417",
+      "unchanged": true,
+      "old_verified": true,
+      "new_verified": true,
+      "outcome_equal_except_documented_limitations_and_timestamp": true,
+      "new_report": {
+        "schema_version": 1,
+        "verified": true,
+        "expected": "incomplete",
+        "actual": "incomplete",
+        "run_id": "crash-after-usage-2",
+        "run_state": "running",
+        "database": "/tmp/tmpn31_vss9/crash-after-usage-2/state.sqlite3",
+        "schema_versions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "schema_user_version": 8,
+        "migration_source_verified": true,
+        "contract_sha256": "bbe746a95f5adbc023551c8ff811ab09d650fff05e1014ce4e70a9352888fc3a",
+        "policy_sha256": "045653b465301d92b9a08e1a55249f65da4c5f79db358be1bc2cf90c50f90666",
+        "snapshot": null,
+        "decision": null,
+        "accounting": {
+          "charged_tokens": 100,
+          "token_limit": 1000,
+          "over_limit": false,
+          "owners": [
+            {
+              "owner": "crash-after-usage-2:attempt-1",
+              "role": "builder",
+              "state": "held",
+              "reserved_tokens": 100,
+              "observed_tokens": 0,
+              "charged_tokens": 100,
+              "usage_complete": true
+            }
+          ],
+          "currency_cost": "not_reported; fixture and checker are explicitly unmetered"
+        },
+        "operations": [
+          {
+            "operation_id": "crash-after-usage-2:attempt-1:native-builder",
+            "role": "builder",
+            "state": "terminal",
+            "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:2372:start:553855:group:2372",
+            "request_digest": "3dc9f5f527c2257556b1fc464a2e0d8e915e0a4483e5cb1fd1febaaeb1de756f",
+            "effect_digest": "61b9404a5ccacc09106592a12aa45e8f0298fc8572331d6bcde399002bbb435a",
+            "usage_complete": 1,
+            "observed_tokens": 0,
+            "teardown_confirmed": 1,
+            "quarantined": 0
+          }
+        ],
+        "counts": {
+          "attempts": 1,
+          "verifications": 0,
+          "native_operations": 1,
+          "decisions": 0,
+          "events": 8
+        },
+        "scope": "independent read-only oracle for controlled Linux native file fixture",
+        "limitations": [
+          "No live provider, authenticated network transport, sandbox containment, remote CI, or three-OS claim.",
+          "Process receipt preimages are checked; executable/argv/request preimages are not retained and only request digest bindings are checked.",
+          "Hashes bind the supplied records and bytes; they do not authenticate against an administrator replacing all inputs.",
+          "Filesystem metadata is rechecked after hashing; verification still requires a frozen candidate, not a concurrently mutable or adversarial filesystem.",
+          "Incomplete means no valid terminal acceptance; it does not prove an unrecorded process is absent."
+        ],
+        "recorded_at": "2026-11-28T09:50:44.405268+00:00"
+      }
+    },
+    {
+      "case": "crash-after-freeze-1",
+      "expected": "incomplete",
+      "original_database_sha256": "c7b05adab74c14feb316f570acf1b40768c1bb43d27b6474606b7199277a9b0f",
+      "v8_database_sha256": "ca94ea66ea6682db4e34f3d7b737893fbaf3396170abd79c755b8a6b33a87d19",
+      "unchanged": true,
+      "old_verified": true,
+      "new_verified": true,
+      "outcome_equal_except_documented_limitations_and_timestamp": true,
+      "new_report": {
+        "schema_version": 1,
+        "verified": true,
+        "expected": "incomplete",
+        "actual": "incomplete",
+        "run_id": "crash-after-freeze-1",
+        "run_state": "awaiting_verification",
+        "database": "/tmp/tmpn31_vss9/crash-after-freeze-1/state.sqlite3",
+        "schema_versions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "schema_user_version": 8,
+        "migration_source_verified": true,
+        "contract_sha256": "bbe746a95f5adbc023551c8ff811ab09d650fff05e1014ce4e70a9352888fc3a",
+        "policy_sha256": "045653b465301d92b9a08e1a55249f65da4c5f79db358be1bc2cf90c50f90666",
+        "snapshot": {
+          "manifest_sha256": "61b9404a5ccacc09106592a12aa45e8f0298fc8572331d6bcde399002bbb435a",
+          "files": 2,
+          "entries": 2,
+          "bytes": 4,
+          "actual_value_sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+          "oracle_observed": true,
+          "base": {
+            "commit": "369d62e3cb0581bcf44bcd69d94f1292b9ac4702",
+            "tree": "3a7c3775daf1ded01bb4f14a3e4e5e969c281265"
+          }
+        },
+        "decision": null,
+        "accounting": {
+          "charged_tokens": 0,
+          "token_limit": 1000,
+          "over_limit": false,
+          "owners": [
+            {
+              "owner": "crash-after-freeze-1:attempt-1",
+              "role": "builder",
+              "state": "settled",
+              "reserved_tokens": 100,
+              "observed_tokens": 0,
+              "charged_tokens": 0,
+              "usage_complete": true
+            }
+          ],
+          "currency_cost": "not_reported; fixture and checker are explicitly unmetered"
+        },
+        "operations": [
+          {
+            "operation_id": "crash-after-freeze-1:attempt-1:native-builder",
+            "role": "builder",
+            "state": "terminal",
+            "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:2407:start:553926:group:2407",
+            "request_digest": "849d1800a782fc2dbf407e1d5d85cacd643a0acbb497df5b0092080974a28110",
+            "effect_digest": "61b9404a5ccacc09106592a12aa45e8f0298fc8572331d6bcde399002bbb435a",
+            "usage_complete": 1,
+            "observed_tokens": 0,
+            "teardown_confirmed": 1,
+            "quarantined": 0
+          }
+        ],
+        "counts": {
+          "attempts": 1,
+          "verifications": 0,
+          "native_operations": 1,
+          "decisions": 0,
+          "events": 9
+        },
+        "scope": "independent read-only oracle for controlled Linux native file fixture",
+        "limitations": [
+          "No live provider, authenticated network transport, sandbox containment, remote CI, or three-OS claim.",
+          "Process receipt preimages are checked; executable/argv/request preimages are not retained and only request digest bindings are checked.",
+          "Hashes bind the supplied records and bytes; they do not authenticate against an administrator replacing all inputs.",
+          "Filesystem metadata is rechecked after hashing; verification still requires a frozen candidate, not a concurrently mutable or adversarial filesystem.",
+          "Incomplete means no valid terminal acceptance; it does not prove an unrecorded process is absent."
+        ],
+        "recorded_at": "2026-11-28T09:50:44.427099+00:00"
+      }
+    },
+    {
+      "case": "crash-after-freeze-2",
+      "expected": "incomplete",
+      "original_database_sha256": "9577333275e12e77b75e3ddb91fac8c124e9b25bbb54b52117863f2fcc1907ef",
+      "v8_database_sha256": "a135157272e9800775b3807184f4fc12a8c9b58743ddc811447dddfda757c0b6",
+      "unchanged": true,
+      "old_verified": true,
+      "new_verified": true,
+      "outcome_equal_except_documented_limitations_and_timestamp": true,
+      "new_report": {
+        "schema_version": 1,
+        "verified": true,
+        "expected": "incomplete",
+        "actual": "incomplete",
+        "run_id": "crash-after-freeze-2",
+        "run_state": "awaiting_verification",
+        "database": "/tmp/tmpn31_vss9/crash-after-freeze-2/state.sqlite3",
+        "schema_versions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "schema_user_version": 8,
+        "migration_source_verified": true,
+        "contract_sha256": "bbe746a95f5adbc023551c8ff811ab09d650fff05e1014ce4e70a9352888fc3a",
+        "policy_sha256": "045653b465301d92b9a08e1a55249f65da4c5f79db358be1bc2cf90c50f90666",
+        "snapshot": {
+          "manifest_sha256": "8e02fe831c97e3043b4a39286c25ae63a169e074bd43abc27ca0168574d58b18",
+          "files": 2,
+          "entries": 2,
+          "bytes": 4,
+          "actual_value_sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+          "oracle_observed": true,
+          "base": {
+            "commit": "5e226e713cfb10708188cfa9c7e0fde7fb47a469",
+            "tree": "3a7c3775daf1ded01bb4f14a3e4e5e969c281265"
+          }
+        },
+        "decision": null,
+        "accounting": {
+          "charged_tokens": 0,
+          "token_limit": 1000,
+          "over_limit": false,
+          "owners": [
+            {
+              "owner": "crash-after-freeze-2:attempt-1",
+              "role": "builder",
+              "state": "settled",
+              "reserved_tokens": 100,
+              "observed_tokens": 0,
+              "charged_tokens": 0,
+              "usage_complete": true
+            }
+          ],
+          "currency_cost": "not_reported; fixture and checker are explicitly unmetered"
+        },
+        "operations": [
+          {
+            "operation_id": "crash-after-freeze-2:attempt-1:native-builder",
+            "role": "builder",
+            "state": "terminal",
+            "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:2441:start:554000:group:2441",
+            "request_digest": "8094861d4bbaf061e8e89eb0e8e4b0ea607384652419dd8af5d50c783f7a6346",
+            "effect_digest": "8e02fe831c97e3043b4a39286c25ae63a169e074bd43abc27ca0168574d58b18",
+            "usage_complete": 1,
+            "observed_tokens": 0,
+            "teardown_confirmed": 1,
+            "quarantined": 0
+          }
+        ],
+        "counts": {
+          "attempts": 1,
+          "verifications": 0,
+          "native_operations": 1,
+          "decisions": 0,
+          "events": 9
+        },
+        "scope": "independent read-only oracle for controlled Linux native file fixture",
+        "limitations": [
+          "No live provider, authenticated network transport, sandbox containment, remote CI, or three-OS claim.",
+          "Process receipt preimages are checked; executable/argv/request preimages are not retained and only request digest bindings are checked.",
+          "Hashes bind the supplied records and bytes; they do not authenticate against an administrator replacing all inputs.",
+          "Filesystem metadata is rechecked after hashing; verification still requires a frozen candidate, not a concurrently mutable or adversarial filesystem.",
+          "Incomplete means no valid terminal acceptance; it does not prove an unrecorded process is absent."
+        ],
+        "recorded_at": "2026-11-28T09:50:44.449207+00:00"
+      }
+    },
+    {
+      "case": "crash-after-decision-1",
+      "expected": "accepted",
+      "original_database_sha256": "dfcaeeb928147835a4701361ad909e981e492bc09cfd434884653bdc3988f8d5",
+      "v8_database_sha256": "8a9f5ca4a19ae3059a91ddf78ea3aa6ce39881a540848a81030bce0e1cbb9d9a",
+      "unchanged": true,
+      "old_verified": true,
+      "new_verified": true,
+      "outcome_equal_except_documented_limitations_and_timestamp": true,
+      "new_report": {
+        "schema_version": 1,
+        "verified": true,
+        "expected": "accepted",
+        "actual": "accepted",
+        "run_id": "crash-after-decision-1",
+        "run_state": "accepted",
+        "database": "/tmp/tmpn31_vss9/crash-after-decision-1/state.sqlite3",
+        "schema_versions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "schema_user_version": 8,
+        "migration_source_verified": true,
+        "contract_sha256": "bbe746a95f5adbc023551c8ff811ab09d650fff05e1014ce4e70a9352888fc3a",
+        "policy_sha256": "045653b465301d92b9a08e1a55249f65da4c5f79db358be1bc2cf90c50f90666",
+        "snapshot": {
+          "manifest_sha256": "e8a52e6412d3082600c04ec8ffb542b114f9a58bc56c11d940ed64bb29d87eb3",
+          "files": 2,
+          "entries": 2,
+          "bytes": 4,
+          "actual_value_sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+          "oracle_observed": true,
+          "base": {
+            "commit": "3e225d3a79b96672f0985ca070c59341a8532201",
+            "tree": "3a7c3775daf1ded01bb4f14a3e4e5e969c281265"
+          }
+        },
+        "decision": {
+          "outcome": "accepted",
+          "verification_id": "crash-after-decision-1:verification-1",
+          "decision_id": "crash-after-decision-1:verification-1:decision",
+          "artifact_sha256": "42c0c23266e36b0c73bf109168657eb47dd4cdda9feafc94ad0e054ae5dd7fba",
+          "checker_receipt_sha256": "1fb8c7c949f330310ec9cd886fc517fd9c71b8dc3762abd934de0a7c23d4ff7a",
+          "native_verification_effect_sha256": "568380646db10cc30b58a41903c69d463f1656c22fd8769829fa4d6db4b19303",
+          "exact_coverage": [
+            "value.txt"
+          ],
+          "checker_sha256": "4f61d6d2d12c1e0eb8e20ddcbb88dbb4d05530da8c0c8fbcd5ae143bc0841a70"
+        },
+        "accounting": {
+          "charged_tokens": 0,
+          "token_limit": 1000,
+          "over_limit": false,
+          "owners": [
+            {
+              "owner": "crash-after-decision-1:attempt-1",
+              "role": "builder",
+              "state": "settled",
+              "reserved_tokens": 100,
+              "observed_tokens": 0,
+              "charged_tokens": 0,
+              "usage_complete": true
+            },
+            {
+              "owner": "crash-after-decision-1:verification-1",
+              "role": "verification",
+              "state": "settled",
+              "reserved_tokens": 10,
+              "observed_tokens": 0,
+              "charged_tokens": 0,
+              "usage_complete": true
+            }
+          ],
+          "currency_cost": "not_reported; fixture and checker are explicitly unmetered"
+        },
+        "operations": [
+          {
+            "operation_id": "crash-after-decision-1:attempt-1:native-builder",
+            "role": "builder",
+            "state": "terminal",
+            "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:2475:start:554074:group:2475",
+            "request_digest": "10d4d4b67534a115c84ba3661861714a7c9b39c65a91ea96bd6e5d1d84aa8680",
+            "effect_digest": "e8a52e6412d3082600c04ec8ffb542b114f9a58bc56c11d940ed64bb29d87eb3",
+            "usage_complete": 1,
+            "observed_tokens": 0,
+            "teardown_confirmed": 1,
+            "quarantined": 0
+          },
+          {
+            "operation_id": "crash-after-decision-1:verification-1:native-checker",
+            "role": "verification",
+            "state": "terminal",
+            "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:2480:start:554113:group:2480",
+            "request_digest": "d33123ae1831213424605ec8909980702c8f608a2e736bcd43c142116c8a8ac6",
+            "effect_digest": "568380646db10cc30b58a41903c69d463f1656c22fd8769829fa4d6db4b19303",
+            "usage_complete": 1,
+            "observed_tokens": 0,
+            "teardown_confirmed": 1,
+            "quarantined": 0
+          }
+        ],
+        "counts": {
+          "attempts": 1,
+          "verifications": 1,
+          "native_operations": 2,
+          "decisions": 1,
+          "events": 17
+        },
+        "scope": "independent read-only oracle for controlled Linux native file fixture",
+        "limitations": [
+          "No live provider, authenticated network transport, sandbox containment, remote CI, or three-OS claim.",
+          "Process receipt preimages are checked; executable/argv/request preimages are not retained and only request digest bindings are checked.",
+          "Hashes bind the supplied records and bytes; they do not authenticate against an administrator replacing all inputs.",
+          "Filesystem metadata is rechecked after hashing; verification still requires a frozen candidate, not a concurrently mutable or adversarial filesystem.",
+          "Incomplete means no valid terminal acceptance; it does not prove an unrecorded process is absent."
+        ],
+        "recorded_at": "2026-11-28T09:50:44.471053+00:00"
+      }
+    },
+    {
+      "case": "crash-after-decision-2",
+      "expected": "accepted",
+      "original_database_sha256": "5f0dc188e7610743fe98d6dd84fd2082ab166987be0910501db7483623e76251",
+      "v8_database_sha256": "0b313cc1ec3f69c5c6313e4529b1a898f774dcb0d5142fd39639dac0e894e57f",
+      "unchanged": true,
+      "old_verified": true,
+      "new_verified": true,
+      "outcome_equal_except_documented_limitations_and_timestamp": true,
+      "new_report": {
+        "schema_version": 1,
+        "verified": true,
+        "expected": "accepted",
+        "actual": "accepted",
+        "run_id": "crash-after-decision-2",
+        "run_state": "accepted",
+        "database": "/tmp/tmpn31_vss9/crash-after-decision-2/state.sqlite3",
+        "schema_versions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "schema_user_version": 8,
+        "migration_source_verified": true,
+        "contract_sha256": "bbe746a95f5adbc023551c8ff811ab09d650fff05e1014ce4e70a9352888fc3a",
+        "policy_sha256": "045653b465301d92b9a08e1a55249f65da4c5f79db358be1bc2cf90c50f90666",
+        "snapshot": {
+          "manifest_sha256": "6e8308e155f8aba1bb1ad26844461ac162cbf18fb38197d325d7a3412620bb14",
+          "files": 2,
+          "entries": 2,
+          "bytes": 4,
+          "actual_value_sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+          "oracle_observed": true,
+          "base": {
+            "commit": "a04234e513900d28d5d380e5b6383c0c8007bada",
+            "tree": "3a7c3775daf1ded01bb4f14a3e4e5e969c281265"
+          }
+        },
+        "decision": {
+          "outcome": "accepted",
+          "verification_id": "crash-after-decision-2:verification-1",
+          "decision_id": "crash-after-decision-2:verification-1:decision",
+          "artifact_sha256": "357d8b607bb147d7ccf82322a23e2070cedbaa2594f2b5b705ee6c397c824486",
+          "checker_receipt_sha256": "2c5dec9996f08a6712333ebfd67c674d95a7cf3fd2207b815ba01197114f4951",
+          "native_verification_effect_sha256": "7f8769292ff38ad2e42fea8b1f0ffe0dfa40877077a696b09f9a8d359b85e6a1",
+          "exact_coverage": [
+            "value.txt"
+          ],
+          "checker_sha256": "4f61d6d2d12c1e0eb8e20ddcbb88dbb4d05530da8c0c8fbcd5ae143bc0841a70"
+        },
+        "accounting": {
+          "charged_tokens": 0,
+          "token_limit": 1000,
+          "over_limit": false,
+          "owners": [
+            {
+              "owner": "crash-after-decision-2:attempt-1",
+              "role": "builder",
+              "state": "settled",
+              "reserved_tokens": 100,
+              "observed_tokens": 0,
+              "charged_tokens": 0,
+              "usage_complete": true
+            },
+            {
+              "owner": "crash-after-decision-2:verification-1",
+              "role": "verification",
+              "state": "settled",
+              "reserved_tokens": 10,
+              "observed_tokens": 0,
+              "charged_tokens": 0,
+              "usage_complete": true
+            }
+          ],
+          "currency_cost": "not_reported; fixture and checker are explicitly unmetered"
+        },
+        "operations": [
+          {
+            "operation_id": "crash-after-decision-2:attempt-1:native-builder",
+            "role": "builder",
+            "state": "terminal",
+            "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:2514:start:554189:group:2514",
+            "request_digest": "ec5490cf1d8b7ba5e6d8e96c8da5f764a7b6b1640d6ccc6bbaa4164ef2c8a9f0",
+            "effect_digest": "6e8308e155f8aba1bb1ad26844461ac162cbf18fb38197d325d7a3412620bb14",
+            "usage_complete": 1,
+            "observed_tokens": 0,
+            "teardown_confirmed": 1,
+            "quarantined": 0
+          },
+          {
+            "operation_id": "crash-after-decision-2:verification-1:native-checker",
+            "role": "verification",
+            "state": "terminal",
+            "process_identity": "linux:89cb39f4-7601-4853-8fd5-593394cc705f:namespace:4026532390:pid:2519:start:554228:group:2519",
+            "request_digest": "3de24bbb1a044d10cfdb1237feb8add127557348c7561cfd4c61a0142797e5f4",
+            "effect_digest": "7f8769292ff38ad2e42fea8b1f0ffe0dfa40877077a696b09f9a8d359b85e6a1",
+            "usage_complete": 1,
+            "observed_tokens": 0,
+            "teardown_confirmed": 1,
+            "quarantined": 0
+          }
+        ],
+        "counts": {
+          "attempts": 1,
+          "verifications": 1,
+          "native_operations": 2,
+          "decisions": 1,
+          "events": 17
+        },
+        "scope": "independent read-only oracle for controlled Linux native file fixture",
+        "limitations": [
+          "No live provider, authenticated network transport, sandbox containment, remote CI, or three-OS claim.",
+          "Process receipt preimages are checked; executable/argv/request preimages are not retained and only request digest bindings are checked.",
+          "Hashes bind the supplied records and bytes; they do not authenticate against an administrator replacing all inputs.",
+          "Filesystem metadata is rechecked after hashing; verification still requires a frozen candidate, not a concurrently mutable or adversarial filesystem.",
+          "Incomplete means no valid terminal acceptance; it does not prove an unrecorded process is absent."
+        ],
+        "recorded_at": "2026-11-28T09:50:44.493826+00:00"
+      }
+    }
+  ],
+  "passed": 20,
+  "total": 20
+}

@@ -1,0 +1,13 @@
+{
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "python": "3.13.5",
+  "tools": {
+    "cargo": null,
+    "rustc": null,
+    "rustup": null,
+    "git": "/usr/bin/git",
+    "python3": "/opt/pyvenv/bin/python3"
+  },
+  "compiler_blocker": "Cargo/Rust unavailable; Rust distribution DNS inaccessible in this runtime",
+  "remote": "Source archive, no git remote or authorized independent reviewer"
+}

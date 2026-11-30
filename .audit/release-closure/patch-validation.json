@@ -1,0 +1,17 @@
+{
+  "patch_sha256": "b82245c1770bf18de7da79b15bce78f4d83ad5cab40c4dbeafe29a81e9203816",
+  "changed_or_added_paths": [
+    ".audit/REFACTOR_LOOP_STATE.md",
+    ".audit/release-closure/historical_restore_drill.py",
+    "IMPLEMENTATION_STATUS.md",
+    "README.md",
+    "docs/ADR.md",
+    "docs/RELEASE_CLOSURE_REPORT.md",
+    "docs/RELEASE_CLOSURE_RUNBOOK.md",
+    "scripts/test_native_oracle.py"
+  ],
+  "git_apply_check": "pass",
+  "applied_bytes_match": true,
+  "unchanged_original_file_records": 9317,
+  "scope": "exact baseline bytes of all patch paths"
+}

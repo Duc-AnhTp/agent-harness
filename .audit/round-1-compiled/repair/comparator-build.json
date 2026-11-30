@@ -1,0 +1,13 @@
+{
+  "command": [
+    "cargo",
+    "build",
+    "--release",
+    "--workspace",
+    "--locked"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 57.177,
+  "binary": "/workspace/scratch/8f58e417c482/build/comparator/release/harness",
+  "binary_sha256": "6b4ec240cedee09f97496c8efafce368368881fa03f363cbba4da77c2f758899"
+}

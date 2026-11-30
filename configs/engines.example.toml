@@ -1,0 +1,30 @@
+# Target configuration SPECIFICATION, not read by the reference CLI.
+schema_version = 1
+
+[[profiles]]
+id = "codex-local"
+engine = "codex"
+executable = "codex"
+authentication = "existing_cli_profile"
+transport = "exec_jsonl"
+capability_policy = "probe_required"
+
+[[profiles]]
+id = "claude-local"
+engine = "claude"
+executable = "claude"
+authentication = "existing_cli_profile"
+transport = "stream_json"
+capability_policy = "probe_required"
+
+[[profiles]]
+id = "agy-local"
+engine = "agy"
+executable = "agy"
+authentication = "existing_cli_profile"
+transport = "stream_json"
+capability_policy = "probe_required"
+
+# API keys are secret references, never literal values here.
+# Model/effort identifiers must come from the installed provider capability probe.
+

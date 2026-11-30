@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "binary": "/workspace/scratch/8f58e417c482/build/native/debug/harness",
+  "binary_sha256": "4b616cd773bf18d94715f08ec914d7a3ee2f1f5145e37bbe7a53590b0afcb71d",
+  "tests_run": 19,
+  "successful": true,
+  "failures": [],
+  "errors": [],
+  "skipped": [],
+  "scope": "development oracle corruption tests against four real controlled native fixture runs"
+}

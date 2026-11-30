@@ -1,0 +1,23 @@
+   Compiling harness-adapters v0.2.1 (/workspace/scratch/8f58e417c482/native/rust-agent-harness/crates/harness-adapters)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.93s
+     Running unittests src/lib.rs (/workspace/scratch/8f58e417c482/build/native/debug/build/harness-adapters/aa132b1917564d61/out/harness_adapters-aa132b1917564d61)
+
+running 15 tests
+test native_control::linux::tests::hmac_sha256_rfc4231_vectors_and_nonce_domain_separation ... ok
+test sqlite::admission_tests::invalid_capacity_is_rejected_before_database_creation ... ok
+test native_process::linux::tests::error_path_guard_kills_and_reaps_owned_leader_without_inventory ... ok
+test native_control::linux::tests::owned_lock_excludes_other_handles_and_releases_after_drop ... ok
+test sqlite::admission_tests::executing_and_queued_operations_share_capacity_across_clones ... ok
+test sqlite::admission_tests::dropping_caller_keeps_admission_until_its_transaction_finishes ... ok
+test sqlite::admission_tests::failed_operation_releases_capacity_for_the_next_caller ... ok
+test sqlite::startup_tests::current_schema_still_rejects_foreign_key_corruption ... ok
+test sqlite::startup_tests::current_schema_opens_committed_snapshot_while_another_writer_is_uncommitted ... ok
+test sqlite::startup_tests::migration_reloads_history_when_another_starter_already_upgraded ... ok
+test sqlite::startup_tests::migration_revalidates_history_after_releasing_the_read_snapshot ... ok
+test sqlite::startup_tests::unversioned_and_unsupported_databases_remain_closed ... ok
+test sqlite::startup_tests::current_schema_still_rejects_bad_digest_or_missing_history ... ok
+test sqlite::startup_tests::concurrent_starters_apply_each_migration_once ... ok
+test sqlite::startup_tests::completely_new_database_concurrent_creators_keep_one_valid_history ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.64s
+

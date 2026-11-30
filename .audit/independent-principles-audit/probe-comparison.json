@@ -1,0 +1,45 @@
+[
+  {
+    "probe": "inline-extra-method",
+    "path": "crates/harness-application/src/native_journal.rs",
+    "result": "accepted",
+    "mutation": "append fn hidden_command(&self); on same line after load_native signature",
+    "final_regression": "test_inline_method_cannot_bypass_membership",
+    "final_result": "rejected_by_guard; unittest passed"
+  },
+  {
+    "probe": "return-authority",
+    "path": "crates/harness-application/src/native_journal.rs",
+    "result": "accepted",
+    "final_regression": "test_query_cannot_return_dispatch_authority",
+    "final_result": "rejected_by_guard; unittest passed"
+  },
+  {
+    "probe": "inline-writer-field",
+    "path": "crates/harness-application/src/native_recovery.rs",
+    "result": "accepted",
+    "final_regression": "test_inline_writer_field_cannot_bypass_read_only_inventory",
+    "final_result": "rejected_by_guard; unittest passed"
+  },
+  {
+    "probe": "fat-port-in-new-caller",
+    "path": "crates/harness-application/src/authorization.rs",
+    "result": "accepted",
+    "final_regression": "test_aggregate_port_cannot_spread_to_other_core_caller",
+    "final_result": "rejected_by_guard; unittest passed"
+  },
+  {
+    "probe": "domain-std-io",
+    "path": "crates/harness-domain/src/lib.rs",
+    "result": "accepted",
+    "final_regression": "test_direct_std_io_in_domain_is_rejected",
+    "final_result": "rejected_by_guard; unittest passed"
+  },
+  {
+    "probe": "historical-migration-edit",
+    "path": "migrations/0001_foundation.sql",
+    "result": "accepted",
+    "final_regression": "test_historical_migration_cannot_be_rewritten",
+    "final_result": "rejected_by_guard; unittest passed"
+  }
+]

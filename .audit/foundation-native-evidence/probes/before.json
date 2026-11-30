@@ -1,0 +1,23 @@
+{
+  "scope": "test double exercising real aggregation; not a native measurement",
+  "inconsistent_cli_oracle": {
+    "exit": 0,
+    "all_fixture_operations_verified": true,
+    "accepted_declarations": [
+      0,
+      0
+    ],
+    "errors": [
+      0,
+      0
+    ]
+  },
+  "migration_binding": {
+    "scope": "historical actual fixture upgraded on disposable copy; not a current binary execution",
+    "good_bound_verified": true,
+    "corrupt_unbound_verified": true,
+    "corrupt_unbound_source_verified": false,
+    "corrupt_bound_verified": false,
+    "bound_error": "database migration digest differs from supplied source"
+  }
+}

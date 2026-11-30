@@ -1,0 +1,64 @@
+{
+  "negative_trial_rss_hidden_by_median": "passed",
+  "string_false_capability": {
+    "exit_code": 0,
+    "result": {
+      "schema_version": 1,
+      "status": "passed",
+      "required_capability": "fixture",
+      "probe": {
+        "controlled_fixture": {
+          "available": "false"
+        },
+        "controller": {
+          "available": true
+        },
+        "restricted": {
+          "available": false
+        },
+        "live_execution_enabled": false
+      }
+    }
+  },
+  "zero_controller_tests": {
+    "exit_code": 0,
+    "result": {
+      "schema_version": 1,
+      "status": "passed",
+      "required_capability": "controller",
+      "probe": {
+        "controlled_fixture": {
+          "available": "false"
+        },
+        "controller": {
+          "available": true
+        },
+        "restricted": {
+          "available": false
+        },
+        "live_execution_enabled": false
+      },
+      "conformance": {
+        "command": [
+          "cargo",
+          "test",
+          "-p",
+          "harness-adapters",
+          "--test",
+          "native_control",
+          "--locked",
+          "--",
+          "--ignored",
+          "--skip",
+          "controller_crash_helper"
+        ],
+        "exit_code": 0,
+        "output": "running 0 tests\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s"
+      }
+    }
+  },
+  "different_binary_path_same_bytes": {
+    "code": 0,
+    "invoked": true
+  }
+}

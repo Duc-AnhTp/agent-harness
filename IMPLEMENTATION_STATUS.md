@@ -4,6 +4,8 @@
 
 **ADR 056 implementation / ADR 057 documentation refresh — BLOCKED.** Đây là current status duy nhất; các báo cáo cũ trong docs/.audit thuộc đúng checkpoint của chúng. Không có Rust runtime change, dependency/migration/rubric change trong ADR 057. Xem [bàn giao tiến độ](docs/PROJECT_HANDOVER.md) và [bàn giao kiến trúc](docs/ARCHITECTURE_HANDOVER.md).
 
+**GitHub CI/CD candidate:** [Pipeline and operator instructions](docs/CI_CD.md). The existing foundation gates are retained; current remote build/CI and candidate packaging require actual Actions results. Production status remains BLOCKED.
+
 ## Bằng chứng baseline ADR 056
 
 | Hạng mục | Trạng thái |

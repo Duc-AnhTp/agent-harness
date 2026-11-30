@@ -207,3 +207,71 @@ async fn missing_database_is_not_created() {
     .is_err());
     assert!(!missing.exists());
 }
+
+#[tokio::test]
+async fn inspection_resolves_only_the_latest_logical_step() {
+    let f = Fixture::new().await;
+    f.approve("local-owner", &f.plan, &f.routes).await.unwrap();
+    let mut next = f.plan.clone();
+    next["plan_revision"] = json!(2);
+    next["steps"][0]["id"] = json!("S02");
+    let approved = f.approve("local-owner", &next, &f.routes).await.unwrap();
+    let report =
+        SqliteStore::inspect_plan_step(f.database.clone(), f.scope.run_id().clone(), "S02".into())
+            .await
+            .unwrap();
+    assert_eq!(report["plan_revision"], 2);
+    assert_eq!(report["plan_digest"], approved["plan_digest"]);
+    assert_eq!(report["execution_authorized"], false);
+    assert!(report["builder"].get("auth_profile").is_none());
+    assert!(
+        SqliteStore::inspect_plan_step(f.database.clone(), f.scope.run_id().clone(), "S01".into())
+            .await
+            .is_err()
+    );
+    assert_eq!(f.counts(), (1, 2, 0));
+}
+
+#[tokio::test]
+async fn inspection_rejects_changed_approved_bytes_without_falling_back() {
+    let f = Fixture::new().await;
+    f.approve("local-owner", &f.plan, &f.routes).await.unwrap();
+    let mut next = f.plan.clone();
+    next["plan_revision"] = json!(2);
+    f.approve("local-owner", &next, &f.routes).await.unwrap();
+    // Simulate offline storage corruption only in this disposable fixture.
+    // Whitespace changes the exact approved bytes but leaves valid JSON and FKs.
+    rusqlite::Connection::open(&f.database)
+        .unwrap()
+        .execute_batch(
+            "DROP TRIGGER approved_plan_immutable_update;
+             UPDATE approved_plans SET document_json=document_json || ' ' WHERE plan_revision=2;",
+        )
+        .unwrap();
+    assert!(
+        SqliteStore::inspect_plan_step(f.database.clone(), f.scope.run_id().clone(), "S01".into())
+            .await
+            .is_err()
+    );
+    assert_eq!(f.counts(), (1, 2, 0));
+}
+
+#[tokio::test]
+async fn inspection_rejects_changed_trusted_route_bytes() {
+    let f = Fixture::new().await;
+    f.approve("local-owner", &f.plan, &f.routes).await.unwrap();
+    // A route document is bound by its raw digest, not just decoded semantics.
+    rusqlite::Connection::open(&f.database)
+        .unwrap()
+        .execute_batch(
+            "DROP TRIGGER role_routes_immutable_update;
+             UPDATE policy_role_routes SET document_json=document_json || ' ';",
+        )
+        .unwrap();
+    assert!(
+        SqliteStore::inspect_plan_step(f.database.clone(), f.scope.run_id().clone(), "S01".into())
+            .await
+            .is_err()
+    );
+    assert_eq!(f.counts(), (1, 1, 0));
+}

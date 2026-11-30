@@ -70,6 +70,63 @@ fn validate_plan<'a>(
         .map_err(invalid)
 }
 
+// The validated head is descriptive data, never an authorization or permit.
+// Load it within the caller's transaction. Select the actual latest approval
+// before resolving its route, so an invalid head cannot fall back to an older one.
+struct ApprovedPlanHead {
+    proposal: PlanProposal,
+    plan_digest: Digest,
+    routes: RoleRoutes,
+}
+
+fn load_approved_head(
+    connection: &Connection,
+    scope: &PlanScope,
+) -> Result<ApprovedPlanHead, StoreError> {
+    let row: Option<(i64, String, String, String, String, String, String)> = connection
+        .query_row(
+            "SELECT plan_revision,plan_digest,document_json,policy_digest,contract_digest,routes_digest,approved_by \
+             FROM approved_plans WHERE project_id=?1 AND task_id=?2 AND task_version=?3 \
+             ORDER BY plan_revision DESC LIMIT 1",
+            params![scope.project.as_str(), scope.task.as_str(), scope.version],
+            |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?, r.get(5)?, r.get(6)?)),
+        )
+        .optional()
+        .map_err(db)?;
+    let (revision, stored_digest, document, policy_digest, contract_digest, routes_digest, owner) =
+        row.ok_or(StoreError::NotFound)?;
+    if policy_digest != scope.policy.digest.as_str() || owner != scope.policy.owner.as_str() {
+        return Err(StoreError::AuthorizationChanged);
+    }
+    if contract_digest != scope.contract.digest().as_str() {
+        return Err(invalid("stored approved head contract mismatch"));
+    }
+    let routes_document: String = connection
+        .query_row(
+            "SELECT document_json FROM policy_role_routes WHERE project_id=?1 AND policy_digest=?2 AND routes_digest=?3",
+            params![scope.project.as_str(), policy_digest, routes_digest],
+            |r| r.get(0),
+        )
+        .optional()
+        .map_err(db)?
+        .ok_or_else(|| invalid("stored approved head routes missing"))?;
+    let plan_digest = digest_bytes(document.as_bytes())?;
+    let proposal = decode_proposal(document.as_bytes())?;
+    let routes = decode_routes(routes_document.as_bytes())?;
+    if plan_digest.as_str() != stored_digest
+        || routes.digest.as_str() != routes_digest
+        || number(proposal.plan_revision)? != revision
+    {
+        return Err(invalid("stored plan or routes integrity failure"));
+    }
+    validate_plan(scope, &proposal, &routes)?;
+    Ok(ApprovedPlanHead {
+        proposal,
+        plan_digest,
+        routes,
+    })
+}
+
 impl SqliteStore {
     /// Administrative local-owner operation; existing, explicitly migrated DB only.
     /// The local CLI's OS owner is the trust boundary, not fields in a plan file.
@@ -155,30 +212,14 @@ impl SqliteStore {
             require_current_schema(&mut connection)?;
             let tx = connection.transaction().map_err(db)?;
             let scope = load_scope(&tx, &run)?;
-            let row: Option<(i64, String, String, String, String, String, String)> = tx.query_row(
-                "SELECT p.plan_revision,p.plan_digest,p.document_json,p.policy_digest,p.approved_by,r.routes_digest,r.document_json \
-                 FROM approved_plans p JOIN policy_role_routes r ON r.policy_digest=p.policy_digest AND r.routes_digest=p.routes_digest \
-                 WHERE p.project_id=?1 AND p.task_id=?2 AND p.task_version=?3 ORDER BY p.plan_revision DESC LIMIT 1",
-                params![scope.project.as_str(), scope.task.as_str(), scope.version],
-                |r| Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?,r.get(4)?,r.get(5)?,r.get(6)?)),
-            ).optional().map_err(db)?;
-            let (revision, plan_digest, document, policy_digest, owner, routes_digest, routes_document) = row.ok_or(StoreError::NotFound)?;
-            if policy_digest != scope.policy.digest.as_str() || owner != scope.policy.owner.as_str() {
-                return Err(StoreError::AuthorizationChanged);
-            }
-            let proposal = decode_proposal(document.as_bytes())?;
-            let routes = decode_routes(routes_document.as_bytes())?;
-            if digest_bytes(document.as_bytes())?.as_str() != plan_digest
-                || routes.digest.as_str() != routes_digest || number(proposal.plan_revision)? != revision
-            {
-                return Err(invalid("stored plan or routes integrity failure"));
-            }
-            let checked = validate_plan(&scope, &proposal, &routes)?;
-            let step = checked.step(&step_id).map_err(invalid)?;
+            let head = load_approved_head(&tx, &scope)?;
+            let step = head.proposal.steps.iter().find(|step| step.id == step_id)
+                .ok_or_else(|| invalid("unknown plan step"))?;
+            let routes = &head.routes;
             let result = json!({"schema_version":1,"kind":"approved_step_inspection","approved":true,
                 "run_id":run.as_str(),"project_id":scope.project.as_str(),"task_id":scope.task.as_str(),
-                "task_version":scope.version,"plan_revision":revision,"plan_digest":plan_digest,
-                "policy_digest":policy_digest,"contract_digest":scope.contract.digest().as_str(),"routes_digest":routes_digest,
+                "task_version":scope.version,"plan_revision":head.proposal.plan_revision,"plan_digest":head.plan_digest.as_str(),
+                "policy_digest":scope.policy.digest.as_str(),"contract_digest":scope.contract.digest().as_str(),"routes_digest":routes.digest.as_str(),
                 "step_id":step.id,"objective":step.objective,"proposed_paths":step.proposed_paths,
                 "criteria":step.criteria.iter().map(CriterionId::as_str).collect::<Vec<_>>(),
                 "builder":{"engine":routes.builder.engine_id.as_str(),"model":routes.builder.model,

@@ -186,6 +186,6 @@ fn portable_relative_path(path: &str) -> bool {
                 && !matches!(stem.as_str(), "CON" | "PRN" | "AUX" | "NUL")
                 && !(stem.len() == 4
                     && (stem.starts_with("COM") || stem.starts_with("LPT"))
-                    && matches!(stem.as_bytes()[3], b'0'..=b'9'))
+                    && stem.as_bytes()[3].is_ascii_digit())
         })
 }

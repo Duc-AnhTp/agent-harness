@@ -65,7 +65,10 @@ fn backup_snapshot(source: &Connection, destination: PathBuf) -> Result<PathBuf,
             return Err(invalid("backup integrity check failed"));
         }
         target.close().map_err(|(_, e)| db(e))?;
-        std::fs::File::open(&destination)
+        // Windows FlushFileBuffers requires a writable file handle.
+        std::fs::OpenOptions::new()
+            .write(true)
+            .open(&destination)
             .map_err(invalid)?
             .sync_all()
             .map_err(invalid)?;

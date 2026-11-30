@@ -209,7 +209,7 @@ class CIEvidenceTests(unittest.TestCase):
 
     def test_gate_plan_is_ordered_and_does_not_mutate_environment(self):
         with TemporaryDirectory() as temporary:
-            root = Path(temporary)
+            root = Path(temporary).resolve()
             output = root / 'receipts'
             original_env = {'CARGO_TARGET_DIR': 'custom-target'}
             args = argparse.Namespace(native_only=False, with_native_fixtures=True,
@@ -392,9 +392,33 @@ class CIEvidenceTests(unittest.TestCase):
         self.assertIn('name: supply-chain-${{ github.sha }}-${{ github.run_attempt }}', workflow)
         self.assertEqual(workflow.count('uses: actions/upload-artifact@'), 2)
         self.assertEqual(len(re.findall(r'if: always\(\)\n\s*uses: actions/upload-artifact@', workflow)), 2)
-        self.assertIn('python scripts/ci.py --output-dir supply-chain-results --supply-chain-only', workflow)
-        self.assertIn('--native-only --with-native-fixtures', workflow)
-        self.assertIn("if: runner.os == 'Linux'", workflow)
+        core = workflow.split('\n  core:\n', 1)[1].split('\n  supply-chain:\n', 1)[0]
+        supply = workflow.split('\n  supply-chain:\n', 1)[1].split('\n  required:\n', 1)[0]
+        for job, prefix in ((core, 'ci'), (supply, 'supply')):
+            self.assertIn(f'RECEIPTS=$RUNNER_TEMP/harness-{prefix}-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT', job)
+            self.assertIn(f'path: ${{{{ runner.temp }}}}/harness-{prefix}-${{{{ github.run_id }}}}-${{{{ github.run_attempt }}}}/', job)
+            self.assertIn('if-no-files-found: error', job)
+            self.assertRegex(job, r'if: always\(\)\n\s*uses: actions/upload-artifact@')
+        self.assertIn('needs: architecture', core)
+        self.assertIn('fail-fast: false', core)
+        self.assertIn('os: [ubuntu-24.04, windows-2025, macos-15]', core)
+        self.assertIn('args=(--output-dir "$RECEIPTS")', core)
+        self.assertRegex(core, r'if \[\[ "\$RUNNER_OS" == Linux \]\]; then\n\s+if \[\[ "\$EXTENDED_NATIVE" == true \]\]; then\n\s+args\+=\(--with-native\)\n\s+else\n\s+args\+=\(--with-native-fixtures\)\n\s+fi\n\s+fi')
+        self.assertIn('python scripts/ci.py "${args[@]}"', core)
+        self.assertIn('python scripts/ci.py --output-dir "$RECEIPTS" --supply-chain-only', supply)
+
+    def test_required_ci_cannot_succeed_on_failed_or_missing_dependencies(self):
+        workflow = (ci.ROOT / '.github/workflows/ci.yml').read_text(encoding='utf-8')
+        required = workflow.split('\n  required:\n', 1)[1]
+        self.assertIn('name: Required CI', required)
+        self.assertIn('if: always()', required)
+        self.assertIn('needs: [architecture, core, supply-chain]', required)
+        for variable, job in (('ARCHITECTURE', 'architecture'), ('CORE', 'core'), ('SUPPLY', 'supply-chain')):
+            self.assertIn(f'{variable}: ${{{{ needs.{job}.result }}}}', required)
+        self.assertEqual(required.count('run: |'), 1)
+        self.assertTrue(required.rstrip().endswith(
+            '[[ "$ARCHITECTURE" == success && "$CORE" == success && "$SUPPLY" == success ]]'))
+        self.assertNotIn('continue-on-error:', required)
 
 
 if __name__ == '__main__':

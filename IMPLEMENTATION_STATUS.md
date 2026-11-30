@@ -8,7 +8,13 @@
 
 ## Repository hygiene — CI checkout repair
 
-[CI run 46378839843](https://github.com/Duc-AnhTp/agent-harness/actions/runs/46378839843): checkout failed before Rust validation (164 unsupported nested fixture Gitlinks, no `.gitmodules`). This repair removes only those Gitlinks, retains historical audit blobs, ignores new untracked audit output, and adds mandatory Git index guard and five regression cases. The guard tests passed locally in disposable Git repositories; the new remote run is not yet verified. No Rust, SQL, rubric, dependency, release or live-engine promotion. See [CI/CD](docs/CI_CD.md).
+[CI run 46378839843](https://github.com/Duc-AnhTp/agent-harness/actions/runs/46378839843): checkout failed before Rust validation (164 unsupported nested fixture Gitlinks, no `.gitmodules`). This repair removes only those Gitlinks, retains historical audit blobs, ignores new untracked audit output, and adds mandatory Git index guard and five regression cases. GitHub Actions run 46382295864 verified checkout on all three OSes and both repository hygiene checks; the original artifacts remain historical evidence. No Rust, SQL, rubric, dependency, release or live-engine promotion. See [CI/CD](docs/CI_CD.md).
+
+## H00 — Rust Stabilization candidate (CI run 46382295864)
+
+- Prior remote evidence: checkout, architecture and supply chain passed; Cargo workspace build passed on Ubuntu, Windows and macOS. Linux controlled native fault matrix 32/32, native oracle and controller gates passed. Core was not green: fmt/Clippy and CI evidence regression failed on all three platforms; Windows also failed the backup integration suite. See [CI run and artifacts](https://github.com/Duc-AnhTp/agent-harness/actions/runs/46382295864).
+- Candidate fixes: apply the exact 87 rustfmt hunks to 34 Rust files, preserve backup sync/integrity and use a writable file handle for Windows, replace the manual ASCII digit check, canonicalize test paths and align regression assertions with the mandatory receipt/matrix/fail-closed contract. No changes to CI gate execution, dependency pins, migrations, authorization or release criteria.
+- Status: pending verification on the new commit; no promotion of historical receipts to new source. H00 remains BLOCKED until Required CI succeeds on the new source; H01 native evidence must be rerun on that source. Independent review is still required.
 
 ## Bằng chứng baseline ADR 056
 

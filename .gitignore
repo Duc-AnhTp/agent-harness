@@ -13,3 +13,5 @@
 __pycache__/
 *.log
 
+# Generated audit runs: existing tracked historical receipts remain versioned.
+/.audit/

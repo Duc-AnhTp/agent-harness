@@ -44,6 +44,10 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.13'
+      - name: Reject unsupported Gitlinks
+        run: python scripts/check_repository_hygiene.py
+      - name: Exercise repository hygiene regression cases
+        run: python scripts/test_repository_hygiene.py
       - name: Check crate boundaries
         run: python scripts/check_structure.py
       - name: Check reviewed engineering contracts

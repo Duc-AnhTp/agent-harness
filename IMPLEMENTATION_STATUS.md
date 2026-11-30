@@ -6,6 +6,10 @@
 
 **GitHub CI/CD candidate:** [Pipeline and operator instructions](docs/CI_CD.md). The existing foundation gates are retained; current remote build/CI and candidate packaging require actual Actions results. Production status remains BLOCKED.
 
+## Repository hygiene — CI checkout repair
+
+[CI run 46378839843](https://github.com/Duc-AnhTp/agent-harness/actions/runs/46378839843): checkout failed before Rust validation (164 unsupported nested fixture Gitlinks, no `.gitmodules`). This repair removes only those Gitlinks, retains historical audit blobs, ignores new untracked audit output, and adds mandatory Git index guard and five regression cases. The guard tests passed locally in disposable Git repositories; the new remote run is not yet verified. No Rust, SQL, rubric, dependency, release or live-engine promotion. See [CI/CD](docs/CI_CD.md).
+
 ## Bằng chứng baseline ADR 056
 
 | Hạng mục | Trạng thái |

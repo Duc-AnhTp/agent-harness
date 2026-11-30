@@ -224,11 +224,13 @@ async fn inspection_resolves_only_the_latest_logical_step() {
     assert_eq!(report["plan_digest"], approved["plan_digest"]);
     assert_eq!(report["execution_authorized"], false);
     assert!(report["builder"].get("auth_profile").is_none());
-    assert!(
-        SqliteStore::inspect_plan_step(f.database.clone(), f.scope.run_id().clone(), "S01".into())
-            .await
-            .is_err()
-    );
+    assert!(SqliteStore::inspect_plan_step(
+        f.database.clone(),
+        f.scope.run_id().clone(),
+        "S01".into()
+    )
+    .await
+    .is_err());
     assert_eq!(f.counts(), (1, 2, 0));
 }
 
@@ -248,11 +250,13 @@ async fn inspection_rejects_changed_approved_bytes_without_falling_back() {
              UPDATE approved_plans SET document_json=document_json || ' ' WHERE plan_revision=2;",
         )
         .unwrap();
-    assert!(
-        SqliteStore::inspect_plan_step(f.database.clone(), f.scope.run_id().clone(), "S01".into())
-            .await
-            .is_err()
-    );
+    assert!(SqliteStore::inspect_plan_step(
+        f.database.clone(),
+        f.scope.run_id().clone(),
+        "S01".into()
+    )
+    .await
+    .is_err());
     assert_eq!(f.counts(), (1, 2, 0));
 }
 
@@ -268,10 +272,12 @@ async fn inspection_rejects_changed_trusted_route_bytes() {
              UPDATE policy_role_routes SET document_json=document_json || ' ';",
         )
         .unwrap();
-    assert!(
-        SqliteStore::inspect_plan_step(f.database.clone(), f.scope.run_id().clone(), "S01".into())
-            .await
-            .is_err()
-    );
+    assert!(SqliteStore::inspect_plan_step(
+        f.database.clone(),
+        f.scope.run_id().clone(),
+        "S01".into()
+    )
+    .await
+    .is_err());
     assert_eq!(f.counts(), (1, 1, 0));
 }

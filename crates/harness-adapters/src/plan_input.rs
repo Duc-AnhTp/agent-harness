@@ -1,6 +1,6 @@
 //! Strict local JSON proposal input and read-only handoff report. Provider
 //! session IDs, credentials, authority and execution state are not accepted.
-use crate::records::{PolicyConfiguration, digest_bytes, invalid, parse_contract};
+use crate::records::{digest_bytes, invalid, parse_contract, PolicyConfiguration};
 use harness_application::authorization::ProjectPolicy;
 use harness_application::execution::EngineSelection;
 use harness_application::persistence::StoreError;
@@ -122,7 +122,8 @@ fn decode_inputs(
     {
         return Err(invalid("planning input exceeds byte limit"));
     }
-    let policy_record: PolicyConfiguration = serde_json::from_slice(policy_bytes).map_err(invalid)?;
+    let policy_record: PolicyConfiguration =
+        serde_json::from_slice(policy_bytes).map_err(invalid)?;
     let (policy, _) = policy_record.into_record()?;
     let contract = parse_contract(contract_bytes)?;
     let routes = decode_routes(routes_bytes)?;
@@ -205,7 +206,9 @@ pub fn check_plan(
         contract,
         routes,
     } = decode_inputs(policy_bytes, contract_bytes, routes_bytes)?;
-    let checked = proposal.check(&policy, &contract, &routes).map_err(invalid)?;
+    let checked = proposal
+        .check(&policy, &contract, &routes)
+        .map_err(invalid)?;
     let plan_digest = digest_bytes(plan_bytes)?;
     let handoff = step_id
         .map(|id| -> Result<Value, StoreError> {

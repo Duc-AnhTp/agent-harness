@@ -80,7 +80,15 @@ mod tests {
         };
         let (digest, bytes) = encode_receipt(&receipt).unwrap();
         assert_eq!(bytes.as_slice(), &br#"{"elapsed_ms":1,"exit_code":0,"leader_peak_rss_bytes":2,"operation":"op-1","process_identity":"linux:00000000-0000-0000-0000-000000000001:namespace:1:pid:42:start:1:group:42","profile":"ControlledFixture","request_digest":"1f58b9145b24d108d7ac38887338b3ea3229833b9c1e418250343f907bfd1047","schema_version":1,"stderr_bytes":0,"stderr_sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","stderr_truncated":false,"stdin_delivered":true,"stdout_bytes":14,"stdout_sha256":"c0e82b97da2b69ba060fc4d0a4a9024d281353f87408ab6f32f189a2f39f343a","stdout_truncated":false,"stop_cause":"Exited","teardown_scope":"OwnedProcessGroup","termination":"Confirmed"}"#[..]);
-        assert_eq!(digest.as_str(), "93fc90b334ad2c12de086573bc76d313b727fc0dd9af9e0b40ed79cf8367d02f");
-        assert_eq!(unmetered_usage("fixture", "session", &receipt).unwrap().receipt_digest, digest);
+        assert_eq!(
+            digest.as_str(),
+            "93fc90b334ad2c12de086573bc76d313b727fc0dd9af9e0b40ed79cf8367d02f"
+        );
+        assert_eq!(
+            unmetered_usage("fixture", "session", &receipt)
+                .unwrap()
+                .receipt_digest,
+            digest
+        );
     }
 }

@@ -2,13 +2,8 @@ use harness_adapters::sqlite::SqliteStore;
 use harness_adapters::synthetic;
 use harness_application::authorization::{AuthenticatedPrincipal, Authorizer, ExecutionBoundary};
 use harness_application::persistence::{
-    BuilderLifecycleStore, BuilderStore,
-    PersistedRunState,
-    RunReader,
-    RunRegistrationStore,
-    VerificationRequest,
-    VerificationStart,
-    VerificationLifecycleStore, VerificationStore,
+    BuilderLifecycleStore, BuilderStore, PersistedRunState, RunReader, RunRegistrationStore,
+    VerificationLifecycleStore, VerificationRequest, VerificationStart, VerificationStore,
 };
 use harness_domain::{
     EffectCertainty, EngineId, Failure, FailureCause, InvocationId, PrincipalId, VerificationId,

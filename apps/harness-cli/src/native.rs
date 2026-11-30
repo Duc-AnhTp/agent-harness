@@ -173,7 +173,10 @@ impl Fault {
 struct Faults(Option<Fault>);
 impl NativeCheckpoints for Faults {
     fn reached(&self, role: &str, checkpoint: NativeCheckpoint) {
-        if self.0.is_some_and(|fault| fault.target() == (role, checkpoint)) {
+        if self
+            .0
+            .is_some_and(|fault| fault.target() == (role, checkpoint))
+        {
             std::process::exit(97);
         }
     }
@@ -283,13 +286,7 @@ async fn fixture(
         policies: &store,
         builder: &stages,
         checker: &stages,
-        execution: NativeExecutionDriver::new(
-            &store,
-            &store,
-            &supervisor,
-            &stages,
-            &checkpoints,
-        ),
+        execution: NativeExecutionDriver::new(&store, &store, &supervisor, &stages, &checkpoints),
     };
     let principal = AuthenticatedPrincipal::local_owner(PrincipalId::new("local-owner")?);
     let result = executor.run_once(&principal, command).await?;

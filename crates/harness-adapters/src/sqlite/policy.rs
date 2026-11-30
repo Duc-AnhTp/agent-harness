@@ -1,16 +1,7 @@
 //! Policy head lookup and authorized local bootstrap, separate from workflow state.
 use super::{
-    db,
-    invalid,
-    number,
-    parse_policy,
-    BoxFuture,
-    PolicyConfiguration,
-    ProjectId,
-    ProjectPolicy,
-    PolicyRepository,
-    SqliteStore,
-    StoreError,
+    db, invalid, number, parse_policy, BoxFuture, PolicyConfiguration, PolicyRepository, ProjectId,
+    ProjectPolicy, SqliteStore, StoreError,
 };
 use rusqlite::{params, Connection, OptionalExtension, TransactionBehavior};
 

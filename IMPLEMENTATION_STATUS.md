@@ -4,6 +4,20 @@
 
 **ADR 056 implementation / ADR 057 documentation refresh — BLOCKED.** Đây là current status duy nhất; các báo cáo cũ trong docs/.audit thuộc đúng checkpoint của chúng. Không có Rust runtime change, dependency/migration/rubric change trong ADR 057. Xem [bàn giao tiến độ](docs/PROJECT_HANDOVER.md) và [bàn giao kiến trúc](docs/ARCHITECTURE_HANDOVER.md).
 
+**GitHub CI/CD candidate:** [Pipeline and operator instructions](docs/CI_CD.md). The existing foundation gates are retained; current remote build/CI and candidate packaging require actual Actions results. Production status remains BLOCKED.
+
+## Repository hygiene — CI checkout repair
+
+[CI run 46378839843](https://github.com/Duc-AnhTp/agent-harness/actions/runs/46378839843): checkout failed before Rust validation (164 unsupported nested fixture Gitlinks, no `.gitmodules`). This repair removes only those Gitlinks, retains historical audit blobs, ignores new untracked audit output, and adds mandatory Git index guard and five regression cases. GitHub Actions run 46382295864 verified checkout on all three OSes and both repository hygiene checks; the original artifacts remain historical evidence. No Rust, SQL, rubric, dependency, release or live-engine promotion. See [CI/CD](docs/CI_CD.md).
+
+## H00 — Rust Stabilization candidate (CI run 46382295864)
+
+- Prior remote evidence: checkout, architecture and supply chain passed; Cargo workspace build passed on Ubuntu, Windows and macOS. Linux controlled native fault matrix 32/32, native oracle and controller gates passed. Core was not green: fmt/Clippy and CI evidence regression failed on all three platforms; Windows also failed the backup integration suite. See [CI run and artifacts](https://github.com/Duc-AnhTp/agent-harness/actions/runs/46382295864).
+- Candidate fixes: apply the exact 87 rustfmt hunks to 34 Rust files, preserve backup sync/integrity and use a writable file handle for Windows, replace the manual ASCII digit check, canonicalize test paths and align regression assertions with the mandatory receipt/matrix/fail-closed contract. No changes to CI gate execution, dependency pins, migrations, authorization or release criteria.
+- Verification at head `f1285f2d7a309f4e076ba6fc3723125569db8254`: [CI run 46413783600](https://github.com/Duc-AnhTp/agent-harness/actions/runs/46413783600) completed with Required CI failure. Architecture and supply chain passed; Linux 34/34, macOS 29/29 and Windows 28/29 core gates. Build, rustfmt, workspace tests and CI evidence regression passed on all three platforms. Windows backup integration tests passed; Linux native fault matrix 32/32 passed, with native oracle and controller gates passing. Windows Clippy alone failed at the Windows-only tamper fixture in `crates/harness-adapters/tests/git_snapshot.rs` (`permissions_set_readonly_false`).
+- Follow-up candidate: narrowly scoped Clippy allowance on the Windows-only fixture statement, documenting why the read-only attribute is cleared for a disposable tamper-detection test. Unix owner-only permissions, the tamper assertion, workspace lint flags and all CI gates remain unchanged.
+- Status: follow-up CI pending. H00 remains BLOCKED until Required CI succeeds on the new source; H01 native evidence must be rerun on that source. Independent review is still required. No promotion of historical receipts to new source.
+
 ## Bằng chứng baseline ADR 056
 
 | Hạng mục | Trạng thái |

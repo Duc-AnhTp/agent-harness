@@ -83,6 +83,9 @@ fn pinned_export_ignores_dirty_source_and_freeze_detects_tampering() {
     #[cfg(windows)]
     {
         let mut permission = fs::metadata(&path).unwrap().permissions();
+        // On Windows this clears the read-only attribute of a disposable test
+        // fixture; the Unix branch uses an explicit owner-only mode.
+        #[allow(clippy::permissions_set_readonly_false)]
         permission.set_readonly(false);
         fs::set_permissions(&path, permission).unwrap();
     }

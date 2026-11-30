@@ -40,7 +40,9 @@ use connection::{connect, connect_existing, connect_read_only, db};
 use journal::append_event;
 use policy::current_policy;
 use projection::{assert_lease, run_view};
-use schema::{ensure_schema, require_current_schema, validate_foreign_keys, validate_schema_history};
+use schema::{
+    ensure_schema, require_current_schema, validate_foreign_keys, validate_schema_history,
+};
 #[cfg(test)]
 use schema::{migrate_schema, MIGRATIONS};
 
@@ -101,7 +103,10 @@ impl SqliteStore {
     /// ```
     pub fn open_read_only(
         path: impl AsRef<Path>,
-    ) -> Result<impl RunReader + harness_application::native_journal::NativeOperationReader, StoreError> {
+    ) -> Result<
+        impl RunReader + harness_application::native_journal::NativeOperationReader,
+        StoreError,
+    > {
         let mut connection = connect_read_only(path.as_ref())?;
         require_current_schema(&mut connection)?;
         Ok(Self {

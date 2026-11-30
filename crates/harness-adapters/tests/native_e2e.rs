@@ -11,9 +11,7 @@ use harness_application::authorization::{
 };
 use harness_application::execution::BoxFuture;
 use harness_application::native_journal::{
-    NativeDispatchPermit,
-    NativeOperationReader,
-    NativeState,
+    NativeDispatchPermit, NativeOperationReader, NativeState,
 };
 use harness_application::native_process::*;
 use harness_application::native_run::*;

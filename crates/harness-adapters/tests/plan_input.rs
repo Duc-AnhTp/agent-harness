@@ -14,7 +14,14 @@ fn routes() -> Value {
     serde_json::from_slice(ROUTES).unwrap()
 }
 fn rejected(proposal: Value) {
-    assert!(check_plan(&serde_json::to_vec(&proposal).unwrap(), POLICY, CONTRACT, ROUTES, None).is_err());
+    assert!(check_plan(
+        &serde_json::to_vec(&proposal).unwrap(),
+        POLICY,
+        CONTRACT,
+        ROUTES,
+        None
+    )
+    .is_err());
 }
 
 #[test]
@@ -31,8 +38,14 @@ fn validates_example_and_exports_non_authorizing_handoff() {
     assert_eq!(handoff["execution_authorized"], false);
     assert_eq!(handoff["builder"]["engine"], "codex");
     assert_eq!(handoff["plan_digest"], digest_bytes(PLAN).unwrap().as_str());
-    assert_eq!(handoff["routes_digest"], digest_bytes(ROUTES).unwrap().as_str());
-    assert_eq!(handoff["contract_digest"], parse_contract(CONTRACT).unwrap().digest().as_str());
+    assert_eq!(
+        handoff["routes_digest"],
+        digest_bytes(ROUTES).unwrap().as_str()
+    );
+    assert_eq!(
+        handoff["contract_digest"],
+        parse_contract(CONTRACT).unwrap().digest().as_str()
+    );
     assert!(handoff.get("native_session_id").is_none());
     assert!(handoff["builder"].get("auth_profile").is_none());
 }
@@ -75,7 +88,14 @@ fn policy_allowlist_is_checked_for_every_role_after_rebinding_routes() {
         let route_bytes = serde_json::to_vec(&route).unwrap();
         let mut proposal = plan();
         proposal["routes_digest"] = json!(digest_bytes(&route_bytes).unwrap().as_str());
-        assert!(check_plan(&serde_json::to_vec(&proposal).unwrap(), POLICY, CONTRACT, &route_bytes, None).is_err());
+        assert!(check_plan(
+            &serde_json::to_vec(&proposal).unwrap(),
+            POLICY,
+            CONTRACT,
+            &route_bytes,
+            None
+        )
+        .is_err());
     }
 }
 
@@ -87,19 +107,40 @@ fn route_scope_and_profile_are_checked_after_rebinding() {
         let route_bytes = serde_json::to_vec(&route).unwrap();
         let mut proposal = plan();
         proposal["routes_digest"] = json!(digest_bytes(&route_bytes).unwrap().as_str());
-        assert!(check_plan(&serde_json::to_vec(&proposal).unwrap(), POLICY, CONTRACT, &route_bytes, None).is_err());
+        assert!(check_plan(
+            &serde_json::to_vec(&proposal).unwrap(),
+            POLICY,
+            CONTRACT,
+            &route_bytes,
+            None
+        )
+        .is_err());
     }
     let mut route = routes();
     route["builder"]["auth_profile"] = json!("");
     let route_bytes = serde_json::to_vec(&route).unwrap();
     let mut proposal = plan();
     proposal["routes_digest"] = json!(digest_bytes(&route_bytes).unwrap().as_str());
-    assert!(check_plan(&serde_json::to_vec(&proposal).unwrap(), POLICY, CONTRACT, &route_bytes, None).is_err());
+    assert!(check_plan(
+        &serde_json::to_vec(&proposal).unwrap(),
+        POLICY,
+        CONTRACT,
+        &route_bytes,
+        None
+    )
+    .is_err());
 }
 
 #[test]
 fn planner_cannot_supply_routes_or_acceptance_or_session_authority() {
-    for field in ["routes", "accepted", "native_session_id", "max_repair_attempts", "allowed_paths", "credentials"] {
+    for field in [
+        "routes",
+        "accepted",
+        "native_session_id",
+        "max_repair_attempts",
+        "allowed_paths",
+        "credentials",
+    ] {
         let mut proposal = plan();
         proposal[field] = json!(true);
         rejected(proposal);
@@ -112,7 +153,14 @@ fn planner_cannot_supply_routes_or_acceptance_or_session_authority() {
     let route_bytes = serde_json::to_vec(&route).unwrap();
     let mut proposal = plan();
     proposal["routes_digest"] = json!(digest_bytes(&route_bytes).unwrap().as_str());
-    assert!(check_plan(&serde_json::to_vec(&proposal).unwrap(), POLICY, CONTRACT, &route_bytes, None).is_err());
+    assert!(check_plan(
+        &serde_json::to_vec(&proposal).unwrap(),
+        POLICY,
+        CONTRACT,
+        &route_bytes,
+        None
+    )
+    .is_err());
 }
 
 #[test]
@@ -142,7 +190,19 @@ fn rejects_duplicate_step_id_and_out_of_bounds_step_count() {
 
 #[test]
 fn rejects_nonportable_paths_and_case_duplicate_paths() {
-    for path in ["../src", "/src", "src/../secret", "src\\file", "C:/src", ".git/config", "src//file", "src/", "NUL.txt", "src/COM1", "src/file."] {
+    for path in [
+        "../src",
+        "/src",
+        "src/../secret",
+        "src\\file",
+        "C:/src",
+        ".git/config",
+        "src//file",
+        "src/",
+        "NUL.txt",
+        "src/COM1",
+        "src/file.",
+    ] {
         let mut proposal = plan();
         proposal["steps"][0]["proposed_paths"] = json!([path]);
         rejected(proposal);
@@ -162,18 +222,38 @@ fn criteria_must_be_known_unique_and_cover_whole_contract() {
     let mut contract: Value = serde_json::from_slice(CONTRACT).unwrap();
     let mut requirement = contract["requirements"][0].clone();
     requirement["criterion_id"] = json!("integration");
-    contract["requirements"].as_array_mut().unwrap().push(requirement);
+    contract["requirements"]
+        .as_array_mut()
+        .unwrap()
+        .push(requirement);
     let contract_bytes = serde_json::to_vec(&contract).unwrap();
     let mut proposal = plan();
     proposal["contract_digest"] = json!(parse_contract(&contract_bytes).unwrap().digest().as_str());
-    assert!(check_plan(&serde_json::to_vec(&proposal).unwrap(), POLICY, &contract_bytes, ROUTES, None).is_err());
+    assert!(check_plan(
+        &serde_json::to_vec(&proposal).unwrap(),
+        POLICY,
+        &contract_bytes,
+        ROUTES,
+        None
+    )
+    .is_err());
     proposal["steps"][1]["criteria"] = json!(["integration"]);
-    assert!(check_plan(&serde_json::to_vec(&proposal).unwrap(), POLICY, &contract_bytes, ROUTES, None).is_ok());
+    assert!(check_plan(
+        &serde_json::to_vec(&proposal).unwrap(),
+        POLICY,
+        &contract_bytes,
+        ROUTES,
+        None
+    )
+    .is_ok());
 }
 
 #[test]
 fn rejects_duplicate_json_keys_and_over_limit_input() {
-    let duplicate = String::from_utf8(PLAN.to_vec()).unwrap().replacen("{", "{\"schema_version\":1,", 1);
+    let duplicate =
+        String::from_utf8(PLAN.to_vec())
+            .unwrap()
+            .replacen("{", "{\"schema_version\":1,", 1);
     assert!(check_plan(duplicate.as_bytes(), POLICY, CONTRACT, ROUTES, None).is_err());
     let mut oversized = PLAN.to_vec();
     oversized.resize(MAX_PLANNING_INPUT_BYTES + 1, b' ');
@@ -184,7 +264,12 @@ fn rejects_duplicate_json_keys_and_over_limit_input() {
 fn planning_context_supplies_reusable_digests_but_no_authority() {
     let context = planning_context(POLICY, CONTRACT, ROUTES).unwrap();
     let proposal = plan();
-    for field in ["project_id", "policy_digest", "contract_digest", "routes_digest"] {
+    for field in [
+        "project_id",
+        "policy_digest",
+        "contract_digest",
+        "routes_digest",
+    ] {
         assert_eq!(context[field], proposal[field]);
     }
     assert_eq!(context["criteria"][0]["id"], "unit");

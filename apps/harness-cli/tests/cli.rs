@@ -136,7 +136,12 @@ fn status_and_inspect_validate_id_before_database_io() {
         assert_eq!(harness(&args, dir.path()).status.code(), Some(3));
         assert!(!path.exists());
     }
-    assert_eq!(harness(&["migrate", "--database", "missing.db"], dir.path()).status.code(), Some(3));
+    assert_eq!(
+        harness(&["migrate", "--database", "missing.db"], dir.path())
+            .status
+            .code(),
+        Some(3)
+    );
     assert!(!path.exists());
 }
 
@@ -161,7 +166,10 @@ fn query_does_not_mutate_existing_business_state_or_database_bytes() {
 fn fixture_rejects_invalid_derived_id_before_creating_workspace() {
     let dir = tempfile::tempdir().unwrap();
     let run = "x".repeat(240);
-    let output = harness(&["native", "fixture", "--root", "never-create", "--run", &run], dir.path());
+    let output = harness(
+        &["native", "fixture", "--root", "never-create", "--run", &run],
+        dir.path(),
+    );
     assert_eq!(output.status.code(), Some(3));
     assert!(String::from_utf8_lossy(&output.stderr).contains("identifier must be"));
     assert!(!dir.path().join("never-create").exists());
@@ -171,18 +179,35 @@ fn fixture_rejects_invalid_derived_id_before_creating_workspace() {
 fn check_plan_reads_local_inputs_without_creating_state_or_authority() {
     let dir = tempfile::tempdir().unwrap();
     let inputs = [
-        ("plan.json", include_bytes!("../../../examples/plan-proposal.json").as_slice()),
-        ("policy.json", include_bytes!("../../../examples/planning-policy.json").as_slice()),
-        ("contract.json", include_bytes!("../../../examples/contract.json").as_slice()),
-        ("routes.json", include_bytes!("../../../examples/role-routes.json").as_slice()),
+        (
+            "plan.json",
+            include_bytes!("../../../examples/plan-proposal.json").as_slice(),
+        ),
+        (
+            "policy.json",
+            include_bytes!("../../../examples/planning-policy.json").as_slice(),
+        ),
+        (
+            "contract.json",
+            include_bytes!("../../../examples/contract.json").as_slice(),
+        ),
+        (
+            "routes.json",
+            include_bytes!("../../../examples/role-routes.json").as_slice(),
+        ),
     ];
     for (name, bytes) in inputs {
         std::fs::write(dir.path().join(name), bytes).unwrap();
     }
     let context = harness(
         &[
-            "planning-context", "--policy", "policy.json", "--contract",
-            "contract.json", "--routes", "routes.json",
+            "planning-context",
+            "--policy",
+            "policy.json",
+            "--contract",
+            "contract.json",
+            "--routes",
+            "routes.json",
         ],
         dir.path(),
     );
@@ -191,11 +216,23 @@ fn check_plan_reads_local_inputs_without_creating_state_or_authority() {
     assert_eq!(context["plan_validated"], false);
     assert_eq!(context["execution_authorized"], false);
     let args = [
-        "check-plan", "plan.json", "--policy", "policy.json", "--contract",
-        "contract.json", "--routes", "routes.json", "--step", "S02",
+        "check-plan",
+        "plan.json",
+        "--policy",
+        "policy.json",
+        "--contract",
+        "contract.json",
+        "--routes",
+        "routes.json",
+        "--step",
+        "S02",
     ];
     let output = harness(&args, dir.path());
-    assert!(output.status.success(), "{}", String::from_utf8_lossy(&output.stderr));
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
     let report: serde_json::Value = serde_json::from_slice(&output.stdout).unwrap();
     assert_eq!(report["execution_authorized"], false);
     assert_eq!(report["handoff"]["step_id"], "S02");

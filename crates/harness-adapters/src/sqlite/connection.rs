@@ -9,14 +9,21 @@ pub(super) fn connect(path: &Path) -> Result<Connection, StoreError> {
 }
 
 pub(super) fn connect_existing(path: &Path) -> Result<Connection, StoreError> {
-    configure_writer(Connection::open_with_flags(path, OpenFlags::SQLITE_OPEN_READ_WRITE).map_err(db)?)
+    configure_writer(
+        Connection::open_with_flags(path, OpenFlags::SQLITE_OPEN_READ_WRITE).map_err(db)?,
+    )
 }
 
 /// Query handles never create a database, change journal mode or migrate.
 pub(super) fn connect_read_only(path: &Path) -> Result<Connection, StoreError> {
-    let connection = Connection::open_with_flags(path, OpenFlags::SQLITE_OPEN_READ_ONLY).map_err(db)?;
-    connection.busy_timeout(Duration::from_secs(3)).map_err(db)?;
-    connection.pragma_update(None, "query_only", true).map_err(db)?;
+    let connection =
+        Connection::open_with_flags(path, OpenFlags::SQLITE_OPEN_READ_ONLY).map_err(db)?;
+    connection
+        .busy_timeout(Duration::from_secs(3))
+        .map_err(db)?;
+    connection
+        .pragma_update(None, "query_only", true)
+        .map_err(db)?;
     Ok(connection)
 }
 

@@ -62,10 +62,14 @@ pub(super) fn require_current_schema(connection: &mut Connection) -> Result<(), 
         .transaction_with_behavior(TransactionBehavior::Deferred)
         .map_err(db)?;
     if validate_schema_history(&snapshot)? != MIGRATIONS.len() {
-        return Err(invalid("database requires explicit migration: harness migrate --database <path>"));
+        return Err(invalid(
+            "database requires explicit migration: harness migrate --database <path>",
+        ));
     }
     validate_foreign_keys(&snapshot)?;
-    let mode: String = snapshot.pragma_query_value(None, "journal_mode", |r| r.get(0)).map_err(db)?;
+    let mode: String = snapshot
+        .pragma_query_value(None, "journal_mode", |r| r.get(0))
+        .map_err(db)?;
     if mode != "wal" {
         return Err(invalid("SQLite WAL is required; use explicit migration"));
     }

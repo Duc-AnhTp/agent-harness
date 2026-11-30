@@ -3,18 +3,9 @@ use harness_adapters::sqlite::SqliteStore;
 use harness_adapters::synthetic::{self, Scenario};
 use harness_application::authorization::{AuthenticatedPrincipal, Authorizer, ExecutionBoundary};
 use harness_application::persistence::{
-    AttemptLease,
-    BuilderLifecycleStore, BuilderStore,
-    DispatchStatus,
-    PersistedRunState,
-    RetryStore,
-    RunDetailReader, RunReader,
-    RunRegistrationStore,
-    StoreError,
-    VerificationLease,
-    VerificationRequest,
-    VerificationStart,
-    VerificationLifecycleStore, VerificationStore,
+    AttemptLease, BuilderLifecycleStore, BuilderStore, DispatchStatus, PersistedRunState,
+    RetryStore, RunDetailReader, RunReader, RunRegistrationStore, StoreError, VerificationLease,
+    VerificationLifecycleStore, VerificationRequest, VerificationStart, VerificationStore,
 };
 use harness_application::verification::{CollectedEvidence, VerificationCommit};
 use harness_domain::*;

@@ -1,9 +1,20 @@
-name: S1.1 correctness gates
+name: CI
 
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      extended_native:
+        description: 'Require restricted isolation and live capability (no provider calls)'
+        type: boolean
+        default: false
+  workflow_call:
+    inputs:
+      extended_native:
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -12,19 +23,31 @@ env:
   PYTHONUTF8: '1'
   CARGO_TERM_COLOR: never
 
+defaults:
+  run:
+    shell: bash
+
 concurrency:
-  group: foundation-${{ github.workflow }}-${{ github.ref }}
+  group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   architecture:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
+    name: Architecture
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
+      - run: git config --global core.autocrlf false
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.13'
+      - name: Reject unsupported Gitlinks
+        run: python scripts/check_repository_hygiene.py
+      - name: Exercise repository hygiene regression cases
+        run: python scripts/test_repository_hygiene.py
       - name: Check crate boundaries
         run: python scripts/check_structure.py
       - name: Check reviewed engineering contracts
@@ -38,55 +61,99 @@ jobs:
       - name: Test scoring rejection and evidence rules
         run: python scripts/test_architecture_rubric.py
   core:
+    name: Core (${{ matrix.os }})
     needs: architecture
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-24.04, windows-2025, macos-15]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 25
+    timeout-minutes: 60
+    env:
+      EXTENDED_NATIVE: ${{ inputs.extended_native || false }}
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6, resolved 2026-11-28
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6, resolved 2026-11-28
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        id: checkout
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        id: python
         with:
           python-version: '3.13'
+      - name: Configure receipt location
+        id: receipts
+        run: echo "RECEIPTS=$RUNNER_TEMP/harness-ci-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_ENV"
       - name: Install pinned Rust toolchain
+        timeout-minutes: 12
         run: rustup toolchain install 1.100.0 --profile minimal --component rustfmt --component clippy
-      - name: Run the same gates as local validation
-        run: python scripts/ci.py --output-dir ci-results
-      - name: Require Linux native fixtures, independent oracle and authenticated controller
-        if: runner.os == 'Linux'
-        run: python scripts/ci.py --output-dir ci-results/native --native-only --with-native-fixtures
-      - name: Show command receipts
-        if: always()
-        run: python -c "from pathlib import Path; p=Path('ci-results/results.json'); print(p.read_text() if p.exists() else 'No receipt generated')"
-      - name: Upload local gate receipts (including failures)
+      - name: Run source-bound core and platform-specific gates
+        if: ${{ !cancelled() && steps.checkout.outcome == 'success' && steps.python.outcome == 'success' && steps.receipts.outcome == 'success' }}
+        run: |
+          args=(--output-dir "$RECEIPTS")
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            if [[ "$EXTENDED_NATIVE" == true ]]; then
+              args+=(--with-native)
+            else
+              args+=(--with-native-fixtures)
+            fi
+          fi
+          python scripts/ci.py "${args[@]}"
+      - name: Upload receipts and controlled fixture evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: core-${{ matrix.os }}-${{ github.sha }}-${{ github.run_attempt }}
-          path: ci-results/
-          if-no-files-found: warn
+          path: ${{ runner.temp }}/harness-ci-${{ github.run_id }}-${{ github.run_attempt }}/
+          include-hidden-files: true
+          if-no-files-found: error
           retention-days: 14
   supply-chain:
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
+    name: Supply chain
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
     steps:
+      - run: git config --global core.autocrlf false
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-      - name: Install pinned Rust toolchain
-        run: rustup toolchain install 1.100.0 --profile minimal
-      - name: Install pinned governance tool
-        run: cargo install cargo-deny --version '=0.22.1' --locked
+        id: checkout
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        id: python
         with:
           python-version: '3.13'
+      - name: Configure receipt location
+        id: receipts
+        run: echo "RECEIPTS=$RUNNER_TEMP/harness-supply-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_ENV"
+      - name: Install pinned Rust toolchain
+        timeout-minutes: 12
+        run: rustup toolchain install 1.100.0 --profile minimal
+      - name: Install pinned governance tool
+        timeout-minutes: 25
+        run: cargo install cargo-deny --version '=0.22.1' --locked
       - name: Advisory, license, dependency and source checks
-        run: python scripts/ci.py --output-dir supply-chain-results --supply-chain-only
-      - name: Upload supply-chain receipt (including failure)
+        if: ${{ !cancelled() && steps.checkout.outcome == 'success' && steps.python.outcome == 'success' && steps.receipts.outcome == 'success' }}
+        run: python scripts/ci.py --output-dir "$RECEIPTS" --supply-chain-only
+      - name: Upload supply-chain receipt
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: supply-chain-${{ github.sha }}-${{ github.run_attempt }}
-          path: supply-chain-results/
-          if-no-files-found: warn
+          path: ${{ runner.temp }}/harness-supply-${{ github.run_id }}-${{ github.run_attempt }}/
+          if-no-files-found: error
           retention-days: 14
+  required:
+    name: Required CI
+    if: always()
+    needs: [architecture, core, supply-chain]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      ARCHITECTURE: ${{ needs.architecture.result }}
+      CORE: ${{ needs.core.result }}
+      SUPPLY: ${{ needs.supply-chain.result }}
+    steps:
+      - name: Fail closed unless every required job succeeded
+        run: |
+          printf 'Architecture=%s\nCore=%s\nSupply=%s\n' "$ARCHITECTURE" "$CORE" "$SUPPLY"
+          [[ "$ARCHITECTURE" == success && "$CORE" == success && "$SUPPLY" == success ]]

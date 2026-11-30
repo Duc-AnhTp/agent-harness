@@ -147,4 +147,3 @@ fn record_usage_receipt(
     require_one(c.execute("UPDATE budget_reservations SET observed_tokens=?2 WHERE attempt_id=?1 AND state='held'",params![n.owner_id,number(total)?]).map_err(db)?)?;
     Ok(())
 }
-

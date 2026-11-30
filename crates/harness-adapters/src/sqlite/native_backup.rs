@@ -7,7 +7,8 @@ impl SqliteStore {
     /// overwrite user state. Validate history, integrity and foreign keys before
     /// returning the backup path. A failed backup remains an explicit error.
     pub async fn backup_to(&self, destination: PathBuf) -> Result<PathBuf, StoreError> {
-        self.perform(move |source| backup_snapshot(source, destination)).await
+        self.perform(move |source| backup_snapshot(source, destination))
+            .await
     }
 
     /// Copy a known, existing schema without upgrading or opening a writer on
@@ -64,7 +65,10 @@ fn backup_snapshot(source: &Connection, destination: PathBuf) -> Result<PathBuf,
             return Err(invalid("backup integrity check failed"));
         }
         target.close().map_err(|(_, e)| db(e))?;
-        std::fs::File::open(&destination)
+        // Windows FlushFileBuffers requires a writable file handle.
+        std::fs::OpenOptions::new()
+            .write(true)
+            .open(&destination)
             .map_err(invalid)?
             .sync_all()
             .map_err(invalid)?;

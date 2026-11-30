@@ -5,10 +5,7 @@ use harness_application::authorization::{
 use harness_application::execution::SessionScope;
 use harness_application::native_journal::*;
 use harness_application::persistence::{
-    AttemptLease,
-    BuilderLifecycleStore, BuilderStore,
-    RunReader,
-    RunRegistrationStore,
+    AttemptLease, BuilderLifecycleStore, BuilderStore, RunReader, RunRegistrationStore,
     VerificationLifecycleStore,
 };
 use harness_domain::{policy::Role, EngineId, PrincipalId};
@@ -852,9 +849,7 @@ async fn rotated_current_owner_can_abandon_unclaimed_native_intent() {
         .abandon_unclaimed_builder(&f.principal, f.lease.clone(), "stale".into())
         .await
         .is_err());
-    let owner = AuthenticatedPrincipal::local_owner(
-        PrincipalId::new("replacement-owner").unwrap(),
-    );
+    let owner = AuthenticatedPrincipal::local_owner(PrincipalId::new("replacement-owner").unwrap());
     let view = f
         .store
         .abandon_unclaimed_builder(&owner, f.lease.clone(), "never dispatched".into())
@@ -1113,7 +1108,9 @@ async fn real_process_inventory_reconciles_owned_group_without_accepting_or_repl
     };
     use harness_adapters::sqlite::native_inventory::Sha256InventoryHasher;
     use harness_application::native_process::*;
-    use harness_application::native_recovery::{NativeInventoryReader, NativeInventoryState, NativeReconciler};
+    use harness_application::native_recovery::{
+        NativeInventoryReader, NativeInventoryState, NativeReconciler,
+    };
     use std::collections::BTreeMap;
     use std::time::{SystemTime, UNIX_EPOCH};
     let f = Fixture::new(false).await;

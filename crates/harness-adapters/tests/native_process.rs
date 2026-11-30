@@ -9,11 +9,7 @@ use harness_application::authorization::{
 };
 use harness_application::execution::{SessionScope, Termination};
 use harness_application::native_journal::{
-    NativeDispatchJournal,
-    NativeDispatchPermit,
-    NativeIntent,
-    NativeMetering,
-    NativeOwner,
+    NativeDispatchJournal, NativeDispatchPermit, NativeIntent, NativeMetering, NativeOwner,
 };
 use harness_application::native_process::*;
 use harness_application::persistence::{BuilderLifecycleStore, RunRegistrationStore};

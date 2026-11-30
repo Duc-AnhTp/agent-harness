@@ -4,11 +4,7 @@ use harness_adapters::sqlite::SqliteStore;
 use harness_adapters::synthetic;
 use harness_application::authorization::{AuthenticatedPrincipal, Authorizer, ExecutionBoundary};
 use harness_application::persistence::{
-    BuilderLifecycleStore,
-    PersistedRunState,
-    RunReader,
-    RunRegistrationStore,
-    StoreError,
+    BuilderLifecycleStore, PersistedRunState, RunReader, RunRegistrationStore, StoreError,
 };
 use harness_domain::{EngineId, ExecutionScope, PrincipalId};
 use rusqlite::{params, Connection, TransactionBehavior};

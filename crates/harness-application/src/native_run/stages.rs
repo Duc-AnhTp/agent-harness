@@ -4,7 +4,9 @@ use crate::native_journal::{NativeMetering, NativeUsageReceipt};
 use crate::native_process::{ProcessReceipt, SpawnRequest};
 use crate::persistence::StoreError;
 use crate::verification::VerificationCommit;
-use harness_domain::{AcceptanceContract, Candidate, Digest, ExecutionScope, VerificationProvenance};
+use harness_domain::{
+    AcceptanceContract, Candidate, Digest, ExecutionScope, VerificationProvenance,
+};
 
 pub struct NativeExecutionSpec {
     pub request: SpawnRequest,

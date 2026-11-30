@@ -5,8 +5,8 @@ use crate::authorization::{
 };
 use crate::execution::{BoxFuture, DispatchPermit, ExecutionRequest};
 use crate::persistence::{
-    RunRegistration, RunView, StateStore, StoreError, VerificationLease, VerificationRequest,
-    VerificationLifecycleStore, VerificationStart, VerificationStore,
+    RunRegistration, RunView, StateStore, StoreError, VerificationLease,
+    VerificationLifecycleStore, VerificationRequest, VerificationStart, VerificationStore,
 };
 use crate::verification::VerificationCommit;
 use harness_domain::{AcceptanceContract, Candidate, Failure, InvocationId, VerificationId};

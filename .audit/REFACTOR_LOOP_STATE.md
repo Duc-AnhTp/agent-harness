@@ -1,5 +1,9 @@
 # Refactor loop state — Rust Agent Harness
 
+## Current batch candidate — H01/H03 (2026-12-01)
+
+Input head `cbd90e2d3cf50baa9499003069e91350bb96a7d4`, prior CI `46495018753` failed format. Changes: connection formatting + non-lock retry regression, exact approval replay reuses `load_approved_head`, four registry regression cases (owner integrity, exact/conflicting concurrent approvals, legacy admission race). Reuse existing transaction and validation; no authority expansion, schema/CI/rubric change, new dependency or public abstraction. Local Rust compiler unavailable; authored tests are UNVERIFIED. Fresh remote CI and independent review required; no score promotion, no H04/H05 or production acceptance. Preserve previous checkpoints below; see `IMPLEMENTATION_STATUS.md` for evidence. Rollback: revert the batch commit, not database history.
+
 **Current checkpoint: architecture foundation refactor candidate; Round 1 / Phase 4 remains BLOCKED.** See `docs/ARCHITECTURE_REFACTOR_REPORT.md` and `.audit/architecture-refactor/final-ci/results.json`. No new feature, Rust/native/benchmark acceptance, Round 2 or production transition.
 
 **Historical checkpoint: Native E2E implementation candidate / Round1 remains open. Controlled Linux fixture now has durable ownership, real processes, snapshot/checker, journal/accounting and independent oracle. Full-system acceptance remains BLOCKED; no Round2 or production release.** Current evidence is summarized in `docs/NATIVE_E2E_IMPLEMENTATION_REPORT.md`; all sections below before the native implementation checkpoint are retained history of older source.

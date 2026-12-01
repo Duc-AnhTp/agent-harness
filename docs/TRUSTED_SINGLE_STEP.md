@@ -32,6 +32,14 @@ harness inspect-plan-step --database state-copy.sqlite3 --run registered-run --s
 
 The inspection must report `execution_authorized=false` and `dispatch_blocker=plan_aware_admission_not_implemented`. A second identical approval of the current head should report `replayed=true`; a different document at the same revision must fail. Do not manually edit SQL or disable triggers to unlock execution.
 
+## H03 registry read-side candidate
+
+The loader first selects the latest approved revision for the registered task/version, then resolves exactly the route tuple (project, policy digest, routes digest). It validates the stored relational contract digest and approval owner, exact raw plan/route bytes and typed plan semantics in the same transaction. No fallback to an older approval when the latest head is invalid. The result is private descriptive data, not a grant. The existing inspection DTO and `execution_authorized=false` remain unchanged.
+
+New negative regression fixtures change valid JSON bytes without changing their stored hash (deliberately removing immutability triggers **only in disposable test databases**); inspection must reject. A newer logical step must supersede the earlier step. Existing legacy guard and approval tests still apply. Compiler/CI and independent review are required for this candidate.
+
+A logical proposal ID (e.g. S01) is not the registered durable StepExecutionId (e.g. plan-run:implementation); the future binding must explicitly relate those identities and verify both against the registered run in a writer transaction. Do not rely on string equality, caller-provided JSON or an inspection response as authority.
+
 ## Next vertical slice (not implemented)
 
 1. Compile this candidate and fix all accumulated Rust regressions. Verify V8→V9 migration with Rust and actual controller/native binary.

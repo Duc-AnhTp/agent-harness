@@ -183,7 +183,11 @@ impl SqliteStore {
             if bound.0 != routes.digest.as_str() || bound.1 != routes_document {
                 return Err(StoreError::Conflict);
             }
-            if !replay {
+            if replay {
+                // A lost acknowledgement does not bypass the same persisted-head
+                // integrity and owner checks used by read-only inspection.
+                load_approved_head(&tx, &scope)?;
+            } else {
                 tx.execute(
                     sql::INSERT_APPROVED_PLAN,
                     params![scope.project.as_str(), scope.task.as_str(), scope.version, revision,

@@ -74,7 +74,9 @@ fn configure_writer(
                 ) && std::time::Instant::now() < deadline => {}
             Err(error) => return Err(db(error)),
         }
-        std::thread::sleep(delay.min(deadline.saturating_duration_since(std::time::Instant::now())));
+        std::thread::sleep(
+            delay.min(deadline.saturating_duration_since(std::time::Instant::now())),
+        );
         delay = (delay * 2).min(Duration::from_millis(50));
     }
 }
@@ -96,6 +98,17 @@ pub(super) fn db(error: rusqlite::Error) -> StoreError {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn writer_configuration_does_not_retry_non_lock_error() {
+        let mut attempts = 0;
+        let result = configure_writer(|| {
+            attempts += 1;
+            Err(rusqlite::Error::InvalidQuery)
+        });
+        assert!(matches!(result, Err(StoreError::Unavailable(_))));
+        assert_eq!(attempts, 1);
+    }
 
     #[test]
     fn writer_configuration_reopens_after_wal_lock_contention() {

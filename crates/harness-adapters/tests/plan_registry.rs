@@ -281,3 +281,94 @@ async fn inspection_rejects_changed_trusted_route_bytes() {
     .is_err());
     assert_eq!(f.counts(), (1, 1, 0));
 }
+
+#[tokio::test]
+async fn replay_rejects_tampered_approval_owner() {
+    let f = Fixture::new().await;
+    f.approve("local-owner", &f.plan, &f.routes).await.unwrap();
+    // Simulate offline corruption in this disposable database only.
+    rusqlite::Connection::open(&f.database)
+        .unwrap()
+        .execute_batch(
+            "DROP TRIGGER approved_plan_immutable_update;
+             UPDATE approved_plans SET approved_by='intruder';",
+        )
+        .unwrap();
+    assert!(matches!(
+        f.approve("local-owner", &f.plan, &f.routes).await,
+        Err(StoreError::AuthorizationChanged)
+    ));
+    assert!(matches!(
+        SqliteStore::inspect_plan_step(f.database.clone(), f.scope.run_id().clone(), "S01".into())
+            .await,
+        Err(StoreError::AuthorizationChanged)
+    ));
+    assert_eq!(f.counts(), (1, 1, 0));
+}
+
+#[tokio::test]
+async fn concurrent_exact_approvals_commit_once_and_replay_once() {
+    let f = Fixture::new().await;
+    let (first, second) = tokio::join!(
+        f.approve("local-owner", &f.plan, &f.routes),
+        f.approve("local-owner", &f.plan, &f.routes),
+    );
+    let first = first.unwrap();
+    let second = second.unwrap();
+    assert_ne!(first["replayed"], second["replayed"]);
+    assert_eq!(first["plan_digest"], second["plan_digest"]);
+    assert_eq!(first["execution_authorized"], false);
+    assert_eq!(second["execution_authorized"], false);
+    assert_eq!(f.counts(), (1, 1, 0));
+}
+
+#[tokio::test]
+async fn concurrent_conflicting_approvals_have_one_winner() {
+    let f = Fixture::new().await;
+    let mut other = f.plan.clone();
+    other["steps"][0]["objective"] = json!("A different valid objective");
+    let (first, second) = tokio::join!(
+        f.approve("local-owner", &f.plan, &f.routes),
+        f.approve("local-owner", &other, &f.routes),
+    );
+    let winner = match (first, second) {
+        (Ok(winner), Err(StoreError::Conflict)) | (Err(StoreError::Conflict), Ok(winner)) => {
+            winner
+        }
+        _ => panic!("expected exactly one approval and one conflict"),
+    };
+    let report =
+        SqliteStore::inspect_plan_step(f.database.clone(), f.scope.run_id().clone(), "S01".into())
+            .await
+            .unwrap();
+    assert_eq!(report["plan_digest"], winner["plan_digest"]);
+    assert_eq!(report["execution_authorized"], false);
+    assert_eq!(f.counts(), (1, 1, 0));
+}
+
+#[tokio::test]
+async fn concurrent_approval_and_legacy_reservation_are_mutually_exclusive() {
+    let f = Fixture::new().await;
+    let grant = Authorizer::new(&f.store)
+        .authorize_attempt(
+            &principal("local-owner"),
+            f.scope.clone(),
+            EngineId::new("synthetic").unwrap(),
+            10,
+            ExecutionBoundary::Synthetic,
+        )
+        .await
+        .unwrap();
+    let (approval, reservation) = tokio::join!(
+        f.approve("local-owner", &f.plan, &f.routes),
+        f.store.begin_attempt(grant, 0, 1),
+    );
+    match (approval, reservation) {
+        (Ok(report), Err(StoreError::Conflict)) => {
+            assert_eq!(report["execution_authorized"], false);
+            assert_eq!(f.counts(), (1, 1, 0));
+        }
+        (Err(StoreError::Conflict), Ok(_)) => assert_eq!(f.counts(), (0, 0, 1)),
+        _ => panic!("expected approval or reservation to win, never both"),
+    }
+}
